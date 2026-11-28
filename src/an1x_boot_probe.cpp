@@ -65,14 +65,14 @@ private:
 // MIDI at 31,250 bits/s on the probe's 16 MHz timeline. RXD0 is MIDI IN.
 constexpr uint64_t midi_bit_cycles=512;
 using MidiByteSchedule=std::array<yamanix::SciCycleTimeline::RxEvent,10>;
-MidiByteSchedule schedule_midi_byte(uint64_t start,uint8_t byte){
+MidiByteSchedule schedule_midi_byte(uint64_t start,uint8_t byte,unsigned channel=0){
  if(start==0||start>max_probe_cycles-10*midi_bit_cycles)
   throw std::invalid_argument("MIDI byte must fit within the probe cycle range");
  MidiByteSchedule events{};
- events.front()={start,0,false};
+ events.front()={start,channel,false};
  for(unsigned bit=0;bit<8;++bit)
-  events[bit+1]={start+(bit+1)*midi_bit_cycles,0,bool(byte&(1u<<bit))};
- events.back()={start+9*midi_bit_cycles,0,true};
+  events[bit+1]={start+(bit+1)*midi_bit_cycles,channel,bool(byte&(1u<<bit))};
+ events.back()={start+9*midi_bit_cycles,channel,true};
  return events;
 }
 struct CpuContext {uint32_t pc=0,ppc=0,state=0,substate=0;uint8_t ccr=0;};
@@ -397,6 +397,7 @@ int main(int argc,char**argv){
   std::optional<CycleWindow> prefix_window;
   std::optional<CycleWindow> panel_observation_window;
   std::optional<MidiByteSchedule> midi;
+  std::optional<std::array<yamanix::SciCycleTimeline::RxEvent,30>> sci1_reply;
   std::optional<uint64_t> panel_chord_end,panel_menu_delay;uint8_t panel_rows5=8,panel_rows6=136;
   std::optional<CycleWindow> panel_window;
   bool panel_rows_seen=false;
@@ -429,6 +430,26 @@ int main(int argc,char**argv){
    else if(option.starts_with("--panel-chord-end=")){
     if(panel_chord_end)throw std::invalid_argument("Duplicate panel chord end");
     panel_chord_end=number(std::string(option.substr(std::string_view("--panel-chord-end=").size())).c_str(),max_probe_cycles);
+   }
+   else if(option.starts_with("--sci1-reply=")){
+    if(sci1_reply)throw std::invalid_argument("Duplicate SCI1 reply");
+    const std::string fields(option.substr(13));
+    const auto split=fields.find(':');
+    if(split==std::string::npos||fields.size()-split!=7)
+     throw std::invalid_argument("Expected SCI1 reply CYCLE:XXXXXX");
+    const auto start=number(fields.substr(0,split).c_str(),max_probe_cycles);
+    if(cycles<30*midi_bit_cycles||start>cycles-30*midi_bit_cycles)
+     throw std::invalid_argument("SCI1 reply exceeds requested cycles");
+    sci1_reply.emplace();
+    for(unsigned i=0;i<3;++i){
+     const auto digits=std::string_view(fields).substr(split+1+2*i,2);
+     unsigned byte=0;
+     const auto [end,error]=std::from_chars(digits.data(),digits.data()+digits.size(),byte,16);
+     if(error!=std::errc{}||end!=digits.data()+digits.size())
+      throw std::invalid_argument("Invalid SCI1 reply byte");
+     const auto frame=schedule_midi_byte(start+i*10*midi_bit_cycles,uint8_t(byte),1);
+     std::copy(frame.begin(),frame.end(),sci1_reply->begin()+i*10);
+    }
    }
    else if(option.starts_with("--midi-byte=")){
     if(midi)throw std::invalid_argument("Duplicate MIDI byte");
@@ -479,6 +500,8 @@ int main(int argc,char**argv){
   if(adc_sample&&adc_scan_samples)throw std::invalid_argument("Choose either --adc-an3 or --adc-scan, not both");
   const bool lcd_enabled=profile_seen;
   const bool service_panel=profile=="lcd-meg-vop3-t6-panel-experiment-16mhz";
+  if(sci1_reply&&(!service_panel||midi))
+   throw std::invalid_argument("SCI1 reply requires the T6 panel profile and a separate run from MIDI input");
   if((panel_chord_end||panel_menu_delay)&&!service_panel)throw std::invalid_argument("Panel timing requires T6 panel profile");
   const bool panel=service_panel||profile=="lcd-meg-vop3-idle-panel-experiment-16mhz";
   if((panel_window||panel_rows_seen)&&!service_panel)throw std::invalid_argument("Panel stimulus options require the T6 panel profile");
@@ -491,7 +514,7 @@ int main(int argc,char**argv){
   auto rom=load(argv[1]);if(view=="swap16")for(std::size_t i=0;i<rom.size();i+=2)std::swap(rom[i],rom[i+1]);
   const auto reset_target=((uint32_t(rom[1])<<16)|(uint32_t(rom[2])<<8)|rom[3]);
   if(reset_target&1)throw std::invalid_argument("Odd reset target;verify explicit ROM byte order");
-  Sink sink(lcd_enabled,meg_enabled,source_status,native,level,panel);sink.service_panel=service_panel;if(panel_chord_end)sink.panel_chord_end=*panel_chord_end;sink.panel_menu_delay=panel_menu_delay.value_or(0);sink.panel_rows5=uint8_t(panel_rows5);sink.panel_rows6=uint8_t(panel_rows6);sink.panel_window=panel_window;sink.panel_observer.enabled=panel_observation_window.has_value();sink.panel_observer.window=panel_observation_window;sink.irq_observer.enabled=observe_irq;sink.an3_sample=adc_sample;sink.adc_scan_samples=adc_scan_samples;sink.observe_sci_tx=observe_sci_tx;Host host(rom,sink,observe_tstr,midi ? std::span<const yamanix::SciCycleTimeline::RxEvent>(*midi) : std::span<const yamanix::SciCycleTimeline::RxEvent>{});host.observe_startup_prefix=observe_startup_prefix;host.startup_prefix.window=prefix_window;host.observe_panel_reads=panel_observation_window.has_value();host.observe_sci0_rx_reads=observe_sci0_rx_reads;host.observe_sci1_rx_reads=observe_sci1_rx_reads;host.observe_sci_writes=observe_sci_writes;host.sci_first_cycle=sci_first_cycle;host.sci_last_cycle=sci_last_cycle;yamanix::H8FirstInstructions<Host>cpu(host,0,&host.bus.irq());
+  Sink sink(lcd_enabled,meg_enabled,source_status,native,level,panel);sink.service_panel=service_panel;if(panel_chord_end)sink.panel_chord_end=*panel_chord_end;sink.panel_menu_delay=panel_menu_delay.value_or(0);sink.panel_rows5=uint8_t(panel_rows5);sink.panel_rows6=uint8_t(panel_rows6);sink.panel_window=panel_window;sink.panel_observer.enabled=panel_observation_window.has_value();sink.panel_observer.window=panel_observation_window;sink.irq_observer.enabled=observe_irq;sink.an3_sample=adc_sample;sink.adc_scan_samples=adc_scan_samples;sink.observe_sci_tx=observe_sci_tx;Host host(rom,sink,observe_tstr,sci1_reply ? std::span<const yamanix::SciCycleTimeline::RxEvent>(*sci1_reply) : midi ? std::span<const yamanix::SciCycleTimeline::RxEvent>(*midi) : std::span<const yamanix::SciCycleTimeline::RxEvent>{});host.observe_startup_prefix=observe_startup_prefix;host.startup_prefix.window=prefix_window;host.observe_panel_reads=panel_observation_window.has_value();host.observe_sci0_rx_reads=observe_sci0_rx_reads;host.observe_sci1_rx_reads=observe_sci1_rx_reads;host.observe_sci_writes=observe_sci_writes;host.sci_first_cycle=sci_first_cycle;host.sci_last_cycle=sci_last_cycle;yamanix::H8FirstInstructions<Host>cpu(host,0,&host.bus.irq());
   uint64_t completed=0,calls=0;std::string error;
   try{while(completed<cycles){const auto count=std::min(slice,cycles-completed);
    calls+=cpu.run(completed,int(count),std::size_t(limit-calls));completed+=count;

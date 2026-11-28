@@ -1,3 +1,20 @@
+## Project T6 echo and T7 transition — 2026-11-28
+
+After the timed T6 selection, the local probe sends the three diagnostic
+SCI1 frames at cycle 135,730,000, with 512 cycles per bit. Firmware reads
+the three expected bytes from `0xFFFFBD` at cycles 135,735,128,
+135,740,118 and 135,745,239. At the 150-million-cycle bound, both correct
+reply runs show `07;OUTL / Doing1k`. An altered last byte (5E) and no
+reply leave `06;MIDI / NG`. The compared SCI observers have zero drops.
+These distinguish reply acceptance in the service profile. The pinned
+MAME control from November 27 recorded OK for the correct reply and NG
+for the negative controls. The project observation captures the later
+test transition and does not establish PCM output or normal SCI0 MIDI.
+
+The next measurement follows the T7 output command path and independently
+checks whether a real DSP sample stream is produced. The normal SCI0
+note input remains a separate first-sound requirement.
+
 ## Project T6 request and timeout — 2026-11-28
 
 On the #369 baseline, releasing the boot chord at cycle 92,700,000
