@@ -1,5 +1,7 @@
 # Fejlesztési állapot — magyar összefoglaló
 
+A helyes T6-válasz után a projekt továbblép a T7 kimeneti tesztre. [2026-11-28](DEVELOPMENT_LOG.md#project-t6-echo-and-t7-transition--2026-11-28).
+
 A projekt eléri a T6 tesztet, SCI1-en elküldi az AA 50 5F bájtokat, majd válasz nélkül NG-t jelez. [2026-11-28](DEVELOPMENT_LOG.md#project-t6-request-and-timeout--2026-11-28).
 
 A szervizmód próbája a felső ADC-pásztázás után megszakítás nélkül eléri a ciklushatárt. [2026-11-28](DEVELOPMENT_LOG.md#direct-upper-adc-scan-in-service-mode--2026-11-28).

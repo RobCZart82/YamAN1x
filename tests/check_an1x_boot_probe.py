@@ -460,6 +460,10 @@ def main(binary):
                                extra=("--panel-chord-end=1",))
             require(code == 0 and report["panel_pressed_reads"] == 0,
                     "Released chord returns idle byte")
+        for option in ("--sci1-reply=1:AA505F", "--sci1-reply=1:AA505G"):
+            code, report = run([128, 8, 10000], profile=service, extra=(option,))
+            require(code == 1 and report["status"] == "input_error",
+                    "SCI1 reply must fit within the requested cycle bound")
         for options, profile_arg in ((("--panel-menu-delay=1", "--panel-menu-delay=2"), service),
                                      (("--panel-menu-delay=1",), "lcd-meg-vop3-idle-panel-experiment-16mhz"),
                                      (("--panel-rows=1:2", "--panel-rows=3:4"), service),
