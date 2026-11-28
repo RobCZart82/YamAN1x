@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+Compare the T7 VOP3 writes in pinned MAME before testing a bounded sample clock. [2026-11-29](DEVELOPMENT_LOG.md#project-t7-vop3-write-boundary--2026-11-29).
+
 Follow the T7 output command as a separate diagnostic control and continue to verify normal SCI0 note input. [2026-11-28](DEVELOPMENT_LOG.md#project-t6-echo-and-t7-transition--2026-11-28).
 
 Next, compare the correct and altered diagnostic echo on SCI1 before advancing to normal MIDI. [2026-11-28](DEVELOPMENT_LOG.md#project-t6-request-and-timeout--2026-11-28).

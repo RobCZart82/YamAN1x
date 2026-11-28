@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "recorded_date": "2026-11-28",
+  "recorded_date": "2026-11-29",
   "display_timezone": "Europe/Budapest",
   "source": "GitHub merged pull-request metadata and checks, verified against main Git history; local read-only firmware diagnostics",
-  "baseline_commit": "f743d5bc47adb76fdf50ed6e9d7f68d435d625fc",
+  "baseline_commit": "9cbfe4d86303c72816bf88e9da27cf599fd7a8b3",
   "entries": [
     {
       "pr": 6,
@@ -8708,6 +8708,39 @@
         "mame_research": "https://github.com/RobCZart82/YamAN1x/actions/runs/46189720811"
       },
       "review": "Codex review completed with no findings on final head. No review threads."
+    },
+    {
+      "pr": 371,
+      "status": "merged",
+      "title": "research: reproduce T6 echo in project probe",
+      "head_commit": "fe047b0112b72c111d5442ac0e29f8dc86380269",
+      "merge_commit": "9cbfe4d86303c72816bf88e9da27cf599fd7a8b3",
+      "merged_at_utc": "2026-11-28T22:24:55Z",
+      "pr_head_checks": {
+        "build-and-test (ubuntu-24.04)": "success",
+        "build-and-test (macos-14)": "success",
+        "build-and-test (windows-2025)": "success",
+        "initial-decode-msan": "success",
+        "research-macos": "success"
+      },
+      "main_checks": {
+        "build-and-test (ubuntu-24.04)": "success",
+        "build-and-test (macos-14)": "success",
+        "build-and-test (windows-2025)": "success",
+        "initial-decode-msan": "success",
+        "research-macos": "success"
+      },
+      "pr_head_check_runs": {
+        "rom_free_ci": "https://github.com/RobCZart82/YamAN1x/actions/runs/46193261954",
+        "initial_decode_msan": "https://github.com/RobCZart82/YamAN1x/actions/runs/46193261955",
+        "mame_research": "https://github.com/RobCZart82/YamAN1x/actions/runs/46193261964"
+      },
+      "main_check_runs": {
+        "rom_free_ci": "https://github.com/RobCZart82/YamAN1x/actions/runs/46196538059",
+        "initial_decode_msan": "https://github.com/RobCZart82/YamAN1x/actions/runs/46196538015",
+        "mame_research": "https://github.com/RobCZart82/YamAN1x/actions/runs/46196537947"
+      },
+      "review": "Codex completed review with no findings on final head. No review threads."
     }
   ],
   "pending_changes": [],
@@ -8830,8 +8863,8 @@
   },
   "current_candidate": {
     "status": "candidate",
-    "branch": "research/t6-project-echo",
-    "base_commit": "f743d5bc47adb76fdf50ed6e9d7f68d435d625fc",
+    "branch": "research/t7-output-boundary",
+    "base_commit": "9cbfe4d86303c72816bf88e9da27cf599fd7a8b3",
     "pr": null,
     "head_commit": null,
     "merge_commit": null
@@ -10300,7 +10333,7 @@
     "merge_commit": "f743d5bc47adb76fdf50ed6e9d7f68d435d625fc"
   },
   "project_t6_echo_20261128": {
-    "status": "candidate",
+    "status": "merged",
     "reference": "t6_echo_20261127",
     "input_cycle": 135730000,
     "bit_cycles": 512,
@@ -10318,6 +10351,41 @@
       "c18a1eeb94eac8b80be6173ddba118b9d9e0d731b713273c4cf4944309717ed7",
       "aa3aeb0307bfe6b157992e0fea1722b321a018da30cc9c234509c6e99df47482"
     ],
+    "hardware_validated": false,
+    "pr": 371,
+    "merge_commit": "9cbfe4d86303c72816bf88e9da27cf599fd7a8b3"
+  },
+  "project_t7_writes_20261129": {
+    "status": "candidate",
+    "base_commit": "9cbfe4d86303c72816bf88e9da27cf599fd7a8b3",
+    "reference": "project_t6_echo_20261128",
+    "window": [
+      135730000,
+      150000000
+    ],
+    "slice_cycles": [
+      4096,
+      1000000
+    ],
+    "events": [
+      [
+        139179438,
+        "0x440000",
+        "0x001A"
+      ],
+      [
+        139179456,
+        "0x440016",
+        "0x0800"
+      ]
+    ],
+    "negative_events": 0,
+    "sample_passes": [
+      0,
+      0
+    ],
+    "probe_sha256": "a031bff95c8231f52f320a2bf77a2f8392dd966d5c743cfc5df22872fb53fced",
+    "positive_trace_sha256": "b0accae6e908c6ff8923768dbae517a484bbd774af224b7e9da9a7bc0cd77e59",
     "hardware_validated": false
   }
 }

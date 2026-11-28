@@ -1,5 +1,7 @@
 # Az első REAPER-hang terve — magyar összefoglaló
 
+A következő mérés a T7 két VOP3-írását veti össze a rögzített MAME-mal a mintaóra ellenőrzése előtt. [2026-11-29](DEVELOPMENT_LOG.md#project-t7-vop3-write-boundary--2026-11-29).
+
 Következő lépés a T7 kimeneti parancs követése és a normál SCI0 MIDI-bemenet külön igazolása. [2026-11-28](DEVELOPMENT_LOG.md#project-t6-echo-and-t7-transition--2026-11-28).
 
 A következő próba a helyes és módosított SCI1 visszhangot hasonlítja össze. [2026-11-28](DEVELOPMENT_LOG.md#project-t6-request-and-timeout--2026-11-28).
