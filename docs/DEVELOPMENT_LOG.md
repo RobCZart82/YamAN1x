@@ -1,3 +1,20 @@
+## T7 coefficient state and serial route — 2026-11-29
+
+A temporary local observer took register snapshots at CPU cycles
+139,179,450 and 139,179,480 around the T7 coefficient write. The
+correct echo changed one byte of the 14,340-byte snapshot: chip 0's
+step 0x1A coefficient became 0x0800. Both positive slice sizes gave
+the same final snapshot. The altered reply matched the pre-write
+snapshot. All four runs reached their bounds without a CPU fault.
+The pinned MAME register trace supplies the matching write boundary.
+
+The pinned VOP3 decoder uses cell 1 as the multiplicand at step 0x1A,
+then schedules its result into cell 2. Steps 0x1E and 0x40 route cell 2
+to serial slots 0 and 2. Earlier steps 0x08, 0x0C and 0x17 can write
+cell 1 from the capture path in this model. Next, isolate the capture
+producer and inspect the effective cell values during a sample pass.
+The register snapshot does not contain those dynamic values.
+
 ## T7 late sample clock — 2026-11-29
 
 A temporary instrumented build began sample stepping at CPU cycle

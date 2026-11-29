@@ -3,7 +3,7 @@
   "recorded_date": "2026-11-29",
   "display_timezone": "Europe/Budapest",
   "source": "GitHub merged pull-request metadata and checks, verified against main Git history; local read-only firmware diagnostics",
-  "baseline_commit": "d4373791688c98271c25bbf8e599518c4cc1b877",
+  "baseline_commit": "10e41a9711709f4ad6ba2d146956fa4a5c710216",
   "entries": [
     {
       "pr": 6,
@@ -8841,6 +8841,25 @@
         "mame_research": "https://github.com/RobCZart82/YamAN1x/actions/runs/46272888228"
       },
       "review": "Codex completed on the final head without findings or unresolved threads."
+    },
+    {
+      "pr": 376,
+      "status": "merged",
+      "title": "docs: record bounded T7 sample clock result",
+      "head_commit": "92f5bfe0f71282e17e4597cb74ae05fd65f6b1cb",
+      "merge_commit": "10e41a9711709f4ad6ba2d146956fa4a5c710216",
+      "merged_at_utc": "2026-11-29T16:07:01Z",
+      "pr_head_checks": "Three platforms and MSan passed",
+      "main_checks": "Three platforms and MSan passed",
+      "pr_head_check_runs": [
+        46278521424,
+        46278521431
+      ],
+      "main_check_runs": [
+        46282181750,
+        46282181715
+      ],
+      "review": "Codex completed review of final head with no findings. No unresolved review threads."
     }
   ],
   "pending_changes": [],
@@ -8963,8 +8982,8 @@
   },
   "current_candidate": {
     "status": "candidate",
-    "branch": "research/t7-clock-probe",
-    "base_commit": "d4373791688c98271c25bbf8e599518c4cc1b877",
+    "branch": "research/t7-coefficient-state",
+    "base_commit": "10e41a9711709f4ad6ba2d146956fa4a5c710216",
     "pr": null,
     "head_commit": null,
     "merge_commit": null
@@ -10546,7 +10565,7 @@
     "merge_commit": "d4373791688c98271c25bbf8e599518c4cc1b877"
   },
   "project_t7_late_clock_20261129": {
-    "status": "candidate",
+    "status": "merged",
     "base_commit": "d4373791688c98271c25bbf8e599518c4cc1b877",
     "reference": "mame_t7_writes_20261129",
     "first_cycle": 139000000,
@@ -10560,6 +10579,27 @@
       "fbe4b2f9edf5d23f2dcc335a0a409a62270cc380a6c31614fd6cb4b58123aeb1",
       "00e66f3fa175969427bc6f54f5f68ae2106b011c52e7a25ae46ab87a350456c0"
     ],
+    "hardware_validated": false,
+    "pr": 376,
+    "merge_commit": "10e41a9711709f4ad6ba2d146956fa4a5c710216"
+  },
+  "project_t7_coefficient_state_20261129": {
+    "status": "candidate",
+    "base_commit": "10e41a9711709f4ad6ba2d146956fa4a5c710216",
+    "reference": "mame_t7_writes_20261129",
+    "pre_cycle": 139179450,
+    "post_cycle": 139179480,
+    "coefficient_before": 0,
+    "coefficient_after": 2048,
+    "changed_snapshot_byte": 5174,
+    "source_cell": 1,
+    "destination_cell": 2,
+    "serial_slots": [
+      0,
+      2
+    ],
+    "before_and_altered_snapshot_sha256": "c6a808b43374500b087e4cfb5abdce37d2544fd8f2c6944824c992d2498c80ed",
+    "positive_snapshot_sha256": "9b14526d5305097f52c3909209084c14bd0cae189e27a9d2ed19623829613752",
     "hardware_validated": false
   }
 }

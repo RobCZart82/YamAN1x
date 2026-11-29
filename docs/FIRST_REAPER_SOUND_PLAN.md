@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+Measure the capture source for VOP3 cell 1 and check propagation to the two serial slots. [2026-11-29](DEVELOPMENT_LOG.md#t7-coefficient-state-and-serial-route--2026-11-29).
+
 Trace VOP3 step 0x1A and the downstream route after the T7 coefficient write. [2026-11-29](DEVELOPMENT_LOG.md#t7-late-sample-clock--2026-11-29).
 
 The standalone VOP3 serial control produced the expected signed samples and silence. Next, measure the firmware T7 path with an explicit sample clock. [Development log](DEVELOPMENT_LOG.md#clocked-vop3-serial-output-control--2026-11-29).
