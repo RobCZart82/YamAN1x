@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+The standalone VOP3 timing check now distinguishes writes before and at a sample edge. Next, verify the serial output route with known samples. [Development log](DEVELOPMENT_LOG.md#vop3-sample-edge-ordering--2026-11-29).
+
 The paired T7 register boundary is measured. Verify the sample clock and ordering with a ROM-free output program. [2026-11-29](DEVELOPMENT_LOG.md#paired-t7-register-writes--2026-11-29).
 
 Compare the T7 VOP3 writes in pinned MAME before testing a bounded sample clock. [2026-11-29](DEVELOPMENT_LOG.md#project-t7-vop3-write-boundary--2026-11-29).

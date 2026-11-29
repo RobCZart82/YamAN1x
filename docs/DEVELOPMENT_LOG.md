@@ -1,3 +1,14 @@
+## VOP3 sample edge ordering — 2026-11-29
+
+The standalone bridge test uses a synthetic envelope and a 48 kHz clock.
+The third sample falls at 62,500 ns. A rate write before that edge changes
+the envelope word to 0x0140, matching the closed-form calculation. Advancing
+to the edge before applying the write leaves the word at zero. Both paths
+step each chip exactly three times, with no change in chip 1's envelope.
+The clock test and both Python timing variants passed. The earlier paired
+T7 register trace remains the pinned MAME firmware reference. Next, verify
+the serial sample route with a known ROM-free output and a silent control.
+
 ## Paired T7 register writes — 2026-11-29
 
 The pinned MAME research build ran for eight seconds with fresh NVRAM
