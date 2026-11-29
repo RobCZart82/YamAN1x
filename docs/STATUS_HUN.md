@@ -1,5 +1,7 @@
 # Fejlesztési állapot — magyar összefoglaló
 
+A T7 próbában chipenként 33 000 mintalépés futott, a soros kimenet végig nulla volt. [2026-11-29](DEVELOPMENT_LOG.md#t7-late-sample-clock--2026-11-29).
+
 A rögzített MAME megismétli a két T7-regiszterírást és a módosított válasz kontrollját. [2026-11-29](DEVELOPMENT_LOG.md#paired-t7-register-writes--2026-11-29).
 
 A T7 két szóírást küld az első VOP3-nak. A jelenlegi próbaprofilban a mintaszámláló nulla maradt. [2026-11-29](DEVELOPMENT_LOG.md#project-t7-vop3-write-boundary--2026-11-29).

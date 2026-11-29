@@ -1,5 +1,7 @@
 # Development status
 
+The bounded T7 clock run executed 33,000 passes per chip with zero serial output. [2026-11-29](DEVELOPMENT_LOG.md#t7-late-sample-clock--2026-11-29).
+
 The standalone VOP3 serial control produced the expected signed samples and silence. Next, measure the firmware T7 path with an explicit sample clock. [Development log](DEVELOPMENT_LOG.md#clocked-vop3-serial-output-control--2026-11-29).
 
 The standalone VOP3 timing check now distinguishes writes before and at a sample edge. Next, verify the serial output route with known samples. [Development log](DEVELOPMENT_LOG.md#vop3-sample-edge-ordering--2026-11-29).

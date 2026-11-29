@@ -1,3 +1,22 @@
+## T7 late sample clock — 2026-11-29
+
+A temporary instrumented build began sample stepping at CPU cycle
+139,000,000. It advanced at 48 kHz before VOP3 register accesses
+and drained to the final peripheral cycle near 150,000,000. Both
+correct-echo runs (4,096 and 1,000,000 cycle slices) and the altered
+reply control completed without a CPU fault. Each chip executed 33,000
+sample passes. All 16 serial slots on both chips stayed at zero.
+The local report hashes are in the ledger.
+
+The locked MAME trace and project trace identify the same writes.
+The pinned VOP3 implementation interprets register 0x00 as SELECT
+and 0x0B as COEF, so the pair selects step 0x1A and stores its
+0x0800 coefficient. Next, observe the uploaded instruction at that
+step and its destination, plus any trigger or serial routing dependency.
+This late-clock result covers the measured interval and does not
+establish the behavior of a clock active from reset, hardware output,
+or normal MIDI playback.
+
 ## Clocked VOP3 serial output control — 2026-11-29
 
 The synthetic serial program produces normalized slot 0 samples

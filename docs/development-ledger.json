@@ -3,7 +3,7 @@
   "recorded_date": "2026-11-29",
   "display_timezone": "Europe/Budapest",
   "source": "GitHub merged pull-request metadata and checks, verified against main Git history; local read-only firmware diagnostics",
-  "baseline_commit": "40ec57db452bf6574a7375bd2cfdef0acb829551",
+  "baseline_commit": "d4373791688c98271c25bbf8e599518c4cc1b877",
   "entries": [
     {
       "pr": 6,
@@ -8808,6 +8808,39 @@
         46265749015
       ],
       "review": "Codex completed review of final head with no findings. No unresolved review threads."
+    },
+    {
+      "pr": 375,
+      "status": "merged",
+      "title": "test: verify clocked VOP3 serial samples and silence",
+      "head_commit": "9bcdff95dc189fd1e22a7792b10914f50338bbdf",
+      "merge_commit": "d4373791688c98271c25bbf8e599518c4cc1b877",
+      "merged_at_utc": "2026-11-29T14:27:00Z",
+      "pr_head_checks": {
+        "build-and-test (ubuntu-24.04)": "success",
+        "build-and-test (macos-14)": "success",
+        "build-and-test (windows-2025)": "success",
+        "initial-decode-msan": "success",
+        "research-macos": "success"
+      },
+      "main_checks": {
+        "build-and-test (ubuntu-24.04)": "success",
+        "build-and-test (macos-14)": "success",
+        "build-and-test (windows-2025)": "success",
+        "initial-decode-msan": "success",
+        "research-macos": "success"
+      },
+      "pr_head_check_runs": {
+        "rom_free_ci": "https://github.com/RobCZart82/YamAN1x/actions/runs/46269339377",
+        "initial_decode_msan": "https://github.com/RobCZart82/YamAN1x/actions/runs/46269339451",
+        "mame_research": "https://github.com/RobCZart82/YamAN1x/actions/runs/46269339372"
+      },
+      "main_check_runs": {
+        "rom_free_ci": "https://github.com/RobCZart82/YamAN1x/actions/runs/46272888209",
+        "initial_decode_msan": "https://github.com/RobCZart82/YamAN1x/actions/runs/46272888277",
+        "mame_research": "https://github.com/RobCZart82/YamAN1x/actions/runs/46272888228"
+      },
+      "review": "Codex completed on the final head without findings or unresolved threads."
     }
   ],
   "pending_changes": [],
@@ -8930,8 +8963,8 @@
   },
   "current_candidate": {
     "status": "candidate",
-    "branch": "research/vop3-serial-control",
-    "base_commit": "40ec57db452bf6574a7375bd2cfdef0acb829551",
+    "branch": "research/t7-clock-probe",
+    "base_commit": "d4373791688c98271c25bbf8e599518c4cc1b877",
     "pr": null,
     "head_commit": null,
     "merge_commit": null
@@ -10496,7 +10529,7 @@
     "merge_commit": "40ec57db452bf6574a7375bd2cfdef0acb829551"
   },
   "vop3_clocked_serial_control_20261129": {
-    "status": "candidate",
+    "status": "merged",
     "rate_hz": 48000,
     "slot": 0,
     "expected": [
@@ -10508,6 +10541,25 @@
     "silent_value": 0,
     "focused_ctest": "4/4",
     "reference": "mame_t7_writes_20261129",
+    "hardware_validated": false,
+    "pr": 375,
+    "merge_commit": "d4373791688c98271c25bbf8e599518c4cc1b877"
+  },
+  "project_t7_late_clock_20261129": {
+    "status": "candidate",
+    "base_commit": "d4373791688c98271c25bbf8e599518c4cc1b877",
+    "reference": "mame_t7_writes_20261129",
+    "first_cycle": 139000000,
+    "last_requested_cycle": 150000000,
+    "rate_hz": 48000,
+    "passes_per_chip": 33000,
+    "nonzero_serial_samples": 0,
+    "instrumentation_sha256": "c0ea2c70e64475a9b238703d84ca724877f5b8671db909885b8967a9c6cea023",
+    "reports_sha256": [
+      "d7b7680e7b676c77bfe11ef3c056885c63533a4d12572cc83a08e70afd93c29b",
+      "fbe4b2f9edf5d23f2dcc335a0a409a62270cc380a6c31614fd6cb4b58123aeb1",
+      "00e66f3fa175969427bc6f54f5f68ae2106b011c52e7a25ae46ab87a350456c0"
+    ],
     "hardware_validated": false
   }
 }
