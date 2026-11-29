@@ -3,7 +3,7 @@
   "recorded_date": "2026-11-29",
   "display_timezone": "Europe/Budapest",
   "source": "GitHub merged pull-request metadata and checks, verified against main Git history; local read-only firmware diagnostics",
-  "baseline_commit": "10e41a9711709f4ad6ba2d146956fa4a5c710216",
+  "baseline_commit": "240a736f2938a283ca9f08b820aa654948a0f856",
   "entries": [
     {
       "pr": 6,
@@ -8860,6 +8860,25 @@
         46282181715
       ],
       "review": "Codex completed review of final head with no findings. No unresolved review threads."
+    },
+    {
+      "pr": 377,
+      "status": "merged",
+      "title": "docs: trace T7 coefficient to VOP3 serial slots",
+      "head_commit": "0a9ad7642187f2c0f0c45bfe7d83a48f08f6639e",
+      "merge_commit": "240a736f2938a283ca9f08b820aa654948a0f856",
+      "merged_at_utc": "2026-11-29T17:47:00Z",
+      "pr_head_checks": "Three platforms and MSan passed",
+      "main_checks": "Three platforms and MSan passed",
+      "pr_head_check_runs": [
+        46287813306,
+        46287813262
+      ],
+      "main_check_runs": [
+        46291518263,
+        46291518260
+      ],
+      "review": "Codex review completed without findings on final head. No unresolved threads."
     }
   ],
   "pending_changes": [],
@@ -8982,8 +9001,8 @@
   },
   "current_candidate": {
     "status": "candidate",
-    "branch": "research/t7-coefficient-state",
-    "base_commit": "10e41a9711709f4ad6ba2d146956fa4a5c710216",
+    "branch": "research/t7-capture-values",
+    "base_commit": "240a736f2938a283ca9f08b820aa654948a0f856",
     "pr": null,
     "head_commit": null,
     "merge_commit": null
@@ -10584,7 +10603,7 @@
     "merge_commit": "10e41a9711709f4ad6ba2d146956fa4a5c710216"
   },
   "project_t7_coefficient_state_20261129": {
-    "status": "candidate",
+    "status": "merged",
     "base_commit": "10e41a9711709f4ad6ba2d146956fa4a5c710216",
     "reference": "mame_t7_writes_20261129",
     "pre_cycle": 139179450,
@@ -10600,6 +10619,25 @@
     ],
     "before_and_altered_snapshot_sha256": "c6a808b43374500b087e4cfb5abdce37d2544fd8f2c6944824c992d2498c80ed",
     "positive_snapshot_sha256": "9b14526d5305097f52c3909209084c14bd0cae189e27a9d2ed19623829613752",
+    "hardware_validated": false,
+    "pr": 377,
+    "merge_commit": "240a736f2938a283ca9f08b820aa654948a0f856"
+  },
+  "project_t7_ram_capture_20261129": {
+    "status": "candidate",
+    "base_commit": "240a736f2938a283ca9f08b820aa654948a0f856",
+    "reference": "mame_t7_writes_20261129",
+    "dsp_ram_word_addresses": [
+      7,
+      1017,
+      3827
+    ],
+    "bounded_ram_reads": 64,
+    "bounded_products": 64,
+    "bounded_output_events": 128,
+    "observed_nonzero": 0,
+    "trace_sha256": "7459830839512fa8f9620f611e8a94874a0156a48bda36b7e0b7cf85701ffa10",
+    "instrumentation_sha256": "275bd2c2ab45d0cbdb47a0b7bdbf388ab6ffbbf3f256e74646306506218eb0b8",
     "hardware_validated": false
   }
 }

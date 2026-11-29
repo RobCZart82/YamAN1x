@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+Trace the initialization of VOP3 RAM words 7, 1017 and 3827, including the table ROM path. [2026-11-29](DEVELOPMENT_LOG.md#t7-delay-ram-capture--2026-11-29).
+
 Measure the capture source for VOP3 cell 1 and check propagation to the two serial slots. [2026-11-29](DEVELOPMENT_LOG.md#t7-coefficient-state-and-serial-route--2026-11-29).
 
 Trace VOP3 step 0x1A and the downstream route after the T7 coefficient write. [2026-11-29](DEVELOPMENT_LOG.md#t7-late-sample-clock--2026-11-29).

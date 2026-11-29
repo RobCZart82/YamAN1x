@@ -1,5 +1,7 @@
 # Development status
 
+T7 delay RAM reads, the resulting products, and both observed serial outputs were zero. [2026-11-29](DEVELOPMENT_LOG.md#t7-delay-ram-capture--2026-11-29).
+
 The T7 coefficient change is isolated in the VOP3 register snapshot. The decoded route leads from cell 1 through cell 2 to serial slots 0 and 2. [2026-11-29](DEVELOPMENT_LOG.md#t7-coefficient-state-and-serial-route--2026-11-29).
 
 The bounded T7 clock run executed 33,000 passes per chip with zero serial output. [2026-11-29](DEVELOPMENT_LOG.md#t7-late-sample-clock--2026-11-29).

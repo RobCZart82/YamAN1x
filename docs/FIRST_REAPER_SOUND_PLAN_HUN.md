@@ -1,5 +1,7 @@
 # Az első REAPER-hang terve — magyar összefoglaló
 
+A következő mérés a három érintett DSP RAM-szó inicializálását követi. [2026-11-29](DEVELOPMENT_LOG.md#t7-delay-ram-capture--2026-11-29).
+
 Következő lépés az 1. DSP-cella bemenetének mérése és követése a két soros kimenetig. [2026-11-29](DEVELOPMENT_LOG.md#t7-coefficient-state-and-serial-route--2026-11-29).
 
 A következő mérés a VOP3 0x1A lépését és az együttható útját követi. [2026-11-29](DEVELOPMENT_LOG.md#t7-late-sample-clock--2026-11-29).
