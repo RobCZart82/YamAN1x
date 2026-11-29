@@ -3,7 +3,7 @@
   "recorded_date": "2026-11-29",
   "display_timezone": "Europe/Budapest",
   "source": "GitHub merged pull-request metadata and checks, verified against main Git history; local read-only firmware diagnostics",
-  "baseline_commit": "9cbfe4d86303c72816bf88e9da27cf599fd7a8b3",
+  "baseline_commit": "b1a38c768b9949a7a0338e51881750aca2854044",
   "entries": [
     {
       "pr": 6,
@@ -8741,6 +8741,35 @@
         "mame_research": "https://github.com/RobCZart82/YamAN1x/actions/runs/46196537947"
       },
       "review": "Codex completed review with no findings on final head. No review threads."
+    },
+    {
+      "pr": 372,
+      "status": "merged",
+      "title": "docs: record T7 VOP3 write boundary",
+      "head_commit": "a833f49e2a98a0296ce36fa641a54e6335cfe05a",
+      "merge_commit": "b1a38c768b9949a7a0338e51881750aca2854044",
+      "merged_at_utc": "2026-11-29T00:04:56Z",
+      "pr_head_checks": {
+        "build-and-test (ubuntu-24.04)": "success",
+        "build-and-test (macos-14)": "success",
+        "build-and-test (windows-2025)": "success",
+        "initial-decode-msan": "success"
+      },
+      "main_checks": {
+        "build-and-test (ubuntu-24.04)": "success",
+        "build-and-test (macos-14)": "success",
+        "build-and-test (windows-2025)": "success",
+        "initial-decode-msan": "success"
+      },
+      "pr_head_check_runs": {
+        "rom_free_ci": "https://github.com/RobCZart82/YamAN1x/actions/runs/46201520374",
+        "initial_decode_msan": "https://github.com/RobCZart82/YamAN1x/actions/runs/46201520345"
+      },
+      "main_check_runs": {
+        "rom_free_ci": "https://github.com/RobCZart82/YamAN1x/actions/runs/46204657372",
+        "initial_decode_msan": "https://github.com/RobCZart82/YamAN1x/actions/runs/46204657403"
+      },
+      "review": "Codex completed review with no findings on final head. No review threads."
     }
   ],
   "pending_changes": [],
@@ -8863,8 +8892,8 @@
   },
   "current_candidate": {
     "status": "candidate",
-    "branch": "research/t7-output-boundary",
-    "base_commit": "9cbfe4d86303c72816bf88e9da27cf599fd7a8b3",
+    "branch": "research/t7-mame-comparison",
+    "base_commit": "b1a38c768b9949a7a0338e51881750aca2854044",
     "pr": null,
     "head_commit": null,
     "merge_commit": null
@@ -10356,7 +10385,7 @@
     "merge_commit": "9cbfe4d86303c72816bf88e9da27cf599fd7a8b3"
   },
   "project_t7_writes_20261129": {
-    "status": "candidate",
+    "status": "merged",
     "base_commit": "9cbfe4d86303c72816bf88e9da27cf599fd7a8b3",
     "reference": "project_t6_echo_20261128",
     "window": [
@@ -10386,6 +10415,32 @@
     ],
     "probe_sha256": "a031bff95c8231f52f320a2bf77a2f8392dd966d5c743cfc5df22872fb53fced",
     "positive_trace_sha256": "b0accae6e908c6ff8923768dbae517a484bbd774af224b7e9da9a7bc0cd77e59",
+    "hardware_validated": false,
+    "pr": 372,
+    "merge_commit": "b1a38c768b9949a7a0338e51881750aca2854044"
+  },
+  "mame_t7_writes_20261129": {
+    "status": "candidate",
+    "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "binary_sha256": "e547bcfdde758cc9fe6f491e379b816d92233b9e5d9558ed0a16b9a533cc8aab",
+    "instrumented_driver_sha256": "620636a9df5dee7f9f67d8eb355a468e7a9c8e3361f32a76f3a4c8015f5cd96f",
+    "correct_log_sha256": "0d584d752d94131fed37c8f69c3279bb8e80a99f74a9b06f1f53b99cf8690977",
+    "altered_log_sha256": "80c81db6ca178e92a9b1b015103588b269a1b1c74c440e25317ac481d5af5f69",
+    "echo_start_cycle": 101000000,
+    "bit_cycles": 512,
+    "events_ns": [
+      [
+        6462870750,
+        "0x440000",
+        "0x001A"
+      ],
+      [
+        6462871500,
+        "0x440016",
+        "0x0800"
+      ]
+    ],
+    "dropped": 0,
     "hardware_validated": false
   }
 }

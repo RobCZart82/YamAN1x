@@ -1,5 +1,7 @@
 # Fejlesztési állapot — magyar összefoglaló
 
+A rögzített MAME megismétli a két T7-regiszterírást és a módosított válasz kontrollját. [2026-11-29](DEVELOPMENT_LOG.md#paired-t7-register-writes--2026-11-29).
+
 A T7 két szóírást küld az első VOP3-nak. A jelenlegi próbaprofilban a mintaszámláló nulla maradt. [2026-11-29](DEVELOPMENT_LOG.md#project-t7-vop3-write-boundary--2026-11-29).
 
 A helyes T6-válasz után a projekt továbblép a T7 kimeneti tesztre. [2026-11-28](DEVELOPMENT_LOG.md#project-t6-echo-and-t7-transition--2026-11-28).

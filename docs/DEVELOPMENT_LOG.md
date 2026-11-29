@@ -1,3 +1,25 @@
+## Paired T7 register writes — 2026-11-29
+
+The pinned MAME research build ran for eight seconds with fresh NVRAM
+and the default service panel waveform. Local driver instrumentation
+scheduled SCI1 8N1 bits at 16 MHz, starting at cycle 101,000,000 with
+512 cycles per bit. Two correct AA 50 5F runs produced byte-identical
+logs. The altered AA 50 5E control used the same schedule.
+
+The correct reply added two full word writes on chip 0. MAME records
+`0x001A` to `0x440000` at 6,462,870,750 ns (PC `0564B4`) then
+`0x0800` to `0x440016` at 6,462,871,500 ns (PC `0564BE`).
+Both are absent in the altered control after the shared DSP prefix.
+Correct and altered counts were 9,242 and 9,240, with zero drops.
+The project observed the same address, width, value and order at
+cycles 139,179,438 and 139,179,456. The inter-write spacing is
+12 equivalent 16 MHz cycles in MAME and 18 project cycles.
+
+The next probe verifies a sample clock and equal-time ordering using an
+independent ROM-free output program before measuring T7 samples.
+This comparison covers register transactions. PCM and normal SCI0 MIDI
+remain open. The ledger records the local executable and trace hashes.
+
 ## Project T7 VOP3 write boundary — 2026-11-29
 
 A temporary local observer on the #371 main tree logged word writes
