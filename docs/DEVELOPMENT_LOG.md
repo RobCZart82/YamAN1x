@@ -1,3 +1,20 @@
+## Project T7 VOP3 write boundary — 2026-11-29
+
+A temporary local observer on the #371 main tree logged word writes
+forwarded by the probe to the VOP3 sink, from cycle 135,730,000
+through 150,000,000. With the correct T6 reply, both slice sizes
+(4,096 and 1,000,000) logged `0x001A` at `0x440000` in cycle
+139,179,438, then `0x0800` at `0x440016` in cycle 139,179,456.
+The altered reply logged no writes in that interval. These are
+project observations. The pinned MAME T6 echo result is the upstream
+control for the diagnostic reply. A paired T7 register trace remains open.
+
+The project service profile uses the register-only research sink.
+Both VOP3 sample-pass counters remained zero. Next, compare the
+two register writes against the pinned MAME T7 path, then test a bounded
+sample clock with an independently checked ROM-free output program.
+Normal SCI0 MIDI and REAPER playback remain open.
+
 ## Project T6 echo and T7 transition — 2026-11-28
 
 After the timed T6 selection, the local probe sends the three diagnostic
