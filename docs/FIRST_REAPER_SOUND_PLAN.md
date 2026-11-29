@@ -1,6 +1,8 @@
 # First REAPER Sound Plan
 
-Trace the initialization of VOP3 RAM words 7, 1017 and 3827, including the table ROM path. [2026-11-29](DEVELOPMENT_LOG.md#t7-delay-ram-capture--2026-11-29).
+Known synthetic table values produced nonzero serial output on T7. Next, check the local table image and numeric scaling. [2026-11-29](DEVELOPMENT_LOG.md#t7-table-address-and-stimulus-control--2026-11-29).
+
+Trace the initialization of VOP3 RAM words 0x0007, 0x1017 and 0x3827, including the table ROM path. [2026-11-29](DEVELOPMENT_LOG.md#t7-delay-ram-capture--2026-11-29).
 
 Measure the capture source for VOP3 cell 1 and check propagation to the two serial slots. [2026-11-29](DEVELOPMENT_LOG.md#t7-coefficient-state-and-serial-route--2026-11-29).
 

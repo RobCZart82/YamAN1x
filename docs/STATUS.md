@@ -1,5 +1,7 @@
 # Development status
 
+Known synthetic table values produced nonzero serial output on T7. Next, check the local table image and numeric scaling. [2026-11-29](DEVELOPMENT_LOG.md#t7-table-address-and-stimulus-control--2026-11-29).
+
 T7 delay RAM reads, the resulting products, and both observed serial outputs were zero. [2026-11-29](DEVELOPMENT_LOG.md#t7-delay-ram-capture--2026-11-29).
 
 The T7 coefficient change is isolated in the VOP3 register snapshot. The decoded route leads from cell 1 through cell 2 to serial slots 0 and 2. [2026-11-29](DEVELOPMENT_LOG.md#t7-coefficient-state-and-serial-route--2026-11-29).

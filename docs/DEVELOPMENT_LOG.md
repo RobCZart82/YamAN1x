@@ -1,8 +1,26 @@
+## T7 table address and stimulus control — 2026-11-29
+
+The RAM trace prints hexadecimal addresses. The three words are
+0x0007, 0x1017 and 0x3827. The previous decimal interpretation
+explains why only the first injected word was read. All three
+instructions use table-relative addressing with an index. The local
+table image described in an1x-clock-and-table-rom.md has nonzero
+words at all three addresses.
+
+An interpreter-only diagnostic substituted synthetic values +0.25,
+-0.5 and +0.125 at those three reads. Both CPU slice sizes reproduced
+the same trace. On pass 539, slot 0 emitted 0.0078125 in core units,
+slot 8 emitted 0.125 and slot 2 stayed zero. The zero-table control
+was silent. This establishes sensitivity to table input. The next
+test loads the local table through a read-only path and checks the
+numeric scaling and slot routing. The synthetic data proves neither
+hardware timing nor firmware-driven musical output.
+
 ## T7 delay RAM capture — 2026-11-29
 
 The late-clock local interpreter trace captured 64 delay RAM reads at
 steps 0x03, 0x07 and 0x12 following the T7 coefficient update. Word
-addresses 7, 1017 and 3827 all returned zero. The next 64 observed
+addresses 0x0007, 0x1017 and 0x3827 all returned zero. The next 64 observed
 products at step 0x1A were zero, and both outgoing slots 0 and 2
 were zero at every recorded emission. Two CPU slice sizes produced
 identical traces. The later output emissions use cell 2 after the
