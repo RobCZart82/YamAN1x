@@ -1,5 +1,7 @@
 # Development status
 
+The T7 coefficient change is isolated in the VOP3 register snapshot. The decoded route leads from cell 1 through cell 2 to serial slots 0 and 2. [2026-11-29](DEVELOPMENT_LOG.md#t7-coefficient-state-and-serial-route--2026-11-29).
+
 The bounded T7 clock run executed 33,000 passes per chip with zero serial output. [2026-11-29](DEVELOPMENT_LOG.md#t7-late-sample-clock--2026-11-29).
 
 The standalone VOP3 serial control produced the expected signed samples and silence. Next, measure the firmware T7 path with an explicit sample clock. [Development log](DEVELOPMENT_LOG.md#clocked-vop3-serial-output-control--2026-11-29).
