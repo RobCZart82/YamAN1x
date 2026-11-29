@@ -1,3 +1,14 @@
+## Clocked VOP3 serial output control — 2026-11-29
+
+The synthetic serial program produces normalized slot 0 samples
+0, +0.25, -0.5 and 0 at 48 kHz, one pass after the matching input.
+Other slots and a separate silent chip remain zero. Advancing twice
+to the third sample edge produces only one tick at that time.
+The four focused CTest groups passed. The pinned MAME T7 readout
+remains the firmware register reference. Next, connect an explicit
+sample clock to the bounded firmware probe and compare T7 to the
+altered-reply control.
+
 ## VOP3 sample edge ordering — 2026-11-29
 
 The standalone bridge test uses a synthetic envelope and a 48 kHz clock.

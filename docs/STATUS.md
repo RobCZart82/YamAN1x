@@ -1,5 +1,7 @@
 # Development status
 
+The standalone VOP3 serial control produced the expected signed samples and silence. Next, measure the firmware T7 path with an explicit sample clock. [Development log](DEVELOPMENT_LOG.md#clocked-vop3-serial-output-control--2026-11-29).
+
 The standalone VOP3 timing check now distinguishes writes before and at a sample edge. Next, verify the serial output route with known samples. [Development log](DEVELOPMENT_LOG.md#vop3-sample-edge-ordering--2026-11-29).
 
 Pinned MAME reproduces the two T7 VOP3 writes and the altered-reply control. [2026-11-29](DEVELOPMENT_LOG.md#paired-t7-register-writes--2026-11-29).
