@@ -1,5 +1,7 @@
 # Az első REAPER-hang terve — magyar összefoglaló
 
+Ismert szintetikus táblázatértékekkel a T7 soros kimenete nem nulla. A következő próba a helyi táblázatképet és a skálázást vizsgálja. [2026-11-29](DEVELOPMENT_LOG.md#t7-table-address-and-stimulus-control--2026-11-29).
+
 A következő mérés a három érintett DSP RAM-szó inicializálását követi. [2026-11-29](DEVELOPMENT_LOG.md#t7-delay-ram-capture--2026-11-29).
 
 Következő lépés az 1. DSP-cella bemenetének mérése és követése a két soros kimenetig. [2026-11-29](DEVELOPMENT_LOG.md#t7-coefficient-state-and-serial-route--2026-11-29).
