@@ -1,3 +1,19 @@
+## T7 delay RAM capture — 2026-11-29
+
+The late-clock local interpreter trace captured 64 delay RAM reads at
+steps 0x03, 0x07 and 0x12 following the T7 coefficient update. Word
+addresses 7, 1017 and 3827 all returned zero. The next 64 observed
+products at step 0x1A were zero, and both outgoing slots 0 and 2
+were zero at every recorded emission. Two CPU slice sizes produced
+identical traces. The later output emissions use cell 2 after the
+step 0x1A result lands. Its earlier nonzero value at entry does not
+reach those outputs in this window.
+
+The pinned MAME comparison still identifies the T7 register writes.
+Next, trace the initialization and address mapping of the three delay
+RAM words, including whether the missing table ROM feeds them.
+Keep a synthetic nonzero-input control separate from firmware PCM.
+
 ## T7 coefficient state and serial route — 2026-11-29
 
 A temporary local observer took register snapshots at CPU cycles

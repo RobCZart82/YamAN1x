@@ -1,5 +1,7 @@
 # Fejlesztési állapot — magyar összefoglaló
 
+A T7 figyelt RAM-olvasásai, szorzatai és soros kimenetei nullát adtak. [2026-11-29](DEVELOPMENT_LOG.md#t7-delay-ram-capture--2026-11-29).
+
 A pillanatkép a T7 együtthatójának egyetlen változását mutatja. A dekódolt út a 0. és 2. soros kimenetre vezet. [2026-11-29](DEVELOPMENT_LOG.md#t7-coefficient-state-and-serial-route--2026-11-29).
 
 A T7 próbában chipenként 33 000 mintalépés futott, a soros kimenet végig nulla volt. [2026-11-29](DEVELOPMENT_LOG.md#t7-late-sample-clock--2026-11-29).
