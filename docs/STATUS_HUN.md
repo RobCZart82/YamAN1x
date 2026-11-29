@@ -1,5 +1,7 @@
 # Fejlesztési állapot — magyar összefoglaló
 
+A helyi táblával a T7 állandó mintákat ad. A figyelt indexírás értéke 7 maradt. [2026-11-29](DEVELOPMENT_LOG.md#t7-constant-table-index--2026-11-29).
+
 Ismert szintetikus táblázatértékekkel a T7 soros kimenete nem nulla. A következő próba a helyi táblázatképet és a skálázást vizsgálja. [2026-11-29](DEVELOPMENT_LOG.md#t7-table-address-and-stimulus-control--2026-11-29).
 
 A T7 figyelt RAM-olvasásai, szorzatai és soros kimenetei nullát adtak. [2026-11-29](DEVELOPMENT_LOG.md#t7-delay-ram-capture--2026-11-29).

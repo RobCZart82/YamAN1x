@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+Trace the source of the constant value at index writer 0x04 and compare clocking from reset. [2026-11-29](DEVELOPMENT_LOG.md#t7-constant-table-index--2026-11-29).
+
 Known synthetic table values produced nonzero serial output on T7. Next, check the local table image and numeric scaling. [2026-11-29](DEVELOPMENT_LOG.md#t7-table-address-and-stimulus-control--2026-11-29).
 
 Trace the initialization of VOP3 RAM words 0x0007, 0x1017 and 0x3827, including the table ROM path. [2026-11-29](DEVELOPMENT_LOG.md#t7-delay-ram-capture--2026-11-29).

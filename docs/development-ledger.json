@@ -3,7 +3,7 @@
   "recorded_date": "2026-11-29",
   "display_timezone": "Europe/Budapest",
   "source": "GitHub merged pull-request metadata and checks, verified against main Git history; local read-only firmware diagnostics",
-  "baseline_commit": "ad2fba377eaf894e1a614cbd59eea9b189faf740",
+  "baseline_commit": "d40932918af84ee45e1ad2e0f971b8ba70bbf6ac",
   "entries": [
     {
       "pr": 6,
@@ -8898,6 +8898,25 @@
         46300965074
       ],
       "review": "Codex completed without findings on final head. No unresolved review threads."
+    },
+    {
+      "pr": 379,
+      "status": "merged",
+      "title": "docs: resolve T7 table address radix and stimulus result",
+      "head_commit": "49d68d14b62f28d2b93881af69a5cb5b8fdc7b61",
+      "merge_commit": "d40932918af84ee45e1ad2e0f971b8ba70bbf6ac",
+      "merged_at_utc": "2026-11-29T21:07:01Z",
+      "pr_head_checks": "Three platforms and MSan passed",
+      "main_checks": "Three platforms and MSan passed",
+      "pr_head_check_runs": [
+        46306671795,
+        46306671856
+      ],
+      "main_check_runs": [
+        46310312778,
+        46310312826
+      ],
+      "review": "Codex completed review on final head without findings or unresolved threads."
     }
   ],
   "pending_changes": [],
@@ -9020,8 +9039,8 @@
   },
   "current_candidate": {
     "status": "candidate",
-    "branch": "research/t7-table-routing",
-    "base_commit": "ad2fba377eaf894e1a614cbd59eea9b189faf740",
+    "branch": "research/t7-local-table",
+    "base_commit": "d40932918af84ee45e1ad2e0f971b8ba70bbf6ac",
     "pr": null,
     "head_commit": null,
     "merge_commit": null
@@ -10662,7 +10681,7 @@
     "merge_commit": "ad2fba377eaf894e1a614cbd59eea9b189faf740"
   },
   "t7_synthetic_table_20261129": {
-    "status": "candidate",
+    "status": "merged",
     "word_addresses_hex": [
       "0x0007",
       "0x1017",
@@ -10679,6 +10698,20 @@
     "first_slot8_value": 0.125,
     "trace_sha256": "134c2417162ee407c5fce6adc7b3ebc604b08cbc72953f3d3b5f64c9bd42ba2f",
     "table_sha256": "97eff8e560cb5e644b8567601a72fbe353fd0eb1770c368b717aa51f76055944",
+    "hardware_validated": false,
+    "pr": 379,
+    "merge_commit": "d40932918af84ee45e1ad2e0f971b8ba70bbf6ac"
+  },
+  "t7_local_table_20261129": {
+    "status": "candidate",
+    "table_sha256": "97eff8e560cb5e644b8567601a72fbe353fd0eb1770c368b717aa51f76055944",
+    "trace_sha256": "4416d371861aa50d083dbf668d37d77d2cd393fd63966d0e6cc13af352007acd",
+    "index_trace_sha256": "9617c7214c171aaa3aa8250b79ed5e67a046c5766b1c2dfa1c995839920c0666",
+    "first_nonzero_pass": 539,
+    "nonzero_samples_per_observed_slot": 362,
+    "index_writer_step": 4,
+    "observed_index_writes": 64,
+    "queued_index": 7,
     "hardware_validated": false
   }
 }

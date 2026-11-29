@@ -1,3 +1,21 @@
+## T7 constant table index — 2026-11-29
+
+A late-clock interpreter probe supplied the unchanged local 64 Ki-word
+table to table-relative reads after the T7 coefficient write. The
+experimental conversion interprets each little-endian word as signed and
+divides by 256. The two positive slice sizes produced identical traces.
+Slots 0 and 8 each emitted 362 samples with a constant nonzero value.
+The altered echo control stayed silent. The fixed values do not show
+the requested 1 kHz tone.
+
+The instrumented index writer at step 0x04 queued index 7 on all 64
+observed passes after the coefficient update. The raw value reaching the
+quantizer stayed constant as well. Changing index rounding alone would
+not explain this observation. Next, trace the accumulator and operand
+feeding step 0x04, and compare advancing from reset with the late start
+before proposing a device model change. The paired pinned MAME T7
+register trace remains the firmware comparison point.
+
 ## T7 table address and stimulus control — 2026-11-29
 
 The RAM trace prints hexadecimal addresses. The three words are
