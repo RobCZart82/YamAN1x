@@ -1,5 +1,7 @@
 # Development status
 
+Pinned MAME reproduces the two T7 VOP3 writes and the altered-reply control. [2026-11-29](DEVELOPMENT_LOG.md#paired-t7-register-writes--2026-11-29).
+
 T7 produces two measured word writes to the first VOP3. The register-only service profile reports zero sample passes. [2026-11-29](DEVELOPMENT_LOG.md#project-t7-vop3-write-boundary--2026-11-29).
 
 A correct T6 echo advances the project to the T7 output test. [2026-11-28](DEVELOPMENT_LOG.md#project-t6-echo-and-t7-transition--2026-11-28).
