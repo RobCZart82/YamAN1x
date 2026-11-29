@@ -1,5 +1,7 @@
 # Az első REAPER-hang terve — magyar összefoglaló
 
+A következő mérés a T7 indexét tápláló 2. DSP-regiszter íróját keresi. [2026-11-30](DEVELOPMENT_LOG.md#t7-reset-clock-and-index-operand--2026-11-30).
+
 A következő mérés az állandó indexet adó 0x04 lépés bemenetét vizsgálja, indítástól futó mintaórával is. [2026-11-29](DEVELOPMENT_LOG.md#t7-constant-table-index--2026-11-29).
 
 Ismert szintetikus táblázatértékekkel a T7 soros kimenete nem nulla. A következő próba a helyi táblázatképet és a skálázást vizsgálja. [2026-11-29](DEVELOPMENT_LOG.md#t7-table-address-and-stimulus-control--2026-11-29).

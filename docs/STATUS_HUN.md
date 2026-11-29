@@ -1,5 +1,7 @@
 # Fejlesztési állapot — magyar összefoglaló
 
+A T7 indexe a resettől futó mintaórával is állandó. [2026-11-30](DEVELOPMENT_LOG.md#t7-reset-clock-and-index-operand--2026-11-30).
+
 A helyi táblával a T7 állandó mintákat ad. A figyelt indexírás értéke 7 maradt. [2026-11-29](DEVELOPMENT_LOG.md#t7-constant-table-index--2026-11-29).
 
 Ismert szintetikus táblázatértékekkel a T7 soros kimenete nem nulla. A következő próba a helyi táblázatképet és a skálázást vizsgálja. [2026-11-29](DEVELOPMENT_LOG.md#t7-table-address-and-stimulus-control--2026-11-29).
