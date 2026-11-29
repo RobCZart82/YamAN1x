@@ -3,7 +3,7 @@
   "recorded_date": "2026-11-29",
   "display_timezone": "Europe/Budapest",
   "source": "GitHub merged pull-request metadata and checks, verified against main Git history; local read-only firmware diagnostics",
-  "baseline_commit": "b1a38c768b9949a7a0338e51881750aca2854044",
+  "baseline_commit": "f248d38dde70079955e8ce0a700e2567ea71b05b",
   "entries": [
     {
       "pr": 6,
@@ -8770,6 +8770,25 @@
         "initial_decode_msan": "https://github.com/RobCZart82/YamAN1x/actions/runs/46204657403"
       },
       "review": "Codex completed review with no findings on final head. No review threads."
+    },
+    {
+      "pr": 373,
+      "status": "merged",
+      "title": "docs: compare T7 writes with pinned MAME",
+      "head_commit": "250cc786bb82bcc076892fe41c916a0b9092a8ae",
+      "merge_commit": "f248d38dde70079955e8ce0a700e2567ea71b05b",
+      "merged_at_utc": "2026-11-29T11:47:04Z",
+      "pr_head_checks": "Three platforms and MSan passed",
+      "main_checks": "Three platforms and MSan passed",
+      "pr_head_check_runs": [
+        46209521059,
+        46209521026
+      ],
+      "main_check_runs": [
+        46258941533,
+        46258941416
+      ],
+      "review": "Codex review completed without findings or unresolved threads on final head."
     }
   ],
   "pending_changes": [],
@@ -8892,8 +8911,8 @@
   },
   "current_candidate": {
     "status": "candidate",
-    "branch": "research/t7-mame-comparison",
-    "base_commit": "b1a38c768b9949a7a0338e51881750aca2854044",
+    "branch": "research/sample-clock-order",
+    "base_commit": "f248d38dde70079955e8ce0a700e2567ea71b05b",
     "pr": null,
     "head_commit": null,
     "merge_commit": null
@@ -10420,7 +10439,7 @@
     "merge_commit": "b1a38c768b9949a7a0338e51881750aca2854044"
   },
   "mame_t7_writes_20261129": {
-    "status": "candidate",
+    "status": "merged",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "binary_sha256": "e547bcfdde758cc9fe6f491e379b816d92233b9e5d9558ed0a16b9a533cc8aab",
     "instrumented_driver_sha256": "620636a9df5dee7f9f67d8eb355a468e7a9c8e3361f32a76f3a4c8015f5cd96f",
@@ -10441,6 +10460,18 @@
       ]
     ],
     "dropped": 0,
+    "hardware_validated": false,
+    "pr": 373,
+    "merge_commit": "f248d38dde70079955e8ce0a700e2567ea71b05b"
+  },
+  "vop3_equal_time_order_20261129": {
+    "status": "candidate",
+    "rate_hz": 48000,
+    "edge_ns": 62500,
+    "expected_before_word": 320,
+    "expected_at_word": 0,
+    "sample_passes_per_chip": 3,
+    "focused_ctest": "3/3",
     "hardware_validated": false
   }
 }

@@ -74,3 +74,36 @@ try:
 finally:
     for h in handles: lib.yamanix_vop3_destroy(h)
 print('PASS: synthetic EG levels, independent chips/channels, distinct status/level ports, 2400 real samples/chip, split-call equality and time guards')
+
+# At 48 kHz the third sample lands exactly at 62,500 ns.
+# Apply the same write on opposite sides of that edge.
+before, after = (lib.yamanix_vop3_create() for _ in range(2))
+try:
+    require(before and after)
+    for handle in (before, after):
+        require(lib.yamanix_vop3_set_eg_readback(handle, 1) == 0)
+        write(handle, 0, 0, 3)
+        write(handle, 0, 0x2b, 255)
+        write(handle, 0, 0x2d, 511)
+        write(handle, 0, 0x2c, 128)
+        require(lib.yamanix_vop3_advance(handle, 62499) == 0)
+
+    require(read(before, 0) == read(after, 0) == 0)
+    write(before, 0, 0x2b, 64)
+    require(lib.yamanix_vop3_advance(before, 62500) == 0)
+    require(lib.yamanix_vop3_advance(after, 62500) == 0)
+    write(after, 0, 0x2b, 64)
+    require(lib.yamanix_vop3_advance(after, 62500) == 0)
+
+    expected = int(64 * (511 - 511 *
+                         math.exp(-math.log(3) / (48000 * duration)))) & 65535
+    require(read(before, 0) == expected and read(after, 0) == 0)
+    for handle in (before, after):
+        metrics = Metrics()
+        require(lib.yamanix_vop3_get_metrics(handle, c.byref(metrics)) == 0)
+        require(list(metrics.sample_passes) == [3, 3] and read(handle, 1) == 0)
+    print("PASS: sample three sees writes before its edge and precedes writes at the edge")
+finally:
+    for handle in (before, after):
+        if handle:
+            lib.yamanix_vop3_destroy(handle)
