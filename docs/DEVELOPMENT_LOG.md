@@ -1,3 +1,25 @@
+## Normal boot SCI1 first-byte dispatch — 2026-11-30
+
+A temporary observer at main `001301b6316e79448ba3d5b1d4769e560ad165ac`
+tracked instruction fetches and completed byte writes over cycles
+127,874,900–127,875,600. The local 1.04 idle-panel profile used AN3 at
+1023 with all other ADC inputs zero. Each input from the preceding
+receive control reproduced its trace at 4,096- and 1,000,000-cycle
+slices, with all six runs reaching 129 million cycles without faults.
+
+The first RDR byte was read at cycle 127,875,000 in both stimulus runs.
+Their fetch traces first separated at cycle 127,875,110. A5 continued
+at 0x001764 and was stored at 0x234ECC at cycle 127,875,220. F8 continued
+at 0x001758 and wrote 0xFA and 0xFE to ITU TIER0 (0xFFFF66) at cycles
+127,875,117 and 127,875,218. The no-input control showed neither write
+path in the observed window.
+
+The F8 path agrees in address and write order with the
+[earlier pinned MAME control](#sci1-f8-changes-the-itu-overflow-interrupt-enable--2026-11-25).
+That comparison used a different injection cycle. Next, follow the
+timer request, accepted vector and resumed firmware at the normal-boot
+injection point, then check for any ensuing SCI0 initialization.
+
 ## Normal boot SCI1 receive control — 2026-11-30
 
 On main `606139e42a378071b311032021f13d2e0568fdbd`, a temporary

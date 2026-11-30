@@ -11163,7 +11163,7 @@
     "automated_review": "Completed on exact head with no findings or review threads"
   },
   "normal_boot_sci1_receive_control_20261130": {
-    "status": "candidate",
+    "status": "merged",
     "base_commit": "606139e42a378071b311032021f13d2e0568fdbd",
     "reference": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "mame_runtime_compared": false,
@@ -11206,6 +11206,53 @@
     },
     "sci0_control_writes": 0,
     "write_drops": 0,
+    "hardware_validated": false,
+    "pr": 391,
+    "head_commit": "98e7b3907a0221dff831f53e2929341d74fc9921",
+    "merge_commit": "001301b6316e79448ba3d5b1d4769e560ad165ac",
+    "pr_ci_runs": [
+      46432070447,
+      46432070197
+    ],
+    "main_ci_runs": [
+      46439117382,
+      46439117353
+    ],
+    "automated_review": "Completed on exact head with no findings or review threads"
+  },
+  "normal_boot_sci1_first_dispatch_20261130": {
+    "status": "candidate",
+    "base_commit": "001301b6316e79448ba3d5b1d4769e560ad165ac",
+    "reference": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "matched_mame_runtime": false,
+    "slices": [
+      4096,
+      1000000
+    ],
+    "trace_window": [
+      127874900,
+      127875600
+    ],
+    "first_difference_cycle": 127875110,
+    "first_fetch_by_byte": {
+      "A5": "0x001764",
+      "F8": "0x001758"
+    },
+    "a5_store": [
+      "0x234ECC",
+      165,
+      127875220
+    ],
+    "f8_tier0_writes": [
+      [
+        250,
+        127875117
+      ],
+      [
+        254,
+        127875218
+      ]
+    ],
     "hardware_validated": false
   }
 }
