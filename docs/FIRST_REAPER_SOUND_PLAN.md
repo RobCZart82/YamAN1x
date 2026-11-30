@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+In normal boot, SCI1 byte A5 reached RAM while F8 took the timer interrupt-control branch. Next, trace the interrupt request and firmware continuation after F8. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-sci1-first-byte-dispatch--2026-11-30).
+
 The normal-boot firmware read both synthetic SCI1 byte sequences. It made no SCI0 control write in the observed window. Next, follow the received SCI1 bytes into the firmware dispatch branch. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-sci1-receive-control--2026-11-30).
 
 The firmware continued after the first SCI1 message and sent the second with no reply. Next, trace normal-boot SCI1 reception with synthetic input and a no-input control. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-sci1-send-continuation--2026-11-30).
