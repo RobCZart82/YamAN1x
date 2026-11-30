@@ -11313,7 +11313,7 @@
     "automated_review": "Completed on exact head with no findings or review threads"
   },
   "normal_boot_f8_timer_ack_20261130": {
-    "status": "candidate",
+    "status": "merged",
     "base_commit": "20f4ad57e0c16ad7d9c5ad92ad6cbc293bbca7d6",
     "reference": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "matched_mame_runtime": false,
@@ -11344,6 +11344,45 @@
       ]
     ],
     "sci0_reads": 0,
+    "hardware_validated": false,
+    "pr": 394,
+    "head_commit": "043700f5d4c6d2fa076368f0738f7f2f6e75aa28",
+    "merge_commit": "54cf211f45ab5b74c09ed47a3818687f624b81ff",
+    "pr_ci_runs": [
+      46480938388,
+      46480938510
+    ],
+    "main_ci_runs": [
+      46488124847,
+      46488125004
+    ],
+    "main_platform_attempt": 2,
+    "main_first_macos_job": 142093066278,
+    "main_retry_reason": "Hosted runner not acquired",
+    "automated_review": "Completed on exact head with no findings or review threads"
+  },
+  "fresh_normal_startup_mame_20261130": {
+    "status": "candidate",
+    "base_commit": "54cf211f45ab5b74c09ed47a3818687f624b81ff",
+    "reference": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "mame_binary_sha256": "6b0cfb3c9e491f547414fc48bc41c2a9df0e32539348cbcabe1dfadfce3e31b9",
+    "mame_log_sha256": "2741c323d695b5609f40be1f06ed4d6e58ea7a203b134a24d25d44c7a42fed3a",
+    "matching_instruction_tuples": 128,
+    "first_timing_difference": [
+      10,
+      "0x0009F0",
+      38,
+      39
+    ],
+    "tstr_values": [
+      255,
+      251,
+      255
+    ],
+    "first_irq_vector": 40,
+    "first_irq_handler": "0x0015B8",
+    "first_irq_ccr_mame": 196,
+    "first_irq_ccr_project": 192,
     "hardware_validated": false
   }
 }

@@ -1,5 +1,7 @@
 # Development status
 
+The fresh MAME comparison matched addresses, opcodes and flags for the first 128 instructions. Timing first differed at 0x0009F0. Next, isolate the effect of ROM wait timing. [2026-11-30](DEVELOPMENT_LOG.md#fresh-normal-startup-mame-comparison--2026-11-30).
+
 The F8 probe acknowledged both timer interrupts while SCI0 control stayed zero. Next, compare the normal startup state and the first divergence against the pinned MAME runtime. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-f8-timer-acknowledgment--2026-11-30).
 
 The F8 stimulus led to two accepted vector-26 timer interrupts. Next, compare the state after the timer handler with SCI0 initialization. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-f8-timer-interrupt--2026-11-30).
