@@ -1,3 +1,29 @@
+## Normal boot SCI1 receive control — 2026-11-30
+
+On main `606139e42a378071b311032021f13d2e0568fdbd`, a temporary
+probe accepted the existing explicit SCI1 stimulus in the idle-panel
+profile. The local 1.04 ROM stayed in swap16 view. AN3 was 1023 and the
+other ADC inputs were zero. Two CPU slice sizes each ran three inputs
+through 129 million cycles: no input, `A5 5A 00`, and `F8 F8 F8`.
+The synthetic frame sequences began at cycle 127,870,000.
+
+| Input | SCI1 RDR read cycles | Returned bytes |
+| --- | --- | --- |
+| none | none | none |
+| A5 5A 00 | 127,875,000 / 127,880,118 / 127,885,237 | A5 5A 00 |
+| F8 F8 F8 | 127,875,000 / 127,880,118 / 127,885,242 | F8 F8 F8 |
+
+All runs reached the bound without faults. The transmit byte sequences
+were unchanged, SCI0 receive reads were absent, and the
+127,700,000–129,000,000 write window had zero drops and no SCI0 control
+write. The differing third read cycle distinguishes two synthetic
+inputs without establishing their meaning to the keyboard protocol.
+
+The pinned [H8 SCI reference](h83002-sci-mmio-irq.md) supplies the register
+and IRQ identities. A matched MAME runtime run remains open. Follow the
+first receive-handler branch and subsequent RAM handoff for both inputs
+before proposing a normal keyboard response.
+
 ## Normal boot SCI1 send continuation — 2026-11-30
 
 On main `6b0efddbc149f6a688532ac7bf55920aee0d532d`, four local 1.04

@@ -1,5 +1,7 @@
 # Az első REAPER-hang terve — magyar összefoglaló
 
+Normál indításkor a firmware mindkét szintetikus SCI1-bájtsort kiolvasta. A megfigyelt ablakban nem írt az SCI0 vezérlőregiszterébe. Következő lépés az SCI1 fogadott bájtjainak követése a feldolgozó ágig. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-sci1-receive-control--2026-11-30).
+
 A firmware SCI1-válasz nélkül is továbbfutott az első üzenet után, és elküldte a másodikat. Következő lépés a normál indítási SCI1-vétel mérése szintetikus bemenettel és bemenet nélküli kontrollal. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-sci1-send-continuation--2026-11-30).
 
 Mindkét AN3-beállításnál azonos utasításnyom vezette be az első SCI1-adást. A következő mérés azt követi, hogyan folytatódik a firmware a küldés után, és hol jelenik meg az esetleges várakozás. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-sci1-send-site--2026-11-30).
