@@ -1,5 +1,7 @@
 # Fejlesztési állapot — magyar összefoglaló
 
+A szintetikus AN3 bemenet felső értékével eltűnt a „Battery Low” üzenet, de 300 millió ciklusig továbbra sem látszott SCI0-vételi olvasás. A következő mérés az SCI0 engedélyezését keresi túlcsordulásmentes ablakokban. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-an3-control--2026-11-30).
+
 A normál indítási próba végén a kijelzőn az „Battery Low” üzenet állt. A soros bemenet ütemezője átadta egy MIDI-státuszbájt jelét, a firmware SCI0-vételi olvasása még nem látszott. Következő lépés az üzenet feltételének és az SCI0 engedélyezésének összevetése a rögzített MAME-referenciával. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-sci0-receive-boundary--2026-11-30).
 
 A T7-mérés a már ismert VOP3-íráspár előtt két MEG-írást rögzített. A két CPU-futtatási szelet azonos nyomot adott, a módosított SCI1-válasznál pedig egyik írás sem történt meg. [Fejlesztési napló](DEVELOPMENT_LOG.md#t7-post-reply-host-writes--2026-11-30).

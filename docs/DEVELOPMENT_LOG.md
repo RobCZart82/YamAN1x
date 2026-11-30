@@ -1,3 +1,28 @@
+## Normal boot AN3 control — 2026-11-30
+
+The local 1.04 idle-panel experiment compared ADC values 0 and 1023
+at a 180-million-cycle bound and CPU slices of 4,096 and 1,000,000
+cycles. All-zero inputs yielded Battery Low. All-high inputs removed the
+warning. At the 1,000,000-cycle slice, raising each channel individually
+isolated the effect to AN3. Each run delivered the same 0x90 frame at
+cycle 160,000,000 and recorded zero SCI0 receive reads.
+
+With only AN3 high, a repeat at both slice sizes reached 300 million
+cycles without faults. Each run delivered ten input events from cycle
+250,000,000, and neither captured a receive-register read or returned
+to the warning. The wide SCI write trace dropped 1,606 events in each
+run, so it cannot establish whether reception was enabled.
+
+The pinned MAME driver source at
+`706dbb73281320c54d7c2f16262c1c3786f2be01` matched its recorded SHA-256.
+It maps the program ROM and zero-default battery-backed NVRAM, with no
+AN3 input configured in that driver. The project's [board trace](FIRST_REAPER_SOUND_PLAN.md#an3-board-input-and-addrd-word-boundary--merged-in-231-2026-11-06)
+identifies AN3 as an RC-filtered address line. The forced value is an
+experimental input. Board-level voltage and the exact firmware branch
+condition remain open. A matched-input MAME runtime comparison is still
+pending. Continue by collecting SCI0 control writes without dropped
+events and checking receive enable and interrupt state at injection.
+
 ## Normal boot SCI0 receive boundary — 2026-11-30
 
 A clean probe built at main `a81a7428de926524f45a0c49f72e1fb12b1683c1` ran the local 1.04
