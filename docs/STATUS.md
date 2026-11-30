@@ -1,5 +1,7 @@
 # Development status
 
+The normal-boot firmware read both synthetic SCI1 byte sequences. It made no SCI0 control write in the observed window. Next, follow the received SCI1 bytes into the firmware dispatch branch. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-sci1-receive-control--2026-11-30).
+
 The firmware continued after the first SCI1 message and sent the second with no reply. Next, trace normal-boot SCI1 reception with synthetic input and a no-input control. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-sci1-send-continuation--2026-11-30).
 
 Both AN3 settings produced the same instruction trace around the first SCI1 transmission. Next, trace the continuation after transmit and locate any actual receive wait. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-sci1-send-site--2026-11-30).
