@@ -1,3 +1,26 @@
+## Normal boot SCI1 send continuation — 2026-11-30
+
+On main `6b0efddbc149f6a688532ac7bf55920aee0d532d`, four local 1.04
+idle-panel runs compared AN3 values 0 and 1023 with no serial input.
+Both CPU slice sizes reached 129 million cycles without faults. The
+instruction observer captured 626 fetches from cycles 127,851,150 to
+127,854,000. All four traces matched byte for byte.
+
+After the final 0x20 transmit-data write at cycle 127,851,151, execution
+continued at fetch address 0x0018B4 at cycle 127,851,154. The next SCI1
+status read returned 0x80 at cycle 127,851,177. The firmware continued
+through other code and transmitted the second sequence without any
+receive-data register read. This shows that an SCI1 reply is unnecessary
+to reach the second send in this bounded profile.
+
+SCI1 SCR was written with 0x70 or 0xF0 in the observed interval. Both
+values include receive enable in the pinned [SCI reference](h83002-sci-mmio-irq.md).
+No matched MAME runtime trace was captured for this interval. The next
+local control should inject synthetic SCI1 input during the observed
+enabled interval and follow the first receive-data read and dispatch.
+A change in firmware behavior would still require identifying the
+normal keyboard protocol before modeling a device response.
+
 ## Normal boot SCI1 send site — 2026-11-30
 
 On main `3400098088982f7f4f1bf250dc55357dc24d4b3b`, the local 1.04

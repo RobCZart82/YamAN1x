@@ -1,5 +1,7 @@
 # Development status
 
+The firmware continued after the first SCI1 message and sent the second with no reply. Next, trace normal-boot SCI1 reception with synthetic input and a no-input control. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-sci1-send-continuation--2026-11-30).
+
 Both AN3 settings produced the same instruction trace around the first SCI1 transmission. Next, trace the continuation after transmit and locate any actual receive wait. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-sci1-send-site--2026-11-30).
 
 In normal boot, AN3 changed the timing of the second SCI1 transmission. Both transmitted byte sequences stayed the same and no receive-data read occurred. Next, trace the firmware branch that sends the SCI1 startup sequence. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-sci1-transmit-timing--2026-11-30).
