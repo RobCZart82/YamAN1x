@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+The F8 probe acknowledged both timer interrupts while SCI0 control stayed zero. Next, compare the normal startup state and the first divergence against the pinned MAME runtime. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-f8-timer-acknowledgment--2026-11-30).
+
 The F8 stimulus led to two accepted vector-26 timer interrupts. Next, compare the state after the timer handler with SCI0 initialization. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-f8-timer-interrupt--2026-11-30).
 
 In normal boot, SCI1 byte A5 reached RAM while F8 took the timer interrupt-control branch. Next, trace the interrupt request and firmware continuation after F8. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-sci1-first-byte-dispatch--2026-11-30).

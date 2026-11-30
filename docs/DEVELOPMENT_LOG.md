@@ -1,3 +1,29 @@
+## Normal boot F8 timer acknowledgment — 2026-11-30
+
+On main `20f4ad57e0c16ad7d9c5ad92ad6cbc293bbca7d6`, repeat the
+local 1.04 F8 stimulus and no-input control through 129 million cycles,
+at 4,096- and 1,000,000-cycle slices. Pair the timer status byte trace
+in cycles 128,316,900–128,842,000 with SCI0 SCR byte and word writes
+throughout execution. Each input produced identical traces across slices.
+
+| Vector 26 occurrence | ITU TSR0 read | ITU TSR0 write |
+| --- | --- | --- |
+| first | 0xFD at 128,317,093 | 0xF9 at 128,317,098 |
+| second | 0xFD at 128,841,693 | 0xF9 at 128,841,698 |
+
+The F8 pair clears TSR0 bit 2, as in the earlier
+[pinned MAME F8 comparison](#sci1-f8-leads-to-an-accepted-itu-overflow-interrupt-in-mame--2026-11-25)
+at its different injection time. The no-input control recorded no 0xF9
+write. Both profiles wrote 0x00 to SCI0 SCR at cycle 483, with no other
+SCR write or SCI0 receive-register read through the bound. The synthetic
+F8 diagnostic therefore confirms timer acknowledgment while leaving the
+normal MIDI enable condition open.
+
+Continue with a matched normal-startup MAME comparison focused on the
+observable settled state and first divergence. Retain the F8 sequence as
+a timer control. The previous main macOS check initially failed to obtain
+a hosted runner and passed on the second workflow attempt.
+
 ## Normal boot F8 timer interrupt — 2026-11-30
 
 On main `7e0e86893764c3e40256938d439fa514f67f498a`, a temporary
