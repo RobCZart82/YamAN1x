@@ -1,5 +1,7 @@
 # Fejlesztési állapot — magyar összefoglaló
 
+Az SCI0 egyetlen vezérlőregiszter-írása nullát állított be, így a megfigyelt indításban a MIDI-vétel tiltva maradt. Következő lépés az engedélyezéshez vezető firmware-ág azonosítása. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-sci0-control-writes--2026-11-30).
+
 A szintetikus AN3 bemenet felső értékével eltűnt a „Battery Low” üzenet, de 300 millió ciklusig továbbra sem látszott SCI0-vételi olvasás. A következő mérés az SCI0 engedélyezését keresi túlcsordulásmentes ablakokban. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-an3-control--2026-11-30).
 
 A normál indítási próba végén a kijelzőn az „Battery Low” üzenet állt. A soros bemenet ütemezője átadta egy MIDI-státuszbájt jelét, a firmware SCI0-vételi olvasása még nem látszott. Következő lépés az üzenet feltételének és az SCI0 engedélyezésének összevetése a rögzített MAME-referenciával. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-sci0-receive-boundary--2026-11-30).
