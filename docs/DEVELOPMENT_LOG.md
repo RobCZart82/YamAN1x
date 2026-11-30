@@ -1,3 +1,27 @@
+## Normal boot SCI1 send site — 2026-11-30
+
+On main `3400098088982f7f4f1bf250dc55357dc24d4b3b`, the local 1.04
+idle-panel probe compared AN3 values 0 and 1023, all other ADC inputs
+zero, with no serial input and a 129-million-cycle bound. An instruction
+fetch observer retained three fixed windows around the first and second
+SCI1 transmissions. Each ADC setting reproduced byte-identical traces at
+4,096- and 1,000,000-cycle slices, with zero drops in the paired SCI write
+reports and no faults.
+
+The first window contained the same 150 fetches including their cycle
+values in both profiles. The fetch at 0x0018B2 at cycle 127,846,277
+preceded the E0 write to 0xFFFFBB two cycles later. The local instruction
+decodes as a byte store to the SCI1 transmit-data register. This agrees
+with the earlier [PKS payload-path observation](pks-payload-path.md) at
+the same last-fetch address. The later windows diverged, consistent with
+the measured AN3-dependent timing of the second transmission.
+
+The pinned MAME source remains the reference for the SCI register
+contract. A matched runtime trace for these windows is pending.
+Follow the continuation after the first transmission, rather than
+assuming it is a request for a reply. Establish the branch and receive
+state before testing a normal-mode external response.
+
 ## Normal boot SCI1 transmit timing — 2026-11-30
 
 At main `80eedcc14ff0b7718eea0258bc090278031b7eee`, the local 1.04
