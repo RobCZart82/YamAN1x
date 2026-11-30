@@ -1,3 +1,19 @@
+## T7 reset clock and index operand — 2026-11-30
+
+With the experimental clock advanced from reset, two project slice
+sizes reached the T7 observation bound without faults and produced
+417,900 passes per chip. The local table was supplied to table reads
+after the T7 write as in the late-clock experiment. Both runs
+reproduced the same constant T7 samples and index value 7. The reset
+clock also exposed nine saturated slot-2 samples before T7.
+
+A follow-up trace measured all 64 observed executions of index step
+0x04 with DSP register 2 at 56.59375 and gain 1/2048. The observed raw
+result is their product. This shifts the next observation upstream of
+index rounding: trace the producer of register 2 and any T7 parameter
+that should update it. The pinned MAME T7 register trace remains the
+firmware comparison point. No 1 kHz tone has been established.
+
 ## T7 constant table index — 2026-11-29
 
 A late-clock interpreter probe supplied the unchanged local 64 Ki-word

@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "recorded_date": "2026-11-29",
+  "recorded_date": "2026-11-30",
   "display_timezone": "Europe/Budapest",
   "source": "GitHub merged pull-request metadata and checks, verified against main Git history; local read-only firmware diagnostics",
-  "baseline_commit": "d40932918af84ee45e1ad2e0f971b8ba70bbf6ac",
+  "baseline_commit": "f3cc5b798d0b88548389f6326cff9aa5396a3d46",
   "entries": [
     {
       "pr": 6,
@@ -8917,6 +8917,25 @@
         46310312826
       ],
       "review": "Codex completed review on final head without findings or unresolved threads."
+    },
+    {
+      "pr": 380,
+      "status": "merged",
+      "title": "docs: record constant T7 table index",
+      "head_commit": "141cca6720964cf6dd8d3cdc09f53108ff379d50",
+      "merge_commit": "f3cc5b798d0b88548389f6326cff9aa5396a3d46",
+      "merged_at_utc": "2026-11-29T22:47:01Z",
+      "pr_head_checks": "Three platforms and MSan passed",
+      "main_checks": "Three platforms and MSan passed",
+      "pr_head_check_runs": [
+        46316023013,
+        46316023073
+      ],
+      "main_check_runs": [
+        46319693517,
+        46319693646
+      ],
+      "review": "Codex completed without findings on final head. No unresolved threads."
     }
   ],
   "pending_changes": [],
@@ -9039,8 +9058,8 @@
   },
   "current_candidate": {
     "status": "candidate",
-    "branch": "research/t7-local-table",
-    "base_commit": "d40932918af84ee45e1ad2e0f971b8ba70bbf6ac",
+    "branch": "research/t7-reset-clock",
+    "base_commit": "f3cc5b798d0b88548389f6326cff9aa5396a3d46",
     "pr": null,
     "head_commit": null,
     "merge_commit": null
@@ -10703,7 +10722,7 @@
     "merge_commit": "d40932918af84ee45e1ad2e0f971b8ba70bbf6ac"
   },
   "t7_local_table_20261129": {
-    "status": "candidate",
+    "status": "merged",
     "table_sha256": "97eff8e560cb5e644b8567601a72fbe353fd0eb1770c368b717aa51f76055944",
     "trace_sha256": "4416d371861aa50d083dbf668d37d77d2cd393fd63966d0e6cc13af352007acd",
     "index_trace_sha256": "9617c7214c171aaa3aa8250b79ed5e67a046c5766b1c2dfa1c995839920c0666",
@@ -10712,6 +10731,22 @@
     "index_writer_step": 4,
     "observed_index_writes": 64,
     "queued_index": 7,
+    "hardware_validated": false,
+    "pr": 380,
+    "merge_commit": "f3cc5b798d0b88548389f6326cff9aa5396a3d46"
+  },
+  "t7_reset_clock_20261130": {
+    "status": "candidate",
+    "base_commit": "f3cc5b798d0b88548389f6326cff9aa5396a3d46",
+    "reference": "t7_local_table_20261129",
+    "reset_trace_sha256": "b339d61c7f51e3461fca338c3b6994cc1a1228c691adb8b0027f19dce27af68a",
+    "sample_passes_per_chip": 417900,
+    "index_samples": 64,
+    "index_source_register": 2,
+    "source_value": 56.59375,
+    "gain": 0.00048828125,
+    "queued_index": 7,
+    "pre_t7_saturated_samples": 9,
     "hardware_validated": false
   }
 }
