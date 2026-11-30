@@ -1,5 +1,7 @@
 # Az első REAPER-hang terve — magyar összefoglaló
 
+A T7-mérés a már ismert VOP3-íráspár előtt két MEG-írást rögzített. A két CPU-futtatási szelet azonos nyomot adott, a módosított SCI1-válasznál pedig egyik írás sem történt meg. [Fejlesztési napló](DEVELOPMENT_LOG.md#t7-post-reply-host-writes--2026-11-30). A következő mérés normál indításból követ egy SCI0 MIDI Note On üzenetet a firmware első megfigyelhető reakciójáig, majd változatlan bemenettel ellenőrzi a kontrollt.
+
 A következő mérés a T7 indexét tápláló 2. DSP-regiszter íróját keresi. [2026-11-30](DEVELOPMENT_LOG.md#t7-reset-clock-and-index-operand--2026-11-30).
 
 A következő mérés az állandó indexet adó 0x04 lépés bemenetét vizsgálja, indítástól futó mintaórával is. [2026-11-29](DEVELOPMENT_LOG.md#t7-constant-table-index--2026-11-29).

@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+The bounded T7 trace captured two MEG writes before the known VOP3 pair. The two CPU slice sizes agreed, and the altered SCI1 reply produced none of these writes. [Development log](DEVELOPMENT_LOG.md#t7-post-reply-host-writes--2026-11-30). Next, trace a normal boot through one SCI0 MIDI Note On to the first observable firmware response, with a no-note control.
+
 The T7 index source is written by DSP step 0x00. A ROM-free control agrees across interpreter and JIT. [Development log](DEVELOPMENT_LOG.md#t7-register-producer-control--2026-11-30).
 
 Trace the producer of DSP register 2, which feeds the constant T7 table index. [2026-11-30](DEVELOPMENT_LOG.md#t7-reset-clock-and-index-operand--2026-11-30).

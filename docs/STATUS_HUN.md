@@ -1,5 +1,7 @@
 # Fejlesztési állapot — magyar összefoglaló
 
+A T7-mérés a már ismert VOP3-íráspár előtt két MEG-írást rögzített. A két CPU-futtatási szelet azonos nyomot adott, a módosított SCI1-válasznál pedig egyik írás sem történt meg. [Fejlesztési napló](DEVELOPMENT_LOG.md#t7-post-reply-host-writes--2026-11-30).
+
 A T7 indexe a resettől futó mintaórával is állandó. [2026-11-30](DEVELOPMENT_LOG.md#t7-reset-clock-and-index-operand--2026-11-30).
 
 A helyi táblával a T7 állandó mintákat ad. A figyelt indexírás értéke 7 maradt. [2026-11-29](DEVELOPMENT_LOG.md#t7-constant-table-index--2026-11-29).
