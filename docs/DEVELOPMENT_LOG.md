@@ -1,3 +1,27 @@
+## Normal boot SCI0 receive boundary — 2026-11-30
+
+A clean probe built at main `a81a7428de926524f45a0c49f72e1fb12b1683c1` ran the local 1.04
+firmware in swap16 view using the idle-panel 16 MHz profile, eight zero ADC
+inputs, a 100,000,000 callback limit and a 180,000,000-cycle bound. At each
+slice size (4,096 and 1,000,000 cycles), a run with one SCI0 MIDI Note On
+status byte (0x90 at cycle 160,000,000) was paired with a no-input control.
+This probe accepts one MIDI byte per run. A complete Note On remains to be
+tested after firmware reception is observed.
+
+All four runs reached the cycle limit without faults and ended with
+`Battery Low` on the LCD. Input cases consumed ten scheduled line events;
+controls consumed zero. All four recorded zero SCI0 SSR/RDR reads and
+zero SCI0 writes in the 159,900,000–160,100,000 observation window,
+with zero drops. A separate startup write capture saw the SCI0 control
+register written with 0x00 at cycle 483. Its later coverage is incomplete
+because other SCI traffic overflowed the capture.
+
+Next, identify the firmware condition for Battery Low and capture SCI0
+control writes in successive bounded windows. Compare matching startup
+inputs with the pinned MAME reference before attributing the missing
+receive read to the warning or changing the model. No end-to-end note or
+physical hardware result was established.
+
 ## T7 post-reply host writes — 2026-11-30
 
 On main `8bc65b221186812f0b77d00d5976ad19ca2e39cf`, a local read-only
