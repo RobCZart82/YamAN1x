@@ -1,3 +1,28 @@
+## Fresh normal startup MAME comparison — 2026-11-30
+
+Rebuilt the locked MAME commit `706dbb73281320c54d7c2f16262c1c3786f2be01`
+with the reviewed research patches. Two nine-second runs used unchanged
+AN1x 1.04, fresh default NVRAM, default zero analog inputs, no MIDI,
+idle panel and a passive DSP profile. Both logs were byte-identical.
+Two project runs at `54cf211f45ab5b74c09ed47a3818687f624b81ff` used
+the same firmware, zero ADC inputs, no serial stimuli, the idle-panel
+profile and 144 million cycles, at 4,096- and 1,000,000-cycle slices.
+Their retained boot observations matched across slices.
+
+All 128 initial PC/opcode/CCR tuples matched across engines. The first
+timestamp difference was at index 10, PC 0x0009F0, with MAME CPU cycle 38
+and project bus cycle 39. This reproduces the earlier
+[startup split](#startup-instruction-prefix-and-first-timing-split--2026-11-22).
+TSTR values were FF/FB/FF on both. The first write is at 494,269,750 ns
+in passive MAME and cycle 11,925,102 in the project.
+
+Both requested and accepted vector 40 first, entering 0x0015B8. MAME
+recorded entry CCR 0xC4 and the next dispatch at that handler. The
+project recorded entry CCR 0xC0. Later IRQ capture overflowed in both
+engines, while the initial records remained retained. The timestamp hooks
+and DSP profiles differ. Keep the next controlled comparison around
+ASTCR and external ROM fetch timing before extending the window again.
+
 ## Normal boot F8 timer acknowledgment — 2026-11-30
 
 On main `20f4ad57e0c16ad7d9c5ad92ad6cbc293bbca7d6`, repeat the

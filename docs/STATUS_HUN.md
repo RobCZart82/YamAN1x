@@ -1,5 +1,7 @@
 # Fejlesztési állapot — magyar összefoglaló
 
+A friss MAME-összevetésben az első 128 utasítás címe, kódja és jelzőbitjei egyeztek. Az első időzítési eltérés a 0x0009F0 címen jelent meg. Következő lépés a ROM-várakozási idő hatásának elkülönítése. [2026-11-30](DEVELOPMENT_LOG.md#fresh-normal-startup-mame-comparison--2026-11-30).
+
 Az F8-próba mindkét időzítő-megszakítást nyugtázta. Az SCI0 vezérlőregisztere a vizsgált indítás során nulla maradt. A következő mérés a normál indítás stabil állapotát és a hozzá vezető első eltérést keresi a MAME-referenciával. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-f8-timer-acknowledgment--2026-11-30).
 
 Az F8-próbában az időzítő kétszer kérte a 26-os megszakítást, és a CPU mindkétszer elfogadta. A következő mérés az időzítőkezelőből folytatódó állapotot veti össze az SCI0 engedélyezésével. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-f8-timer-interrupt--2026-11-30).
