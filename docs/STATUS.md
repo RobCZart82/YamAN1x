@@ -1,5 +1,7 @@
 # Development status
 
+The T7 index source is written by DSP step 0x00. A ROM-free control agrees across interpreter and JIT. [Development log](DEVELOPMENT_LOG.md#t7-register-producer-control--2026-11-30).
+
 The T7 index remains constant with the sample clock running from reset. [2026-11-30](DEVELOPMENT_LOG.md#t7-reset-clock-and-index-operand--2026-11-30).
 
 The local-table T7 emits constant samples. Observed index writes at step 0x04 all queued 7. [2026-11-29](DEVELOPMENT_LOG.md#t7-constant-table-index--2026-11-29).

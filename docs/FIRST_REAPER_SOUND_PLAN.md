@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+The T7 index source is written by DSP step 0x00. A ROM-free control agrees across interpreter and JIT. [Development log](DEVELOPMENT_LOG.md#t7-register-producer-control--2026-11-30).
+
 Trace the producer of DSP register 2, which feeds the constant T7 table index. [2026-11-30](DEVELOPMENT_LOG.md#t7-reset-clock-and-index-operand--2026-11-30).
 
 Trace the source of the constant value at index writer 0x04 and compare clocking from reset. [2026-11-29](DEVELOPMENT_LOG.md#t7-constant-table-index--2026-11-29).

@@ -43,6 +43,23 @@ static bool check_clocked_output() {
     return matched && sample == inputs.size();
 }
 
+static bool check_coefficient_load(bool interpret) {
+    auto chip = std::make_unique<Vop3>();
+    chip->core.interpret = interpret;
+    // Synthetic class-1 constant load into R2, with the adder disabled.
+    chip->write(vop3::SELECT, 0);
+    chip->write(vop3::PROGRAM - 1, 2);
+    chip->write(vop3::PROGRAM - 3, 3 << 6);
+    chip->write(vop3::PROGRAM - 4, 1 << 14);
+    for (int coefficient : {256, -512, 0}) {
+        chip->write(vop3::COEF, static_cast<uint16_t>(coefficient));
+        chip->run();
+        if (chip->core.r[2] != coefficient / 256.0)
+            return false;
+    }
+    return interpret || !yss236_core::jit_target || chip->core.m_jit != nullptr;
+}
+
 int main() {
     auto reference = std::make_unique<Vop3>();
     auto compiled = std::make_unique<Vop3>();
@@ -74,6 +91,10 @@ int main() {
     }
     std::printf("YamANIx: %d serial samples verified; pipeline latency 1 pass; mode %s.\n",
                 samples, jit_seen ? "interpreter + JIT" : "interpreter only (JIT unavailable)");
+    if (!check_coefficient_load(true) || !check_coefficient_load(false)) {
+        std::fputs("Class-1 coefficient load mismatch\n", stderr);
+        return 1;
+    }
     if (!check_clocked_output()) {
         std::fputs("Clocked serial output or silent control mismatch\n", stderr);
         return 1;
