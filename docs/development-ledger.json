@@ -10862,7 +10862,7 @@
     "automated_review": "Completed on exact head with no findings or review threads"
   },
   "normal_boot_sci0_boundary_20261130": {
-    "status": "candidate",
+    "status": "merged",
     "base_commit": "a81a7428de926524f45a0c49f72e1fb12b1683c1",
     "reference": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "mame_runtime_compared": false,
@@ -10882,6 +10882,40 @@
       160100000
     ],
     "lcd": "Battery Low",
+    "hardware_validated": false,
+    "pr": 384,
+    "head_commit": "700a47afd7558f7ce10aceecd067407668ddeefa",
+    "merge_commit": "e2032137f0857111165404c2ba15ae25d38efbe7",
+    "pr_ci_runs": [
+      46353526713,
+      46353526694
+    ],
+    "main_ci_runs": [
+      46357460154,
+      46357460225
+    ],
+    "automated_review": "Completed on exact head with no findings or review threads"
+  },
+  "normal_boot_an3_control_20261130": {
+    "status": "candidate",
+    "base_commit": "e2032137f0857111165404c2ba15ae25d38efbe7",
+    "reference": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "mame_runtime_compared": false,
+    "adc_values": [
+      0,
+      1023
+    ],
+    "isolated_channel": 3,
+    "channel_sweep_slice": 1000000,
+    "slices": [
+      4096,
+      1000000
+    ],
+    "initial_bound": 180000000,
+    "extended_bound": 300000000,
+    "extended_stimulus_cycle": 250000000,
+    "sci0_reads": 0,
+    "extended_sci_write_drops": 1606,
     "hardware_validated": false
   }
 }

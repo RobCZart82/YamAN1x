@@ -1,5 +1,7 @@
 # Development status
 
+A synthetic high AN3 input cleared Battery Low, with no SCI0 receive reads through 300 million cycles. Next, trace SCI0 enable in windows without capture overflow. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-an3-control--2026-11-30).
+
 The normal boot probe ended at Battery Low. The MIDI status byte reached the SCI0 input timeline, with no observed firmware receive-register read. Next, compare the warning condition and SCI0 enable with the pinned MAME reference. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-sci0-receive-boundary--2026-11-30).
 
 The bounded T7 trace captured two MEG writes before the known VOP3 pair. The two CPU slice sizes agreed, and the altered SCI1 reply produced none of these writes. [Development log](DEVELOPMENT_LOG.md#t7-post-reply-host-writes--2026-11-30).
