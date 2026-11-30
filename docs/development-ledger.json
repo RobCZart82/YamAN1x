@@ -10931,7 +10931,7 @@
     "automated_review": "Completed on exact head with no findings or review threads"
   },
   "normal_boot_sci0_control_writes_20261130": {
-    "status": "candidate",
+    "status": "merged",
     "base_commit": "db0e670fe03111acfbe5b4b07f605250704d682c",
     "reference": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "mame_runtime_compared": false,
@@ -10962,6 +10962,52 @@
     "word_write_count": 0,
     "dropped": 0,
     "sci0_reads": 0,
+    "hardware_validated": false,
+    "pr": 386,
+    "head_commit": "6c993fdeac566d84ef676143a3d64439cad71c92",
+    "merge_commit": "410551d2032f4037e05bf0866b6f486ca1d60579",
+    "pr_ci_runs": [
+      46371475236,
+      46371475301
+    ],
+    "main_ci_runs": [
+      46376414699,
+      46376414659
+    ],
+    "automated_review": "Completed on exact head with no findings or review threads"
+  },
+  "normal_boot_sci0_firmware_sites_20261130": {
+    "status": "candidate",
+    "base_commit": "410551d2032f4037e05bf0866b6f486ca1d60579",
+    "reference": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "mame_runtime_compared": false,
+    "slices": [
+      4096,
+      1000000
+    ],
+    "end_cycle": 300000000,
+    "watched_sites": [
+      "0x000AD2",
+      "0x000C56",
+      "0x01432C",
+      "0x0183C0",
+      "0x02148E",
+      "0x02361E",
+      "0x02415E",
+      "0x0388BA",
+      "0x069AFC",
+      "0x069B26",
+      "0x06B2D0"
+    ],
+    "observed_fetch": [
+      "0x000AD2",
+      478
+    ],
+    "linked_store": [
+      "0xFFFFB2",
+      483,
+      0
+    ],
     "hardware_validated": false
   }
 }

@@ -1,3 +1,24 @@
+## Normal boot SCI0 firmware sites — 2026-11-30
+
+A local search of the 1.04 ROM in swap16 view found eight aligned
+candidates for the H8 direct short byte-store form to 0xFFFFB2. The
+search also found three absolute-address instruction candidates targeting
+0x23FFB2, which is NVRAM in the project and pinned MAME maps.
+
+A temporary read-only instruction-fetch observer watched all eleven
+candidate addresses. With AN3 at 1023 and the other ADC inputs zero, the
+idle-panel profile reached the 300-million-cycle bound at both slice
+sizes (4,096 and 1,000,000). Both traces contained exactly one fetch,
+at 0x000AD2 and cycle 478. The earlier bus trace saw the resulting
+0xFFFFB2 write of zero at cycle 483. The second startup block at
+0x000C56 also contains a zero write and was not fetched.
+
+The search covers the observed direct encoding and selected absolute
+candidates. Indirect and computed-address writes remain possible.
+Compare the startup mode and state before the receive configuration
+against the pinned MAME reference. Keep the note test gated on an
+observed SCI0 receive-enable write and subsequent receive read.
+
 ## Normal boot SCI0 control writes — 2026-11-30
 
 A temporary observer on main `db0e670fe03111acfbe5b4b07f605250704d682c`
