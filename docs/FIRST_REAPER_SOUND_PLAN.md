@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+Both AN3 settings produced the same instruction trace around the first SCI1 transmission. Next, trace the continuation after transmit and locate any actual receive wait. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-sci1-send-site--2026-11-30).
+
 In normal boot, AN3 changed the timing of the second SCI1 transmission. Both transmitted byte sequences stayed the same and no receive-data read occurred. Next, trace the firmware branch that sends the SCI1 startup sequence. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-sci1-transmit-timing--2026-11-30).
 
 The SCI0 reset write traces to firmware address 0x000AD2. Next, identify the startup state that reaches a receive-enable write. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-sci0-firmware-sites--2026-11-30).
