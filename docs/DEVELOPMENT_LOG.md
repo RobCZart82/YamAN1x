@@ -1,3 +1,34 @@
+## T7 post-reply host writes — 2026-11-30
+
+On main `8bc65b221186812f0b77d00d5976ad19ca2e39cf`, a local read-only
+AN1x 1.04 run traced MEG byte and VOP3 word writes from cycle 135,730,000
+through cycle 180,000,000. The 16 MHz panel experiment used eight zero
+ADC inputs, chord end at cycle 92,700,000 and a 34,000,000-cycle menu delay.
+The SCI1 reply was injected at cycle 135,730,000.
+
+| Cycle | Device | CPU address | Value |
+| --- | --- | --- | --- |
+| 139,166,520 | MEG | 0x400001 | 0x50 |
+| 139,167,368 | MEG | 0x400013 | 0xFF |
+| 139,179,438 | VOP3 | 0x440000 | 0x001A |
+| 139,179,456 | VOP3 | 0x440016 | 0x0800 |
+
+Both runs with reply `AA505F` and CPU slices of 4,096 and 1,000,000 cycles
+produced these four events and ended at `07;OUTL / Doing1k`. The 4,096-cycle
+slice with altered reply `AA505E` produced an empty trace and ended at
+`06;MIDI / NG`. All three runs reached the cycle bound without faults.
+
+The MEG adapter decodes the addresses as offsets 0x00 and 0x09. The first
+selects entry 0x50 and the second stores 0xFF in that entry's byte bank.
+This profile implements register storage. The existing pinned MAME
+comparison covers the VOP3 pair, and the [MEG map](meg-host-write-adapter.md)
+documents the separate source comparison. The T7 diagnostic still leaves
+the changing test tone and hardware behavior unverified.
+
+Continue with a normal-boot SCI0 note and a no-note control at the same
+cycle bound and both slice sizes. Record reception and the first
+firmware-visible divergence before choosing another peripheral change.
+
 ## T7 register producer control — 2026-11-30
 
 The local interpreter trace recorded one scheduled write to R2 every
