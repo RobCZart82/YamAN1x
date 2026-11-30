@@ -10897,7 +10897,7 @@
     "automated_review": "Completed on exact head with no findings or review threads"
   },
   "normal_boot_an3_control_20261130": {
-    "status": "candidate",
+    "status": "merged",
     "base_commit": "e2032137f0857111165404c2ba15ae25d38efbe7",
     "reference": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "mame_runtime_compared": false,
@@ -10916,6 +10916,52 @@
     "extended_stimulus_cycle": 250000000,
     "sci0_reads": 0,
     "extended_sci_write_drops": 1606,
+    "hardware_validated": false,
+    "pr": 385,
+    "head_commit": "4ae8012e18c573298f4c3d2b152c95b250bbb852",
+    "merge_commit": "db0e670fe03111acfbe5b4b07f605250704d682c",
+    "pr_ci_runs": [
+      46362045251,
+      46362045228
+    ],
+    "main_ci_runs": [
+      46366421888,
+      46366421881
+    ],
+    "automated_review": "Completed on exact head with no findings or review threads"
+  },
+  "normal_boot_sci0_control_writes_20261130": {
+    "status": "candidate",
+    "base_commit": "db0e670fe03111acfbe5b4b07f605250704d682c",
+    "reference": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "mame_runtime_compared": false,
+    "slices": [
+      4096,
+      1000000
+    ],
+    "end_cycle": 300000000,
+    "stimulus_cycle": 250000000,
+    "control_has_input": false,
+    "events": [
+      [
+        475,
+        "0xFFFFB0",
+        0
+      ],
+      [
+        483,
+        "0xFFFFB2",
+        0
+      ],
+      [
+        491,
+        "0xFFFFB1",
+        15
+      ]
+    ],
+    "word_write_count": 0,
+    "dropped": 0,
+    "sci0_reads": 0,
     "hardware_validated": false
   }
 }

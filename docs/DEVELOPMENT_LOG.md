@@ -1,3 +1,29 @@
+## Normal boot SCI0 control writes — 2026-11-30
+
+A temporary observer on main `db0e670fe03111acfbe5b4b07f605250704d682c`
+filtered successful writes to 0xFFFFB0–0xFFFFB5 before counting them.
+The local 1.04 idle-panel probe used swap16 view, AN3 at 1023 with all other
+ADC inputs zero, and a 300-million-cycle bound. At both slice sizes (4,096
+and 1,000,000), the 0x90 stimulus at cycle 250,000,000 and its no-input
+control produced the same byte writes without overflow.
+
+| Cycle | Address | Value |
+| --- | --- | --- |
+| 475 | 0xFFFFB0 | 0x00 |
+| 483 | 0xFFFFB2 | 0x00 |
+| 491 | 0xFFFFB1 | 0x0F |
+
+A second observer included word writes. Both stimulus runs returned the
+same three records without drops. The SCI0 control register kept RE clear,
+which explains why the input frame did not start reception in this profile.
+The pinned [H8 SCI reference](h83002-sci-mmio-irq.md) likewise gates
+asynchronous receive start on RE. This comparison covers the register
+contract. The matched-input MAME runtime comparison remains open.
+
+The next measurement follows the startup or mode transition that should
+write SCI0 SCR with RE set. Record the branch condition and confirm
+reception before extending the probe to a complete MIDI Note On.
+
 ## Normal boot AN3 control — 2026-11-30
 
 The local 1.04 idle-panel experiment compared ADC values 0 and 1023
