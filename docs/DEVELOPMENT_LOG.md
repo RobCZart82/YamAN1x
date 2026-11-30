@@ -1,3 +1,29 @@
+## Normal boot SCI1 transmit timing — 2026-11-30
+
+At main `80eedcc14ff0b7718eea0258bc090278031b7eee`, the local 1.04
+idle-panel probe compared AN3 values 0 and 1023 with the other seven ADC
+inputs zero, no serial input and a 300-million-cycle bound. Both CPU
+slice sizes reproduced the same observations for each input.
+
+The SCI1 transmit register wrote `E0 00 20` starting at cycle 127,846,279
+in all four runs. The next sequence, `E0 00 00`, began at cycle
+128,288,457 with AN3 zero and at 128,226,766 with AN3 high. These are
+register write times. The 127,700,000–128,500,000 write trace had no
+drops. Each run recorded 47 SCI1 status reads and zero receive-data
+reads, without drops.
+
+All four bounded ROM fetch traces matched at the six watched addresses.
+Each recorded 0x000AD2 at cycle 478 and 0x0008F8 at cycle 11,932,385.
+The latter is a shared routine identified by the earlier
+[pinned MAME study](#sci0-enable-candidate-check-after-the-sci1-control--2026-11-25).
+A fetch alone cannot identify its caller or attribute it to an SCI0
+interrupt. The earlier MAME run used a shorter horizon and different
+stimulus, leaving a matched runtime comparison open.
+
+Next, capture the caller and branch at the first SCI1 transmission.
+Determine whether the firmware waits for an external event before
+initializing SCI0, using separate controls for send and receive.
+
 ## Normal boot SCI0 firmware sites — 2026-11-30
 
 A local search of the 1.04 ROM in swap16 view found eight aligned
