@@ -1,5 +1,7 @@
 # Fejlesztési állapot — magyar összefoglaló
 
+Normál indításkor az AN3 értéke megváltoztatta a második SCI1-adás idejét. A két adás bájtjai egyeztek, és vételi adatregiszter-olvasás nem történt. A következő mérés az SCI1 indítási üzenetét küldő firmware-ágat követi. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-sci1-transmit-timing--2026-11-30).
+
 Az SCI0 nullázó írását a 0x000AD2 firmware-utasításhoz kötöttük. A következő mérés azt vizsgálja, milyen állapotból érhető el az első tényleges vételengedélyezés. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-sci0-firmware-sites--2026-11-30).
 
 Az SCI0 egyetlen vezérlőregiszter-írása nullát állított be, így a megfigyelt indításban a MIDI-vétel tiltva maradt. Következő lépés az engedélyezéshez vezető firmware-ág azonosítása. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-sci0-control-writes--2026-11-30).
