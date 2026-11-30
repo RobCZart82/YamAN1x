@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+The SCI0 reset write traces to firmware address 0x000AD2. Next, identify the startup state that reaches a receive-enable write. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-sci0-firmware-sites--2026-11-30).
+
 The only SCI0 control write set zero, leaving MIDI receive disabled in the observed boot. Next, identify the firmware branch that leads to receive enable. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-sci0-control-writes--2026-11-30).
 
 A synthetic high AN3 input cleared Battery Low, with no SCI0 receive reads through 300 million cycles. Next, trace SCI0 enable in windows without capture overflow. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-an3-control--2026-11-30).
