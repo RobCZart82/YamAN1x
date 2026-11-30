@@ -1,3 +1,19 @@
+## T7 register producer control — 2026-11-30
+
+The local interpreter trace recorded one scheduled write to R2 every
+512 DSP steps, at program step 0x00, with the same value in both CPU
+slice sizes. The previously captured step-0 coefficient divided by
+256 yields the observed operand 56.59375. No trigger-path write
+to R2 was recorded in the instrumented run.
+
+An independent ROM-free program loaded signed coefficients 256, -512
+and 0 into a synthetic class-1 instruction. Both interpreter and JIT
+returned 1, -2 and 0 in R2. The focused serial I/O check passed.
+The pinned MAME T7 comparison still records the update to step 0x1A.
+Next, correlate the CPU coefficient writes with the DSP state that
+should generate a changing test signal, and retain the separate SCI0
+normal note milestone.
+
 ## T7 reset clock and index operand — 2026-11-30
 
 With the experimental clock advanced from reset, two project slice

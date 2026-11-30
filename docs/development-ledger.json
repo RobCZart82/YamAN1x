@@ -3,7 +3,7 @@
   "recorded_date": "2026-11-30",
   "display_timezone": "Europe/Budapest",
   "source": "GitHub merged pull-request metadata and checks, verified against main Git history; local read-only firmware diagnostics",
-  "baseline_commit": "f3cc5b798d0b88548389f6326cff9aa5396a3d46",
+  "baseline_commit": "8fa36a3e9b3fc00b604728811d9136a4e0e191df",
   "entries": [
     {
       "pr": 6,
@@ -8936,6 +8936,25 @@
         46319693646
       ],
       "review": "Codex completed without findings on final head. No unresolved threads."
+    },
+    {
+      "pr": 381,
+      "status": "merged",
+      "title": "docs: trace T7 reset clock and index operand",
+      "head_commit": "b2bd67c2997010fdce5bc486fa3037273b966bb2",
+      "merge_commit": "8fa36a3e9b3fc00b604728811d9136a4e0e191df",
+      "merged_at_utc": "2026-11-30T00:27:07Z",
+      "pr_head_checks": "Three platforms and MSan passed",
+      "main_checks": "Three platforms and MSan passed",
+      "pr_head_check_runs": [
+        46325236443,
+        46325236448
+      ],
+      "main_check_runs": [
+        46328971610,
+        46328971655
+      ],
+      "review": "Codex completed on final head without findings. No unresolved review threads."
     }
   ],
   "pending_changes": [],
@@ -9058,8 +9077,8 @@
   },
   "current_candidate": {
     "status": "candidate",
-    "branch": "research/t7-reset-clock",
-    "base_commit": "f3cc5b798d0b88548389f6326cff9aa5396a3d46",
+    "branch": "research/t7-register-producer",
+    "base_commit": "8fa36a3e9b3fc00b604728811d9136a4e0e191df",
     "pr": null,
     "head_commit": null,
     "merge_commit": null
@@ -10736,7 +10755,7 @@
     "merge_commit": "f3cc5b798d0b88548389f6326cff9aa5396a3d46"
   },
   "t7_reset_clock_20261130": {
-    "status": "candidate",
+    "status": "merged",
     "base_commit": "f3cc5b798d0b88548389f6326cff9aa5396a3d46",
     "reference": "t7_local_table_20261129",
     "reset_trace_sha256": "b339d61c7f51e3461fca338c3b6994cc1a1228c691adb8b0027f19dce27af68a",
@@ -10747,6 +10766,30 @@
     "gain": 0.00048828125,
     "queued_index": 7,
     "pre_t7_saturated_samples": 9,
+    "hardware_validated": false,
+    "pr": 381,
+    "merge_commit": "8fa36a3e9b3fc00b604728811d9136a4e0e191df"
+  },
+  "t7_register_producer_20261130": {
+    "status": "candidate",
+    "base_commit": "8fa36a3e9b3fc00b604728811d9136a4e0e191df",
+    "reference": "mame_t7_writes_20261129",
+    "producer_step": 0,
+    "destination_register": 2,
+    "coefficient_word": 14488,
+    "observed_value": 56.59375,
+    "trace_sha256": "248406a96e905bbb08900e0aab64ed2940fc3a000b50408f1303a9254cb758d9",
+    "synthetic_coefficients": [
+      256,
+      -512,
+      0
+    ],
+    "expected_register_values": [
+      1,
+      -2,
+      0
+    ],
+    "focused_ctest": "1/1",
     "hardware_validated": false
   }
 }
