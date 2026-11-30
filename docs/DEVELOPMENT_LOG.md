@@ -1,3 +1,29 @@
+## Normal startup ROM wait control — 2026-11-30
+
+A temporary project build at `9785a1b138f77916960e9be05bbe99fe4c2338a0`
+returned two cycles for external ROM access. Other bus regions retained
+their existing timing. The 1.04 idle-panel inputs and 144-million-cycle
+bound matched the preceding project run. Both CPU slice sizes retained
+identical startup, TSTR and IRQ observations within this control profile.
+
+Against the [fresh pinned MAME trace](#fresh-normal-startup-mame-comparison--2026-11-30),
+all 128 PC/opcode/CCR tuples still matched. The first cycle mismatch
+moved from dispatch index 10 to index 53 (both zero-based), PC 0x000A4A,
+where MAME reported 172 and the project 173. At the final prefix entry,
+MAME reported 482 and the control 487, compared with 639 in the default
+project profile.
+
+The first TSTR write moved from project cycle 11,925,102 to 8,360,327;
+MAME reported 494,269,750 ns, equivalent to 7,908,316 cycles at 16 MHz.
+The control accepted vector 40 at cycle 73,404,055 into 0x0015B8 with
+CCR 0xC4, matching the MAME entry flags. The default profile reported
+CCR 0xC0. Both project control runs reached the bound without faults or
+SCI0 receive reads.
+
+The forced timing was confined to the experiment. Inspect the access
+preceding dispatch 0x000A4A and distinguish the remaining bus timing
+difference from the observation hooks before proposing a model change.
+
 ## Fresh normal startup MAME comparison — 2026-11-30
 
 Rebuilt the locked MAME commit `706dbb73281320c54d7c2f16262c1c3786f2be01`
