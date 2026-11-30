@@ -1,3 +1,29 @@
+## Normal boot F8 timer interrupt — 2026-11-30
+
+On main `7e0e86893764c3e40256938d439fa514f67f498a`, a temporary
+observer captured request and acceptance separately for vectors 26
+and 57. The local 1.04 idle-panel probe repeated the preceding six
+normal-boot controls to 129 million cycles. For each input the IRQ
+records matched across CPU slices, with zero drops.
+
+Both SCI1 stimuli requested vector 57 at cycles 127,874,848,
+127,879,968 and 127,885,088. The CPU accepted all three into
+0x0016CA. Only the F8 sequence requested vector 26, at cycles
+128,317,032 and 128,841,320. The CPU accepted these at cycles
+128,317,048 and 128,841,648, both into 0x0012AE with CCR 0xC0.
+The no-input run recorded neither vector.
+
+A paired F8 continuation capture recorded 15 instructions without
+drops. It entered the handler at 0x0012AE, then reached 0x000140 at
+cycle 128,317,159 after the handler sequence. No SCI0 receive read
+occurred in the original six runs.
+
+The [earlier pinned MAME control](#sci1-f8-leads-to-an-accepted-itu-overflow-interrupt-in-mame--2026-11-25)
+used another injection time and reached the same timer vector and
+handler. An exact normal-boot runtime comparison remains pending.
+Next, trace timer status acknowledgment and the firmware state that
+persists after the handler, with focused SCI0 control capture.
+
 ## Normal boot SCI1 first-byte dispatch — 2026-11-30
 
 A temporary observer at main `001301b6316e79448ba3d5b1d4769e560ad165ac`

@@ -1,5 +1,7 @@
 # Az első REAPER-hang terve — magyar összefoglaló
 
+Az F8-próbában az időzítő kétszer kérte a 26-os megszakítást, és a CPU mindkétszer elfogadta. A következő mérés az időzítőkezelőből folytatódó állapotot veti össze az SCI0 engedélyezésével. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-f8-timer-interrupt--2026-11-30).
+
 Normál indításkor az SCI1-en fogadott A5 bájt RAM-ba került, az F8 pedig az időzítő megszakításvezérlését módosító ágra tért. Következő lépés az F8 utáni megszakításkérés és a firmware folytatásának mérése. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-sci1-first-byte-dispatch--2026-11-30).
 
 Normál indításkor a firmware mindkét szintetikus SCI1-bájtsort kiolvasta. A megfigyelt ablakban nem írt az SCI0 vezérlőregiszterébe. Következő lépés az SCI1 fogadott bájtjainak követése a feldolgozó ágig. [2026-11-30](DEVELOPMENT_LOG.md#normal-boot-sci1-receive-control--2026-11-30).
