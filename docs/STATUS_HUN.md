@@ -1,5 +1,7 @@
 # Fejlesztési állapot — magyar összefoglaló
 
+A kétciklusos kontroll és a rögzített MAME indítási nyoma a 4800. ciklusig egyezik. A következő mérés a korai ismétlődő szakaszból való kilépést és az első időzítőindítást hasonlítja össze. [2026-12-01](DEVELOPMENT_LOG.md#startup-loop-timing-comparison--2026-12-01).
+
 A kétciklusos ROM- és NVRAM-kontrollban az első 367 utasításindítás címe, kódja, jelzőbitje és ciklusszáma egyezett a rögzített MAME-nyommal. [2026-12-01](DEVELOPMENT_LOG.md#two-cycle-startup-prefix-comparison--2026-12-01).
 
 A 0x000A4A előtti utasítás az NVRAM-ba ír. A kétciklusos NVRAM-kontrollban az 53. index és a nyom utolsó bejegyzése időben is egyezett a MAME-referenciával. [2026-12-01](DEVELOPMENT_LOG.md#normal-startup-nvram-wait-control--2026-12-01).
