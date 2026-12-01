@@ -1,5 +1,7 @@
 # Az első REAPER-hang terve — magyar összefoglaló
 
+Az első TSTR-íráshoz igazított 43 utasításindítás egyezett a MAME-referenciával. Az eltérés már az írás előtt felhalmozódott. [2026-12-01](DEVELOPMENT_LOG.md#first-tstr-relative-timing--2026-12-01).
+
 A kétciklusos kontroll és a rögzített MAME indítási nyoma a 4800. ciklusig egyezik. A következő mérés a korai ismétlődő szakaszból való kilépést és az első időzítőindítást hasonlítja össze. [2026-12-01](DEVELOPMENT_LOG.md#startup-loop-timing-comparison--2026-12-01).
 
 A kétciklusos ROM- és NVRAM-kontrollban az első 367 utasításindítás címe, kódja, jelzőbitje és ciklusszáma egyezett a rögzített MAME-nyommal. [2026-12-01](DEVELOPMENT_LOG.md#two-cycle-startup-prefix-comparison--2026-12-01).
