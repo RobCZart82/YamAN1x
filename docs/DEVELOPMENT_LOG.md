@@ -1,3 +1,19 @@
+## Two-cycle startup prefix comparison — 2026-12-01
+
+Two fresh passive MAME runs at the pinned 706dbb73281320c54d7c2f16262c1c3786f2be01
+revision reproduced the first 128 startup dispatches and the 123 dispatches
+in cycles 483–850. Comparing PC, opcode, raw CCR and cycle against the
+previous two-cycle ROM and NVRAM project control yielded exact agreement
+for every tuple. Both project slice sizes reproduced both windows.
+One additional paired window at 851–1200 matched 116 more dispatches.
+All observations used zero ADC inputs, the unchanged local firmware,
+no serial stimuli and fresh default NVRAM.
+
+Together the contiguous windows match 367 dispatches through cycle 1200.
+This result is limited to the local timing control. The later TSTR/IRQ
+differences remain open. Next, bracket the first post-prefix divergence
+with equal-size dispatch windows before changing the default model.
+
 ## Normal startup NVRAM wait control — 2026-12-01
 
 The instruction at 0x000A44 immediately preceding dispatch 0x000A4A
