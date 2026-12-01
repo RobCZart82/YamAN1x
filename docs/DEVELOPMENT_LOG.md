@@ -1,3 +1,18 @@
+## Startup loop timing comparison — 2026-12-01
+
+Extended the two-cycle ROM/NVRAM control comparison with twelve contiguous
+300-cycle windows from 1201 through 4800. The previously built local project
+control and the locked passive MAME runtime used the same ROM, zero analog
+inputs, fresh NVRAM and no serial input. Both project slice sizes produced
+the same dispatch records. Each window retained 100 records without drops,
+and every PC, opcode, CCR and cycle tuple matched MAME.
+
+The cumulative capture matches 1,567 dispatches. The new windows are inside
+the repeated sequence at 0x09ADE8–0x09ADEE. The later first TSTR write still
+differs in timing. Rather than extending the same loop in short windows,
+capture its exit and align the bus events that lead to the first TSTR write.
+The two-cycle override stays local to the diagnostic.
+
 ## Two-cycle startup prefix comparison — 2026-12-01
 
 Two fresh passive MAME runs at the pinned 706dbb73281320c54d7c2f16262c1c3786f2be01

@@ -11483,7 +11483,7 @@
     "automated_review": "Completed on exact head with no findings or review threads"
   },
   "two_cycle_startup_prefix_comparison_20261201": {
-    "status": "candidate",
+    "status": "merged",
     "base_commit": "765171f7e3c950da08b2b90e33e03085077b2016",
     "project_control_base": "c89717b660e767110e2e8e892802bb4097824133",
     "reference": "706dbb73281320c54d7c2f16262c1c3786f2be01",
@@ -11493,6 +11493,33 @@
       116
     ],
     "last_window_end_cycle": 1200,
+    "hardware_validated": false,
+    "pr": 398,
+    "head_commit": "95a2272e78189d537082b3036b38011fcbc1483f",
+    "merge_commit": "7aff36926d323b6fc30b45ea45359a3e6e760444",
+    "pr_ci_runs": [
+      46713389131,
+      46713389128
+    ],
+    "main_ci_runs": [
+      46721008143,
+      46721007702
+    ],
+    "automated_review": "Completed on exact head with no findings or review threads"
+  },
+  "startup_loop_timing_comparison_20261201": {
+    "status": "candidate",
+    "base_commit": "7aff36926d323b6fc30b45ea45359a3e6e760444",
+    "project_control_base": "c89717b660e767110e2e8e892802bb4097824133",
+    "reference": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "window_range": [
+      1201,
+      4800
+    ],
+    "window_size": 300,
+    "window_count": 12,
+    "dispatches_per_window": 100,
+    "cumulative_matching_dispatches": 1567,
     "hardware_validated": false
   }
 }
