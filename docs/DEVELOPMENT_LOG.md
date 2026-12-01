@@ -1,3 +1,24 @@
+## Normal startup NVRAM wait control — 2026-12-01
+
+The instruction at 0x000A44 immediately preceding dispatch 0x000A4A
+writes a byte to NVRAM address 0x23492E. A temporary build at
+`c89717b660e767110e2e8e892802bb4097824133` repeated the two-cycle ROM
+control and changed only NVRAM access to two cycles as well. With the
+same unchanged firmware and zero ADC inputs, the project reported
+cycle 172 at dispatch index 53 and 482 at index 127. Those two values
+match the previously captured [pinned MAME reference](#fresh-normal-startup-mame-comparison--2026-11-30).
+The ROM-only control reported 173 and 487 respectively.
+
+Both CPU slices reached 144 million cycles without faults and matched
+on startup, TSTR and IRQ observations. The first TSTR write occurred at
+cycle 8,276,859. Vector 40 entered 0x0015B8 at cycle 65,456,273 with CCR
+0xC0, differing from the pinned MAME entry CCR 0xC4.
+
+The experiment isolates an NVRAM timing contribution. The timing
+override is local to the diagnostic. Next, compare the complete prefix
+and the first post-prefix divergence with fresh reference captures
+before drawing conclusions about the normal firmware path.
+
 ## Normal startup ROM wait control — 2026-11-30
 
 A temporary project build at `9785a1b138f77916960e9be05bbe99fe4c2338a0`
