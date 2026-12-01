@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+The two-cycle ROM and NVRAM control matched the first 367 dispatch addresses, opcodes, flags and cycles against pinned MAME. [2026-12-01](DEVELOPMENT_LOG.md#two-cycle-startup-prefix-comparison--2026-12-01).
+
 The instruction before 0x000A4A writes NVRAM. With two-cycle NVRAM timing added to the ROM control, index 53 and the last captured dispatch matched the MAME cycle values. [2026-12-01](DEVELOPMENT_LOG.md#normal-startup-nvram-wait-control--2026-12-01).
 
 The two-cycle ROM control moved the first MAME timing difference from index 10 to 53 and matched the first IRQ flags. Later timing still differed. Next, inspect the access preceding 0x000A4A. [2026-11-30](DEVELOPMENT_LOG.md#normal-startup-rom-wait-control--2026-11-30).

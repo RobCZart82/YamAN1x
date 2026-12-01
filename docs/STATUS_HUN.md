@@ -1,5 +1,7 @@
 # Fejlesztési állapot — magyar összefoglaló
 
+A kétciklusos ROM- és NVRAM-kontrollban az első 367 utasításindítás címe, kódja, jelzőbitje és ciklusszáma egyezett a rögzített MAME-nyommal. [2026-12-01](DEVELOPMENT_LOG.md#two-cycle-startup-prefix-comparison--2026-12-01).
+
 A 0x000A4A előtti utasítás az NVRAM-ba ír. A kétciklusos NVRAM-kontrollban az 53. index és a nyom utolsó bejegyzése időben is egyezett a MAME-referenciával. [2026-12-01](DEVELOPMENT_LOG.md#normal-startup-nvram-wait-control--2026-12-01).
 
 A kétciklusos ROM-kontrollban az első MAME-időzítési eltérés a 10. indexről az 53. indexre került. Az első megszakítás jelzőbitjei egyeztek, a későbbi időzítési rés megmaradt. Következő lépés a 0x000A4A előtti hozzáférés vizsgálata. [2026-11-30](DEVELOPMENT_LOG.md#normal-startup-rom-wait-control--2026-11-30).

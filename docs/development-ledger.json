@@ -11437,7 +11437,7 @@
     "automated_review": "Completed on exact head with no findings or review threads"
   },
   "normal_startup_nvram_wait_20261201": {
-    "status": "candidate",
+    "status": "merged",
     "base_commit": "c89717b660e767110e2e8e892802bb4097824133",
     "reference": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "preceding_store": [
@@ -11468,6 +11468,31 @@
       40,
       65456273,
       192
-    ]
+    ],
+    "pr": 397,
+    "head_commit": "285d3d14d1f87a092d3c2f6d7a6053e95e05b512",
+    "merge_commit": "765171f7e3c950da08b2b90e33e03085077b2016",
+    "pr_ci_runs": [
+      46694200180,
+      46694200547
+    ],
+    "main_ci_runs": [
+      46701653777,
+      46701653809
+    ],
+    "automated_review": "Completed on exact head with no findings or review threads"
+  },
+  "two_cycle_startup_prefix_comparison_20261201": {
+    "status": "candidate",
+    "base_commit": "765171f7e3c950da08b2b90e33e03085077b2016",
+    "project_control_base": "c89717b660e767110e2e8e892802bb4097824133",
+    "reference": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "matching_dispatches": [
+      128,
+      123,
+      116
+    ],
+    "last_window_end_cycle": 1200,
+    "hardware_validated": false
   }
 }
