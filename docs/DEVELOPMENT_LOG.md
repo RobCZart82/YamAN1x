@@ -1,3 +1,21 @@
+## First TSTR relative timing — 2026-12-01
+
+Two passive pinned MAME runs and two local CPU slice sizes repeated the
+zero-input startup. The local probe used the previous two-cycle ROM/NVRAM
+control. Each bounded capture contained 44 dispatches without drops.
+The TSTR byte write was FF with CCR 29 in both. The project write was
+at bus cycle 8,276,859. The MAME write coincided with the dispatch at
+CPU cycle 7,908,316. The absolute difference was 368,543 cycles.
+
+Aligning each capture to its write produced 43 identical PC, opcode,
+CCR and relative cycle tuples in the common window, from -208 through
++24 cycles. The continuation reached 0x000B5E at offset 0 and
+0x000872 at +6 in both. This localizes the timing gap upstream of the
+matched window. The early loop exit is still unmeasured.
+
+Next, capture the first exit from 0x09ADE8–0x09ADEE on both engines and
+compare the elapsed cycles to the first TSTR write.
+
 ## Startup loop timing comparison — 2026-12-01
 
 Extended the two-cycle ROM/NVRAM control comparison with twelve contiguous

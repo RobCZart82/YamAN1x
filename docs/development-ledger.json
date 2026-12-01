@@ -11508,7 +11508,7 @@
     "automated_review": "Completed on exact head with no findings or review threads"
   },
   "startup_loop_timing_comparison_20261201": {
-    "status": "candidate",
+    "status": "merged",
     "base_commit": "7aff36926d323b6fc30b45ea45359a3e6e760444",
     "project_control_base": "c89717b660e767110e2e8e892802bb4097824133",
     "reference": "706dbb73281320c54d7c2f16262c1c3786f2be01",
@@ -11520,6 +11520,32 @@
     "window_count": 12,
     "dispatches_per_window": 100,
     "cumulative_matching_dispatches": 1567,
+    "hardware_validated": false,
+    "pr": 399,
+    "head_commit": "0523926736d16273f0780ca2e6605c458a4263b4",
+    "merge_commit": "49eff99a9722518aefc10d32c18d2f3ef8de64ef",
+    "pr_ci_runs": [
+      46728835405,
+      46728832710
+    ],
+    "main_ci_runs": [
+      46736277994,
+      46736278062
+    ],
+    "automated_review": "Completed on exact head with no findings or review threads"
+  },
+  "first_tstr_relative_timing_20261201": {
+    "status": "candidate",
+    "base_commit": "49eff99a9722518aefc10d32c18d2f3ef8de64ef",
+    "project_control_base": "c89717b660e767110e2e8e892802bb4097824133",
+    "reference": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "project_write_cycle": 8276859,
+    "mame_write_cpu_cycle": 7908316,
+    "relative_window": [
+      -208,
+      24
+    ],
+    "matching_dispatches": 43,
     "hardware_validated": false
   }
 }

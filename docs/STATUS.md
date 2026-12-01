@@ -1,5 +1,7 @@
 # Development status
 
+The 43 dispatches aligned to the first TSTR write matched pinned MAME. The absolute timing difference accumulated before that window. [2026-12-01](DEVELOPMENT_LOG.md#first-tstr-relative-timing--2026-12-01).
+
 The two-cycle control and pinned MAME startup trace agree through cycle 4800. Next, bracket the early loop exit and first timer start. [2026-12-01](DEVELOPMENT_LOG.md#startup-loop-timing-comparison--2026-12-01).
 
 The two-cycle ROM and NVRAM control matched the first 367 dispatch addresses, opcodes, flags and cycles against pinned MAME. [2026-12-01](DEVELOPMENT_LOG.md#two-cycle-startup-prefix-comparison--2026-12-01).
