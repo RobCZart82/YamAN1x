@@ -1,5 +1,7 @@
 # Fejlesztési állapot — magyar összefoglaló
 
+A kétciklusos kontroll és a rögzített MAME ugyanabban a ciklusban lépett ki a korai indítási ciklusból. Az időzítőindításig mért eltérés később keletkezik. [2026-12-02](DEVELOPMENT_LOG.md#early-startup-loop-exit--2026-12-02).
+
 Az első TSTR-íráshoz igazított 43 utasításindítás egyezett a MAME-referenciával. Az eltérés már az írás előtt felhalmozódott. [2026-12-01](DEVELOPMENT_LOG.md#first-tstr-relative-timing--2026-12-01).
 
 A kétciklusos kontroll és a rögzített MAME indítási nyoma a 4800. ciklusig egyezik. A következő mérés a korai ismétlődő szakaszból való kilépést és az első időzítőindítást hasonlítja össze. [2026-12-01](DEVELOPMENT_LOG.md#startup-loop-timing-comparison--2026-12-01).
