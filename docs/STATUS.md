@@ -1,5 +1,7 @@
 # Development status
 
+Sampled startup windows matched at 6.5 million cycles and differed at 6.6 million cycles. [Development log](DEVELOPMENT_LOG.md#startup-timing-gap-bracket--2026-12-03).
+
 The two-cycle control and pinned MAME exited the early startup loop at the same cycle. The first TSTR timing gap develops later. [2026-12-02](DEVELOPMENT_LOG.md#early-startup-loop-exit--2026-12-02).
 
 The 43 dispatches aligned to the first TSTR write matched pinned MAME. The absolute timing difference accumulated before that window. [2026-12-01](DEVELOPMENT_LOG.md#first-tstr-relative-timing--2026-12-01).

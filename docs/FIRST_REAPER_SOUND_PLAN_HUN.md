@@ -1,5 +1,7 @@
 # Az első REAPER-hang terve — magyar összefoglaló
 
+A kétciklusos kontroll és a MAME mintavételezett nyoma 6,5 millió ciklusnál még egyezett, 6,6 milliónál már eltért. [Development log](DEVELOPMENT_LOG.md#startup-timing-gap-bracket--2026-12-03).
+
 A kétciklusos kontroll és a rögzített MAME ugyanabban a ciklusban lépett ki a korai indítási ciklusból. Az időzítőindításig mért eltérés később keletkezik. [2026-12-02](DEVELOPMENT_LOG.md#early-startup-loop-exit--2026-12-02).
 
 Az első TSTR-íráshoz igazított 43 utasításindítás egyezett a MAME-referenciával. Az eltérés már az írás előtt felhalmozódott. [2026-12-01](DEVELOPMENT_LOG.md#first-tstr-relative-timing--2026-12-01).
