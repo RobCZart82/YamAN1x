@@ -147,6 +147,27 @@ class PksOperandContextAuditTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             compare_run_manifests(good, bad)
 
+    def test_standalone_cli_requires_valid_run_manifest(self):
+        tool = Path(__file__).resolve().parents[1] / "tools/pks_operand_context_audit.py"
+        with tempfile.TemporaryDirectory() as temporary:
+            run = Path(temporary)
+            (run / "trace.log").write_text("\n".join(capture([event(0, 10)])), encoding="utf-8")
+            command = [sys.executable, str(tool), str(run)]
+            manifest_path = run / "run.json"
+            for contents in (None, "{", "{}", json.dumps(dict(manifest(), returncode=1))):
+                with self.subTest(contents=contents):
+                    if contents is not None:
+                        manifest_path.write_text(contents, encoding="utf-8")
+                    result = subprocess.run(command, capture_output=True, text=True, timeout=30)
+                    self.assertEqual(result.returncode, 2, result.stderr)
+                    self.assertEqual(result.stdout, "")
+            manifest_path.write_text(json.dumps(manifest()), encoding="utf-8")
+            result = subprocess.run(command, capture_output=True, text=True, timeout=30)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            report = json.loads(result.stdout)
+            self.assertTrue(report["complete"])
+            self.assertIsNone(report["manifest_comparison"])
+
     def test_cli_rejects_incomplete_or_failed_metadata_and_accepts_complete_pair(self):
         tool = Path(__file__).resolve().parents[1] / "tools/pks_operand_context_audit.py"
         with tempfile.TemporaryDirectory() as temporary:

@@ -1,3 +1,11 @@
+## Standalone PKS operand manifest validation — 2026-12-03
+
+The standalone operand audit now requires a valid run.json before reporting
+success. A synthetic CLI regression covers missing, malformed, incomplete
+and failed manifests, plus a successful standalone run. The optional
+baseline still compares the validated run identities. The local PKS
+context audit suite passed all 40 tests without firmware inputs.
+
 ## Startup timing gap bracket — 2026-12-03
 
 The two-cycle ROM/NVRAM control at main `5ab6197` and the locked passive

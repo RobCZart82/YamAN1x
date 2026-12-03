@@ -168,13 +168,16 @@ def main():
     if not result["events"]:
         parser.error("run has no access to the selected operand word bases")
     comparison = None
-    if args.baseline:
-        baseline = json.loads((args.baseline / "run.json").read_text())
+    try:
         observed = json.loads((args.run / "run.json").read_text())
-        try:
+        if args.baseline:
+            baseline = json.loads((args.baseline / "run.json").read_text())
             differences = compare_run_manifests(baseline, observed)
-        except ValueError as error:
-            parser.error(str(error))
+        else:
+            validate_run_manifest(observed)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
+    if args.baseline:
         if differences:
             parser.error("non-trace run fields changed: " + ", ".join(differences))
         comparison = {"same_nontrace_observations": True,
