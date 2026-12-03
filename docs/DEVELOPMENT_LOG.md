@@ -1,3 +1,20 @@
+## Early startup loop exit — 2026-12-02
+
+Two passive MAME runs at the locked revision and two project slice sizes
+(4,096 and 1,000,000) compared cycles 196,750–197,060. The project build
+used the temporary two-cycle ROM/NVRAM control on main `2345dbd`.
+The local firmware, zero ADC inputs, fresh NVRAM and absence of serial
+stimuli matched the preceding study. All 93 dispatch tuples matched
+in PC, opcode, raw CCR and cycle, with no drops. Both engines first
+left the repeated 0x09ADE8–0x09ADEE sequence at 0x09ADF0, cycle 196,990.
+
+From that exit to the first TSTR write, the project took 8,079,869
+cycles and MAME took 7,711,326. The measured 368,543-cycle gap develops
+after this exit. This window is a timing comparison under the control,
+and does not establish hardware or audio acceptance. Next, compare
+intermediate dispatch windows and bus accesses between the exit and
+the first TSTR write to narrow the gap.
+
 ## First TSTR relative timing — 2026-12-01
 
 Two passive pinned MAME runs and two local CPU slice sizes repeated the
