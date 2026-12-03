@@ -1,3 +1,18 @@
+## Startup timing gap bracket — 2026-12-03
+
+The two-cycle ROM/NVRAM control at main `5ab6197` and the locked passive
+MAME runtime used the unchanged local 1.04 firmware, default NVRAM, zero
+analog inputs and no serial stimulus. Contiguous 300-cycle windows from
+197,061 through 199,460 matched. Sparse 300-cycle windows through six
+million cycles matched at both project slice sizes.
+
+The 4,096-cycle project slice and MAME then matched all 41 dispatches
+in cycles 6,500,000–6,500,199. In the window starting at 6,600,000,
+MAME recorded 43 dispatches, beginning at 0x00DA26 at cycle 6,600,002.
+The project recorded 35, beginning at 0x09A6B2 at cycle 6,600,001.
+This brackets an observed divergence and leaves unsampled cycles open.
+Narrow the interval and trace the first differing bus transaction.
+
 ## Early startup loop exit — 2026-12-02
 
 Two passive MAME runs at the locked revision and two project slice sizes

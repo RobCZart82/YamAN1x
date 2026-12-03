@@ -11561,7 +11561,7 @@
     "automated_review": "Completed on exact head with no findings or review threads"
   },
   "early_startup_loop_exit_20261202": {
-    "status": "candidate",
+    "status": "merged",
     "base_commit": "2345dbd5e6a31bbf830eb741a52f6b181d65bc53",
     "reference": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "window_range": [
@@ -11573,6 +11573,42 @@
     "exit_cycle": 196990,
     "project_exit_to_tstr": 8079869,
     "mame_exit_to_tstr": 7711326,
+    "hardware_validated": false,
+    "pr": 401,
+    "head_commit": "4a8890622842dab6bef386dca01887c83787ff20",
+    "merge_commit": "5ab619732659a5fac21fdf7d1cf9915d705e7c12",
+    "pr_ci_runs": [
+      47169512090,
+      47169512208
+    ],
+    "main_ci_runs": [
+      47177063159,
+      47177063198
+    ],
+    "main_platform_attempt": 2,
+    "main_first_macos_job": 144505718854,
+    "automated_review": "Completed on exact head without findings",
+    "manual_ci_runs": [
+      46969832630,
+      46969837699
+    ],
+    "ci_recovery": "Reopened unchanged PR after GitHub Actions incident and successful manual runs did not appear on the PR"
+  },
+  "startup_timing_gap_bracket_20261203": {
+    "status": "candidate",
+    "base_commit": "5ab619732659a5fac21fdf7d1cf9915d705e7c12",
+    "reference": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "sampled_match": [
+      6500000,
+      6500199,
+      41
+    ],
+    "sampled_difference": [
+      6600000,
+      6600199,
+      43,
+      35
+    ],
     "hardware_validated": false
   }
 }
