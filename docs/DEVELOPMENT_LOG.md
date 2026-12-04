@@ -1,3 +1,15 @@
+## PKS trace content verification — 2026-12-04
+
+New probe runs record the SHA-256 of the UTF-8 bytes written to trace.log.
+The operand audit compares that digest before parsing. Historical manifests
+without a digest retain line-count verification and report
+`trace_sha256_verified: false`. Non-trace baseline comparisons allow different
+trace digests. A synthetic CLI test covers a same-length byte replacement.
+
+PR #404 merged as `07d9c459`. PR platform CI and MSan passed, and the final
+Codex review completed without findings. The main MSan run passed. Main
+platform CI results are tracked in run `47310940542`.
+
 ## PKS audit evidence checks — 2026-12-04
 
 The operand audit compares the observed trace line count with its validated

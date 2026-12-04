@@ -3,6 +3,7 @@ import argparse
 import json
 import re
 from pathlib import Path
+from pks_operand_context_audit import NON_COMPARABLE_RUN_FIELDS
 from pks_operand_context_audit import compare_run_manifests, validate_run_manifest
 
 BEGIN = "PKS_SOURCE_CONTEXT_BEGIN version=1 capacity=4096 hardware_validated=0"
@@ -189,7 +190,7 @@ def main():
                 parser.error("non-trace run fields changed: " + ", ".join(differences))
             manifest_comparison = {"same_nontrace_observations": True,
                                    "compared_fields": len((set(baseline) | set(observed)) -
-                                                          {"command", "mame_sha256", "trace_lines"})}
+                                                          NON_COMPARABLE_RUN_FIELDS)}
         print(json.dumps({"events": len(result["events"]), "counts": result["counts"],
                           "source_to_payload_transfers": result["source_to_payload_transfers"],
                           "complete": result["complete"], "hardware_validated": False,

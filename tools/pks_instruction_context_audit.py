@@ -5,6 +5,7 @@ import json
 import re
 from pathlib import Path
 
+from pks_operand_context_audit import NON_COMPARABLE_RUN_FIELDS
 from pks_operand_context_audit import compare_run_manifests, validate_run_manifest
 from pks_source_context_audit import parse_pks_source_context
 from pks_operand_context_audit import parse_pks_operand_context
@@ -337,7 +338,7 @@ def audit_run(run, baseline=None):
             raise ValueError("non-trace run fields changed: " + ", ".join(differences))
         manifest_comparison = dict(same_nontrace_observations=True,
                                    compared_fields=len((set(reference) | set(manifest)) -
-                                                       {"command", "mame_sha256", "trace_lines"}))
+                                                       NON_COMPARABLE_RUN_FIELDS))
         reference_lines = (Path(baseline) / "trace.log").read_text(errors="replace").splitlines()
         reference_instruction = parse_instruction_context(reference_lines)
         current_rows = [event for event in instruction["events"]]

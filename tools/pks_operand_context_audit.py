@@ -1,5 +1,6 @@
 """Validate bounded CPU snapshots at observed PKS operand RAM word bases."""
 import argparse
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -80,6 +81,7 @@ MANIFEST_TYPES = {
     "dsp_mmio_addresses_observed": list,
 }
 NULLABLE_FIELDS = {"midi_input", "vop3_bridge", "bridge_sha256", "dsp_sample_rate_hz"}
+NON_COMPARABLE_RUN_FIELDS = {"command", "mame_sha256", "trace_lines", "trace_sha256"}
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 
 
@@ -105,6 +107,9 @@ def validate_run_manifest(manifest):
     require(manifest["command"] and all(type(arg) is str and arg for arg in manifest["command"]),
             "empty or malformed command")
     require(SHA256.fullmatch(manifest["mame_sha256"]), "malformed binary hash")
+    if "trace_sha256" in manifest:
+        digest = manifest["trace_sha256"]
+        require(type(digest) is str and SHA256.fullmatch(digest), "malformed trace hash")
     for key in ("trace_lines", "pc_samples", "read_addresses_observed", "write_addresses_observed"):
         require(manifest[key] >= 0, "negative count for " + key)
     require(manifest["pc_samples"] > 0, "no PC samples")
@@ -149,8 +154,7 @@ def compare_run_manifests(baseline, observed):
     """Validate both runs, then compare every non-trace field including presence."""
     validate_run_manifest(baseline)
     validate_run_manifest(observed)
-    excluded = {"command", "mame_sha256", "trace_lines"}
-    keys = (set(baseline) | set(observed)) - excluded
+    keys = (set(baseline) | set(observed)) - NON_COMPARABLE_RUN_FIELDS
     missing = object()
     return sorted(key for key in keys if baseline.get(key, missing) != observed.get(key, missing))
 
@@ -165,7 +169,11 @@ def main():
     try:
         observed = json.loads((args.run / "run.json").read_text(encoding="utf-8"))
         validate_run_manifest(observed)
-        lines = (args.run / "trace.log").read_text(encoding="utf-8").splitlines()
+        trace = (args.run / "trace.log").read_bytes()
+        digest = observed.get("trace_sha256")
+        if digest is not None and hashlib.sha256(trace).hexdigest() != digest:
+            raise ValueError("trace.log SHA-256 differs from the manifest")
+        lines = trace.decode("utf-8").splitlines()
         if observed["trace_lines"] != len(lines):
             raise ValueError(f"Manifest trace_lines is {observed['trace_lines']}, but trace.log has {len(lines)} lines")
         result = parse_pks_operand_context(lines)
@@ -183,11 +191,11 @@ def main():
             parser.error("non-trace run fields changed: " + ", ".join(differences))
         comparison = {"same_nontrace_observations": True,
                       "compared_fields": len((set(baseline) | set(observed)) -
-                                             {"command", "mame_sha256", "trace_lines"})}
+                                             NON_COMPARABLE_RUN_FIELDS)}
     print(json.dumps({"events": len(result["events"]), "counts": result["counts"],
                       "complete": result["complete"],
                       "hardware_validated": result["hardware_validated"],
-                      "manifest_comparison": comparison,
+                      "manifest_comparison": comparison, "trace_sha256_verified": digest is not None,
                       "note": result["note"]}, indent=2))
 
 
