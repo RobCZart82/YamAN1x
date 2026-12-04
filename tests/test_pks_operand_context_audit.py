@@ -1,5 +1,6 @@
 """Synthetic CPU-context logs; no firmware or private traces."""
 import copy
+import hashlib
 import json
 import subprocess
 import tempfile
@@ -89,7 +90,8 @@ class PksOperandContextAuditTests(unittest.TestCase):
     def test_run_comparison_allows_trace_only_deltas(self):
         baseline = manifest()
         observed = copy.deepcopy(baseline)
-        observed.update(command=["instrumented"], mame_sha256="c" * 64, trace_lines=12)
+        observed.update(command=["instrumented"], mame_sha256="c" * 64, trace_lines=12,
+                        trace_sha256="d" * 64)
         self.assertEqual(compare_run_manifests(baseline, observed), [])
         observed["pc_samples"] = 6
         self.assertEqual(compare_run_manifests(baseline, observed), ["pc_samples"])
@@ -175,6 +177,25 @@ class PksOperandContextAuditTests(unittest.TestCase):
             report = json.loads(result.stdout)
             self.assertTrue(report["complete"])
             self.assertIsNone(report["manifest_comparison"])
+            self.assertFalse(report["trace_sha256_verified"])
+
+    def test_trace_hash_detects_equal_length_replacement(self):
+        tool = Path(__file__).resolve().parents[1] / "tools/pks_operand_context_audit.py"
+        with tempfile.TemporaryDirectory() as temporary:
+            run = Path(temporary)
+            trace = ("\n".join(capture([event(0, 10)])) + "\n").encode("utf-8")
+            (run / "trace.log").write_bytes(trace)
+            metadata = dict(manifest(), trace_lines=3, trace_sha256=hashlib.sha256(trace).hexdigest())
+            (run / "run.json").write_text(json.dumps(metadata), encoding="utf-8")
+            command = [sys.executable, str(tool), str(run)]
+            result = subprocess.run(command, capture_output=True, text=True, timeout=30)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertTrue(json.loads(result.stdout)["trace_sha256_verified"])
+            (run / "trace.log").write_bytes(trace.replace(b"data=1234", b"data=1235"))
+            result = subprocess.run(command, capture_output=True, text=True, timeout=30)
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertIn("SHA-256 differs", result.stderr)
+            self.assertEqual(result.stdout, "")
 
     def test_cli_rejects_incomplete_or_failed_metadata_and_accepts_complete_pair(self):
         tool = Path(__file__).resolve().parents[1] / "tools/pks_operand_context_audit.py"

@@ -3,7 +3,7 @@
   "recorded_date": "2026-12-04",
   "display_timezone": "Europe/Budapest",
   "source": "GitHub merged pull-request metadata and checks, verified against main Git history; local read-only firmware diagnostics",
-  "baseline_commit": "de5b4d44e821d47540ef9640a104d37312550b2b",
+  "baseline_commit": "07d9c45912312f8d19c2d75adb65523270c0a20c",
   "entries": [
     {
       "pr": 6,
@@ -11634,5 +11634,21 @@
       47296107976
     ],
     "automated_review": "Completed without findings on the final PR head (7392239497)."
+  },
+  "pks_audit_evidence_20261204": {
+    "pr": 404,
+    "status": "merged",
+    "merge_commit": "07d9c45912312f8d19c2d75adb65523270c0a20c",
+    "head_commit": "b1ecb9022459428b7ef50110f3733a0009feb9a5",
+    "merged_at_utc": "2026-12-04T09:54:41Z",
+    "pr_ci_runs": [
+      47302419902,
+      47302419945
+    ],
+    "main_ci_runs": [
+      47310940542,
+      47310940597
+    ],
+    "automated_review": "Completed without findings on the final PR head."
   }
 }

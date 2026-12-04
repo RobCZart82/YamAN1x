@@ -137,7 +137,8 @@ def main():
         log = work / "error.log"
         lines = log.read_text(errors="replace").splitlines() if log.exists() else []
         trace = [line for line in lines if "YAMANIX" in line]
-        (work / "trace.log").write_text("\n".join(trace) + "\n")
+        trace_bytes = "".join(line + "\n" for line in trace).encode("utf-8")
+        (work / "trace.log").write_bytes(trace_bytes)
         bridge_completed = (bool(bridge) and (work / "live-vop3-state.bin").is_file()
                             and sum("YAMANIX BRIDGE_END" in line for line in trace) == 2)
         manifest = {"rom_identity": identity, "command": command, "returncode": result.returncode,
@@ -153,7 +154,9 @@ def main():
                     "live_bridge_completed": bridge_completed,
                     "mame_sha256": hashlib.sha256(binary.read_bytes()).hexdigest(),
                     "bridge_sha256": hashlib.sha256(bridge.read_bytes()).hexdigest() if bridge else None,
-                    "trace_lines": len(trace), "complete_an1x_boot": False,
+                    "trace_lines": len(trace),
+                    "trace_sha256": hashlib.sha256(trace_bytes).hexdigest(),
+                    "complete_an1x_boot": False,
                     "note": "Trace proves observation only; unmapped devices remain unimplemented."}
         manifest.update(summarize_trace(trace))
         (work / "run.json").write_text(json.dumps(manifest, indent=2) + "\n")

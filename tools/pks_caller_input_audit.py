@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
+from pks_operand_context_audit import NON_COMPARABLE_RUN_FIELDS
 from pks_operand_context_audit import compare_run_manifests, parse_pks_operand_context
 from pks_source_context_audit import (
     SOURCE_WRITER_POSTFETCH_PC,
@@ -114,7 +115,7 @@ def audit_run(run, baseline=None):
         comparison = dict(
             same_nontrace_observations=True,
             compared_fields=len((set(baseline_manifest) | set(manifest)) -
-                                {"command", "mame_sha256", "trace_lines"}))
+                                NON_COMPARABLE_RUN_FIELDS))
     result = audit_caller_input_windows(source["events"], operand["events"])
     result.update(mame_sha256=manifest["mame_sha256"],
                   rom_sha256=manifest["rom_identity"]["sha256"],
