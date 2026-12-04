@@ -1,3 +1,17 @@
+## PKS audit evidence checks — 2026-12-04
+
+The operand audit compares the observed trace line count with its validated
+manifest before reporting success. Synthetic CLI checks cover declared counts
+below and above the actual count. The baseline remains a comparison of run
+metadata. Line counts catch length mismatches and cannot identify a different
+trace of the same length.
+
+The instruction audit reports its separate checks of static disassembly text,
+ordered runtime PCs and selected bus/CPU snapshots. Runtime opcodes are included
+in the digest, and the report explicitly marks static opcode verification as
+unperformed. The ledger records the completed #403 checks and uses the existing
+merged #382 record in place of its stale candidate entry.
+
 ## Standalone PKS operand manifest validation — 2026-12-03
 
 The standalone operand audit now requires a valid run.json before reporting

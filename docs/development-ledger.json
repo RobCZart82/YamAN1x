@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "recorded_date": "2026-11-30",
+  "recorded_date": "2026-12-04",
   "display_timezone": "Europe/Budapest",
   "source": "GitHub merged pull-request metadata and checks, verified against main Git history; local read-only firmware diagnostics",
-  "baseline_commit": "8fa36a3e9b3fc00b604728811d9136a4e0e191df",
+  "baseline_commit": "de5b4d44e821d47540ef9640a104d37312550b2b",
   "entries": [
     {
       "pr": 6,
@@ -9075,14 +9075,6 @@
     "merged_at_utc": "2026-11-17T22:27:53Z",
     "scope": "Reconciled PR #312 merge/exact-main checks and recorded bounded synthetic ADC scan evidence; documentation only."
   },
-  "current_candidate": {
-    "status": "candidate",
-    "branch": "research/t7-register-producer",
-    "base_commit": "8fa36a3e9b3fc00b604728811d9136a4e0e191df",
-    "pr": null,
-    "head_commit": null,
-    "merge_commit": null
-  },
   "sci_tx_firmware_diagnostic_20261120": {
     "source_commit": "746697354478a403af47f6438e7b9d3eb58b51ce",
     "binary_sha256": "a48643b6ea1fdd30afa969b96b5c73632683d4c84651ee25619b11309cc3ed0a",
@@ -11624,10 +11616,23 @@
     "automated_review": "Completed on exact head without findings"
   },
   "pks_operand_manifest_validation_20261203": {
-    "status": "candidate",
+    "status": "merged",
     "base_commit": "b952cc5ac90916e02144987e929bbcb35a142fb4",
     "scope": "Standalone PKS operand CLI manifest validation",
     "local_pks_tests": 40,
-    "hardware_validated": false
+    "hardware_validated": false,
+    "pr": 403,
+    "head_commit": "f3391388382c1a5c994c16b6d3708f48617ea4ec",
+    "merge_commit": "de5b4d44e821d47540ef9640a104d37312550b2b",
+    "merged_at_utc": "2026-12-04T08:16:31Z",
+    "pr_ci_runs": [
+      47202675394,
+      47202675342
+    ],
+    "main_ci_runs": [
+      47296108001,
+      47296107976
+    ],
+    "automated_review": "Completed without findings on the final PR head (7392239497)."
   }
 }

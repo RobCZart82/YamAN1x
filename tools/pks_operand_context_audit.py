@@ -161,20 +161,21 @@ def main():
     parser.add_argument("--baseline", type=Path,
                         help="Optional uninstrumented run directory for non-trace comparison")
     args = parser.parse_args()
-    lines = (args.run / "trace.log").read_text(errors="replace").splitlines()
-    result = parse_pks_operand_context(lines)
-    if result is None:
-        parser.error("run has no PKS context observer section")
-    if not result["events"]:
-        parser.error("run has no access to the selected operand word bases")
     comparison = None
     try:
-        observed = json.loads((args.run / "run.json").read_text())
+        observed = json.loads((args.run / "run.json").read_text(encoding="utf-8"))
+        validate_run_manifest(observed)
+        lines = (args.run / "trace.log").read_text(encoding="utf-8").splitlines()
+        if observed["trace_lines"] != len(lines):
+            raise ValueError(f"Manifest trace_lines is {observed['trace_lines']}, but trace.log has {len(lines)} lines")
+        result = parse_pks_operand_context(lines)
+        if result is None:
+            raise ValueError("run has no PKS context observer section")
+        if not result["events"]:
+            raise ValueError("run has no access to the selected operand word bases")
         if args.baseline:
             baseline = json.loads((args.baseline / "run.json").read_text())
             differences = compare_run_manifests(baseline, observed)
-        else:
-            validate_run_manifest(observed)
     except (OSError, ValueError) as error:
         parser.error(str(error))
     if args.baseline:

@@ -161,7 +161,15 @@ class PksOperandContextAuditTests(unittest.TestCase):
                     result = subprocess.run(command, capture_output=True, text=True, timeout=30)
                     self.assertEqual(result.returncode, 2, result.stderr)
                     self.assertEqual(result.stdout, "")
-            manifest_path.write_text(json.dumps(manifest()), encoding="utf-8")
+            for declared_count in (0, 4):
+                with self.subTest(declared_count=declared_count):
+                    manifest_path.write_text(json.dumps(dict(manifest(), trace_lines=declared_count)),
+                                             encoding="utf-8")
+                    result = subprocess.run(command, capture_output=True, text=True, timeout=30)
+                    self.assertEqual(result.returncode, 2, result.stderr)
+                    self.assertIn("trace.log has 3 lines", result.stderr)
+                    self.assertEqual(result.stdout, "")
+            manifest_path.write_text(json.dumps(dict(manifest(), trace_lines=3)), encoding="utf-8")
             result = subprocess.run(command, capture_output=True, text=True, timeout=30)
             self.assertEqual(result.returncode, 0, result.stderr)
             report = json.loads(result.stdout)
@@ -190,7 +198,7 @@ class PksOperandContextAuditTests(unittest.TestCase):
                 self.assertNotEqual(result.returncode,0,result.stdout)
                 self.assertNotIn('"same_nontrace_observations": true',result.stdout)
             for directory in (baseline, observed):
-                (directory / "run.json").write_text(json.dumps(manifest()),encoding="utf-8")
+                (directory / "run.json").write_text(json.dumps(dict(manifest(), trace_lines=3)),encoding="utf-8")
             result = subprocess.run(command,capture_output=True,text=True,timeout=30)
             self.assertEqual(result.returncode,0,result.stderr)
             comparison = json.loads(result.stdout)["manifest_comparison"]
