@@ -1,3 +1,17 @@
+## Compare a series of startup dispatch windows
+
+The comparator accepts `--series INDEX.json`. The index is a chronological
+JSON list of objects with `native_report` and `mame_trace` paths, resolved
+relative to the index. The report identifies the first differing sampled
+window, the preceding matching window, and the unsampled gaps. Overlapping
+or out-of-order windows are rejected. The original two-file command remains
+available. Synthetic CLI tests pass with standard and optimized Python.
+
+Use the series to analyze smaller matched capture windows within the
+6.5–6.6 million cycle bracket. The next measurement still needs the pinned
+MAME executable and native control with identical local inputs. An unsampled
+gap remains open even when the sampled windows on either side match.
+
 ## Startup dispatch window comparison tool
 
 Added a ROM-free comparison tool for the bounded native startup report and
