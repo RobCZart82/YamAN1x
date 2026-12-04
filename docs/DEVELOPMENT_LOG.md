@@ -1,3 +1,22 @@
+## Startup dispatch window comparison tool
+
+Added a ROM-free comparison tool for the bounded native startup report and
+pinned MAME BOOT_WINDOW records. It compares PC, opcode, raw CCR and cycle
+in capture order and reports the common prefix and first unequal sampled
+tuple. It rejects missing footers, drops, different window bounds, and a
+native probe that stops before completing the window. Synthetic CLI checks
+cover matching and differing captures and invalid input, including under
+optimized Python.
+
+Use the existing native `--observe-startup-prefix=FIRST:LAST` and MAME
+`YAMANIX_BOOT_CPU_WINDOW=FIRST:LAST` options with the same bounds and matched
+reset, ROM/NVRAM and input conditions. Run `python tools/compare_startup_windows.py
+native.json mame-trace.log` on the two local files. The MAME footer describes
+the observer records. Ensure the MAME run itself reaches beyond the window.
+Apply this to smaller windows between the last matching sample at 6,500,000
+and the differing sample at 6,600,000. A match describes only the sampled
+window. Fresh firmware measurements and the SCI0 receive gate remain open.
+
 ## PKS trace content verification — 2026-12-04
 
 New probe runs record the SHA-256 of the UTF-8 bytes written to trace.log.
