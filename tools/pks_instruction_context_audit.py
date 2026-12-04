@@ -208,7 +208,7 @@ def parse_static_disassembly(lines):
 
 
 def audit_instruction_path(instruction, source, operand, lines):
-    static = parse_static_disassembly(lines)
+    parse_static_disassembly(lines)
     by_window = {}
     for header in instruction["windows"]:
         section = instruction["events"][header["first"]:header["first"] + header["count"]]
@@ -310,13 +310,14 @@ def audit_instruction_path(instruction, source, operand, lines):
         if not matches or (matches[0]["r"][register] & 0xFF) != expected:
             raise ValueError(f"runtime register checkpoint differs at window {window_id}, PC {pc:06x}")
     return dict(windows=checked_windows, pre_roll_windows=pre_roll_windows,
-                checked_static_instructions=len(static),
+                checked_static_instructions=len(STATIC_INSTRUCTIONS),
+                runtime_opcodes_verified_against_static=False,
                 trace_sha256=hashlib.sha256(("\n".join(
                     f"{event['seq']}:{event['window']}:{event['pc']:06x}:{event['opcode']:04x}:"
                     f"{event['time_ns']}:{event['ccr']:02x}:" + ",".join(f"{value:08x}" for value in event['er'])
                     for event in instruction["events"]) + "\n").encode()).hexdigest(),
                 hardware_validated=False,
-                note="Bounded pre/post runtime instruction snapshots cross-checked against static disassembly and bus records; pre-roll presence does not establish a producer, causal link or data meaning.")
+                note="Static disassembly text, ordered runtime PCs and selected bus/CPU snapshots were checked separately. Runtime opcodes are recorded in the digest. Pre-roll presence alone provides no causal or semantic evidence.")
 
 
 def audit_run(run, baseline=None):

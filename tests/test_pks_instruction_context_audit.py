@@ -196,6 +196,8 @@ class PksInstructionContextAuditTests(unittest.TestCase):
         static = [f"YAMANIX DASM pc={address:06x} {value}"
                   for address, value in STATIC_INSTRUCTIONS.items()]
         result = audit_instruction_path(instruction, source, operand, static)
+        self.assertEqual(result["checked_static_instructions"], len(STATIC_INSTRUCTIONS))
+        self.assertFalse(result["runtime_opcodes_verified_against_static"])
         self.assertEqual(len(result["pre_roll_windows"]), 4)
         self.assertEqual(result["pre_roll_windows"][0]["instruction_count"], 2048)
         self.assertEqual(result["pre_roll_windows"][0]["input_address"], 0x2349EA)
