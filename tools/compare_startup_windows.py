@@ -1,0 +1,90 @@
+"""Compare sampled startup dispatch windows from the native probe and pinned MAME."""
+import argparse
+import json
+from pathlib import Path
+import re
+
+
+ROW = re.compile(r"YAMANIX BOOT_WINDOW seq=(\d+) pc=([0-9a-f]{6}) "
+                 r"opcode=([0-9a-f]{4}) ccr=([0-9a-f]{2}) cpu_cycle=(\d+) time_ns=(\d+)")
+END = re.compile(r"YAMANIX BOOT_WINDOW_END first=(\d+) last=(\d+) count=(\d+) dropped=(\d+)")
+FIELDS = {"pc": 0xffffff, "opcode": 0xffff, "raw_ccr": 0xff, "bus_cycle": 2**64 - 1}
+
+
+def compare_window(probe, mame_lines):
+    """Return the common prefix and first unequal sampled tuple, if any."""
+    window = probe.get("startup_prefix_window") if isinstance(probe, dict) else None
+    if not isinstance(window, dict):
+        raise ValueError("native probe must contain a bounded startup window")
+    first, last = window.get("first_cycle"), window.get("last_cycle")
+    if type(first) is not int or type(last) is not int or not 0 <= first <= last:
+        raise ValueError("invalid native window bounds")
+    completed = probe.get("completed_slice_cycles")
+    if probe.get("status") != "cycle_limit" or type(completed) is not int or completed <= last:
+        raise ValueError("native probe must complete beyond the window")
+    if type(window.get("dropped")) is not int or window["dropped"] != 0:
+        raise ValueError("native window reports dropped dispatches")
+    native = probe.get("startup_prefix")
+    if not isinstance(native, list) or not 1 <= len(native) <= 128:
+        raise ValueError("native window must contain 1 through 128 dispatches")
+    for event in native:
+        if not isinstance(event, dict) or any(type(event.get(key)) is not int or
+                not 0 <= event[key] <= maximum for key, maximum in FIELDS.items()):
+            raise ValueError("invalid native dispatch tuple")
+    native = [{key: event[key] for key in FIELDS} for event in native]
+
+    reference = []
+    footer = None
+    for line in mame_lines:
+        marker = line.find("YAMANIX BOOT_WINDOW")
+        if marker < 0:
+            continue
+        record = line[marker:].strip()
+        if footer is not None:
+            raise ValueError("MAME window record after footer")
+        match = END.fullmatch(record)
+        if match:
+            footer = tuple(map(int, match.groups()))
+            continue
+        match = ROW.fullmatch(record)
+        if not match or int(match[1]) != len(reference) or len(reference) >= 128:
+            raise ValueError("invalid MAME window record or sequence")
+        reference.append(dict(pc=int(match[2], 16), opcode=int(match[3], 16),
+                              raw_ccr=int(match[4], 16), bus_cycle=int(match[5])))
+    if not reference or footer != (first, last, len(reference), 0):
+        raise ValueError("MAME footer must confirm matching bounds, record count and zero drops")
+
+    for events in (native, reference):
+        cycles = [event["bus_cycle"] for event in events]
+        if any(not first <= cycle <= last for cycle in cycles) or cycles != sorted(cycles):
+            raise ValueError("dispatch cycles must be ordered within the window")
+    matched = 0
+    for left, right in zip(native, reference):
+        if left != right:
+            break
+        matched += 1
+    difference = None
+    if matched != len(native) or matched != len(reference):
+        difference = dict(index=matched, native=native[matched] if matched < len(native) else None,
+                          mame=reference[matched] if matched < len(reference) else None)
+    return dict(first_cycle=first, last_cycle=last, native_count=len(native),
+                mame_count=len(reference), matching_prefix_count=matched,
+                first_sample_difference=difference)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("native_report", type=Path)
+    parser.add_argument("mame_trace", type=Path)
+    args = parser.parse_args()
+    try:
+        probe = json.loads(args.native_report.read_text(encoding="utf-8"))
+        with args.mame_trace.open(encoding="utf-8") as trace:
+            result = compare_window(probe, trace)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    main()
