@@ -11595,7 +11595,7 @@
     "ci_recovery": "Reopened unchanged PR after GitHub Actions incident and successful manual runs did not appear on the PR"
   },
   "startup_timing_gap_bracket_20261203": {
-    "status": "candidate",
+    "status": "merged",
     "base_commit": "5ab619732659a5fac21fdf7d1cf9915d705e7c12",
     "reference": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "sampled_match": [
@@ -11609,6 +11609,25 @@
       43,
       35
     ],
+    "hardware_validated": false,
+    "pr": 402,
+    "head_commit": "958623e87c03caa4f21157c4231f5ea3f07b4270",
+    "merge_commit": "b952cc5ac90916e02144987e929bbcb35a142fb4",
+    "pr_ci_runs": [
+      47188442894,
+      47188443729
+    ],
+    "main_ci_runs": [
+      47194907991,
+      47194908428
+    ],
+    "automated_review": "Completed on exact head without findings"
+  },
+  "pks_operand_manifest_validation_20261203": {
+    "status": "candidate",
+    "base_commit": "b952cc5ac90916e02144987e929bbcb35a142fb4",
+    "scope": "Standalone PKS operand CLI manifest validation",
+    "local_pks_tests": 40,
     "hardware_validated": false
   }
 }
