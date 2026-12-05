@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+The same 0x440002 VOP3 word read returned 0x8000 in the project and 0x0000 in pinned MAME. The firmware took different branches. Next, isolate the readback behavior with a local control. [Development log](DEVELOPMENT_LOG.md#startup-vop3-readback-divergence).
+
 With the local timing controls, both engines reached 0x0567B8 at cycle 7,468,288 with different CCR values. Next, compare the preceding word read and branch continuation. [Development log](DEVELOPMENT_LOG.md#startup-word-read-flags).
 
 The local two-cycle VOP3 control restores the match in cycles 7,468,000–7,468,199. The 7,500,000 window still differs. Next, narrow the later gap. [Development log](DEVELOPMENT_LOG.md#two-cycle-vop3-word-control).

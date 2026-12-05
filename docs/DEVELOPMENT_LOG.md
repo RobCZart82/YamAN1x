@@ -1,3 +1,25 @@
+## Startup VOP3 readback divergence
+
+Two local boot pairs repeated #414 with bounded word-read observers.
+The project used 4,096- and 1,000,000-cycle slices and the #413 timing
+controls. The MAME observer was based on
+`706dbb73281320c54d7c2f16262c1c3786f2be01`. Both started from fresh
+NVRAM with local firmware 1.04, zero analog input and no serial stimulus.
+
+The word read at 0x0567B6 addressed 0x440002 in both engines. MAME
+entered the read at cycle 7,468,286 and got 0x0000. The project completed
+it at 7,468,288 with 0x8000. Both dispatched 0x0567B8 at 7,468,288,
+with CCR 0xE5 in MAME and 0xE9 in the project. At 0x0567BC the project
+fell through to 0x0567BE, while MAME branched to 0x0567C2. Both next
+dispatches were at 7,468,296. MAME then returned to 0x0567B2.
+
+Trace how each model produces the word at 0x440002 and test a local
+readback control at this decision. The observed MAME word is a reference
+result. Yamaha hardware readback remains unverified.
+
+PR #414 merged as `27f3d26`. Linux, macOS, Windows and MSan passed on
+the final head and main. Codex review completed without findings.
+
 ## Startup word read flags
 
 Two fresh local boot pairs used the executable identities and the
