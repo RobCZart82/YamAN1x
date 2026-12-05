@@ -1,3 +1,23 @@
+## Two-cycle VOP3 word control
+
+The local instrumented project build added a two-cycle cost for enabled
+VOP3 word accesses to the existing ROM/NVRAM/MEG timing control. Captures
+used the passive MAME observer pinned to
+`706dbb73281320c54d7c2f16262c1c3786f2be01`, the same local 1.04
+firmware, fresh NVRAM, zero analog inputs and no serial stimulus. The
+project slice size was 4,096 cycles.
+
+The 0x0001 write to 0x440002 completed at cycle 7,468,098. All 31
+dispatch tuples matched in cycles 7,468,000–7,468,199. The window
+starting at 7,500,000 differed at its first dispatch, with 57 project
+and 75 MAME records. The samples beginning at 7,700,000, 7,900,000
+and 8,000,000 also differed. Narrow the gap after the matching window.
+The controls and samples describe emulator timing. Physical timing
+remains unverified.
+
+PR #412 merged as `d3f6d19`. Linux, macOS, Windows and MSan passed on
+the final head and main. Codex review completed without findings.
+
 ## Startup VOP3 word write cost
 
 Two fresh local boot pairs repeated the #411 boundary using the local
