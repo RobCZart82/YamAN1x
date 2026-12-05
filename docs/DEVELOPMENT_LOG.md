@@ -1,3 +1,25 @@
+## Startup MEG byte write timing
+
+Two fresh local boot pairs repeated the #408 dispatch difference. The
+project used main `4b3401d` with the two-cycle ROM/NVRAM control and a
+byte-write observer. MAME used `706dbb73281320c54d7c2f16262c1c3786f2be01`
+with the passive startup observer and a bounded byte-write log. Both used
+the same local 1.04 firmware, fresh NVRAM, zero analog inputs and no serial
+stimulus. The project slice was 4,096 cycles.
+
+Both dispatched 0x00D9EE (0x68DC) at cycle 6,505,118. It wrote one byte,
+0x00, to the MEG window at 0x400007. MAME logged write entry at 6,505,120
+and charged two cycles. The project logged write completion at 6,505,123
+with a configured cost of three cycles. Both continued at 0x00D9F0 with
+raw CCR 0xC4, at 6,505,122 in MAME and 6,505,123 in the project.
+
+Next, measure a temporary two-cycle MEG-window control against MAME in
+the same window and later startup samples. The comparison measures cost
+in the two emulators. Physical bus timing requires independent evidence.
+
+PR #408 merged as `4b3401d`. Linux, macOS, Windows and MSan passed on
+the final head and main. Codex review completed without findings.
+
 ## Startup timing difference at 0x00D9F0
 
 Repeated local captures used the two-cycle ROM/NVRAM control from
