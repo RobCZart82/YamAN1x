@@ -1,3 +1,27 @@
+## Startup VOP3 word write cost
+
+Two fresh local boot pairs repeated the #411 boundary using the local
+two-cycle ROM/NVRAM/MEG control and the passive MAME observer pinned to
+`706dbb73281320c54d7c2f16262c1c3786f2be01`. A bounded word-write log
+was added to each local executable. Both used the same local 1.04
+firmware, fresh NVRAM, zero analog inputs and no serial stimulus. The
+project slice sizes were 4,096 and 1,000,000 cycles.
+
+At cycle 7,468,094 both dispatched 0x0565F0 (opcode 0x6981, raw CCR
+0xC0) and wrote the word 0x0001 to 0x440002. MAME logged write entry
+at 7,468,096 and charged two cycles. The project logged completion
+at 7,468,099 with a configured cost of three. Both continued at
+0x0565F2 with raw CCR 0xC0, at 7,468,098 in MAME and 7,468,099 in
+the project. The first 18 dispatch tuples matched in the 200-cycle
+capture, with 31 total dispatches and no drops per engine.
+
+Next, test whether a temporary two-cycle VOP3 word-access control
+restores the match locally and sample the continuation. Physical bus
+timing remains unverified.
+
+PR #411 merged as `cefe1fc`. Linux, macOS, Windows and MSan passed on
+the final head and main. Codex review completed without findings.
+
 ## Startup word write boundary
 
 With the same local ROM/NVRAM/MEG timing control and pinned MAME executable
