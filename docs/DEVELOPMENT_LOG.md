@@ -1,3 +1,22 @@
+## Startup timing difference at 0x00D9F0
+
+Repeated local captures used the two-cycle ROM/NVRAM control from
+`5ab6197` with 4,096-cycle slices and the passive MAME observer pinned
+to `706dbb73281320c54d7c2f16262c1c3786f2be01`. Both used the same
+local 1.04 firmware, fresh NVRAM, zero analog input and no serial stimulus.
+
+All 43 dispatches matched in cycles 6,504,800–6,504,999. In the next
+200-cycle window, both captured 32 dispatches without drops and the
+first 24 tuples matched. Both dispatched 0x00D9EE (opcode 0x68DC,
+raw CCR 0xC0) at 6,505,118. At 0x00D9F0 (opcode 0x5E09, raw CCR
+0xC4), MAME recorded cycle 6,505,122 and the project recorded
+6,505,123. The delay persisted to 0x09A694. Earlier sparse windows
+still leave unsampled gaps.
+
+Capture the effective address, direction, value and cycle cost of
+0x00D9EE in both engines before attributing the difference to a bus
+region or CPU timing rule. The two-cycle control is a local diagnostic.
+
 ## Compare a series of startup dispatch windows
 
 The comparator accepts `--series INDEX.json`. The index is a chronological

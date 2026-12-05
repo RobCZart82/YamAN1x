@@ -11650,5 +11650,34 @@
       47310940597
     ],
     "automated_review": "Completed without findings on the final PR head."
+  },
+  "startup_timing_refinement_20261205": {
+    "status": "candidate",
+    "base_commit": "2fe698ebf4ab64c0d9ade6304044af93ffe35747",
+    "native_control_base": "5ab6197",
+    "mame_base": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "native_executable_sha256": "219740accf93cf8241bf355bef2cd8bb4d75727c6204d6d33b726c40adab4df6",
+    "mame_executable_sha256": "1443db31b2a864d57b346a29c8627a41b9369d7d6e37793990cd1f7294d59265",
+    "slice_cycles": 4096,
+    "repeated": true,
+    "matching_window": [
+      6504800,
+      6504999
+    ],
+    "matching_dispatches": 43,
+    "differing_window": [
+      6505000,
+      6505199
+    ],
+    "matching_prefix_count": 24,
+    "preceding_pc": "0x00D9EE",
+    "preceding_cycle": 6505118,
+    "first_sample_difference": {
+      "pc": "0x00D9F0",
+      "opcode": "0x5E09",
+      "ccr": "0xC4",
+      "native_cycle": 6505123,
+      "mame_cycle": 6505122
+    }
   }
 }
