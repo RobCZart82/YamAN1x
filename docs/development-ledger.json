@@ -11798,7 +11798,13 @@
     "hardware_validated": false
   },
   "startup_vop3_word_cost_20261205": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 412,
+    "head": "8cabe3bff6c00b66d0987d9813fbcb61b2964d35",
+    "merge_commit": "d3f6d197335b38dce4fb839557fa0b1d12c1d821",
+    "pr_platform_ci_run": 47546944264,
+    "main_ci_runs": [47550715639, 47550715575],
+    "automated_review": "Completed without findings on the final PR head.",
     "base_commit": "cefe1fcb6bc84aaf8b752e0c6f1972b5d647663e",
     "native_control_base": "4b3401d70c64e7cd30ab60c1c3dfbf690a2c069b",
     "mame_base": "706dbb73281320c54d7c2f16262c1c3786f2be01",
@@ -11821,6 +11827,30 @@
       4096,
       1000000
     ],
+    "hardware_validated": false
+  },
+  "startup_vop3_two_cycle_control_20261205": {
+    "status": "candidate",
+    "base_commit": "d3f6d197335b38dce4fb839557fa0b1d12c1d821",
+    "native_control_base": "4b3401d70c64e7cd30ab60c1c3dfbf690a2c069b",
+    "mame_base": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "native_executable_sha256": "0a6d85a9950279c42c764a45711ae32a3083b9fe36aa1dbe70f1dec1fdb0ba99",
+    "mame_executable_sha256": "1443db31b2a864d57b346a29c8627a41b9369d7d6e37793990cd1f7294d59265",
+    "slice_cycles": 4096,
+    "vop3_word_cost": 2,
+    "write_complete_cycle": 7468098,
+    "matching_window": [
+      7468000,
+      7468199
+    ],
+    "matching_dispatches": 31,
+    "differing_window": [
+      7500000,
+      7500199
+    ],
+    "native_count": 57,
+    "mame_count": 75,
+    "matching_prefix_count": 0,
     "hardware_validated": false
   }
 }
