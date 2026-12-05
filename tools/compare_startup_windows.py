@@ -72,15 +72,58 @@ def compare_window(probe, mame_lines):
                 first_sample_difference=difference)
 
 
+def read_comparison(native_report, mame_trace):
+    probe = json.loads(native_report.read_text(encoding="utf-8"))
+    with mame_trace.open(encoding="utf-8") as trace:
+        return compare_window(probe, trace)
+
+
+def compare_series(index):
+    """Compare a chronological series without treating gaps as evidence."""
+    pairs = json.loads(index.read_text(encoding="utf-8"))
+    if not isinstance(pairs, list) or not pairs:
+        raise ValueError("series index must contain a nonempty list of capture pairs")
+    windows, gaps = [], []
+    first_difference = previous_match = None
+    for number, pair in enumerate(pairs, 1):
+        keys = ("native_report", "mame_trace")
+        if not isinstance(pair, dict) or any(type(pair.get(key)) is not str or not pair[key]
+                                              for key in keys):
+            raise ValueError(f"pair {number} requires native_report and mame_trace paths")
+        try:
+            report = read_comparison(*(index.parent / pair[key] for key in keys))
+        except (OSError, ValueError) as error:
+            raise ValueError(f"pair {number}: {error}") from error
+        bounds = [report["first_cycle"], report["last_cycle"]]
+        if windows:
+            next_cycle = windows[-1]["last_cycle"] + 1
+            if bounds[0] < next_cycle:
+                raise ValueError(f"pair {number} overlaps or precedes the previous window")
+            if bounds[0] > next_cycle:
+                gaps.append([next_cycle, bounds[0] - 1])
+        if first_difference is None:
+            if report["first_sample_difference"] is None:
+                previous_match = bounds
+            else:
+                first_difference = bounds
+        windows.append(report)
+    return dict(windows=windows, unsampled_gaps=gaps,
+                first_differing_window=first_difference, preceding_matching_window=previous_match)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("native_report", type=Path)
-    parser.add_argument("mame_trace", type=Path)
+    parser.add_argument("native_report", nargs="?", type=Path)
+    parser.add_argument("mame_trace", nargs="?", type=Path)
+    parser.add_argument("--series", type=Path, help="JSON index of ordered capture pairs")
     args = parser.parse_args()
     try:
-        probe = json.loads(args.native_report.read_text(encoding="utf-8"))
-        with args.mame_trace.open(encoding="utf-8") as trace:
-            result = compare_window(probe, trace)
+        if args.series and args.native_report is None and args.mame_trace is None:
+            result = compare_series(args.series)
+        elif not args.series and args.native_report and args.mame_trace:
+            result = read_comparison(args.native_report, args.mame_trace)
+        else:
+            parser.error("provide two capture paths or --series INDEX")
     except (OSError, ValueError) as error:
         parser.error(str(error))
     print(json.dumps(result, indent=2))
