@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+The startup byte write to 0x400007 cost three project cycles and two in pinned MAME. Next, try a local two-cycle MEG window control and compare the startup continuation. [Development log](DEVELOPMENT_LOG.md#startup-meg-byte-write-timing).
+
 The refined startup captures show a one-cycle difference at 0x00D9F0 after both engines dispatch 0x00D9EE at the same cycle. Next, measure its data access and timing in both engines. [Development log](DEVELOPMENT_LOG.md#startup-timing-difference-at-0x00d9f0).
 
 Sampled startup windows matched at 6.5 million cycles and differed at 6.6 million cycles. [Development log](DEVELOPMENT_LOG.md#startup-timing-gap-bracket--2026-12-03).

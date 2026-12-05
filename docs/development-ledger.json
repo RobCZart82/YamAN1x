@@ -11652,7 +11652,13 @@
     "automated_review": "Completed without findings on the final PR head."
   },
   "startup_timing_refinement_20261205": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 408,
+    "head": "a9cbc17e7541dd2ab4025c875a03fa8f51f97c1c",
+    "merge_commit": "4b3401d70c64e7cd30ab60c1c3dfbf690a2c069b",
+    "pr_ci_runs": [47518337901, 47518337916],
+    "main_ci_runs": [47521762187, 47521762213],
+    "automated_review": "Completed without findings on the final PR head.",
     "base_commit": "2fe698ebf4ab64c0d9ade6304044af93ffe35747",
     "native_control_base": "5ab6197",
     "mame_base": "706dbb73281320c54d7c2f16262c1c3786f2be01",
@@ -11679,5 +11685,28 @@
       "native_cycle": 6505123,
       "mame_cycle": 6505122
     }
+  },
+  "startup_meg_write_timing_20261205": {
+    "status": "candidate",
+    "base_commit": "4b3401d70c64e7cd30ab60c1c3dfbf690a2c069b",
+    "mame_base": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "native_executable_sha256": "02d55650d8ef4f03185b88148b348732321463973df79894cbaa779e81f4b7c7",
+    "mame_executable_sha256": "e276070e339cb2d171e5f38f8d9b99ede521346f47d35565909d12632b36823c",
+    "repeated": true,
+    "instruction_pc": "0x00D9EE",
+    "dispatch_cycle": 6505118,
+    "address": "0x400007",
+    "width": 1,
+    "direction": "write",
+    "value": 0,
+    "native_access_cycles": 3,
+    "mame_access_cycles": 2,
+    "mame_write_entry_cycle": 6505120,
+    "native_write_completion_cycle": 6505123,
+    "continuation_pc": "0x00D9F0",
+    "continuation_ccr": "0xC4",
+    "native_continuation_cycle": 6505123,
+    "mame_continuation_cycle": 6505122,
+    "hardware_validated": false
   }
 }
