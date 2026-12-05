@@ -1,3 +1,25 @@
+## Matched VOP3 upload contract
+
+The project adapter serves register 1 from its experimental
+`UploadControlContract`. The 0x0001 write requests the stopped state,
+whose readback sets bit 15. The passive MAME observer leaves this
+contract disabled. The same pinned MAME executable used in #415 supports
+`--dsp-profile firmware-contract`, which enables its experimental
+upload-control readback. The control changed only that MAME run option
+and left the live DSP bridge disabled.
+
+With the same local firmware, fresh NVRAM, zero analog inputs, no
+serial stimulus and the project timing controls from #415, MAME now
+read 0x8000 at 0x440002, matching the project. All 31 dispatch tuples
+matched in cycles 7,468,200–7,468,399 at both project slice sizes
+(4,096 and 1,000,000), including CCR and the branch continuation.
+This isolates the effect of the profile difference in that window.
+Continue checking the startup with the matched experimental upload
+contract. Hardware readback and acknowledgement timing remain open.
+
+PR #415 merged as `3ca0f31`. Linux, macOS, Windows and MSan passed on
+the final head and main. Codex review completed without findings.
+
 ## Startup VOP3 readback divergence
 
 Two local boot pairs repeated #414 with bounded word-read observers.
