@@ -1,5 +1,7 @@
 # Development status
 
+Both engines wrote 0x0001 to 0x440002, with a three-cycle project cost and a two-cycle pinned MAME cost. Next, measure a temporary two-cycle VOP3 control. [Development log](DEVELOPMENT_LOG.md#startup-vop3-word-write-cost).
+
 With the local two-cycle MEG control, both engines dispatched 0x0565F0 at cycle 7,468,094. The next dispatch differed by one cycle. Compare the word write's address, value and cycle cost. [Development log](DEVELOPMENT_LOG.md#startup-word-write-boundary).
 
 The local two-cycle MEG control removes the sampled startup difference at 0x00D9F0. Samples match through 7,000,199 cycles and differ in the window beginning at 7,900,000. Next, narrow that interval. [Development log](DEVELOPMENT_LOG.md#two-cycle-meg-window-control).
