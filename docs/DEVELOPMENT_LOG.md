@@ -1,3 +1,21 @@
+## Startup word write boundary
+
+With the same local ROM/NVRAM/MEG timing control and pinned MAME executable
+as #410, fresh captures used local firmware 1.04, fresh NVRAM, zero
+analog inputs and no serial stimulus. All 26 dispatches matched in cycles
+7,467,800–7,467,999 at the 1,000,000-cycle slice size.
+
+In the adjacent 7,468,000–7,468,199 window, both engines captured 31
+dispatches without drops. The first 18 tuples matched at both project
+slice sizes (4,096 and 1,000,000). Both dispatched 0x0565F0 (0x6981,
+raw CCR 0xC0) at 7,468,094. At 0x0565F2 (0x0100, raw CCR 0xC0),
+MAME recorded 7,468,098 and the project 7,468,099. Earlier sparse
+samples leave gaps. Next, measure the word write at 0x0565F0 in both
+engines before choosing a timing control.
+
+PR #410 merged as `cb251fa`. Linux, macOS, Windows and MSan passed on
+the final head and main. Codex review completed without findings.
+
 ## Two-cycle MEG window control
 
 A local instrumented build from `4b3401d` kept the two-cycle ROM and
