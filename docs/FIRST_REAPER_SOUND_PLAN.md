@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+With the local two-cycle MEG control, both engines dispatched 0x0565F0 at cycle 7,468,094. The next dispatch differed by one cycle. Compare the word write's address, value and cycle cost. [Development log](DEVELOPMENT_LOG.md#startup-word-write-boundary).
+
 The local two-cycle MEG control removes the sampled startup difference at 0x00D9F0. Samples match through 7,000,199 cycles and differ in the window beginning at 7,900,000. Next, narrow that interval. [Development log](DEVELOPMENT_LOG.md#two-cycle-meg-window-control).
 
 The startup byte write to 0x400007 cost three project cycles and two in pinned MAME. Next, try a local two-cycle MEG window control and compare the startup continuation. [Development log](DEVELOPMENT_LOG.md#startup-meg-byte-write-timing).
