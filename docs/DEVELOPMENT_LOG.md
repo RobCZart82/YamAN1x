@@ -1,3 +1,24 @@
+## Startup word read flags
+
+Two fresh local boot pairs used the executable identities and the
+ROM/NVRAM/MEG/VOP3 timing controls recorded in #413. Both engines used
+local firmware 1.04, fresh NVRAM, zero analog inputs and no serial
+stimulus. The project used 4,096- and 1,000,000-cycle slices.
+
+All 31 dispatch tuples matched in cycles 7,468,000–7,468,199 at both
+slice sizes. The adjacent 200-cycle capture had 31 project records
+and 58 pinned MAME records, with no drops. Both runs matched the first
+16 tuples of that window. Both dispatched 0x0567B6 (opcode 0x6900)
+at cycle 7,468,284 with raw CCR 0xE1. At 0x0567B8 (opcode 0x6640),
+both recorded cycle 7,468,288, with raw CCR 0xE9 in the project and
+0xE5 in MAME. Compare the effective address and returned word of
+0x0567B6, as well as register, flag and branch continuation, before
+choosing a model change. The two adjacent samples leave the earlier
+sparse-capture gaps open.
+
+PR #413 merged as `95d92a7`. Linux, macOS, Windows and MSan passed on
+the final head and main. Codex review completed without findings.
+
 ## Two-cycle VOP3 word control
 
 The local instrumented project build added a two-cycle cost for enabled
