@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+The local two-cycle MEG control removes the sampled startup difference at 0x00D9F0. Samples match through 7,000,199 cycles and differ in the window beginning at 7,900,000. Next, narrow that interval. [Development log](DEVELOPMENT_LOG.md#two-cycle-meg-window-control).
+
 The startup byte write to 0x400007 cost three project cycles and two in pinned MAME. Next, try a local two-cycle MEG window control and compare the startup continuation. [Development log](DEVELOPMENT_LOG.md#startup-meg-byte-write-timing).
 
 The refined startup captures show a one-cycle difference at 0x00D9F0 after both engines dispatch 0x00D9EE at the same cycle. Next, measure its data access and timing in both engines. [Development log](DEVELOPMENT_LOG.md#startup-timing-difference-at-0x00d9f0).

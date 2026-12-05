@@ -1,3 +1,24 @@
+## Two-cycle MEG window control
+
+A local instrumented build from `4b3401d` kept the two-cycle ROM and
+NVRAM control and used two cycles for the enabled MEG window at
+0x400000–0x40003F. Both engines used the same local 1.04 firmware, fresh
+NVRAM, zero analog input and no serial stimulus. The project slice was
+4,096 cycles and MAME was pinned to
+`706dbb73281320c54d7c2f16262c1c3786f2be01`.
+
+The write of 0x00 to 0x400007 completed at cycle 6,505,122, and all 32
+dispatch tuples matched in the 200-cycle window starting at 6,505,000.
+The windows starting at 6,600,000, 6,700,000 and 7,000,000 also matched
+all 43, 27 and 42 tuples respectively. The window starting at 7,900,000
+differed from its first dispatch. The project captured 63 dispatches and
+MAME captured 35. Narrow the gap between the last matching sample and
+this differing window. This comparison used sparse samples and local
+timing controls. Physical timing remains unverified.
+
+PR #409 merged as `55a7318`. Linux, macOS, Windows and MSan passed on
+the final head and main. Codex review completed without findings.
+
 ## Startup MEG byte write timing
 
 Two fresh local boot pairs repeated the #408 dispatch difference. The
