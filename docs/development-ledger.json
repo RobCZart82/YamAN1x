@@ -11897,7 +11897,13 @@
     "hardware_validated": false
   },
   "startup_vop3_readback_20261205": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 415,
+    "head": "a43d8a33824b05ee979491d4b4ae0277fdb207ba",
+    "merge_commit": "3ca0f31e156af6eed3b0a0b693ab5d8a87d69141",
+    "pr_platform_ci_run": 47570363809,
+    "main_ci_runs": [47573983938, 47573983953],
+    "automated_review": "Completed without findings on the final PR head.",
     "base_commit": "27f3d26ee3348346c349518162fc37983e0dd5cd",
     "timing_control": "startup_vop3_two_cycle_control_20261205",
     "mame_base": "706dbb73281320c54d7c2f16262c1c3786f2be01",
@@ -11923,6 +11929,26 @@
     "native_next_pc": "0x0567BE",
     "mame_next_pc": "0x0567C2",
     "next_cycle": 7468296,
+    "hardware_validated": false
+  },
+  "startup_matched_upload_contract_20261205": {
+    "status": "candidate",
+    "base_commit": "3ca0f31e156af6eed3b0a0b693ab5d8a87d69141",
+    "input_and_executable_identities": "startup_vop3_readback_20261205",
+    "mame_dsp_profile": "firmware-contract",
+    "mame_live_bridge": false,
+    "slice_cycles": [
+      4096,
+      1000000
+    ],
+    "address": "0x440002",
+    "width": 2,
+    "value": "0x8000",
+    "matching_window": [
+      7468200,
+      7468399
+    ],
+    "matching_dispatches": 31,
     "hardware_validated": false
   }
 }
