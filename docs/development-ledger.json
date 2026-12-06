@@ -12456,7 +12456,13 @@
     "hardware_validated": false
   },
   "startup_sci0_sites_20261206": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 431,
+    "head": "4b41e798c1701db6e2a2036df811f28a2cdb2b24",
+    "merge_commit": "e986a6255ba52436a3642f2bc1e1934ae636e047",
+    "pr_platform_ci_run": 47690536635,
+    "main_ci_runs": [47694518969, 47694519028],
+    "automated_review": "Completed without findings on the final PR head.",
     "base_commit": "3a738cc723259f0b8051898020a4fbbfcde71467",
     "profile": "startup_idle_panel_control_20261206",
     "native_slices": [
@@ -12485,6 +12491,26 @@
     "observed_opcode": "0x38B2",
     "raw_ccr": "0xC4",
     "dispatch_cycle": 362,
+    "hardware_validated": false
+  },
+  "startup_sci0_offsets_20261206": {
+    "status": "candidate",
+    "base_commit": "e986a6255ba52436a3642f2bc1e1934ae636e047",
+    "mame_base": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "firmware_view": "local 1.04 swap16",
+    "dispatch_pcs": [
+      "0x02673A",
+      "0x026868"
+    ],
+    "extension_pcs": [
+      "0x02673E",
+      "0x02686C"
+    ],
+    "callees": [
+      "0x09A17A",
+      "0x09A54C"
+    ],
+    "effective_address_verified": false,
     "hardware_validated": false
   }
 }

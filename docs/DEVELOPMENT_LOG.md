@@ -1,3 +1,24 @@
+## SCI0 address-literal caller paths
+
+A read-only swap16 inspection of the local 1.04 firmware checked
+the two previously identified SCI0 base literals against the H8
+opcode definitions at MAME `706dbb73281320c54d7c2f16262c1c3786f2be01`.
+At 0x02673A and 0x026868 the code loads 0xFFFFFFB0 into ER0,
+adds ER6 and calls 0x09A17A, followed by 0x09A54C. The literal
+therefore supplies an offset. The first call reads through ER1,
+ER2 and ER4 in its entry sequence, and the second reads through
+ER0 at 0x09A55A. This inspection supplies neither the runtime ER6
+value nor evidence of an SCI0 control write.
+
+The watched addresses 0x02673E and 0x02686C in #431 are extension
+words. Observe the actual dispatch PCs 0x02673A and 0x026868 and
+their call sites before using a no-hit trace to assess reachability.
+If reached, verify the caller context, computed address and the
+next actual MMIO write. SCI0 receiver enable remains unverified.
+
+PR #431 merged as `e986a62`. Platform CI and MSan passed on the final
+head and main. Codex review completed without findings.
+
 ## SCI0 candidate sites under the matched startup profile
 
 A temporary local CPU dispatch observer watched 14 candidate PCs in
