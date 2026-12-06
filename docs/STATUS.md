@@ -1,5 +1,7 @@
 # Development status
 
+CPU dispatch timestamps matched all 30 records in the 8,400,000 window. The previous 20-cycle discrepancy came from comparing bus time with CPU time. [Development log](DEVELOPMENT_LOG.md#matched-cpu-dispatch-time-after-multiply).
+
 The 20-cycle discrepancy after MULXU.W affects one recorded dispatch in the 8,400,000 window. The following dispatch is aligned again. Next, verify the dispatch clock with a ROM-free multiply sequence. [Development log](DEVELOPMENT_LOG.md#startup-multiply-dispatch-timestamp).
 
 With the matched experimental upload contract and local timing controls, both engines reached the first TSTR write at the same reset-relative time. The 8,400,000 sample still differs. [Development log](DEVELOPMENT_LOG.md#matched-first-tstr-write).

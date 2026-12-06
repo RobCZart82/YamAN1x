@@ -1,3 +1,23 @@
+## Matched CPU dispatch time after multiply
+
+Two fresh local boot pairs repeated the 8,400,000–8,400,199 window
+with the #419 CPU dispatch field, the #417 two-cycle timing controls
+and the matched experimental upload contract. Both used the same local
+firmware 1.04, fresh NVRAM, zero analog input and no serial stimulus.
+The project used 4,096- and 1,000,000-cycle slices; pinned MAME used
+the same word-read observer binary as #415.
+
+All 30 PC, opcode, raw CCR and CPU-cycle tuples matched at both slice
+sizes, with zero drops. At 0x03C6A2 the project bus stamp was 8,400,038
+and its CPU dispatch stamp was 8,400,058, equal to MAME CPU time.
+This accounts for the previously reported 20-cycle discrepancy in
+this window. Continue with CPU timestamps and compare ADC and SCI
+activity under the matched experimental profile.
+
+PR #419 merged as `e818f51`. Platform CI, MSan and the MAME research
+build passed on the final head and main. Codex review completed
+without findings.
+
 ## Separate CPU dispatch and bus timestamps
 
 The startup probe now reports the CPU dispatch cycle alongside the
