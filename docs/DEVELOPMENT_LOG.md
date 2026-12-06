@@ -1,3 +1,23 @@
+## Matched SCI activity from six to eight seconds
+
+Fresh runs reused the #426 executable and profile identities with no
+serial stimulus. The project ran to cycle 128,000,000 with 4,096-cycle
+slices. Four disjoint bounded SCI write captures retained 182, 183, 181
+and 184 records with zero drops. All 730 address, value and cycle
+tuples matched the pinned MAME interval from 6 to 8 nominal seconds
+after timestamp conversion at 16 MHz. There were eight SCI1 TDR byte
+writes, all 0xFE, and no SCI0 writes. Neither observer reported an
+SCI0 receive-data read. The initial wider native captures overflowed
+the observer and were excluded from the complete comparison.
+
+Next, target the firmware condition that enables SCI0 and use an
+isolated SCI1 response control to distinguish a required response from
+background status traffic. The matched no-input run measures startup
+register activity and leaves MIDI acceptance open.
+
+PR #428 merged as `89b220e`. Platform CI and MSan passed on the final
+head and main. Codex review completed without findings.
+
 ## Matched dispatch after first SCI1 FE
 
 Two fresh local boot pairs reused the #426 executable and profile

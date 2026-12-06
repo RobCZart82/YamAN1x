@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+The matched experimental profile aligns all 730 observed SCI writes from six to eight nominal seconds. SCI0 has no writes or receive reads in that interval. [Development log](DEVELOPMENT_LOG.md#matched-sci-activity-from-six-to-eight-seconds).
+
 Both sampled dispatch windows around and after the first SCI1 0xFE write match at CPU-cycle precision. [Development log](DEVELOPMENT_LOG.md#matched-dispatch-after-first-sci1-fe).
 
 All seven observed SCI1 transmit-register writes match in value and timing through the six-second startup sample. SCI0 receive remains disabled in that window. [Development log](DEVELOPMENT_LOG.md#matched-first-seven-sci1-transmit-writes).
