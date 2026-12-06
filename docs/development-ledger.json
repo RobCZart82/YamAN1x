@@ -12494,7 +12494,12 @@
     "hardware_validated": false
   },
   "startup_sci0_offsets_20261206": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 432,
+    "head": "25df2b9b625df76c803cc1b28db9ebf6b7b44f8e",
+    "merge_commit": "15c4a17bb6858b23a988df99a66533286089efa4",
+    "main_ci_runs": [47702656176, 47702656128],
+    "automated_review": "Completed without findings on the final PR head.",
     "base_commit": "e986a6255ba52436a3642f2bc1e1934ae636e047",
     "mame_base": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "firmware_view": "local 1.04 swap16",
@@ -12511,6 +12516,23 @@
       "0x09A54C"
     ],
     "effective_address_verified": false,
+    "hardware_validated": false
+  },
+  "startup_sci0_offset_runtime_20261206": {
+    "status": "candidate",
+    "base_commit": "15c4a17bb6858b23a988df99a66533286089efa4",
+    "timing_control": "startup_idle_panel_control_20261206",
+    "mame_base": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "native_executable_sha256": "67ac9410b51c77eb9344f740f3b6b28ca648aa0c66477527b4a852d94ea3fa4e",
+    "mame_executable_sha256": "c0e840454dbadbac63aa832db3f926b66e9b90842571680c10e1baba6042b2b1",
+    "native_slices": [
+      4096,
+      1000000
+    ],
+    "native_bound": 128000000,
+    "mame_seconds": 8,
+    "matched_callee_dispatches": 62,
+    "literal_load_and_call_dispatches": 0,
     "hardware_validated": false
   }
 }
