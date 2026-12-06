@@ -1,3 +1,22 @@
+## Matched later startup dispatch and MIDI receive state
+
+Three fresh boot pairs reused the #426 executable and profile
+identities with no serial or panel stimulus. The project reached
+193 million cycles in 1,000,000-cycle slices. Pinned MAME ran for
+13 nominal seconds. Three 200-cycle windows starting at 144,000,000,
+160,000,000 and 192,000,000 matched in PC, opcode, raw CCR and CPU
+dispatch cycle. They contained 53, 47 and 53 records respectively,
+with zero drops. The gaps between windows remain unsampled.
+
+The MAME runs reported only the initial SCI0 SCR write of 0x00
+and zero SCI0 RDR reads. These samples extend the matched startup
+reference beyond eight seconds while leaving receiver enable open.
+The next probe should vary one supported firmware input and observe
+a distinct state transition before extending the no-input baseline.
+
+PR #433 merged as `8792769`. Platform CI and MSan passed on the final
+head and main. Codex review completed without findings.
+
 ## SCI0 offset paths at runtime
 
 The matched idle-panel and upload-contract profiles ran for eight
