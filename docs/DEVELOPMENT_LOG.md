@@ -1,3 +1,19 @@
+## Matched dispatch after first SCI1 FE
+
+Two fresh local boot pairs reused the #426 executable and profile
+identities with no serial stimulus. The project used 4,096-cycle
+slices through cycle 96,000,000 and MAME ran for six seconds.
+
+The window containing the first SCI1 TDR write of 0xFE
+(92,674,000–92,674,199) and the later window at
+92,675,200–92,675,399 each matched all 26 dispatches in PC, opcode,
+raw CCR and CPU cycle. Neither observer reported drops. The interval
+between windows remains unsampled. Next, compare later SCI1 activity
+and locate the firmware prerequisite for SCI0 receiver enable.
+
+PR #427 merged as `b51b320`. Platform CI and MSan passed on the final
+head and main. Codex review completed without findings.
+
 ## Matched first seven SCI1 transmit writes
 
 Using the #426 executable identities and experimental profiles, fresh
