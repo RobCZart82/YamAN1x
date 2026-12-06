@@ -12071,7 +12071,13 @@
     "hardware_validated": false
   },
   "startup_sci_config_enable_20261206": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 421,
+    "head": "894af3111f1b27a74f8ed130f27b0405d07df29b",
+    "merge_commit": "3479710cd90677d64d931ff2457d4d3b31781087",
+    "pr_platform_ci_run": 47615551314,
+    "main_ci_runs": [47618771791, 47618771810],
+    "automated_review": "Completed without findings on the final PR head.",
     "base_commit": "f69c3487216326dcb7a594208b343117958b01c6",
     "input_and_executable_identities": "startup_cpu_time_match_20261206",
     "native_slices": [
@@ -12101,6 +12107,46 @@
     "mame_sci_access_drops": 0,
     "native_adc_ch0_cycle": 65635208,
     "native_adc_ch4_cycle": 86906760,
+    "hardware_validated": false
+  },
+  "startup_first_timer_irq_20261206": {
+    "status": "candidate",
+    "base_commit": "3479710cd90677d64d931ff2457d4d3b31781087",
+    "input_and_executable_identities": "startup_cpu_time_match_20261206",
+    "native_slices": [
+      4096,
+      1000000
+    ],
+    "tstr_writes": [
+      [
+        8262708,
+        255
+      ],
+      [
+        63379314,
+        251
+      ],
+      [
+        63381196,
+        255
+      ]
+    ],
+    "vector": 40,
+    "request_cycle": 65442104,
+    "handler_pc": "0x0015B8",
+    "native_accepted_cycle": 65442116,
+    "mame_accepted_cycle": 65442120,
+    "native_ccr": "0xE5",
+    "mame_ccr": "0xC4",
+    "native_handler_dispatch": 65442120,
+    "mame_handler_dispatch": 65442122,
+    "differing_window": [
+      65442000,
+      65442199
+    ],
+    "native_dispatches": 34,
+    "mame_dispatches": 32,
+    "dropped": 0,
     "hardware_validated": false
   }
 }
