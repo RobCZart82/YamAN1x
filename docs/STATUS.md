@@ -1,5 +1,7 @@
 # Development status
 
+At the first differing panel read, both engines selected row 0. The project's idle model returned 0xFF and the default MAME mapping returned 0x00. [Development log](DEVELOPMENT_LOG.md#startup-idle-panel-readback).
+
 The pre-IRQ traces first differ in the adjacent sampled windows after the read at 0x00EA90. Next, compare its panel selector and returned byte with matched idle inputs. [Development log](DEVELOPMENT_LOG.md#startup-panel-read-before-timer-interrupt).
 
 The first timer IRQ request and its three preceding TSTR writes matched in time. CPU execution already differed before the request. [Development log](DEVELOPMENT_LOG.md#first-startup-timer-irq).

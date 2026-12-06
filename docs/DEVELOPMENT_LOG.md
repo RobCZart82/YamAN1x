@@ -1,3 +1,22 @@
+## Startup idle panel readback
+
+A fresh bounded capture used the #423 executable identities, local
+firmware and timing controls, with no injected panel or serial stimulus.
+Both instruments retained one panel read and zero drops in cycles
+63,379,470–63,379,620. The 0x00EA90 instruction read the panel byte at
+0x680000 with selector 0 at cycle 63,379,492. The project idle panel
+returned 0xFF, while the default pinned MAME mapping returned 0x00
+on the high byte lane (mask 0xFF00). The observers label the project's
+instruction start as 0x00EA90 and MAME's prefetched continuation
+as 0x00EA96. The resulting CCR values in #423 were 0x29 and 0x25.
+
+The comparison exposes different idle readback behavior. Next, equalize
+the idle byte in a temporary control and compare the continuation.
+Hardware idle levels remain unverified.
+
+PR #423 merged as `6fe4f79`. Platform CI and MSan passed on the final
+head and main. Codex review completed without findings.
+
 ## Startup panel read before timer interrupt
 
 The #422 experimental profile and executable pair matched all 37
