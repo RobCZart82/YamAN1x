@@ -1,3 +1,23 @@
+## SCI0 candidate sites under the matched startup profile
+
+A temporary local CPU dispatch observer watched 14 candidate PCs in
+the matched idle-panel profile with zero ADC inputs, fresh NVRAM and
+no serial stimulus. Both 4,096- and 1,000,000-cycle slices reached
+128 million cycles and logged one watched dispatch, 0x000AD2
+(opcode 0x38B2, raw CCR 0xC4), at CPU cycle 362. The known zero write
+at cycle 366 matches the pinned MAME startup SCI0 record in #421.
+The earlier six-second MAME candidate study also observed 0x000AD2
+at cycle 362. The other watched PCs, including 0x0008F8, did not
+dispatch in these native runs. This bounded PC set leaves indirect
+writers and different boot states open.
+
+The next diagnostic should trace the state and caller path leading
+to a receiver-enable operation, rather than replay the same SCI1
+stimulus. The first firmware-handled MIDI note remains open.
+
+PR #430 merged as `3a738cc`. Platform CI and MSan passed on the final
+head and main. Codex review completed without findings.
+
 ## Synthetic SCI1 replies with matched idle panel
 
 Fresh local runs used the #429 native timing and idle-panel control
