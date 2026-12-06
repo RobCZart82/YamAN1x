@@ -12001,7 +12001,13 @@
     "hardware_validated": false
   },
   "startup_multiply_timestamp_20261206": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 418,
+    "head": "d141abe5275f7471017778badd08f01263364681",
+    "merge_commit": "79829e11724ddf0d95d28d462afb82c2c3dd3108",
+    "pr_ci_runs": [47595697765, 47595697761],
+    "main_ci_runs": [47599109768, 47599109788],
+    "automated_review": "Completed without findings on the final PR head.",
     "base_commit": "52bf0ac77b49f2b2f97c2e2b9057a3aebe6b3e04",
     "input_and_executable_identities": "startup_matched_upload_contract_20261205",
     "slice_cycles": [
@@ -12020,6 +12026,15 @@
     "native_bus_stamp": 8400038,
     "mame_cpu_stamp": 8400058,
     "realigned_cycle": 8400060,
+    "hardware_validated": false
+  },
+  "startup_cpu_dispatch_cycle_20261206": {
+    "status": "candidate",
+    "base_commit": "79829e11724ddf0d95d28d462afb82c2c3dd3108",
+    "mame_base": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "synthetic_slice_splits": 41,
+    "expected_bus_delta": 2,
+    "expected_cpu_delta": 22,
     "hardware_validated": false
   }
 }

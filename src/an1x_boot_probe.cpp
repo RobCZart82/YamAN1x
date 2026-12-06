@@ -126,13 +126,13 @@ struct PanelReadObserver {
  }
 };
 struct StartupPrefix {
- struct Instruction {uint32_t pc;uint16_t opcode;uint8_t ccr;uint64_t bus_cycle;};
+ struct Instruction {uint32_t pc;uint16_t opcode;uint8_t ccr;uint64_t bus_cycle,cpu_cycle;};
  std::array<Instruction,128> instructions{};
  std::size_t count=0,dropped=0;
  std::optional<CycleWindow> window;
- void record(uint32_t pc,uint16_t opcode,uint8_t ccr,uint64_t cycle){
+ void record(uint32_t pc,uint16_t opcode,uint8_t ccr,uint64_t cycle,uint64_t cpu_cycle){
   if(window&&!window->contains(cycle))return;
-  if(count<instructions.size())instructions[count++]={pc,opcode,ccr,cycle};
+  if(count<instructions.size())instructions[count++]={pc,opcode,ccr,cycle,cpu_cycle};
   else if(window)++dropped;
  }
  void write()const{
@@ -141,7 +141,7 @@ struct StartupPrefix {
    if(i)std::cout<<',';
    const auto&e=instructions[i];
    std::cout<<"{\"pc\":"<<e.pc<<",\"opcode\":"<<e.opcode<<",\"raw_ccr\":"<<unsigned(e.ccr)
-    <<",\"bus_cycle\":"<<e.bus_cycle<<'}';
+    <<",\"bus_cycle\":"<<e.bus_cycle<<",\"cpu_cycle\":"<<e.cpu_cycle<<'}';
   }
   std::cout<<']';
  }
@@ -275,9 +275,9 @@ struct Host {
  bool observe_tstr=false;CpuContext cpu_context{};std::array<TstrObservation,max_tstr_observations> tstr_observations{};
  std::size_t tstr_observation_count=0,tstr_observation_dropped=0;
  Host(std::span<const uint8_t>rom,Sink&s,bool observe=false,std::span<const yamanix::SciCycleTimeline::RxEvent> input={}):sink(s),bus(rom,input,s),observe_tstr(observe){}
- void observe_cpu_dispatch(uint32_t pc,uint32_t ppc,uint32_t state,uint32_t substate,uint8_t ccr){
+ void observe_cpu_dispatch(uint32_t pc,uint32_t ppc,uint32_t state,uint32_t substate,uint8_t ccr,uint64_t cpu_cycle){
   if(observe_startup_prefix&&state<0x10000&&substate==0)
-   startup_prefix.record(ppc&0xffffff,uint16_t(state),ccr,bus.cycle());
+   startup_prefix.record(ppc&0xffffff,uint16_t(state),ccr,bus.cycle(),cpu_cycle);
   if(observe_panel_reads)
    sink.panel_cpu_context={pc&0xffffff,ppc&0xffffff,state,substate,ccr};
   if(!observe_tstr)return;

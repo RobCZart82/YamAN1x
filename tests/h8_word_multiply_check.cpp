@@ -15,12 +15,47 @@ static void one(unsigned src,unsigned dst,unsigned a,unsigned b,unsigned flags){
  want[dst]=uint16_t(product);want[dst+8]=uint16_t(product>>16);Cpu c(h);c.run(0,200,1000);
  check(c.snapshot().registers==want,"Unsigned64 oracle/full register image/source aliases");check(c.snapshot().ccr==flags,"All CCR bits unchanged");check(h.data.empty(),"No data bus access");
 }
+struct TimedHost : Host {
+ uint64_t last_bus_cycle=0;
+ std::vector<std::tuple<uint32_t,uint64_t,uint64_t>> samples;
+ void bus_cycle(uint64_t cycle){last_bus_cycle=cycle;}
+ void observe_cpu_dispatch(uint32_t,uint32_t pc,uint32_t state,uint32_t substate,uint8_t,uint64_t cycle){
+  if(state<0x10000 && substate==0 && pc<=0x106)
+   samples.emplace_back(pc,cycle,last_bus_cycle);
+ }
+};
+
+static void check_dispatch_clock(){
+ for(int cut=0;cut<=40;++cut){
+  TimedHost host;
+  host.program({0x7900,0x0003,0x5200,0x0000,0x40fe});
+  yamanix::H8FirstInstructions<TimedHost> cpu(host);
+  cpu.run(0,cut,1000);
+  cpu.run(cut,40-cut,1000);
+  const auto& samples=host.samples;
+  if(samples.size()!=3){
+   check(false,"Expected exactly three initial dispatch samples");
+   continue;
+  }
+  const auto [multiply_pc,multiply_cycle,multiply_bus]=samples[1];
+  const auto [next_pc,next_cycle,next_bus]=samples[2];
+  // Pinned MAME H8/3002 MULXU.W prefetches in two cycles, then charges
+  // internal(19), which consumes twenty cycles. The following NOP sees
+  // the new CPU cycle and the bus still carries the earlier fetch timestamp.
+  check(multiply_pc==0x104 && next_pc==0x106 &&
+        multiply_cycle==multiply_bus && next_bus==multiply_cycle+2 &&
+        next_cycle==multiply_cycle+22,"MULXU.W CPU dispatch and bus timing across splits");
+  check(cpu.snapshot().registers[0]==9,"MULXU.W result after timed follow-through");
+ }
+}
+
 int main(int argc,char** argv){
  if(argc==2 && std::strcmp(argv[1],"--promotion-control")==0){
   // Deliberately reproduce the original u16 * u16 promotion under UBSan only.
   volatile uint16_t left=65535,right=65535;volatile int result=left*right;
   std::printf("Original promoted product:%d\n",result);return 0;
  }
+ check_dispatch_clock();
  for(unsigned a=0;a<65536;++a)for(unsigned b:{0u,1u,32767u,32768u,65535u})one(1,0,a,b,a&255);
  for(unsigned s=0;s<16;++s)for(unsigned d=0;d<8;++d)for(unsigned a:{0u,1u,32767u,32768u,65535u})for(unsigned b:{0u,1u,32767u,32768u,65535u})for(unsigned f:{0u,0x55u,0xffu})one(s,d,a,b,f);
  uint32_t random=123;for(unsigned i=0;i<20000;++i){random=random*1664525u+1013904223u;unsigned a=random>>16;random=random*1664525u+1013904223u;one(i%16,(i/16)%8,a,random>>16,random&255);}

@@ -1,3 +1,16 @@
+## Separate CPU dispatch and bus timestamps
+
+The startup probe now reports the CPU dispatch cycle alongside the
+existing bus timestamp. The capture window still uses bus time.
+The ROM-free MULXU.W regression independently checks the two-cycle
+instruction fetch followed by twenty internal cycles from the pinned
+MAME H8/3002 handler. At every tested slice split, the next dispatch
+reports the full 22-cycle advance while the last bus access is only
+two cycles later. The multiply result is also checked.
+
+PR #418 merged as `79829e1`. Platform CI and MSan passed on the
+final head and main. Codex review completed without findings.
+
 ## Startup multiply dispatch timestamp
 
 The #417 matched profile at 4,096- and 1,000,000-cycle slices showed
