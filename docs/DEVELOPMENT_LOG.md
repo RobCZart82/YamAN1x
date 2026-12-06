@@ -1,3 +1,28 @@
+## Startup SCI configuration and enable
+
+Fresh local boots reused the executable and profile identities in #420.
+The first six SCI byte writes matched at cycles 360, 366, 372, 378, 384
+and 390 after converting MAME nanoseconds at 16 MHz. Both channels
+wrote mode 0x00, control 0x00 and bit-rate divisor 0x0F in that order.
+
+The next observed SCI write enabled SCI1 with SCR 0x70 at 0xFFFFBA.
+The project logged cycle 86,732,524 at both slice sizes. MAME logged
+5,527,602,125 ns (cycle 88,441,634), a 1,709,110-cycle difference.
+The retained project window through cycle 87,100,000 had 19 writes
+and zero drops. The MAME access log had 554 records and zero drops.
+No SCI0 enable was observed through those bounds. Project ADC first
+samples for channels 0 and 4 were at 65,635,208 and 86,906,760 at
+both slice sizes. The first ADC sample times in MAME remain unmeasured.
+
+The early 112-million-cycle attempt stopped at the callback guard.
+A fresh run with a larger guard reached the bound, but its full SCI
+and IRQ logs had drops. The repeat used a bounded SCI window for the
+startup sequence. Compare the ADC start, timer interrupt and
+continuation before the first SCI1 enable to narrow the later gap.
+
+PR #420 merged as `f69c348`. Platform CI and MSan passed on the
+final head and main. Codex review completed without findings.
+
 ## Matched CPU dispatch time after multiply
 
 Two fresh local boot pairs repeated the 8,400,000–8,400,199 window
