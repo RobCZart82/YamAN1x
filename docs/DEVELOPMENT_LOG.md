@@ -1,3 +1,20 @@
+## Startup panel read before timer interrupt
+
+The #422 experimental profile and executable pair matched all 37
+dispatch tuples in cycles 63,379,200–63,379,399 at 4,096- and
+1,000,000-cycle slices. The adjacent 200-cycle window had 41 records
+and zero drops in each engine. Its first 18 records matched at both
+slice sizes. The last matching record was 0x00EA90 (opcode 0x6A28,
+CCR 0x29) at 63,379,484. Both reached 0x00EA96 (opcode 0x17D0)
+at 63,379,492, with CCR 0x29 in the project and 0x25 in MAME.
+
+The divergence precedes the first timer IRQ request at 65,442,104.
+Compare the effective read address, panel selector, returned byte
+and continuation after 0x00EA90. Earlier sparse samples leave gaps.
+
+PR #422 merged as `2bd886c`. Platform CI and MSan passed on the
+final head and main. Codex review completed without findings.
+
 ## First startup timer IRQ
 
 Fresh boots reused #420 executable and profile identities. The project
