@@ -67,7 +67,11 @@ private:
     };
     void dispatch(bool partial) {
         m_instruction_completed=false;
-        if constexpr(requires{host_.observe_cpu_dispatch(m_PC,m_PPC,m_inst_state,m_inst_substate,m_CCR);})
+        // Dispatch runs with a positive budget, after carry and due events.
+        if constexpr(requires{host_.observe_cpu_dispatch(m_PC,m_PPC,m_inst_state,m_inst_substate,m_CCR,uint64_t{});})
+            host_.observe_cpu_dispatch(m_PC,m_PPC,m_inst_state,m_inst_substate,m_CCR,
+                                       runner_.slice_end()-uint64_t(m_icount));
+        else if constexpr(requires{host_.observe_cpu_dispatch(m_PC,m_PPC,m_inst_state,m_inst_substate,m_CCR);})
             host_.observe_cpu_dispatch(m_PC,m_PPC,m_inst_state,m_inst_substate,m_CCR);
         // Flat first-match exits avoid MSVC C1061 from a deep else-if chain.
         if(m_inst_state==0x10000) {if(partial)state_reset_partial();else state_reset_full(); return;

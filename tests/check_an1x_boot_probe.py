@@ -45,10 +45,10 @@ def main(binary):
             require(code == code_off == 0 and report_off.pop("startup_prefix") is None and
                     report == report_off, "Startup prefix observer leaves execution unchanged")
             require(len(prefix) == 128 and prefix[:4] == [
-                {"pc":0x100,"opcode":0xf8ff,"raw_ccr":0x80,"bus_cycle":6},
-                {"pc":0x102,"opcode":0x38ed,"raw_ccr":0x88,"bus_cycle":8},
-                {"pc":0x104,"opcode":0x40fe,"raw_ccr":0x88,"bus_cycle":12},
-                {"pc":0x104,"opcode":0x40fe,"raw_ccr":0x88,"bus_cycle":18},
+                {"pc":0x100,"opcode":0xf8ff,"raw_ccr":0x80,"bus_cycle":6,"cpu_cycle":6},
+                {"pc":0x102,"opcode":0x38ed,"raw_ccr":0x88,"bus_cycle":8,"cpu_cycle":8},
+                {"pc":0x104,"opcode":0x40fe,"raw_ccr":0x88,"bus_cycle":12,"cpu_cycle":12},
+                {"pc":0x104,"opcode":0x40fe,"raw_ccr":0x88,"bus_cycle":18,"cpu_cycle":18},
             ], "Startup prefix retains the ASTCR write boundary and raw CCR")
             if prefix_reference is None:
                 prefix_reference = prefix
