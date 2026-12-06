@@ -1,3 +1,20 @@
+## SCI0 offset paths at runtime
+
+The matched idle-panel and upload-contract profiles ran for eight
+nominal seconds with local firmware 1.04 and no serial stimulus.
+Both native slice sizes (4,096 and 1,000,000) matched all 62 watched
+callee PC/cycle pairs against the pinned MAME build. Neither engine
+dispatched the two literal loads at 0x02673A and 0x026868 or their
+first calls at 0x026742 and 0x026870. The shared callees 0x09A17A
+and 0x09A54C ran via other paths. Observed MAME ER0 values at those
+entries were in NVRAM (0x230134–0x230184). This leaves the literal
+paths and the SCI0 receive-enable condition open beyond the tested
+profile. The next comparison needs an observed state transition
+that distinguishes a path to MIDI initialization.
+
+PR #432 merged as `15c4a17`. Platform CI and MSan passed on the final
+head and main. Codex review completed without findings.
+
 ## SCI0 address-literal caller paths
 
 A read-only swap16 inspection of the local 1.04 firmware checked
