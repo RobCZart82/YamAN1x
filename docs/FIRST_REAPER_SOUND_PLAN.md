@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+The first six SCI configuration writes match pinned MAME. The first later SCI1 enable occurs earlier in the project. Next, compare ADC and IRQ landmarks leading to that enable. [Development log](DEVELOPMENT_LOG.md#startup-sci-configuration-and-enable).
+
 CPU dispatch timestamps matched all 30 records in the 8,400,000 window. The previous 20-cycle discrepancy came from comparing bus time with CPU time. [Development log](DEVELOPMENT_LOG.md#matched-cpu-dispatch-time-after-multiply).
 
 The 20-cycle discrepancy after MULXU.W affects one recorded dispatch in the 8,400,000 window. The following dispatch is aligned again. Next, verify the dispatch clock with a ROM-free multiply sequence. [Development log](DEVELOPMENT_LOG.md#startup-multiply-dispatch-timestamp).
