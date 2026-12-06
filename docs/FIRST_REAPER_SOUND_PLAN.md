@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+All seven observed SCI1 transmit-register writes match in value and timing through the six-second startup sample. SCI0 receive remains disabled in that window. [Development log](DEVELOPMENT_LOG.md#matched-first-seven-sci1-transmit-writes).
+
 The matched idle-panel control aligns the first SCI1 enable. ADC channels 0 and 1 align, while channel 2 differs by two observed cycles. [Development log](DEVELOPMENT_LOG.md#matched-panel-control-through-adc-and-sci1).
 
 A local zero-byte idle panel control restored both the panel-read and first timer-handler dispatch windows. Continue to ADC and SCI1 with this matched control. [Development log](DEVELOPMENT_LOG.md#matched-idle-panel-control).
