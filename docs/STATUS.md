@@ -1,5 +1,7 @@
 # Development status
 
+The matched idle-panel control aligns the first SCI1 enable. ADC channels 0 and 1 align, while channel 2 differs by two observed cycles. [Development log](DEVELOPMENT_LOG.md#matched-panel-control-through-adc-and-sci1).
+
 A local zero-byte idle panel control restored both the panel-read and first timer-handler dispatch windows. Continue to ADC and SCI1 with this matched control. [Development log](DEVELOPMENT_LOG.md#matched-idle-panel-control).
 
 At the first differing panel read, both engines selected row 0. The project's idle model returned 0xFF and the default MAME mapping returned 0x00. [Development log](DEVELOPMENT_LOG.md#startup-idle-panel-readback).
