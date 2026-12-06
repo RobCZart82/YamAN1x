@@ -1,5 +1,7 @@
 # Development status
 
+A local zero-byte idle panel control restored both the panel-read and first timer-handler dispatch windows. Continue to ADC and SCI1 with this matched control. [Development log](DEVELOPMENT_LOG.md#matched-idle-panel-control).
+
 At the first differing panel read, both engines selected row 0. The project's idle model returned 0xFF and the default MAME mapping returned 0x00. [Development log](DEVELOPMENT_LOG.md#startup-idle-panel-readback).
 
 The pre-IRQ traces first differ in the adjacent sampled windows after the read at 0x00EA90. Next, compare its panel selector and returned byte with matched idle inputs. [Development log](DEVELOPMENT_LOG.md#startup-panel-read-before-timer-interrupt).

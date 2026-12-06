@@ -1,3 +1,25 @@
+## Matched idle panel control
+
+A temporary local control changed the native idle panel byte from
+0xFF to 0x00 for all selectors, retaining the two-cycle timing controls
+and the experimental VOP3 upload contract. The comparison reused the
+pinned MAME traces from #422 and #424, with the same local firmware,
+fresh NVRAM, zero analog input and no panel or serial stimulus.
+
+At both 4,096- and 1,000,000-cycle slices, selector 0 returned 0x00
+at 0x680000 at cycle 63,379,492. All 41 CPU tuples in that window
+matched, including CCR. All 32 tuples in cycles 65,442,000–65,442,199
+also matched, including the first timer handler dispatch at 0x0015B8,
+cycle 65,442,122, with CCR 0xC4. The project still requested vector 40
+at 65,442,104 and logged acceptance at its own observer point at
+65,442,118. No CPU-window records were dropped.
+
+Continue with this matched diagnostic through the ADC and SCI1
+landmarks. The hardware idle byte and full boot remain unverified.
+
+PR #424 merged as `239e1c1`. Platform CI and MSan passed on the final
+head and main. Codex review completed without findings.
+
 ## Startup idle panel readback
 
 A fresh bounded capture used the #423 executable identities, local
