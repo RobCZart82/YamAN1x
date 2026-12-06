@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+The matched-panel startup firmware consumed synthetic SCI1 A5 and F8 triplets, with no SCI0 enable in the observed continuation. [Development log](DEVELOPMENT_LOG.md#synthetic-sci1-replies-with-matched-idle-panel).
+
 The matched experimental profile aligns all 730 observed SCI writes from six to eight nominal seconds. SCI0 has no writes or receive reads in that interval. [Development log](DEVELOPMENT_LOG.md#matched-sci-activity-from-six-to-eight-seconds).
 
 Both sampled dispatch windows around and after the first SCI1 0xFE write match at CPU-cycle precision. [Development log](DEVELOPMENT_LOG.md#matched-dispatch-after-first-sci1-fe).
