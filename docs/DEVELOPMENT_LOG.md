@@ -1,3 +1,23 @@
+## Synthetic SCI1 replies with matched idle panel
+
+Fresh local runs used the #429 native timing and idle-panel control
+and a temporary probe change allowing the existing SCI1-only
+injection in the idle profile. The public CLI requires the T6 profile.
+No external MIDI was injected. Two slice sizes (4,096 and 1,000,000)
+repeated a no-input run and two synthetic 8N1 triplets, A5 A5 A5
+and F8 F8 F8, starting at cycle 95,000,000. All ran to 98,000,000.
+
+The firmware read the three A5 bytes at cycles 95,005,010, 95,010,524
+and 95,015,244. It read F8 at 95,005,010, 95,010,128 and 95,015,594.
+The no-input run made no SCI1 RDR read. All SCI captures had zero
+drops. No run wrote SCI0 SCR in cycles 94,500,000–98,000,000 or read
+SCI0 RDR. This native-only stimulus checks consumption and bounds
+its effect on the MIDI receive gate. The eight-second no-input
+comparison against pinned MAME is recorded in #429.
+
+PR #429 merged as `8ac61e8`. Platform CI and MSan passed on the final
+head and main. Codex review completed without findings.
+
 ## Matched SCI activity from six to eight seconds
 
 Fresh runs reused the #426 executable and profile identities with no
