@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+With the matched experimental upload contract and local timing controls, both engines reached the first TSTR write at the same reset-relative time. The 8,400,000 sample still differs. [Development log](DEVELOPMENT_LOG.md#matched-first-tstr-write).
+
 Enabling the same experimental VOP3 upload contract in pinned MAME restored all 31 dispatch matches in cycles 7,468,200–7,468,399. Continue with the matched contract profile. [Development log](DEVELOPMENT_LOG.md#matched-vop3-upload-contract).
 
 The same 0x440002 VOP3 word read returned 0x8000 in the project and 0x0000 in pinned MAME. The firmware took different branches. Next, isolate the readback behavior with a local control. [Development log](DEVELOPMENT_LOG.md#startup-vop3-readback-divergence).

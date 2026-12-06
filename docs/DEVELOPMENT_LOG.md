@@ -1,3 +1,28 @@
+## Matched first TSTR write
+
+Fresh local captures reused the #416 executable identities and input
+conditions, including the experimental upload contract in MAME with
+its live bridge disabled. The sampled windows starting at 7,500,000,
+7,700,000, 7,900,000 and 8,000,000 all matched in dispatch PC,
+opcode, raw CCR and cycle under the local timing controls.
+
+Both engines reported a byte write of 0xFF to TSTR at 0xFFFF60
+with raw CCR 0x29. The project reported cycle 8,262,708 and MAME
+reported 516,419,250 ns, equivalent at 16 MHz. Both adjacent dispatch
+windows spanning cycles 8,262,620–8,263,019 matched, with 36 and 52
+records. The project logged no IRQ through its 9,000,000-cycle limit.
+MAME's boot IRQ trace contained only the TSTR event and reported
+zero dropped records. These bounded traces leave later IRQ and
+firmware initialization open.
+
+At 8,400,000 the first ten dispatches matched, then 0x03C6A2
+differed by 20 cycles with matching opcode and CCR. The sparse
+8,700,000 sample matched again. Inspect the 8,400,000 transition
+and compare subsequent ADC and SCI events under the matched profile.
+
+PR #416 merged as `d733a5e`. Linux, macOS, Windows and MSan passed
+on the final head and main. Codex review completed without findings.
+
 ## Matched VOP3 upload contract
 
 The project adapter serves register 1 from its experimental
