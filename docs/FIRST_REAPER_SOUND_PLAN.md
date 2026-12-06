@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+The pre-IRQ traces first differ in the adjacent sampled windows after the read at 0x00EA90. Next, compare its panel selector and returned byte with matched idle inputs. [Development log](DEVELOPMENT_LOG.md#startup-panel-read-before-timer-interrupt).
+
 The first timer IRQ request and its three preceding TSTR writes matched in time. CPU execution already differed before the request. [Development log](DEVELOPMENT_LOG.md#first-startup-timer-irq).
 
 The first six SCI configuration writes match pinned MAME. The first later SCI1 enable occurs earlier in the project. Next, compare ADC and IRQ landmarks leading to that enable. [Development log](DEVELOPMENT_LOG.md#startup-sci-configuration-and-enable).
