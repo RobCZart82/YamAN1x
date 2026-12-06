@@ -1,3 +1,26 @@
+## First startup timer IRQ
+
+Fresh boots reused #420 executable and profile identities. The project
+reached 66 million cycles at both 4,096- and 1,000,000-cycle slices.
+Pinned MAME ran for five seconds. The first three TSTR byte writes
+matched at 8,262,708, 63,379,314 and 63,381,196 cycles with values
+0xFF, 0xFB and 0xFF respectively. Both first requested vector 40 at
+cycle 65,442,104. MAME timestamps are converted at 16 MHz.
+
+Both accepted vector 40 and selected handler 0x0015B8. The project
+logged acceptance at 65,442,116 with CCR 0xE5 and the first handler
+dispatch at 65,442,120. MAME logged acceptance at 65,442,120 with
+CCR 0xC4 and first handler dispatch at 65,442,122. Reported
+acceptance refers to each instrument's own observation point.
+
+The adjacent instruction history already differed at cycle 65,442,000,
+before the IRQ request. Both CPU-window and IRQ captures reported
+zero drops. Next, narrow the preceding CPU difference and compare
+ADC start and sample events before attributing the later SCI1 gap.
+
+PR #421 merged as `3479710`. Platform CI and MSan passed on the
+final head and main. Codex review completed without findings.
+
 ## Startup SCI configuration and enable
 
 Fresh local boots reused the executable and profile identities in #420.

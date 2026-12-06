@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+The first timer IRQ request and its three preceding TSTR writes matched in time. CPU execution already differed before the request. [Development log](DEVELOPMENT_LOG.md#first-startup-timer-irq).
+
 The first six SCI configuration writes match pinned MAME. The first later SCI1 enable occurs earlier in the project. Next, compare ADC and IRQ landmarks leading to that enable. [Development log](DEVELOPMENT_LOG.md#startup-sci-configuration-and-enable).
 
 CPU dispatch timestamps matched all 30 records in the 8,400,000 window. The previous 20-cycle discrepancy came from comparing bus time with CPU time. [Development log](DEVELOPMENT_LOG.md#matched-cpu-dispatch-time-after-multiply).
