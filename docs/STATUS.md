@@ -1,5 +1,7 @@
 # Development status
 
+The 20-cycle discrepancy after MULXU.W affects one recorded dispatch in the 8,400,000 window. The following dispatch is aligned again. Next, verify the dispatch clock with a ROM-free multiply sequence. [Development log](DEVELOPMENT_LOG.md#startup-multiply-dispatch-timestamp).
+
 With the matched experimental upload contract and local timing controls, both engines reached the first TSTR write at the same reset-relative time. The 8,400,000 sample still differs. [Development log](DEVELOPMENT_LOG.md#matched-first-tstr-write).
 
 Enabling the same experimental VOP3 upload contract in pinned MAME restored all 31 dispatch matches in cycles 7,468,200–7,468,399. Continue with the matched contract profile. [Development log](DEVELOPMENT_LOG.md#matched-vop3-upload-contract).
