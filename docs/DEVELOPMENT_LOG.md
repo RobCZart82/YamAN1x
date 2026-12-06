@@ -1,3 +1,28 @@
+## Matched first seven SCI1 transmit writes
+
+Using the #426 executable identities and experimental profiles, fresh
+native boots ran to 96 million cycles at both 4,096- and 1,000,000-cycle
+slices. The comparison reused the two pinned MAME six-second runs from
+#426. All seven SCI1 TDR byte writes at 0xFFFFBB matched in order, value
+and time after converting MAME nanoseconds at 16 MHz.
+
+| Bytes | Write cycles |
+| --- | --- |
+| E0 00 20 | 88,528,218 / 88,529,382 / 88,533,010 |
+| E0 00 00 | 88,808,082 / 88,809,246 / 88,812,878 |
+| FE | 92,674,076 |
+
+The native write capture retained 183 records without drops at both
+slice sizes. SCI0 logged only the initial three configuration writes
+and zero receive-data reads. MAME logged SCI0 SCR 0x00 and zero RDR
+reads. No injected serial data was present. The TDR comparison measures
+register writes. Serial wire timing and the SCI0 receive gate remain
+open. Next, compare firmware continuation after FE under this matched
+normal-boot profile.
+
+PR #426 merged as `101e422`. Platform CI and MSan passed on the final
+head and main. Codex review completed without findings.
+
 ## Matched panel control through ADC and SCI1
 
 Two fresh local boot pairs reused the temporary #425 native panel and

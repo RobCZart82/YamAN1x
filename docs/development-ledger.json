@@ -12257,7 +12257,13 @@
     "hardware_validated": false
   },
   "startup_matched_adc_sci1_20261206": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 426,
+    "head": "826ce3597bfe8111c5163fe25209a6bbb33b8dab",
+    "merge_commit": "101e422811c18980c92db793ade61164e640554a",
+    "pr_platform_ci_run": 47650360779,
+    "main_ci_runs": [47654034821, 47654034730],
+    "automated_review": "Completed without findings on the final PR head.",
     "base_commit": "9e455160fb7b630a4d4f661d1034a4b998a0cf2a",
     "native_control": "startup_idle_panel_control_20261206",
     "mame_base": "706dbb73281320c54d7c2f16262c1c3786f2be01",
@@ -12289,6 +12295,53 @@
     "native_sci_dropped": 0,
     "mame_sci_records": 189,
     "mame_sci_dropped": 0,
+    "hardware_validated": false
+  },
+  "startup_matched_sci1_tdr_20261206": {
+    "status": "candidate",
+    "base_commit": "101e422811c18980c92db793ade61164e640554a",
+    "input_and_executable_identities": "startup_matched_adc_sci1_20261206",
+    "native_slices": [
+      4096,
+      1000000
+    ],
+    "native_cycle_limit": 96000000,
+    "mame_seconds": 6,
+    "sci1_tdr_address": "0xFFFFBB",
+    "matched_sci1_tdr": [
+      [
+        88528218,
+        224
+      ],
+      [
+        88529382,
+        0
+      ],
+      [
+        88533010,
+        32
+      ],
+      [
+        88808082,
+        224
+      ],
+      [
+        88809246,
+        0
+      ],
+      [
+        88812878,
+        0
+      ],
+      [
+        92674076,
+        254
+      ]
+    ],
+    "native_sci_writes": 183,
+    "native_sci_dropped": 0,
+    "sci0_rdr_reads": 0,
+    "sci0_enable_observed": false,
     "hardware_validated": false
   }
 }
