@@ -1,3 +1,29 @@
+## Matched panel control through ADC and SCI1
+
+Two fresh local boot pairs reused the temporary #425 native panel and
+timing control. Pinned MAME gained a local ADC input observation in
+its sample-buffer method and retained the experimental upload contract.
+Both used the same local 1.04 firmware, fresh NVRAM, zero analog inputs
+and no serial stimulus. The project reached 90 million cycles at both
+4,096- and 1,000,000-cycle slices. MAME ran for six seconds.
+
+The first lower-bank ADC scan sample cycles for channels 0–3 were
+65,635,192, 65,635,458, 65,635,714 and 65,635,970 in the project.
+MAME recorded 65,635,192, 65,635,458, 65,635,716 and 65,635,970.
+The two-cycle difference is at the sampling observation points.
+MAME read zero on all four channels and logged ADCSR 0x33.
+
+Both wrote SCI1 SCR 0x70 at 0xFFFFBA at cycle 88,441,634 (MAME
+5,527,602,125 ns). This aligns the landmark that differed by 1,709,110
+cycles in #421. The native SCI write window ended at 88,500,000 and
+retained seven writes without drops. MAME retained 189 SCI accesses
+without drops across its full run. Compare later SCI1 frames and
+SCI0 receiver enable in a fresh bounded continuation. The experimental
+profile leaves hardware behavior and MIDI note acceptance open.
+
+PR #425 merged as `9e45516`. Platform CI and MSan passed on the
+final head and main. Codex review completed without findings.
+
 ## Matched idle panel control
 
 A temporary local control changed the native idle panel byte from
