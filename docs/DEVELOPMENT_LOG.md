@@ -1,3 +1,22 @@
+## Startup multiply dispatch timestamp
+
+The #417 matched profile at 4,096- and 1,000,000-cycle slices showed
+the same single timestamp difference in the 30-record window beginning
+at 8,400,000, with no drops. Both engines dispatched MULXU.W (0x5291)
+at 0x03C6A0 at 8,400,036. The next PC, 0x03C6A2, appeared at
+8,400,038 in the native bus timestamp and 8,400,058 in MAME CPU
+time. Both recorded 0x03C6A4 at 8,400,060, and all later tuples in
+the window matched. PC, opcode and raw CCR matched throughout.
+
+The native observer reports the last bus cycle. The multiply handler
+prefetches before charging its internal delay, so the timestamp can
+lag the CPU. Verify this with a ROM-free multiply and following
+instructions across a slice boundary before changing the observer.
+The captured sequence gives no evidence of a persistent CPU lag here.
+
+PR #417 merged as `52bf0ac`. Platform CI and MSan passed on the
+final head and main. Codex review completed without findings.
+
 ## Matched first TSTR write
 
 Fresh local captures reused the #416 executable identities and input
