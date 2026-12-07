@@ -1,4 +1,36 @@
+## SCI0-looking literals in a firmware stack frame
+
+A read-only decode corrected the two literal-load PCs to 0x02673E
+and 0x02686C, and their first call PCs to 0x026746 and 0x026874.
+The earlier #432 and #433 notes used extension-word addresses
+for some of these PCs. The loads use 0xFFFFFFB0 as a displacement
+added to ER6. Nearby instructions also access ER6-relative locals,
+including the long reload at displacement -0x48. The enclosing
+routine at 0x025A08 saves ER6, copies ER7 to ER6 at 0x025A0C,
+then reserves stack space. The direct caller is at 0x02020C.
+
+A pinned MAME dispatch observer recorded ten calls and returns in
+each eight-second AN3 run. After the frame setup on the first
+call, ER6 and ER7 both held 0x00230170. That frame would resolve
+the -0x50 displacement to 0x230120 in NVRAM. Neither corrected
+literal load nor its first call dispatched in these runs, so
+the effective address at those specific sites remains unobserved.
+The reset SCI0 writer at 0x000AD2 was captured as a positive control.
+The SCI traces had zero drops and only the initial SCI0 SCR zero write.
+
+Both native slice sizes (4,096 and 1,000,000) matched all 35
+pinned MAME dispatches for each first-call window, with zero
+drops. The first call dispatch was at 87,803,568 for AN3 zero
+and 87,756,634 for high AN3. Register values are from MAME.
+This establishes the stack-frame interpretation for the observed
+calls. Next, look for a writer with independently verified SCI0
+effective addressing, or a startup state that triggers such a
+write. No board-level MIDI acceptance is established.
+
 ## Direct SCI0 writer encoding check
+
+PR #445 merged as `589a4c7`. Platform CI and MSan passed on the final
+head and main. Codex review completed without findings.
 
 A read-only aligned scan of the local 1.04 image used the
 absolute-address instruction forms from the pinned MAME H8

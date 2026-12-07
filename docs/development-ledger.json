@@ -13158,7 +13158,13 @@
     "hardware_validated": false
   },
   "startup_sci0_direct_writer_scan_20261207": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 445,
+    "head": "83d6a921fbd06a800e7e9b3414989f24c872d3e2",
+    "merge_commit": "589a4c71cc5f7565dd7fe96e4ed736b521c47aed",
+    "pr_ci_runs": [47844386571, 47844386564],
+    "main_ci_runs": [47852111498, 47852111880],
+    "automated_review": "Completed without findings on the final PR head.",
     "base_commit": "8c1ba4b3c4f4a2bb118682833db118e667b02801",
     "profile": "startup_second_fe_itu1_ack_20261207",
     "scr_address": "0xFFFFB2",
@@ -13181,6 +13187,52 @@
     "dropped_dispatches": 0,
     "sci0_scr_write_cycle": 366,
     "sci0_scr_write_value": 0,
+    "hardware_validated": false
+  },
+  "startup_sci0_frame_offsets_20261207": {
+    "status": "candidate",
+    "base_commit": "589a4c71cc5f7565dd7fe96e4ed736b521c47aed",
+    "profile": "startup_sci0_direct_writer_scan_20261207",
+    "mame_executable_sha256": "1952ce275b533c82a0b4a8b91c3fbb4a84c8cbc592ad8d499280521339b92631",
+    "mame_local_driver_diff_sha256": "ebeb218459288038760a0e1ab396b1b11b5eb84cd6d9b3852e18a612119db5fd",
+    "corrected_literal_pcs": [
+      "0x02673E",
+      "0x02686C"
+    ],
+    "corrected_first_call_pcs": [
+      "0x026746",
+      "0x026874"
+    ],
+    "routine_entry": "0x025A08",
+    "caller_pc": "0x02020C",
+    "first_frame_er6": "0x00230170",
+    "derived_first_frame_address": "0x00230120",
+    "effective_address_at_literal_sites_observed": false,
+    "mame_seconds": 8,
+    "mame_calls_by_input": [
+      10,
+      10
+    ],
+    "mame_literal_or_first_call_hits": [
+      0,
+      0
+    ],
+    "mame_sci_drops": 0,
+    "matched_windows_by_input": [
+      [
+        87803568,
+        87803767
+      ],
+      [
+        87756634,
+        87756833
+      ]
+    ],
+    "matched_dispatches_by_input": [
+      35,
+      35
+    ],
+    "dropped_dispatches": 0,
     "hardware_validated": false
   }
 }
