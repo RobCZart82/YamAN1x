@@ -12542,7 +12542,13 @@
     "hardware_validated": false
   },
   "startup_later_sci0_gate_20261207": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 434,
+    "head": "98e0e8a2fc3bb40e3fb2c3b63fcdee4219686be1",
+    "merge_commit": "a0ed80b3f6a64e6c04094b166c6251541232521e",
+    "pr_ci_runs": [47715334925, 47715334836],
+    "main_ci_runs": [47719199546, 47719199512],
+    "automated_review": "Completed without findings on the final PR head.",
     "base_commit": "8792769100d46ad43f9342cf9a1b5ea5ed1ab79c",
     "input_and_executable_identities": "startup_matched_adc_sci1_20261206",
     "native_slice": 1000000,
@@ -12571,6 +12577,69 @@
       0
     ],
     "mame_sci0_rdr_reads": 0,
+    "hardware_validated": false
+  },
+  "startup_an3_transition_20261207": {
+    "status": "candidate",
+    "base_commit": "a0ed80b3f6a64e6c04094b166c6251541232521e",
+    "mame_base": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "native_executable_sha256": "781c9451adef5c27ad4a08936c02e099ce84d3c4b64dcbe1ad0e7e5b91d656fa",
+    "mame_executable_sha256": "34d4d3c5555588e368dd906a40412f04e2c599a71707cfdb4fda47bd26a35e59",
+    "mame_local_driver_diff_sha256": "44492701805eb9b53fdb0796c557b9e567dacd461d57921e8f4e7e467509462e",
+    "rom_identity": "startup_matched_adc_sci1_20261206",
+    "an3_inputs": [
+      0,
+      1023
+    ],
+    "native_slices": [
+      4096,
+      1000000
+    ],
+    "native_first_an3_sample_cycle": 65634880,
+    "matched_dispatch_counts_by_input": {
+      "65634880:65635079": [
+        40,
+        40
+      ],
+      "65635960:65636159": [
+        52,
+        41
+      ]
+    },
+    "dropped_dispatches": 0,
+    "first_sampled_input_dependent_dispatch": {
+      "cycle": 65635962,
+      "pc": [
+        "0x09AC3A",
+        "0x000628"
+      ],
+      "opcode": [
+        "0x6C0B",
+        "0x0C8C"
+      ],
+      "raw_ccr": [
+        "0x00",
+        "0xE5"
+      ]
+    },
+    "mame_sci_seconds": 13,
+    "mame_sci_accesses": [
+      2742,
+      2746
+    ],
+    "mame_dropped_sci_accesses": 0,
+    "mame_sci0_scr_values_by_input": [
+      [
+        0
+      ],
+      [
+        0
+      ]
+    ],
+    "mame_sci0_rdr_reads": [
+      0,
+      0
+    ],
     "hardware_validated": false
   }
 }

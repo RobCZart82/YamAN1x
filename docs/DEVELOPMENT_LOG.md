@@ -1,3 +1,31 @@
+## Matched AN3-dependent startup transition
+
+With the idle-panel and upload-contract controls, we varied only
+AN3 (0 or 1023), using unchanged local 1.04 firmware, fresh NVRAM,
+and no serial stimulus. Pinned MAME (`706dbb73281320c54d7c2f16262c1c3786f2be01`)
+bound its channel-3 ADC callback to return 1023 when
+`YAMANIX_LOCAL_AN3_HIGH` was present and zero otherwise. The native
+probe used the eight-channel scan option with all other channels zero.
+Its first AN3 sample was at cycle 65,634,880 in both cases.
+
+Both inputs matched pinned MAME for all 40 dispatches in cycles
+65,634,880–65,635,079. In cycles 65,635,960–65,636,159 the input
+changed the continuation. At cycle 65,635,962, zero dispatched
+0x09AC3A (opcode 0x6C0B, CCR 0x00) and high dispatched 0x000628
+(opcode 0x0C8C, CCR 0xE5). Native slices of 4,096 and 1,000,000
+cycles matched the MAME PC, opcode, raw CCR and cycle across all
+52 low-input and 41 high-input dispatches, with zero drops.
+The interval between the samples remains open. The 13-second MAME
+runs had 2,742 and 2,746 SCI accesses respectively, with zero drops,
+only SCI0 SCR 0x00 and no SCI0 RDR read. Native runs reached 193
+million cycles with no observed SCI0 RDR read.
+
+Both engines therefore reproduced an input-dependent transition.
+Next, compare the intervening dispatches and the ADC-result read
+and branch that lead to it, then follow the changed path toward the
+SCI0 firmware gate. This is a local experimental profile.
+See the ledger for the executable and observer identities.
+
 ## Matched later startup dispatch and MIDI receive state
 
 Three fresh boot pairs reused the #426 executable and profile
@@ -11,8 +39,10 @@ with zero drops. The gaps between windows remain unsampled.
 The MAME runs reported only the initial SCI0 SCR write of 0x00
 and zero SCI0 RDR reads. These samples extend the matched startup
 reference beyond eight seconds while leaving receiver enable open.
-The next probe should vary one supported firmware input and observe
-a distinct state transition before extending the no-input baseline.
+The AN3 comparison above tests an input-dependent continuation.
+
+PR #434 merged as `a0ed80b`. Platform CI and MSan passed on the final
+head and main. Codex review completed without findings.
 
 PR #433 merged as `8792769`. Platform CI and MSan passed on the final
 head and main. Codex review completed without findings.
