@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+The matched service profile reaches T6 in both engines and produces NG only after STORE. The SCI writes match through the result. [Development log](DEVELOPMENT_LOG.md#matched-service-mode-entry-and-t6-execution).
+
 The DMS presence input changed the firmware flag and SCI1 timing in MAME. SCI0 stayed disabled in both eight-second controls. [Development log](DEVELOPMENT_LOG.md#dms-presence-control-and-the-sci0-gate).
 
 The SCI0-looking literals are ER6-relative offsets in a routine with an observed NVRAM stack frame. The corrected literal sites did not execute in the bounded runs. [Development log](DEVELOPMENT_LOG.md#sci0-looking-literals-in-a-firmware-stack-frame).
@@ -173,8 +175,10 @@ tests bytes at 0x234A63 and 0x234940. ITU1 overflow drives
 the counter and the handler acknowledges overflow at 0xFFFF71.
 Follow SCI0 control-register writer paths and identify the earliest
 startup state that can reach a receive-enable write. The DMS
-presence signal did not enable SCI0. Resume the service-panel
-comparison with the matched timing controls.
+presence signal did not enable SCI0. The matched service-panel
+control now reaches and executes T6 in both engines. Trace the
+diagnostic return and its relationship to the documented MIDI
+loopback.
 
 The project scan and pinned-source MAME both reach the `EA90` / `6A28` panel-read instruction, but the first measured reads occur at 92,381,680 and 63,025,100 cycles. Under the same reset-relative 4.2-second panel chord, they therefore sample different input states (`FF` and `F7`). A longer project chord still ends at Welcome. This is an observed timing/input difference, not yet an identified cause of the service-mode decision. The exact locked-source MAME repeats also differ from the older #362 reference; its executable identity was not recorded, so that discrepancy remains unresolved.
 
