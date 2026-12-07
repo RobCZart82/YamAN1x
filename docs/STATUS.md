@@ -1,5 +1,7 @@
 # Development status
 
+The secondary AN3 byte at 0x23C987 was cleared in both profiles, with no reads in the 13-second MAME capture. [Development log](DEVELOPMENT_LOG.md#matched-clearing-of-the-secondary-an3-startup-byte).
+
 Both engines reproduced the later AN3 flag decision. High AN3 reaches a store to 0x23C987 before the two paths rejoin. [Development log](DEVELOPMENT_LOG.md#matched-later-an3-flag-decision).
 
 The MAME capture confirms that the AN3 startup flag changes the branch at 0x0275F2. The native traces match both continuations. [Development log](DEVELOPMENT_LOG.md#matched-branch-after-the-an3-startup-flag-read).

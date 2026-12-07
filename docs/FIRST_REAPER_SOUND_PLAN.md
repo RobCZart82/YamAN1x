@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+The secondary AN3 byte at 0x23C987 was cleared in both profiles, with no reads in the 13-second MAME capture. [Development log](DEVELOPMENT_LOG.md#matched-clearing-of-the-secondary-an3-startup-byte).
+
 Both engines reproduced the later AN3 flag decision. High AN3 reaches a store to 0x23C987 before the two paths rejoin. [Development log](DEVELOPMENT_LOG.md#matched-later-an3-flag-decision).
 
 The MAME capture confirms that the AN3 startup flag changes the branch at 0x0275F2. The native traces match both continuations. [Development log](DEVELOPMENT_LOG.md#matched-branch-after-the-an3-startup-flag-read).
@@ -148,9 +150,11 @@ See [clock and table evidence](an1x-clock-and-table-rom.md) and
 The active comparison uses the matched idle-panel profile. The AN3
 control exposed an ADC-result threshold branch and a flag at
 0x23CBAF. The later decision at 0x00F926 reaches a store to
-0x23C987 on the high-input path. Observe the first consumers of
-that byte after the paths rejoin and check SCI0 state. The
-service-panel comparison below records an earlier profile.
+0x23C987 on the high-input path. Both profiles clear that byte
+without an observed read. Compare the SCI1 startup exchange across
+these inputs and identify any firmware wait before targeting more
+board signals. The service-panel comparison below records an
+earlier profile.
 
 The project scan and pinned-source MAME both reach the `EA90` / `6A28` panel-read instruction, but the first measured reads occur at 92,381,680 and 63,025,100 cycles. Under the same reset-relative 4.2-second panel chord, they therefore sample different input states (`FF` and `F7`). A longer project chord still ends at Welcome. This is an observed timing/input difference, not yet an identified cause of the service-mode decision. The exact locked-source MAME repeats also differ from the older #362 reference; its executable identity was not recorded, so that discrepancy remains unresolved.
 
