@@ -12760,7 +12760,13 @@
     "hardware_validated": false
   },
   "startup_an3_later_flag_decision_20261207": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 438,
+    "head": "601aa023b90701578c0dc7be2178c0002ced8d77",
+    "merge_commit": "794cb2dfeeec03246077de87c7d0d7208318f411",
+    "pr_ci_runs": [47750606091, 47750606150],
+    "main_ci_runs": [47755091057, 47755091117],
+    "automated_review": "Completed without findings on the final PR head.",
     "base_commit": "31eaab5346755eb3e71414f9ea115f36627b685f",
     "profile": "startup_an3_flag_consumer_20261207",
     "matched_windows_by_input": [
@@ -12798,6 +12804,69 @@
       373,
       274
     ],
+    "mame_sci0_scr_values_by_input": [
+      [
+        0
+      ],
+      [
+        0
+      ]
+    ],
+    "mame_sci0_rdr_reads": [
+      0,
+      0
+    ],
+    "mame_dropped_sci_accesses": 0,
+    "hardware_validated": false
+  },
+  "startup_an3_secondary_byte_20261207": {
+    "status": "candidate",
+    "base_commit": "794cb2dfeeec03246077de87c7d0d7208318f411",
+    "profile": "startup_an3_flag_consumer_20261207",
+    "mame_executable_sha256": "23e43b6a614942c4d4c6f93e50e34e6a12ec24de998c54cf54f53c8d55b5a3c7",
+    "mame_local_driver_diff_sha256": "1768d191e008b94298b0372abab1d61e1c7acb49ed4939def8217d17ba02acfe",
+    "address": "0x23C987",
+    "mame_write_cycles_by_input": [
+      [
+        198476,
+        66249928
+      ],
+      [
+        198476,
+        65636976,
+        66249924
+      ]
+    ],
+    "mame_write_values_by_input": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "mame_reads_by_input": [
+      0,
+      0
+    ],
+    "matched_window": [
+      66249880,
+      66250079
+    ],
+    "matched_dispatches_by_input": [
+      36,
+      37
+    ],
+    "dropped_dispatches": 0,
+    "clear_store_pc": "0x00EC76",
+    "clear_store_ccr": [
+      "0x04",
+      "0x04"
+    ],
+    "mame_sci_seconds": 13,
     "mame_sci0_scr_values_by_input": [
       [
         0

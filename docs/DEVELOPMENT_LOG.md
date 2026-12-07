@@ -1,3 +1,26 @@
+## Matched clearing of the secondary AN3 startup byte
+
+A low-byte MAME tap at 0x23C987 recorded reset-time zero in both
+AN3 runs at cycle 198,476. Only high AN3 wrote 1, at 65,636,976.
+The byte returned to zero at 66,249,924 for high AN3 and was
+written as zero at 66,249,928 for low AN3. The tap recorded no
+reads of this byte through the 13-second bound in either run.
+
+Both native slice sizes (4,096 and 1,000,000) matched the MAME
+dispatch PC, opcode, raw CCR and cycle for all 36 low-input and
+37 high-input records in cycles 66,249,880–66,250,079. There
+were zero drops. In each profile the store at 0x00EC76 dispatches
+eight cycles before the zero write observed by the MAME tap.
+The trailing dispatch at 0x00EC7C has CCR 0x04 in both profiles.
+The write values come from the MAME tap.
+
+Both MAME runs kept SCI0 SCR at zero and recorded no SCI0 RDR
+reads with zero SCI capture drops. The first seven SCI1 transmit
+values remained E0 00 20 E0 00 00 FE in both captures. Next,
+compare the timing of the SCI1 startup exchange and any firmware
+wait before assessing a board input dependency. The secondary
+byte has no observed read before its clear in this profile.
+
 ## Matched later AN3 flag decision
 
 Fresh boots reused the #437 firmware, executable identities and
@@ -21,8 +44,11 @@ message, and native end-of-run LCD buffers match across inputs.
 The data-write counts establish different LCD traffic. The capture
 does not associate a specific display message with 0x23C987.
 Both MAME runs recorded only SCI0 SCR 0x00 and zero SCI0 RDR
-reads, with zero SCI capture drops. Next, watch 0x23C987 and its
-first consumers after the common return. The board remains unverified.
+reads, with zero SCI capture drops. The comparison above tracks
+the later clear at 0x23C987. The board remains unverified.
+
+PR #438 merged as `794cb2d`. Platform CI and MSan passed on the final
+head and main. Codex review completed without findings.
 
 ## Matched branch after the AN3 startup flag read
 
