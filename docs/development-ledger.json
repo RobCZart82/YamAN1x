@@ -13118,7 +13118,15 @@
     "hardware_validated": false
   },
   "startup_second_fe_itu1_ack_20261207": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 444,
+    "head": "3190fb75f32709710f6b0599c271af5395f688dd",
+    "merge_commit": "8c1ba4b3c4f4a2bb118682833db118e667b02801",
+    "pr_ci_runs": [47822084907, 47822085018],
+    "main_ci_runs": [47828835614, 47828835529],
+    "main_platform_ci_successful_attempt": 3,
+    "macos_runner_capacity_cancelled_jobs": [146662049516, 146687541346],
+    "automated_review": "Completed without findings on the final PR head.",
     "base_commit": "755ebf40f008545b726437826cdb097683c8189e",
     "profile": "startup_second_fe_itu1_irq_20261207",
     "mame_executable_sha256": "5f4dfeccddf6b4d506b18153eb6e7f0c9dcdf0566a9a80bae73e2c2a10e72519",
@@ -13147,6 +13155,32 @@
     "decoded_inhibit_target": "0x001518",
     "inhibit_taken_in_trace": false,
     "mame_dropped_irq_events": 0,
+    "hardware_validated": false
+  },
+  "startup_sci0_direct_writer_scan_20261207": {
+    "status": "candidate",
+    "base_commit": "8c1ba4b3c4f4a2bb118682833db118e667b02801",
+    "profile": "startup_second_fe_itu1_ack_20261207",
+    "scr_address": "0xFFFFB2",
+    "absolute16_or_extended_mov_store_matches": 0,
+    "absolute_bit_modify_matches": 0,
+    "confirmed_direct_zero_store_pcs": [
+      "0x000AD2",
+      "0x000C56"
+    ],
+    "matched_window": [
+      330,
+      529
+    ],
+    "matched_dispatches": 47,
+    "matched_sci_writes": 6,
+    "cycle_slices": [
+      4096,
+      1000000
+    ],
+    "dropped_dispatches": 0,
+    "sci0_scr_write_cycle": 366,
+    "sci0_scr_write_value": 0,
     "hardware_validated": false
   }
 }

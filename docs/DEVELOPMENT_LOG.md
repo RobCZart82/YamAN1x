@@ -1,4 +1,33 @@
+## Direct SCI0 writer encoding check
+
+A read-only aligned scan of the local 1.04 image used the
+absolute-address instruction forms from the pinned MAME H8
+opcode table. It found no matching direct byte, word or long
+MOV store using an absolute 16- or 24/32-bit effective address
+that overlaps SCI0 SCR at 0xFFFFB2. It also found no matching
+absolute bit-modify instruction for that byte. Of the previously
+listed short store candidates, the two confirmed reset writes
+at 0x000AD2 and 0x000C56 both load zero. This scan does not
+resolve register-indirect writes or the provenance of their
+effective addresses.
+
+Fresh idle-panel runs used AN3 zero and the #444 MAME executable.
+Both native slice sizes matched all 47 MAME dispatches in cycles
+330–529 with zero drops. All six captured SCI configuration writes
+also match by address, value and cycle. SCI0 SCR received zero at
+cycle 366. This provides a direct-write control for the next probe.
+
+Next, identify candidate SCI setup helpers that accept register
+addresses indirectly, then trace their caller context and effective
+addresses. Keep receiver enable gated on an actual nonzero SCR
+write with RE set. The hardware remains unverified.
+
 ## ITU1 status acknowledgement on the SCI1 FE path
+
+PR #444 merged as `8c1ba4b`. The final PR head passed platform CI and
+MSan, and Codex review completed without findings. The main macOS
+job was cancelled twice due to hosted runner capacity. The targeted
+third attempt passed and main platform CI and MSan are green.
 
 Pinned MAME observed a byte read of 0xFE and a byte write of
 0xFA at the ITU1 status register 0xFFFF71. In the AN3 zero run

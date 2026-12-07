@@ -1,5 +1,7 @@
 # Development status
 
+The direct SCI0 SCR encoding check narrows the next probe to indirect writer paths. The reset-time six-write control matches pinned MAME. [Development log](DEVELOPMENT_LOG.md#direct-sci0-writer-encoding-check).
+
 Pinned MAME recorded the ITU1 overflow acknowledgement on both FE paths. The next comparison returns to SCI0 control writers. [Development log](DEVELOPMENT_LOG.md#itu1-status-acknowledgement-on-the-sci1-fe-path).
 
 ITU1 overflow invokes the firmware handler that sends the second SCI1 FE. Both engines match the sampled handler entry. [Development log](DEVELOPMENT_LOG.md#itu-channel-1-overflow-before-the-second-sci1-fe).
