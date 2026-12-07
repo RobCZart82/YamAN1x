@@ -1,3 +1,29 @@
+## Matched later AN3 flag decision
+
+Fresh boots reused the #437 firmware, executable identities and
+idle-panel inputs. Pinned MAME and both native slice sizes (4,096
+and 1,000,000) matched PC, opcode, raw CCR and dispatch cycle for
+all 27 low-input and 30 high-input dispatches around 0x00F926.
+There were zero drops. The low-input window starts at 65,704,240
+and the high-input window at 65,636,948. Each covers 200 cycles.
+
+The byte load at 0x00F920 addresses 0x23CBAF. In MAME the flag
+read returns 1 for low AN3 and 0 for high AN3. The BNE at 0x00F926
+sees CCR 0x00 or 0x04, respectively. Low AN3 jumps to the return
+at 0x00F942. High AN3 reaches 0x00F93A, which loads 1 into R0L,
+and then executes the store at 0x00F93C. A read-only check of the
+instruction extension identifies 0x23C987 as the store address.
+Both paths return to dispatch 0x00F0CC and call 0x00D014.
+
+MAME counted 373 and 274 LCD data writes in the six-second
+captures. Their bounded textual prefix contains the same welcome
+message, and native end-of-run LCD buffers match across inputs.
+The data-write counts establish different LCD traffic. The capture
+does not associate a specific display message with 0x23C987.
+Both MAME runs recorded only SCI0 SCR 0x00 and zero SCI0 RDR
+reads, with zero SCI capture drops. Next, watch 0x23C987 and its
+first consumers after the common return. The board remains unverified.
+
 ## Matched branch after the AN3 startup flag read
 
 Under the #435 profile, a pinned MAME bus tap on the low byte of
@@ -19,9 +45,11 @@ At the later read associated with branch 0x00F926, the flag
 remains 0x01 for low input and 0x00 for high input. The low-input
 run clears it at cycle 89,101,334. The 13-second MAME runs
 again recorded only SCI0 SCR 0x00 and zero SCI0 RDR reads,
-with zero SCI capture drops. Next, inspect the later flag-read
-branch and its connection to the startup display before treating
-the flag as a MIDI enable condition. The board remains unverified.
+with zero SCI capture drops. The comparison above resolves the
+later branch. The board remains unverified.
+
+PR #437 merged as `31eaab5`. Platform CI and MSan passed on the final
+head and main. Codex review completed without findings.
 
 ## Matched AN3 result and threshold branch
 
