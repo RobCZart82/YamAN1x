@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+Changing only AN3 reproduced two distinct firmware paths in both engines. SCI0 SCR stayed at zero in the 13-second MAME captures. [Development log](DEVELOPMENT_LOG.md#matched-an3-dependent-startup-transition).
+
 The matched-panel startup firmware consumed synthetic SCI1 A5 and F8 triplets, with no SCI0 enable in the observed continuation. [Development log](DEVELOPMENT_LOG.md#synthetic-sci1-replies-with-matched-idle-panel).
 
 The matched experimental profile aligns all 730 observed SCI writes from six to eight nominal seconds. SCI0 has no writes or receive reads in that interval. [Development log](DEVELOPMENT_LOG.md#matched-sci-activity-from-six-to-eight-seconds).
@@ -136,6 +138,12 @@ See [clock and table evidence](an1x-clock-and-table-rom.md) and
 [MEG research](an1x-meg-research.md).
 
 ### 1. Locate the first firmware divergence
+
+The active comparison uses the matched idle-panel profile. The AN3
+control exposed two repeatable continuations. Compare the ADC-result
+read and branch between the two recorded windows before extending
+the SCI0 probe. The service-panel comparison below records an earlier
+profile and remains relevant if the matched idle-panel path stalls.
 
 The project scan and pinned-source MAME both reach the `EA90` / `6A28` panel-read instruction, but the first measured reads occur at 92,381,680 and 63,025,100 cycles. Under the same reset-relative 4.2-second panel chord, they therefore sample different input states (`FF` and `F7`). A longer project chord still ends at Welcome. This is an observed timing/input difference, not yet an identified cause of the service-mode decision. The exact locked-source MAME repeats also differ from the older #362 reference; its executable identity was not recorded, so that discrepancy remains unresolved.
 

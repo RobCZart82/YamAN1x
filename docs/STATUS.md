@@ -1,5 +1,7 @@
 # Development status
 
+Changing only AN3 reproduced two distinct firmware paths in both engines. SCI0 SCR stayed at zero in the 13-second MAME captures. [Development log](DEVELOPMENT_LOG.md#matched-an3-dependent-startup-transition).
+
 The matched-panel startup firmware consumed synthetic SCI1 A5 and F8 triplets, with no SCI0 enable in the observed continuation. [Development log](DEVELOPMENT_LOG.md#synthetic-sci1-replies-with-matched-idle-panel).
 
 The matched experimental profile aligns all 730 observed SCI writes from six to eight nominal seconds. SCI0 has no writes or receive reads in that interval. [Development log](DEVELOPMENT_LOG.md#matched-sci-activity-from-six-to-eight-seconds).
