@@ -1,4 +1,34 @@
+## DMS presence control and the SCI0 gate
+
+Two fresh eight-second MAME runs per setting used the #446
+executable, idle panel, AN3 zero, fresh NVRAM and no serial input.
+The only changed input was P92, through the existing DMS presence
+option. At the observed P9 read (0xFFFFD2) the byte was 0xDE
+with DMS absent and 0xDA with DMS present. The firmware wrote
+0 or 1 to 0x23CBC3 respectively, following the two paths around
+0x06C578. The MAME tap reports the low lane of 0x23CBC2–0x23CBC3.
+This verifies that the firmware observed the input change.
+
+The two repeats per setting reproduced the SCI access stream,
+P9 access records, DMS flag writes and watched dispatch records.
+The first SCI1 TDR write moved from cycle 88,528,218 to
+88,983,394. The seven-byte prefix remained E0 00 20 E0 00 00 FE.
+SCI0 SCR had only its initial zero write, and SCI0 RDR had
+no reads in either case. The SCI captures contained 919 and 909
+accesses respectively with zero drops.
+
+This is a pinned-MAME input control. The absent case uses the
+earlier matched native profile. The installed case is a presence
+signal experiment and has no matched native run or hardware
+validation. The signal alone does not open SCI0 in this window.
+Next, compare the documented power-on service chord with the
+timing-adjusted native probe and watch for a reproducible SCI0
+configuration path.
+
 ## SCI0-looking literals in a firmware stack frame
+
+PR #446 merged as `1ea2ca2`. Platform CI and MSan passed on the final
+head and main. Codex review completed without findings.
 
 A read-only decode corrected the two literal-load PCs to 0x02673E
 and 0x02686C, and their first call PCs to 0x026746 and 0x026874.

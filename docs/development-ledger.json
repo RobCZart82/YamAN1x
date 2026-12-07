@@ -13190,7 +13190,13 @@
     "hardware_validated": false
   },
   "startup_sci0_frame_offsets_20261207": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 446,
+    "head": "a99f4dd54e8efdac147ee40862aabf2243ff2507",
+    "merge_commit": "1ea2ca214a04dcee098faaf12330a884692bcb22",
+    "pr_ci_runs": [47860740301, 47860740259],
+    "main_ci_runs": [47868636542, 47868636410],
+    "automated_review": "Completed without findings on the final PR head.",
     "base_commit": "589a4c71cc5f7565dd7fe96e4ed736b521c47aed",
     "profile": "startup_sci0_direct_writer_scan_20261207",
     "mame_executable_sha256": "1952ce275b533c82a0b4a8b91c3fbb4a84c8cbc592ad8d499280521339b92631",
@@ -13233,6 +13239,49 @@
       35
     ],
     "dropped_dispatches": 0,
+    "hardware_validated": false
+  },
+  "startup_sci0_dms_control_20261207": {
+    "status": "candidate",
+    "base_commit": "1ea2ca214a04dcee098faaf12330a884692bcb22",
+    "profile": "startup_sci0_frame_offsets_20261207",
+    "mame_seconds": 8,
+    "mame_repeats_per_setting": 2,
+    "dms_settings": [
+      "absent",
+      "installed"
+    ],
+    "p9_read_values": [
+      "0xDE",
+      "0xDA"
+    ],
+    "flag_address": "0x23CBC3",
+    "dms_flag_values": [
+      0,
+      1
+    ],
+    "first_sci1_tdr_cycles": [
+      88528218,
+      88983394
+    ],
+    "sci_accesses": [
+      919,
+      909
+    ],
+    "sci_drops": 0,
+    "sci0_scr_values": [
+      [
+        0
+      ],
+      [
+        0
+      ]
+    ],
+    "sci0_rdr_reads": [
+      0,
+      0
+    ],
+    "matched_installed_native": false,
     "hardware_validated": false
   }
 }
