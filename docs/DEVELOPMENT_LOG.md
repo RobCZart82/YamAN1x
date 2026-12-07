@@ -1,3 +1,30 @@
+## SCI1 FE counter and inhibit-byte producers
+
+A pinned MAME build added read and write taps for the low byte at
+0x234A63 and the high byte at 0x234940. Seven-second local runs
+reused the #441 inputs, unchanged firmware and fresh NVRAM.
+Both recorded 103 matching-address accesses. All selected
+byte masks were 0xFF. The taps record bus accesses. The earlier
+#441 native comparison supplies instruction dispatch timing.
+
+Before the second FE, 0x234A63 reads as 7 at cycles 96,868,022
+and 96,867,756 for AN3 at 0 and 1023. The next tested byte,
+0x234940, reads as zero at 96,868,040 and 96,867,774. The counter
+then returns to zero at 96,868,750 and 96,868,484, respectively.
+The repeated counter writes advance through 1–7 at the store
+instruction at 0x001524, then write zero on the send path
+at 0x00151A. These instruction addresses come from the firmware
+extensions. The tap logs the subsequent PCs 0x00152A and
+0x001520 at the actual write cycles.
+
+The observed writes after initial setup to 0x234940 came in two
+1-to-0 pairs in both profiles. The tap PCs were 0x0599F8 and
+0x059A28, near the two initial E0 messages. Neither MAME run
+enabled SCI0 or read its receive register, with zero dropped
+SCI accesses. Next, identify the interrupt source and period
+for the counter update, then determine which routine can hold
+the inhibit byte across an update.
+
 ## Matched firmware path for the second SCI1 FE
 
 Fresh boot captures reused the #439 executable identities and
@@ -21,9 +48,11 @@ offset between the inputs. The memory addresses come from
 the read-only instruction extensions. The dispatch trace
 does not measure the source bytes or identify their producers.
 
-Next, observe the writes to 0x234A63 and 0x234940 and test
-which producer schedules the repeated FE. This is a local
-startup profile with the SCI0 receiver still unverified.
+The taps above identify the writes to the two tested bytes.
+This is a local startup profile with the SCI0 receiver still unverified.
+
+PR #441 merged as `6038891`. Platform CI and MSan passed on the final
+head and main. Codex review completed without findings.
 
 ## Matched SCI1 timing across AN3 inputs
 

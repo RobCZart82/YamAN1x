@@ -1,5 +1,7 @@
 # Development status
 
+Pinned MAME observed the SCI1 FE counter advance through 1–7 and reset on the send path. The second FE saw the inhibit byte clear in both profiles. [Development log](DEVELOPMENT_LOG.md#sci1-fe-counter-and-inhibit-byte-producers).
+
 Both engines reproduced the caller and transmit-handler path for the second SCI1 FE. [Development log](DEVELOPMENT_LOG.md#matched-firmware-path-for-the-second-sci1-fe).
 
 AN3 changes the timing of the first SCI1 messages. The bytes are identical and both native traces match MAME. [Development log](DEVELOPMENT_LOG.md#matched-sci1-timing-across-an3-inputs).
