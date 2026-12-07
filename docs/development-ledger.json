@@ -13006,7 +13006,13 @@
     "hardware_validated": false
   },
   "startup_second_fe_producers_20261207": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 442,
+    "head": "f19f729e3ef97b527b106021d78f492701180e12",
+    "merge_commit": "63a633e2cb4834311ca5373aa64b60c0ceb34959",
+    "pr_ci_runs": [47795313395, 47795313311],
+    "main_ci_runs": [47801903030, 47801903002],
+    "automated_review": "Completed without findings on the final PR head.",
     "base_commit": "603889173232accd016a17f4f6162fde0fe74a88",
     "profile": "startup_second_fe_path_20261207",
     "mame_executable_sha256": "adfad1f87ffde4f8d0ba11e7e986809b3747050f27fa6cfc42c534b41e730641",
@@ -13061,6 +13067,47 @@
     "mame_sci0_rdr_reads": [
       0,
       0
+    ],
+    "hardware_validated": false
+  },
+  "startup_second_fe_itu1_irq_20261207": {
+    "status": "candidate",
+    "base_commit": "63a633e2cb4834311ca5373aa64b60c0ceb34959",
+    "profile": "startup_second_fe_producers_20261207",
+    "vector": 30,
+    "source": "ITU channel 1 overflow",
+    "mame_request_cycles": [
+      95818800,
+      96343088,
+      96867376,
+      97391664
+    ],
+    "request_period_cycles": 524288,
+    "mame_accepted_cycles_by_input": [
+      96867774,
+      96867508
+    ],
+    "handler_pc": "0x0014AC",
+    "handler_ccr": "0xC4",
+    "matched_windows_by_input": [
+      [
+        96867740,
+        96867939
+      ],
+      [
+        96867474,
+        96867673
+      ]
+    ],
+    "matched_dispatches_by_input": [
+      22,
+      22
+    ],
+    "dropped_dispatches": 0,
+    "mame_dropped_irq_events": 0,
+    "native_cumulative_irq_drops_by_input": [
+      2118,
+      2114
     ],
     "hardware_validated": false
   }

@@ -1,5 +1,7 @@
 # Development status
 
+ITU1 overflow invokes the firmware handler that sends the second SCI1 FE. Both engines match the sampled handler entry. [Development log](DEVELOPMENT_LOG.md#itu-channel-1-overflow-before-the-second-sci1-fe).
+
 Pinned MAME observed the SCI1 FE counter advance through 1–7 and reset on the send path. The second FE saw the inhibit byte clear in both profiles. [Development log](DEVELOPMENT_LOG.md#sci1-fe-counter-and-inhibit-byte-producers).
 
 Both engines reproduced the caller and transmit-handler path for the second SCI1 FE. [Development log](DEVELOPMENT_LOG.md#matched-firmware-path-for-the-second-sci1-fe).
