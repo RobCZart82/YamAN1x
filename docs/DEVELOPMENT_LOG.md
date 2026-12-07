@@ -1,3 +1,28 @@
+## Matched branch after the AN3 startup flag read
+
+Under the #435 profile, a pinned MAME bus tap on the low byte of
+0x23CBAE–0x23CBAF recorded 0x00 written at cycle 203,444 in both
+AN3 runs. With AN3 at zero, it recorded 0x01 written at cycle
+65,635,266 and read back at cycle 65,635,284. With AN3 at 1023,
+the corresponding read returned 0x00 at cycle 65,635,262.
+
+The load starts at 0x0275EC and the following BEQ at 0x0275F2
+has raw CCR 0x01 on zero AN3 and 0x04 on high AN3. Its next
+dispatch is 0x0275F4 at 65,635,288 or 0x0275FC at 65,635,266,
+respectively. Both native slice sizes (4,096 and 1,000,000)
+matched all 29 low-input and 38 high-input dispatches against
+MAME in cycles 65,635,258–65,635,457, with zero drops. Read and
+write values are from the MAME tap. The native comparison covers
+PC, opcode, raw CCR and dispatch cycle.
+
+At the later read associated with branch 0x00F926, the flag
+remains 0x01 for low input and 0x00 for high input. The low-input
+run clears it at cycle 89,101,334. The 13-second MAME runs
+again recorded only SCI0 SCR 0x00 and zero SCI0 RDR reads,
+with zero SCI capture drops. Next, inspect the later flag-read
+branch and its connection to the startup display before treating
+the flag as a MIDI enable condition. The board remains unverified.
+
 ## Matched AN3 result and threshold branch
 
 A fresh bounded comparison reused the #435 profile, firmware and
@@ -22,8 +47,10 @@ dispatch at 65,635,244 is 0x00FB4C for zero and 0x00FB5C for high.
 The zero path reaches the byte store at 0x00FB56, whose instruction
 encodes address 0x23CBAF and whose immediate predecessor loads 1
 into R0L. The high path skips that store in the observed window.
-Follow how firmware uses this state and whether either path leads
-to SCI0 initialization. The trace establishes the branch for the
+The comparison above observes the subsequent flag read and branch.
+
+PR #436 merged as `2e4a68f`. Platform CI and MSan passed on the final
+head and main. Codex review completed without findings. The trace establishes the branch for the
 experimental inputs. Board-level AN3 behavior remains open.
 
 ## Matched AN3-dependent startup transition

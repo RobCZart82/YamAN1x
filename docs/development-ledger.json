@@ -12649,7 +12649,13 @@
     "hardware_validated": false
   },
   "startup_an3_threshold_20261207": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 436,
+    "head": "846d26bcf09593c438ee264f43d56623437c2768",
+    "merge_commit": "2e4a68f648557fd44a96c36173d51cacdb88ce58",
+    "pr_ci_runs": [47732386679, 47732386706],
+    "main_ci_runs": [47736780492, 47736780634],
+    "automated_review": "Completed without findings on the final PR head.",
     "base_commit": "bb26fd839c6ae0bec37adeb5000afb08f699dcf5",
     "profile": "startup_an3_transition_20261207",
     "window": [
@@ -12689,6 +12695,62 @@
       "encoded_address": "0x23CBAF",
       "preceding_immediate": 1
     },
+    "hardware_validated": false
+  },
+  "startup_an3_flag_consumer_20261207": {
+    "status": "candidate",
+    "base_commit": "2e4a68f648557fd44a96c36173d51cacdb88ce58",
+    "profile": "startup_an3_transition_20261207",
+    "mame_executable_sha256": "50a8084df7ce938590b35f661de99651b5e6b19fb982a6d6776dde0b160a905e",
+    "mame_local_driver_diff_sha256": "c4668c5e4d6650cfdf5580052472ac43670b32de8ca6e38a0dc581f43d4ca843",
+    "flag_address": "0x23CBAF",
+    "matched_window": [
+      65635258,
+      65635457
+    ],
+    "matched_dispatches_by_input": [
+      29,
+      38
+    ],
+    "dropped_dispatches": 0,
+    "mame_setup_write_cycle": 203444,
+    "mame_low_an3_flag_set_cycle": 65635266,
+    "mame_read_values": [
+      1,
+      0
+    ],
+    "mame_read_cycles": [
+      65635284,
+      65635262
+    ],
+    "consumer_branch_pc": "0x0275F2",
+    "consumer_branch_ccr": [
+      "0x01",
+      "0x04"
+    ],
+    "consumer_next_pc": [
+      "0x0275F4",
+      "0x0275FC"
+    ],
+    "mame_later_flag_read_cycles": [
+      65704248,
+      65636956
+    ],
+    "mame_low_an3_flag_clear_cycle": 89101334,
+    "mame_sci_seconds": 13,
+    "mame_sci0_scr_values_by_input": [
+      [
+        0
+      ],
+      [
+        0
+      ]
+    ],
+    "mame_sci0_rdr_reads": [
+      0,
+      0
+    ],
+    "mame_dropped_sci_accesses": 0,
     "hardware_validated": false
   }
 }
