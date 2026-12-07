@@ -1,3 +1,30 @@
+## Matched firmware path for the second SCI1 FE
+
+Fresh boot captures reused the #439 executable identities and
+idle-panel profile with AN3 at 0 or 1023 and no serial stimulus.
+Both native slice sizes (4,096 and 1,000,000) matched the MAME
+PC, opcode, raw CCR and cycle across two adjacent windows for
+each input, 36 and 30 dispatches per input with zero drops.
+The window pairs start at cycle 96,867,920 or 96,867,654.
+
+Before the second FE, the firmware loads a byte from 0x234A63
+at 0x0014F8, adds one and compares with 8. The branch at
+0x001502 falls through with CCR 0x84. It tests a byte from
+0x234940, and the branch at 0x00150C falls through with
+CCR 0x84. The caller loads FE into R0H at 0x001512 and calls
+0x00FAB0. The send routine reaches the SCR write at 0x00FAE6
+and the following transmit-handler sequence reaches the TDR
+store at 0x0018B0 with CCR 0xC8. MAME logs the SCI1 TDR byte
+FE at cycles 96,868,282 and 96,868,016, four cycles after
+that dispatch. The same sequence and flags occur at a 266-cycle
+offset between the inputs. The memory addresses come from
+the read-only instruction extensions. The dispatch trace
+does not measure the source bytes or identify their producers.
+
+Next, observe the writes to 0x234A63 and 0x234940 and test
+which producer schedules the repeated FE. This is a local
+startup profile with the SCI0 receiver still unverified.
+
 ## Matched SCI1 timing across AN3 inputs
 
 Fresh native captures reused the #439 profile and pinned MAME
@@ -17,9 +44,11 @@ seconds in either case. The first two messages and subsequent
 FE therefore proceed without a received byte for these inputs.
 SCI0 remained disabled in the same MAME captures.
 
-Next, inspect the firmware path that schedules repeated FE
-writes and check a specific receive-data or timer condition there.
+The comparison above follows the second FE back to its caller.
 This comparison establishes timing for a local profile.
+
+PR #440 merged as `df0e5f6`. Platform CI and MSan passed on the final
+head and main. Codex review completed without findings.
 
 ## Matched clearing of the secondary AN3 startup byte
 
