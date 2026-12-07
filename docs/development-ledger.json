@@ -13293,7 +13293,15 @@
     "hardware_validated": false
   },
   "startup_service_t6_matched_20261207": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 448,
+    "head": "8b49b09c254736af8ea1d977d448b88fbf77f387",
+    "merge_commit": "53dbb6f98ac5328706698f353c245fc573e8ed44",
+    "pr_ci_runs": [47896957961, 47896958046],
+    "pr_platform_ci_successful_attempt": 2,
+    "macos_runner_capacity_cancelled_job": 146902028077,
+    "main_ci_runs": [47905374162, 47905374143],
+    "automated_review": "Completed without findings on the final PR head.",
     "base_commit": "d0c5c6cbf972aa5998cb013cb8634076d97014fa",
     "profile": "startup_sci0_frame_offsets_20261207",
     "mame_executable_sha256": "7e4162e0a2210a7b0d201658bffa6246637bd1f1f37fdd5090e6d455cb04f664",
@@ -13335,6 +13343,56 @@
       0
     ],
     "t6_ng": [
+      true,
+      false
+    ],
+    "hardware_validated": false
+  },
+  "startup_service_t6_echo_matched_20261207": {
+    "status": "candidate",
+    "base_commit": "53dbb6f98ac5328706698f353c245fc573e8ed44",
+    "profile": "startup_service_t6_matched_20261207",
+    "mame_executable_sha256": "255863c000cb075fe491a6d596f67b6f1b3a734a01f5aa42973fb19ad75daa3b",
+    "mame_local_driver_diff_sha256": "bda62b0d3c36bb6d7a7e2e73dc17f3a5b5a84005d303cb93d7009972beaa331b",
+    "reply_start_cycle": 101000000,
+    "cycles_per_bit": 512,
+    "reply_bytes": [
+      [
+        170,
+        80,
+        95
+      ],
+      [
+        170,
+        80,
+        94
+      ]
+    ],
+    "native_slices": [
+      4096,
+      1000000
+    ],
+    "matched_sci1_rdr_address": "0xFFFFBD",
+    "matched_sci1_rdr_cycles": [
+      101005004,
+      101010122,
+      101015242
+    ],
+    "mame_sci1_rdr_log_pc": "0x0016F6",
+    "sci_capture_drops": 0,
+    "mame_sci0_scr_values": [
+      [
+        0
+      ],
+      [
+        0
+      ]
+    ],
+    "sci0_rdr_reads": [
+      0,
+      0
+    ],
+    "t7_reached": [
       true,
       false
     ],

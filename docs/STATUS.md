@@ -1,5 +1,7 @@
 # Development status
 
+The matched T6 profile accepts the synthetic SCI1 echo and enters T7. Changing the last byte gives NG in both engines. [Development log](DEVELOPMENT_LOG.md#matched-t6-sci1-reply-acceptance).
+
 The matched service profile reaches T6 in both engines and produces NG only after STORE. The SCI writes match through the result. [Development log](DEVELOPMENT_LOG.md#matched-service-mode-entry-and-t6-execution).
 
 The DMS presence input changed the firmware flag and SCI1 timing in MAME. SCI0 stayed disabled in both eight-second controls. [Development log](DEVELOPMENT_LOG.md#dms-presence-control-and-the-sci0-gate).

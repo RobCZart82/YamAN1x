@@ -1,4 +1,35 @@
+## Matched T6 SCI1 reply acceptance
+
+The matched service profile from #448 replayed the same STORE
+schedule with two synthetic SCI1 replies beginning at cycle
+101,000,000. Each used three contiguous 8N1 frames, 512 cycles
+per bit. The last byte alone differed between AA 50 5F and
+AA 50 5E. Pinned MAME scheduled one event per bit. The native
+probe used its SCI1 reply option at slices 4,096 and 1,000,000.
+
+Both engines read exactly three bytes from SCI1 RDR at 0xFFFFBD,
+at cycles 101,005,004, 101,010,122 and 101,015,242. The bytes
+matched the supplied reply, and each cycle matched the MAME
+timestamp at 16 MHz. MAME reports PC 0x0016F6 at all three reads.
+The captures had zero drops. The good reply produced OK and
+advanced to T7 in MAME. Both native runs ended in T7 with
+Doing1k. The altered reply produced NG in both engines and
+remained in T6. The #448 no-frame control also produced NG.
+
+SCI0 SCR remained zero in both MAME captures, and both engines
+recorded no SCI0 RDR read. This identifies a firmware acceptance
+condition for the synthetic SCI1 diagnostic reply. Physical MIDI
+loopback and normal SCI0 note input remain open. Next, compare
+the T7 output command and reachable audio state under this
+matched service profile, while keeping normal note acceptance
+as a separate milestone.
+
 ## Matched service-mode entry and T6 execution
+
+PR #448 merged as `53dbb6f`. The final PR head passed platform CI
+after a targeted macOS retry following a GitHub runner capacity
+cancellation. MSan and main CI passed. Codex review completed
+without findings.
 
 With the existing two-cycle timing controls, the native service
 profile and pinned MAME used unchanged local 1.04 firmware, fresh
