@@ -1,5 +1,7 @@
 # Development status
 
+The MAME capture confirms that the AN3 startup flag changes the branch at 0x0275F2. The native traces match both continuations. [Development log](DEVELOPMENT_LOG.md#matched-branch-after-the-an3-startup-flag-read).
+
 Both engines reproduced the AN3-dependent branch after reading ADDRD. The low-input path reaches a store to 0x23CBAF. [Development log](DEVELOPMENT_LOG.md#matched-an3-result-and-threshold-branch).
 
 Changing only AN3 reproduced two distinct firmware paths in both engines. SCI0 SCR stayed at zero in the 13-second MAME captures. [Development log](DEVELOPMENT_LOG.md#matched-an3-dependent-startup-transition).
