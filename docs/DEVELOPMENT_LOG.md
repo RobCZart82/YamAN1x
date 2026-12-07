@@ -1,3 +1,29 @@
+## ITU channel 1 overflow before the second SCI1 FE
+
+With both #442 AN3 profiles, pinned MAME recorded vector 30
+requests at cycles 95,818,800, 96,343,088, 96,867,376 and
+97,391,664. The 524,288-cycle spacing is 32.768 ms at 16 MHz.
+The pinned H83002 channel 1 starts at vector 28, and its
+overflow uses vector 30. The unchanged firmware vector entry
+points to 0x0014AC.
+
+For the request at cycle 96,867,376, MAME accepted vector 30
+at 96,867,774 with AN3 at 0 and 96,867,508 with AN3 at 1023.
+Both accepted records name handler 0x0014AC and raw CCR 0xC4.
+The first handler dispatch follows two cycles later. Both native
+slice sizes (4,096 and 1,000,000) matched all 22 MAME dispatches
+per input around the handler entry, including PC, opcode, CCR and
+cycle. There were zero drops in the compared dispatch windows
+and in the seven-second MAME IRQ traces. The native cumulative
+IRQ observer overflowed before the target, so the exact native
+request and acceptance records are not asserted here.
+
+The adjacent #441 windows extend this same handler to its
+second SCI1 FE send path. The earlier #442 taps measured the
+counter reset. Next, inspect the ITU1 status acknowledgement
+and determine when the inhibit byte can suppress a scheduled
+send. The evidence applies to the matched local profile.
+
 ## SCI1 FE counter and inhibit-byte producers
 
 A pinned MAME build added read and write taps for the low byte at
@@ -21,9 +47,11 @@ The observed writes after initial setup to 0x234940 came in two
 1-to-0 pairs in both profiles. The tap PCs were 0x0599F8 and
 0x059A28, near the two initial E0 messages. Neither MAME run
 enabled SCI0 or read its receive register, with zero dropped
-SCI accesses. Next, identify the interrupt source and period
-for the counter update, then determine which routine can hold
-the inhibit byte across an update.
+SCI accesses. The IRQ comparison above identifies the source
+and request period.
+
+PR #442 merged as `63a633e`. Platform CI and MSan passed on the final
+head and main. Codex review completed without findings.
 
 ## Matched firmware path for the second SCI1 FE
 
