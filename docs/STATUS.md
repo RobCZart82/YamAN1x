@@ -1,5 +1,7 @@
 # Development status
 
+The matched service profile reaches T6 in both engines and produces NG only after STORE. The SCI writes match through the result. [Development log](DEVELOPMENT_LOG.md#matched-service-mode-entry-and-t6-execution).
+
 The DMS presence input changed the firmware flag and SCI1 timing in MAME. SCI0 stayed disabled in both eight-second controls. [Development log](DEVELOPMENT_LOG.md#dms-presence-control-and-the-sci0-gate).
 
 The SCI0-looking literals are ER6-relative offsets in a routine with an observed NVRAM stack frame. The corrected literal sites did not execute in the bounded runs. [Development log](DEVELOPMENT_LOG.md#sci0-looking-literals-in-a-firmware-stack-frame).

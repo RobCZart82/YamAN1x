@@ -1,4 +1,41 @@
+## Matched service-mode entry and T6 execution
+
+With the existing two-cycle timing controls, the native service
+profile and pinned MAME used unchanged local 1.04 firmware, fresh
+NVRAM, zero ADC inputs and no serial stimulus. Both applied the
+same power-on chord through 4.2 seconds and five PROGRAM plus
+pulses beginning at 5.0 seconds. Both also ran a selection-only
+control that omitted the 6.20–6.32-second STORE pulse.
+
+The first eight panel reads matched in selector, value, raw CCR
+and cycle at both native slice sizes (4,096 and 1,000,000).
+The sampled window was 63,378,000–63,400,000 with zero drops.
+The first read at 63,379,492 returned FF, followed by F7 and
+77 at selectors 5 and 6. The native instruction PC is 0x00EA90.
+MAME's bus log uses its advanced PC for those accesses.
+
+Both implementations reached the T6 MIDI test and reported NG
+after STORE. The selection-only controls reached the MIDI menu
+without NG. All 11 SCI writes in cycles 98,500,000–112,000,000
+matched in address, value and cycle in the STORE runs, with zero
+drops. The first is SCI1 SCR 0xF0 at cycle 100,913,302. Both
+selection-only controls had zero writes in that window. MAME
+reported only the initial SCI0 SCR zero write and no RDR reads
+in either seven-second run. Native also observed zero SCI0
+RDR reads. The ROM was kept local and unchanged.
+
+This restores the repeatable service-mode diagnostic on the
+native timing profile. Next, use the STORE versus selection
+control to trace the T6 SCI1 transmit and return decision, and
+identify where the documented MIDI loopback is evaluated. This
+profile has not established normal-boot MIDI acceptance.
+
 ## DMS presence control and the SCI0 gate
+
+PR #447 merged as `d0c5c6c`. The final PR head passed platform CI
+after a targeted macOS retry following a GitHub runner capacity
+cancellation. MSan and main CI passed. Codex review completed
+without findings.
 
 Two fresh eight-second MAME runs per setting used the #446
 executable, idle panel, AN3 zero, fresh NVRAM and no serial input.

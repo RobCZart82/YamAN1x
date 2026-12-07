@@ -13242,7 +13242,15 @@
     "hardware_validated": false
   },
   "startup_sci0_dms_control_20261207": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 447,
+    "head": "6fbdba0f40a494e0e6edd9c204f5d2decd83ad2b",
+    "merge_commit": "d0c5c6cbf972aa5998cb013cb8634076d97014fa",
+    "pr_ci_runs": [47877121985, 47877122526],
+    "pr_platform_ci_successful_attempt": 2,
+    "macos_runner_capacity_cancelled_job": 146831688544,
+    "main_ci_runs": [47888764090, 47888764232],
+    "automated_review": "Completed without findings on the final PR head.",
     "base_commit": "1ea2ca214a04dcee098faaf12330a884692bcb22",
     "profile": "startup_sci0_frame_offsets_20261207",
     "mame_seconds": 8,
@@ -13282,6 +13290,54 @@
       0
     ],
     "matched_installed_native": false,
+    "hardware_validated": false
+  },
+  "startup_service_t6_matched_20261207": {
+    "status": "candidate",
+    "base_commit": "d0c5c6cbf972aa5998cb013cb8634076d97014fa",
+    "profile": "startup_sci0_frame_offsets_20261207",
+    "mame_executable_sha256": "7e4162e0a2210a7b0d201658bffa6246637bd1f1f37fdd5090e6d455cb04f664",
+    "mame_local_driver_diff_sha256": "41870eed1a9b04b5ec274c5653cf4cabf57dc9968ec25889e0a087a63a13c154",
+    "native_slices": [
+      4096,
+      1000000
+    ],
+    "panel_window": [
+      63378000,
+      63400000
+    ],
+    "matched_panel_reads_per_control": 8,
+    "first_panel_cycle": 63379492,
+    "panel_drops": 0,
+    "controls": [
+      "store",
+      "selection_only"
+    ],
+    "matched_sci_window": [
+      98500000,
+      112000000
+    ],
+    "matched_sci_writes": [
+      11,
+      0
+    ],
+    "sci_drops": 0,
+    "mame_sci0_scr_values": [
+      [
+        0
+      ],
+      [
+        0
+      ]
+    ],
+    "sci0_rdr_reads": [
+      0,
+      0
+    ],
+    "t6_ng": [
+      true,
+      false
+    ],
     "hardware_validated": false
   }
 }
