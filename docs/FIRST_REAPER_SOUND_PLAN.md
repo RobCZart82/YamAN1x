@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+Both engines reproduced the AN3-dependent branch after reading ADDRD. The low-input path reaches a store to 0x23CBAF. [Development log](DEVELOPMENT_LOG.md#matched-an3-result-and-threshold-branch).
+
 Changing only AN3 reproduced two distinct firmware paths in both engines. SCI0 SCR stayed at zero in the 13-second MAME captures. [Development log](DEVELOPMENT_LOG.md#matched-an3-dependent-startup-transition).
 
 The matched-panel startup firmware consumed synthetic SCI1 A5 and F8 triplets, with no SCI0 enable in the observed continuation. [Development log](DEVELOPMENT_LOG.md#synthetic-sci1-replies-with-matched-idle-panel).
@@ -140,9 +142,8 @@ See [clock and table evidence](an1x-clock-and-table-rom.md) and
 ### 1. Locate the first firmware divergence
 
 The active comparison uses the matched idle-panel profile. The AN3
-control exposed two repeatable continuations. Compare the ADC-result
-read and branch between the two recorded windows before extending
-the SCI0 probe. The service-panel comparison below records an earlier
+control exposed an ADC-result threshold branch. Follow the state
+at 0x23CBAF and check whether either continuation reaches SCI0 setup. The service-panel comparison below records an earlier
 profile and remains relevant if the matched idle-panel path stalls.
 
 The project scan and pinned-source MAME both reach the `EA90` / `6A28` panel-read instruction, but the first measured reads occur at 92,381,680 and 63,025,100 cycles. Under the same reset-relative 4.2-second panel chord, they therefore sample different input states (`FF` and `F7`). A longer project chord still ends at Welcome. This is an observed timing/input difference, not yet an identified cause of the service-mode decision. The exact locked-source MAME repeats also differ from the older #362 reference; its executable identity was not recorded, so that discrepancy remains unresolved.

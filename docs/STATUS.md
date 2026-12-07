@@ -1,5 +1,7 @@
 # Development status
 
+Both engines reproduced the AN3-dependent branch after reading ADDRD. The low-input path reaches a store to 0x23CBAF. [Development log](DEVELOPMENT_LOG.md#matched-an3-result-and-threshold-branch).
+
 Changing only AN3 reproduced two distinct firmware paths in both engines. SCI0 SCR stayed at zero in the 13-second MAME captures. [Development log](DEVELOPMENT_LOG.md#matched-an3-dependent-startup-transition).
 
 The matched-panel startup firmware consumed synthetic SCI1 A5 and F8 triplets, with no SCI0 enable in the observed continuation. [Development log](DEVELOPMENT_LOG.md#synthetic-sci1-replies-with-matched-idle-panel).
