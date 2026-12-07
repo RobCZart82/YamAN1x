@@ -12698,7 +12698,13 @@
     "hardware_validated": false
   },
   "startup_an3_flag_consumer_20261207": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 437,
+    "head": "f889c23a2e9d1015d23a54178d55b287b0da86c7",
+    "merge_commit": "31eaab5346755eb3e71414f9ea115f36627b685f",
+    "pr_ci_runs": [47741451971, 47741451961],
+    "main_ci_runs": [47745798327, 47745798290],
+    "automated_review": "Completed without findings on the final PR head.",
     "base_commit": "2e4a68f648557fd44a96c36173d51cacdb88ce58",
     "profile": "startup_an3_transition_20261207",
     "mame_executable_sha256": "50a8084df7ce938590b35f661de99651b5e6b19fb982a6d6776dde0b160a905e",
@@ -12738,6 +12744,60 @@
     ],
     "mame_low_an3_flag_clear_cycle": 89101334,
     "mame_sci_seconds": 13,
+    "mame_sci0_scr_values_by_input": [
+      [
+        0
+      ],
+      [
+        0
+      ]
+    ],
+    "mame_sci0_rdr_reads": [
+      0,
+      0
+    ],
+    "mame_dropped_sci_accesses": 0,
+    "hardware_validated": false
+  },
+  "startup_an3_later_flag_decision_20261207": {
+    "status": "candidate",
+    "base_commit": "31eaab5346755eb3e71414f9ea115f36627b685f",
+    "profile": "startup_an3_flag_consumer_20261207",
+    "matched_windows_by_input": [
+      [
+        65704240,
+        65704439
+      ],
+      [
+        65636948,
+        65637147
+      ]
+    ],
+    "matched_dispatches_by_input": [
+      27,
+      30
+    ],
+    "dropped_dispatches": 0,
+    "consumer_branch_pc": "0x00F926",
+    "consumer_branch_ccr": [
+      "0x00",
+      "0x04"
+    ],
+    "consumer_next_pc": [
+      "0x00F942",
+      "0x00F928"
+    ],
+    "high_path_store": {
+      "pc": "0x00F93C",
+      "encoded_address": "0x23C987",
+      "preceding_immediate": 1
+    },
+    "common_return_pc": "0x00F0CC",
+    "mame_sci_seconds": 6,
+    "mame_lcd_data_writes": [
+      373,
+      274
+    ],
     "mame_sci0_scr_values_by_input": [
       [
         0
