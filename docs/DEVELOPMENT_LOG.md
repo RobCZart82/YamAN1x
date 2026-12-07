@@ -1,3 +1,30 @@
+## ITU1 status acknowledgement on the SCI1 FE path
+
+Pinned MAME observed a byte read of 0xFE and a byte write of
+0xFA at the ITU1 status register 0xFFFF71. In the AN3 zero run
+they occurred at cycles 96,867,870 and 96,867,874. For AN3 at
+1023 they occurred at 96,867,604 and 96,867,608. The mask was
+0xFF throughout. The write clears overflow bit 2 and leaves
+the other observed bits unchanged. The ROM read-only decode
+and the #443 matched dispatch traces identify the bit clear
+instruction at 0x0014D8 and continuation at 0x0014DC, with raw
+CCR 0x80 at both PCs in both profiles. The access values come
+from MAME. The prior native trace corroborates the dispatches.
+
+At the FE counter threshold, the existing capture measured
+0x234940 as zero. The branch at 0x00150C skips the send call
+and reaches the counter reset at 0x001518 if that byte is
+nonzero, as decoded from its displacement and the following
+instructions. Suppression was not exercised in these runs.
+Both seven-second MAME runs kept SCI0 SCR at zero, with no SCI0
+RDR reads and no IRQ capture drops.
+
+This bounds the recurring FE as an ITU1-driven path in the
+local profile. Next, inspect the SCI0 control-register writer
+paths and the startup conditions that can reach them. The
+captured FE path has no demonstrated dependency on an SCI1
+reply or relationship to SCI0 enable.
+
 ## ITU channel 1 overflow before the second SCI1 FE
 
 With both #442 AN3 profiles, pinned MAME recorded vector 30
@@ -20,9 +47,11 @@ request and acceptance records are not asserted here.
 
 The adjacent #441 windows extend this same handler to its
 second SCI1 FE send path. The earlier #442 taps measured the
-counter reset. Next, inspect the ITU1 status acknowledgement
-and determine when the inhibit byte can suppress a scheduled
-send. The evidence applies to the matched local profile.
+counter reset. The comparison above records the associated
+ITU1 status acknowledgement.
+
+PR #443 merged as `755ebf4`. Platform CI and MSan passed on the final
+head and main. Codex review completed without findings.
 
 ## SCI1 FE counter and inhibit-byte producers
 
