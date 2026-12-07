@@ -1,3 +1,31 @@
+## Matched AN3 result and threshold branch
+
+A fresh bounded comparison reused the #435 profile, firmware and
+executables with AN3 set to 0 or 1023. Both native slice sizes
+(4,096 and 1,000,000) matched all 43 dispatch records per input
+against pinned MAME in cycles 65,635,080–65,635,279. PC, opcode,
+raw CCR and CPU dispatch cycle agreed, with zero dropped records.
+
+Both cases dispatch the word load at 0x001B68 at cycle 65,635,160.
+Its 0xFFE6 extension resolves to ADDRD at 0xFFFFE6. The next
+dispatch at 0x001B6C has CCR 0x25 for zero and 0x29 for high.
+The observed instructions shift the result right by six and store
+it at 0x234910, then reload it at 0x00FB3C. The code shifts it
+right three more bits and compares the low byte to 0x40 at 0x00FB48.
+The shifts imply comparison operands 0x00 and 0x7F for these
+inputs. The probe records dispatch and CCR, while those operand
+values are derived from the instruction sequence and known inputs.
+
+The unsigned carry-clear branch at 0x00FB4A dispatches at cycle
+65,635,240, with CCR 0x09 on zero and 0x00 on high. The next
+dispatch at 65,635,244 is 0x00FB4C for zero and 0x00FB5C for high.
+The zero path reaches the byte store at 0x00FB56, whose instruction
+encodes address 0x23CBAF and whose immediate predecessor loads 1
+into R0L. The high path skips that store in the observed window.
+Follow how firmware uses this state and whether either path leads
+to SCI0 initialization. The trace establishes the branch for the
+experimental inputs. Board-level AN3 behavior remains open.
+
 ## Matched AN3-dependent startup transition
 
 With the idle-panel and upload-contract controls, we varied only
@@ -15,15 +43,17 @@ changed the continuation. At cycle 65,635,962, zero dispatched
 (opcode 0x0C8C, CCR 0xE5). Native slices of 4,096 and 1,000,000
 cycles matched the MAME PC, opcode, raw CCR and cycle across all
 52 low-input and 41 high-input dispatches, with zero drops.
-The interval between the samples remains open. The 13-second MAME
+The 13-second MAME
 runs had 2,742 and 2,746 SCI accesses respectively, with zero drops,
 only SCI0 SCR 0x00 and no SCI0 RDR read. Native runs reached 193
 million cycles with no observed SCI0 RDR read.
 
 Both engines therefore reproduced an input-dependent transition.
-Next, compare the intervening dispatches and the ADC-result read
-and branch that lead to it, then follow the changed path toward the
-SCI0 firmware gate. This is a local experimental profile.
+The comparison above identifies the intervening ADC-result branch.
+This is a local experimental profile.
+
+PR #435 merged as `bb26fd8`. Platform CI and MSan passed on the final
+head and main. Codex review completed without findings.
 See the ledger for the executable and observer identities.
 
 ## Matched later startup dispatch and MIDI receive state
