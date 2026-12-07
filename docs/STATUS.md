@@ -1,5 +1,7 @@
 # Development status
 
+The SCI0-looking literals are ER6-relative offsets in a routine with an observed NVRAM stack frame. The corrected literal sites did not execute in the bounded runs. [Development log](DEVELOPMENT_LOG.md#sci0-looking-literals-in-a-firmware-stack-frame).
+
 The direct SCI0 SCR encoding check narrows the next probe to indirect writer paths. The reset-time six-write control matches pinned MAME. [Development log](DEVELOPMENT_LOG.md#direct-sci0-writer-encoding-check).
 
 Pinned MAME recorded the ITU1 overflow acknowledgement on both FE paths. The next comparison returns to SCI0 control writers. [Development log](DEVELOPMENT_LOG.md#itu1-status-acknowledgement-on-the-sci1-fe-path).
