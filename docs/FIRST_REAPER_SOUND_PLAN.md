@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+Pinned MAME observed the SCI1 FE counter advance through 1–7 and reset on the send path. The second FE saw the inhibit byte clear in both profiles. [Development log](DEVELOPMENT_LOG.md#sci1-fe-counter-and-inhibit-byte-producers).
+
 Both engines reproduced the caller and transmit-handler path for the second SCI1 FE. [Development log](DEVELOPMENT_LOG.md#matched-firmware-path-for-the-second-sci1-fe).
 
 AN3 changes the timing of the first SCI1 messages. The bytes are identical and both native traces match MAME. [Development log](DEVELOPMENT_LOG.md#matched-sci1-timing-across-an3-inputs).
@@ -157,8 +159,8 @@ control exposed an ADC-result threshold branch and a flag at
 0x23C987 on the high-input path. Both profiles clear that byte
 without an observed read. The SCI1 startup messages proceed
 without a received byte in both profiles. The second FE caller
-tests bytes at 0x234A63 and 0x234940. Observe their producers
-and identify how they schedule FE. The service-panel comparison
+tests bytes at 0x234A63 and 0x234940. Trace the interrupt
+source for the counter and the code that can hold the inhibit byte. The service-panel comparison
 below records an earlier profile.
 
 The project scan and pinned-source MAME both reach the `EA90` / `6A28` panel-read instruction, but the first measured reads occur at 92,381,680 and 63,025,100 cycles. Under the same reset-relative 4.2-second panel chord, they therefore sample different input states (`FF` and `F7`). A longer project chord still ends at Welcome. This is an observed timing/input difference, not yet an identified cause of the service-mode decision. The exact locked-source MAME repeats also differ from the older #362 reference; its executable identity was not recorded, so that discrepancy remains unresolved.

@@ -12948,7 +12948,13 @@
     "hardware_validated": false
   },
   "startup_second_fe_path_20261207": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 441,
+    "head": "1c169c5483dd2f84f03c527bd6c4920f37f5ba95",
+    "merge_commit": "603889173232accd016a17f4f6162fde0fe74a88",
+    "pr_ci_runs": [47782161009, 47782160356],
+    "main_ci_runs": [47788330522, 47788330359],
+    "automated_review": "Completed without findings on the final PR head.",
     "base_commit": "df0e5f6f114a10be4309e299c0e347b9c6c04aa5",
     "profile": "startup_an3_secondary_byte_20261207",
     "matched_windows_by_input": [
@@ -12997,6 +13003,65 @@
       96868016
     ],
     "mame_sci1_tdr_byte": 254,
+    "hardware_validated": false
+  },
+  "startup_second_fe_producers_20261207": {
+    "status": "candidate",
+    "base_commit": "603889173232accd016a17f4f6162fde0fe74a88",
+    "profile": "startup_second_fe_path_20261207",
+    "mame_executable_sha256": "adfad1f87ffde4f8d0ba11e7e986809b3747050f27fa6cfc42c534b41e730641",
+    "mame_local_driver_diff_sha256": "3df86a90b1b457af4131ade75adbab44756d9a6d98583aa1bd14a089f0d42c8d",
+    "mame_seconds": 7,
+    "mame_watched_accesses_by_input": [
+      103,
+      103
+    ],
+    "addresses": [
+      "0x234A63",
+      "0x234940"
+    ],
+    "byte_mask": "0xFF",
+    "second_fe_read_cycles_by_input": [
+      [
+        96868022,
+        96868040
+      ],
+      [
+        96867756,
+        96867774
+      ]
+    ],
+    "second_fe_read_values": [
+      7,
+      0
+    ],
+    "second_fe_counter_reset_cycles_by_input": [
+      96868750,
+      96868484
+    ],
+    "counter_update_store_pc": "0x001524",
+    "counter_reset_store_pc": "0x00151A",
+    "mame_inhibit_write_tap_pcs": [
+      "0x0599F8",
+      "0x059A28"
+    ],
+    "mame_sci_accesses_by_input": [
+      554,
+      557
+    ],
+    "mame_dropped_sci_accesses": 0,
+    "mame_sci0_scr_values_by_input": [
+      [
+        0
+      ],
+      [
+        0
+      ]
+    ],
+    "mame_sci0_rdr_reads": [
+      0,
+      0
+    ],
     "hardware_validated": false
   }
 }
