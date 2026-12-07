@@ -1,5 +1,7 @@
 # Development status
 
+Both engines reproduced the caller and transmit-handler path for the second SCI1 FE. [Development log](DEVELOPMENT_LOG.md#matched-firmware-path-for-the-second-sci1-fe).
+
 AN3 changes the timing of the first SCI1 messages. The bytes are identical and both native traces match MAME. [Development log](DEVELOPMENT_LOG.md#matched-sci1-timing-across-an3-inputs).
 
 The secondary AN3 byte at 0x23C987 was cleared in both profiles, with no reads in the 13-second MAME capture. [Development log](DEVELOPMENT_LOG.md#matched-clearing-of-the-secondary-an3-startup-byte).

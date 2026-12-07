@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+Both engines reproduced the caller and transmit-handler path for the second SCI1 FE. [Development log](DEVELOPMENT_LOG.md#matched-firmware-path-for-the-second-sci1-fe).
+
 AN3 changes the timing of the first SCI1 messages. The bytes are identical and both native traces match MAME. [Development log](DEVELOPMENT_LOG.md#matched-sci1-timing-across-an3-inputs).
 
 The secondary AN3 byte at 0x23C987 was cleared in both profiles, with no reads in the 13-second MAME capture. [Development log](DEVELOPMENT_LOG.md#matched-clearing-of-the-secondary-an3-startup-byte).
@@ -154,9 +156,10 @@ control exposed an ADC-result threshold branch and a flag at
 0x23CBAF. The later decision at 0x00F926 reaches a store to
 0x23C987 on the high-input path. Both profiles clear that byte
 without an observed read. The SCI1 startup messages proceed
-without a received byte in both profiles. Identify the firmware
-condition behind the repeated FE writes. The service-panel comparison below records an
-earlier profile.
+without a received byte in both profiles. The second FE caller
+tests bytes at 0x234A63 and 0x234940. Observe their producers
+and identify how they schedule FE. The service-panel comparison
+below records an earlier profile.
 
 The project scan and pinned-source MAME both reach the `EA90` / `6A28` panel-read instruction, but the first measured reads occur at 92,381,680 and 63,025,100 cycles. Under the same reset-relative 4.2-second panel chord, they therefore sample different input states (`FF` and `F7`). A longer project chord still ends at Welcome. This is an observed timing/input difference, not yet an identified cause of the service-mode decision. The exact locked-source MAME repeats also differ from the older #362 reference; its executable identity was not recorded, so that discrepancy remains unresolved.
 
