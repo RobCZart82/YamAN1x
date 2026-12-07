@@ -1,5 +1,7 @@
 # Development status
 
+AN3 changes the timing of the first SCI1 messages. The bytes are identical and both native traces match MAME. [Development log](DEVELOPMENT_LOG.md#matched-sci1-timing-across-an3-inputs).
+
 The secondary AN3 byte at 0x23C987 was cleared in both profiles, with no reads in the 13-second MAME capture. [Development log](DEVELOPMENT_LOG.md#matched-clearing-of-the-secondary-an3-startup-byte).
 
 Both engines reproduced the later AN3 flag decision. High AN3 reaches a store to 0x23C987 before the two paths rejoin. [Development log](DEVELOPMENT_LOG.md#matched-later-an3-flag-decision).
