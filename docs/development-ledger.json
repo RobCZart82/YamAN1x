@@ -12820,7 +12820,13 @@
     "hardware_validated": false
   },
   "startup_an3_secondary_byte_20261207": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 439,
+    "head": "150c475db0f723155a43ac95fd4880b0e664bcda",
+    "merge_commit": "4ac6aa298386d1608ef46e1ad5ec3e1ccb3c8410",
+    "pr_ci_runs": [47760142767, 47760142755],
+    "main_ci_runs": [47765148638, 47765148696],
+    "automated_review": "Completed without findings on the final PR head.",
     "base_commit": "794cb2dfeeec03246077de87c7d0d7208318f411",
     "profile": "startup_an3_flag_consumer_20261207",
     "mame_executable_sha256": "23e43b6a614942c4d4c6f93e50e34e6a12ec24de998c54cf54f53c8d55b5a3c7",
@@ -12880,6 +12886,59 @@
       0
     ],
     "mame_dropped_sci_accesses": 0,
+    "hardware_validated": false
+  },
+  "startup_an3_sci1_timing_20261207": {
+    "status": "candidate",
+    "base_commit": "4ac6aa298386d1608ef46e1ad5ec3e1ccb3c8410",
+    "profile": "startup_an3_secondary_byte_20261207",
+    "matched_window": [
+      87000000,
+      96000000
+    ],
+    "matched_sci1_writes_by_input": [
+      177,
+      179
+    ],
+    "native_slices": [
+      4096,
+      1000000
+    ],
+    "dropped": 0,
+    "tdr_prefix": [
+      224,
+      0,
+      32,
+      224,
+      0,
+      0,
+      254
+    ],
+    "first_tdr_cycle_by_input": [
+      88528218,
+      88729394
+    ],
+    "second_message_gap_by_input": [
+      279864,
+      9922
+    ],
+    "first_fe_cycle_by_input": [
+      92674076,
+      92673596
+    ],
+    "mame_sci_seconds": 13,
+    "mame_sci1_rdr_reads": [
+      0,
+      0
+    ],
+    "mame_sci0_scr_values_by_input": [
+      [
+        0
+      ],
+      [
+        0
+      ]
+    ],
     "hardware_validated": false
   }
 }

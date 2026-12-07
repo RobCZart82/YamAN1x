@@ -1,3 +1,26 @@
+## Matched SCI1 timing across AN3 inputs
+
+Fresh native captures reused the #439 profile and pinned MAME
+reference with AN3 at 0 or 1023 and no serial stimulus. Both
+native slice sizes matched all 177 low-input and 179 high-input
+SCI1 writes in cycles 87,000,000–96,000,000. Address, value and
+cycle agreed with zero drops. MAME timestamps mapped exactly to
+16 MHz cycles in this interval.
+
+Both cases sent E0 00 20 E0 00 00 FE. The first TDR writes
+occurred at cycles 88,528,218 and 88,729,394 for low and high
+AN3. The second E0 followed after 279,864 or 9,922 cycles,
+respectively. The first FE occurred at 92,674,076 or 92,673,596.
+The captures include SCI1 status reads following the transmit
+writes. MAME observed no SCI1 RDR reads through 13 nominal
+seconds in either case. The first two messages and subsequent
+FE therefore proceed without a received byte for these inputs.
+SCI0 remained disabled in the same MAME captures.
+
+Next, inspect the firmware path that schedules repeated FE
+writes and check a specific receive-data or timer condition there.
+This comparison establishes timing for a local profile.
+
 ## Matched clearing of the secondary AN3 startup byte
 
 A low-byte MAME tap at 0x23C987 recorded reset-time zero in both
@@ -16,10 +39,12 @@ The write values come from the MAME tap.
 
 Both MAME runs kept SCI0 SCR at zero and recorded no SCI0 RDR
 reads with zero SCI capture drops. The first seven SCI1 transmit
-values remained E0 00 20 E0 00 00 FE in both captures. Next,
-compare the timing of the SCI1 startup exchange and any firmware
-wait before assessing a board input dependency. The secondary
-byte has no observed read before its clear in this profile.
+values remained E0 00 20 E0 00 00 FE in both captures. The timing
+comparison above follows these writes. The secondary byte has no
+observed read before its clear in this profile.
+
+PR #439 merged as `4ac6aa2`. Platform CI and MSan passed on the final
+head and main. Codex review completed without findings.
 
 ## Matched later AN3 flag decision
 
