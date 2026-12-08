@@ -1,5 +1,7 @@
 # Development status
 
+The clocked T7 probe executed 27,000 passes per chip and observed zero serial output. [Development log](DEVELOPMENT_LOG.md#clocked-t7-serial-output-control).
+
 Both engines matched the T7 output command dispatch timing. The altered SCI1 reply does not reach either store. [Development log](DEVELOPMENT_LOG.md#matched-t7-output-command-timing).
 
 The matched T6 profile accepts the synthetic SCI1 echo and enters T7. Changing the last byte gives NG in both engines. [Development log](DEVELOPMENT_LOG.md#matched-t6-sci1-reply-acceptance).
