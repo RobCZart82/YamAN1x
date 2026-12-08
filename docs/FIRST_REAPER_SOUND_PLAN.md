@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+Both engines matched the T7 output command dispatch timing. The altered SCI1 reply does not reach either store. [Development log](DEVELOPMENT_LOG.md#matched-t7-output-command-timing).
+
 The matched T6 profile accepts the synthetic SCI1 echo and enters T7. Changing the last byte gives NG in both engines. [Development log](DEVELOPMENT_LOG.md#matched-t6-sci1-reply-acceptance).
 
 The matched service profile reaches T6 in both engines and produces NG only after STORE. The SCI writes match through the result. [Development log](DEVELOPMENT_LOG.md#matched-service-mode-entry-and-t6-execution).
@@ -179,7 +181,8 @@ Follow SCI0 control-register writer paths and identify the earliest
 startup state that can reach a receive-enable write. The DMS
 presence signal did not enable SCI0. The matched service-panel
 control executes T6 in both engines and a synthetic SCI1 echo
-opens T7. Compare the T7 command and controlled output path.
+opens T7. The command dispatch timing now matches. Compare serial
+output samples with the DSP sample clock enabled.
 The normal SCI0 note gate remains open.
 
 The project scan and pinned-source MAME both reach the `EA90` / `6A28` panel-read instruction, but the first measured reads occur at 92,381,680 and 63,025,100 cycles. Under the same reset-relative 4.2-second panel chord, they therefore sample different input states (`FF` and `F7`). A longer project chord still ends at Welcome. This is an observed timing/input difference, not yet an identified cause of the service-mode decision. The exact locked-source MAME repeats also differ from the older #362 reference; its executable identity was not recorded, so that discrepancy remains unresolved.

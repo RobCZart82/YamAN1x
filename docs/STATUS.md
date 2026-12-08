@@ -1,5 +1,7 @@
 # Development status
 
+Both engines matched the T7 output command dispatch timing. The altered SCI1 reply does not reach either store. [Development log](DEVELOPMENT_LOG.md#matched-t7-output-command-timing).
+
 The matched T6 profile accepts the synthetic SCI1 echo and enters T7. Changing the last byte gives NG in both engines. [Development log](DEVELOPMENT_LOG.md#matched-t6-sci1-reply-acceptance).
 
 The matched service profile reaches T6 in both engines and produces NG only after STORE. The SCI writes match through the result. [Development log](DEVELOPMENT_LOG.md#matched-service-mode-entry-and-t6-execution).

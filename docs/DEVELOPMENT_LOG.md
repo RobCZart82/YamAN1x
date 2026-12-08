@@ -1,4 +1,32 @@
+## Matched T7 output command timing
+
+Fresh runs reused the #449 service profile and the correct and
+altered SCI1 replies, with DSP sample advancement disabled. Both
+native slice sizes matched pinned MAME in cycles
+103,240,900–103,241,099. All 33 correct-reply and 38 altered-reply
+dispatches agreed in PC, opcode, raw CCR and cycle, with zero drops.
+
+Only the correct reply reached the two VOP3 word-store dispatches
+at 0x0564B2 and 0x0564BC, at cycles 103,240,962 and 103,240,974.
+The dispatch CCR values were 0x04 and 0x00. Pinned MAME observed
+the corresponding full-word writes of 0x001A to 0x440000 and
+0x0800 to 0x440016 at cycles 103,240,966 and 103,240,978.
+The native probe counted two additional chip-0 writes on the
+correct reply at both slice sizes. The values and bus timestamps
+come from MAME. The matched dispatches establish 12-cycle spacing
+under this profile, following the earlier comparison that measured
+18 project cycles without the timing controls.
+
+The native probe recorded zero DSP sample passes in both controls.
+Next, advance the DSP under an explicit local sample clock and
+compare the first serial output samples after the command against
+the altered-reply control. Normal-boot MIDI acceptance remains open.
+
 ## Matched T6 SCI1 reply acceptance
+
+PR #449 merged as `348b6a1`. Its macOS CI passed on the second attempt
+after a hosted-runner capacity cancellation. The final head and
+main passed platform CI and MSan. Codex review reported no findings.
 
 The matched service profile from #448 replayed the same STORE
 schedule with two synthetic SCI1 replies beginning at cycle
