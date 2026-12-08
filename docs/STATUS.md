@@ -1,5 +1,7 @@
 # Development status
 
+Local table preload produces chip-0 serial activity before the T7 command. Both reply controls show the same aggregate counts and peak. [Development log](DEVELOPMENT_LOG.md#local-table-preload-and-t7-serial-output-control).
+
 The clocked T7 probe executed 27,000 passes per chip and observed zero serial output. [Development log](DEVELOPMENT_LOG.md#clocked-t7-serial-output-control).
 
 Both engines matched the T7 output command dispatch timing. The altered SCI1 reply does not reach either store. [Development log](DEVELOPMENT_LOG.md#matched-t7-output-command-timing).

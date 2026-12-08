@@ -13458,7 +13458,13 @@
     "hardware_validated": false
   },
   "startup_service_t7_clock_20261208": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 451,
+    "head": "3f368f9e4b90ee240a8b87655de48133b763d2e3",
+    "merge_commit": "d4b94f2ea5dccf29da2bba7ab3a1dc19d39e0a24",
+    "pr_ci_runs": [48122497246, 48122497216],
+    "main_ci_runs": [48130031596, 48130032331],
+    "automated_review": "Completed without findings on the final PR head.",
     "base_commit": "130d0388ac43e8a8f87ec5b42a804412361f6d77",
     "profile": "startup_service_t7_command_20261208",
     "native_executable_sha256": "08005815c9ef0a7c4ad50ac95584c1c37e67a9e6abb2dd6a65f48165397b940a",
@@ -13480,6 +13486,32 @@
         0
       ]
     ],
+    "matched_dispatches_by_control": [
+      33,
+      38
+    ],
+    "dispatch_drops": 0,
+    "hardware_validated": false
+  },
+  "startup_service_t7_table_20261208": {
+    "status": "candidate",
+    "base_commit": "d4b94f2ea5dccf29da2bba7ab3a1dc19d39e0a24",
+    "profile": "startup_service_t7_clock_20261208",
+    "native_executable_sha256": "0d1184f36ac8c48fb6058a66261d4e079222803d728f8fb4366306977b011538",
+    "local_table_sha256": "97eff8e560cb5e644b8567601a72fbe353fd0eb1770c368b717aa51f76055944",
+    "table_words": 65536,
+    "table_chip": 0,
+    "table_conversion": "signed little-endian word divided by 256",
+    "nonzero_passes_per_loaded_control": [
+      27000,
+      0
+    ],
+    "nonzero_passes_per_default_control": [
+      0,
+      0
+    ],
+    "first_nonzero_pass_loaded_chip0": 1,
+    "peak_loaded_chip0": 1.375,
     "matched_dispatches_by_control": [
       33,
       38
