@@ -13349,7 +13349,15 @@
     "hardware_validated": false
   },
   "startup_service_t6_echo_matched_20261207": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 449,
+    "head": "1140312de2cf2fdf2c79c43d9f74dd37432f2ee7",
+    "merge_commit": "348b6a10a6c63cae3c0eb41b030d4c7ecb542060",
+    "pr_ci_runs": [47913742942, 47913742953],
+    "pr_platform_ci_successful_attempt": 2,
+    "macos_runner_capacity_cancelled_job": 146957861753,
+    "main_ci_runs": [47924696924, 47924696872],
+    "automated_review": "Completed without findings on the final PR head.",
     "base_commit": "53dbb6f98ac5328706698f353c245fc573e8ed44",
     "profile": "startup_service_t6_matched_20261207",
     "mame_executable_sha256": "255863c000cb075fe491a6d596f67b6f1b3a734a01f5aa42973fb19ad75daa3b",
@@ -13396,6 +13404,49 @@
       true,
       false
     ],
+    "hardware_validated": false
+  },
+  "startup_service_t7_command_20261208": {
+    "status": "candidate",
+    "base_commit": "348b6a10a6c63cae3c0eb41b030d4c7ecb542060",
+    "profile": "startup_service_t6_echo_matched_20261207",
+    "matched_window": [
+      103240900,
+      103241099
+    ],
+    "matched_dispatches_by_control": [
+      33,
+      38
+    ],
+    "dispatch_drops": 0,
+    "store_pcs": [
+      "0x0564B2",
+      "0x0564BC"
+    ],
+    "dispatch_cycles": [
+      103240962,
+      103240974
+    ],
+    "raw_ccr": [
+      "0x04",
+      "0x00"
+    ],
+    "mame_write_addresses": [
+      "0x440000",
+      "0x440016"
+    ],
+    "mame_write_values": [
+      "0x001A",
+      "0x0800"
+    ],
+    "mame_write_cycles": [
+      103240966,
+      103240978
+    ],
+    "mame_mask": "0xFFFF",
+    "mame_dsp_drops": 0,
+    "native_extra_chip0_writes": 2,
+    "native_sample_passes": 0,
     "hardware_validated": false
   }
 }
