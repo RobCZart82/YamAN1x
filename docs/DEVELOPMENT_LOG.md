@@ -1,4 +1,30 @@
+## Clocked T7 serial output control
+
+A local native probe from main 130d038 retained two-cycle external
+accesses and ran the #450 service profile with the good and altered
+SCI1 replies. It enabled the experimental 48 kHz sample clock at
+cycle 103,000,000, advanced before VOP3 writes and at slice ends,
+and counted samples with any nonzero serial slot on each chip.
+The probe used the bridge's default table state.
+
+All four runs reached cycle 112,000,000 and executed 27,000 passes
+per chip. All 16 serial slots on each chip remained zero, with
+both 4,096- and 1,000,000-cycle slices. The 33 correct-reply and
+38 altered-reply dispatches around the command matched #450's
+pinned MAME windows without drops. The correct reply reached T7
+and added two chip-0 writes. The altered reply remained in T6.
+
+MAME supplies the firmware dispatch reference. The serial-slot
+measurement is native-only. Next, inspect table reads under
+this matched timing profile and compare read-only local table input
+against the default table state. The first firmware-driven note
+and hardware audio remain open.
+
 ## Matched T7 output command timing
+
+PR #450 merged as `130d038`. The final PR head passed platform CI
+after a targeted macOS retry following a GitHub runner capacity
+cancellation. MSan and main CI passed. Codex review reported no findings.
 
 Fresh runs reused the #449 service profile and the correct and
 altered SCI1 replies, with DSP sample advancement disabled. Both
