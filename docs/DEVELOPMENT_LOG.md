@@ -1,4 +1,31 @@
+## Local table preload and T7 serial output control
+
+The #451 native clock probe was repeated with the local table ROM
+loaded read-only and with the default table state. The preload
+filled only chip 0 RAM at the first clock advance, decoding 65,536
+little-endian signed words at word / 256 in core units. All eight
+runs used the same executable, the same clock interval and both
+good and altered replies at slices of 4,096 and 1,000,000.
+
+All runs reached cycle 112,000,000 with 27,000 passes per chip.
+The default table remained silent. With the preload, both replies
+produced nonzero chip-0 serial output on all 27,000 passes, with
+a peak of 1.375 in core units. Chip 1 stayed silent. The first
+nonzero pass preceded the reply-dependent T7 VOP3 writes. These
+aggregate counters do not resolve whether a later slot changes
+in response to the command.
+
+Both native dispatch windows remained identical to their corresponding
+#450 pinned MAME captures with zero drops. The local preload is
+an experimental RAM mapping. MAME supplies the firmware reference
+only. Next, compare serial slots sample by sample around the command
+to distinguish T7 output from the table-dependent baseline. Normal
+SCI0 notes and hardware audio remain open.
+
 ## Clocked T7 serial output control
+
+PR #451 merged as `d4b94f2`. Platform CI and MSan passed on the final
+head and main. Codex review reported no findings.
 
 A local native probe from main 130d038 retained two-cycle external
 accesses and ran the #450 service profile with the good and altered
