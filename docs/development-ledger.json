@@ -13494,7 +13494,14 @@
     "hardware_validated": false
   },
   "startup_service_t7_table_20261208": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 452,
+    "head": "a215b75c2b469ccae59d6a5d22160cbdf52083bd",
+    "merge_commit": "535434d8b203d941dc3c3ff4f3783cd10423117b",
+    "pr_ci_runs": [48138273862, 48138273890],
+    "pr_platform_ci_successful_attempt": 3,
+    "main_ci_runs": [48176237322, 48176238035],
+    "automated_review": "Completed without findings on the final PR head.",
     "base_commit": "d4b94f2ea5dccf29da2bba7ab3a1dc19d39e0a24",
     "profile": "startup_service_t7_clock_20261208",
     "native_executable_sha256": "0d1184f36ac8c48fb6058a66261d4e079222803d728f8fb4366306977b011538",
@@ -13512,6 +13519,35 @@
     ],
     "first_nonzero_pass_loaded_chip0": 1,
     "peak_loaded_chip0": 1.375,
+    "matched_dispatches_by_control": [
+      33,
+      38
+    ],
+    "dispatch_drops": 0,
+    "hardware_validated": false
+  },
+  "startup_service_t7_slots_20261209": {
+    "status": "candidate",
+    "base_commit": "535434d8b203d941dc3c3ff4f3783cd10423117b",
+    "profile": "startup_service_t7_table_20261208",
+    "firmware_reference": "startup_service_t7_command_20261208",
+    "native_executable_sha256": "c276857eaa80ad6a58795c62f2f49c2cc9922a47bf35882719d5fe17fd85b7f4",
+    "native_slices": [
+      4096,
+      1000000
+    ],
+    "runs": 8,
+    "passes_per_chip": 27000,
+    "slots_per_chip": 16,
+    "first_differing_pass": 723,
+    "first_differing_cycle": 103241000,
+    "differing_chip": 0,
+    "differing_slot": 0,
+    "differing_passes": 26278,
+    "first_difference_correct_and_altered": [
+      -0.0859375,
+      0
+    ],
     "matched_dispatches_by_control": [
       33,
       38

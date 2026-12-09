@@ -1,4 +1,30 @@
+## Matched T7 serial slot comparison
+
+Eight local native runs repeated #452, changing only the probe's output
+capture. Each run compared all 16 slots on both chips for 27,000 passes
+through cycle 112,000,000. The 4,096- and 1,000,000-cycle slices gave
+identical samples within each control. Both replies stayed silent with
+the default table. With the local table preload, all slots matched
+through pass 722. Only chip 0 slot 0 differed thereafter, on 26,278
+passes through the end of the run. The first difference was −0.0859375
+versus 0 in core units on pass 723 (cycle 103,241,000 on the
+experimental 48 kHz clock). Slot 8 carried matching table-dependent
+output. Chip 1 stayed silent.
+
+All eight dispatch windows matched their corresponding #450 pinned
+MAME reference through the sampled range, with 33 correct-reply and
+38 altered-reply dispatches and zero drops. The first differing sample
+follows the reference writes at cycles 103,240,966 and 103,240,978.
+MAME supplies the firmware reference. The serial-slot data come from
+the native experimental profile. Next, suppress only the two VOP3
+writes at the sink with the correct reply and compare the resulting
+samples and continuation. Normal MIDI and hardware audio remain open.
+
 ## Local table preload and T7 serial output control
+
+PR #452 merged as `535434d`. Platform CI and MSan passed on the final
+head and main. The macOS PR check succeeded on attempt three. Codex
+review reported no findings on the final head.
 
 The #451 native clock probe was repeated with the local table ROM
 loaded read-only and with the default table state. The preload
