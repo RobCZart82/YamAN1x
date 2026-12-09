@@ -1,4 +1,33 @@
+## Isolated T7 VOP3 write
+
+Eight local runs used the correct SCI1 reply and the #453 table preload.
+The probe advanced the sample clock and retained bus timing at both
+stores. It suppressed their delivery to VOP3 independently and together.
+The native probe logged 0x001A at 0x440000 on cycle 103,240,966 and
+0x0800 at 0x440016 on cycle 103,240,978, matching pinned MAME #450.
+All 33 sampled dispatches matched that reference in cycle, PC, opcode
+and raw CCR, with zero drops. All runs continued to cycle 112,000,000.
+
+At both slice sizes, suppressing the 0x440016 write alone or suppressing
+both writes reproduced every serial sample of the #453 altered-reply
+control. Suppressing only 0x440000 reproduced every correct-reply sample,
+as did forwarding both writes. The first changed slot 0 sample on pass
+723 was −0.0859375 when the 0x440016 write was forwarded, and zero when it
+was suppressed. Slot 8 stayed at −1.375 on that pass. The comparison
+covered 27,000 passes on both chips and all 16 slots per pass.
+
+The intervention establishes the cause of the serial change in this
+native experimental profile. MAME supplies the firmware reference.
+Next, trace the selected VOP3 step to serial slot 0 and explain why
+the preceding selector write is redundant here. Normal SCI0 notes
+and hardware audio remain open.
+
 ## Matched T7 serial slot comparison
+
+PR #453 merged as `795b035`. Platform CI and MSan passed on the final
+head and main. The PR macOS check passed on attempt three after two
+runner-capacity cancellations. Codex review reported no findings
+on the final head.
 
 Eight local native runs repeated #452, changing only the probe's output
 capture. Each run compared all 16 slots on both chips for 27,000 passes

@@ -13527,7 +13527,15 @@
     "hardware_validated": false
   },
   "startup_service_t7_slots_20261209": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 453,
+    "head": "c04d804b71483eeee09750a7bb68e7264c8492da",
+    "merge_commit": "795b0354f86c5bb6d41e25c162ca45be4e27e1b0",
+    "pr_ci_runs": [48360079331, 48360079286],
+    "pr_platform_ci_successful_attempt": 3,
+    "macos_runner_capacity_cancelled_jobs": [148503911285, 148530287977],
+    "main_ci_runs": [48375667844, 48375668001],
+    "automated_review": "Completed without findings on the final PR head.",
     "base_commit": "535434d8b203d941dc3c3ff4f3783cd10423117b",
     "profile": "startup_service_t7_table_20261208",
     "firmware_reference": "startup_service_t7_command_20261208",
@@ -13553,6 +13561,28 @@
       38
     ],
     "dispatch_drops": 0,
+    "hardware_validated": false
+  },
+  "startup_service_t7_write_control_20261209": {
+    "status": "candidate",
+    "base_commit": "795b0354f86c5bb6d41e25c162ca45be4e27e1b0",
+    "profile": "startup_service_t7_slots_20261209",
+    "firmware_reference": "startup_service_t7_command_20261208",
+    "native_executable_sha256": "554bb2f4dab53c4061954ced82687168f3376e27355fa9d7f9c0fb7c7d0f8361",
+    "native_slices": [
+      4096,
+      1000000
+    ],
+    "runs": 8,
+    "passes_per_chip": 27000,
+    "matched_dispatches_per_run": 33,
+    "dispatch_drops": 0,
+    "control_sample_matches": {
+      "none": "correct",
+      "select": "correct",
+      "aim": "altered",
+      "both": "altered"
+    },
     "hardware_validated": false
   }
 }

@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+The T7 write to 0x440016 causes the measured chip 0 slot 0 change in the local table-loaded profile. Suppressing that write restores the altered-reply samples. [Development log](DEVELOPMENT_LOG.md#isolated-t7-vop3-write).
+
 With the local table loaded, chip 0 serial slot 0 first differs on pass 723, the first sample edge after the T7 writes. The other slots match. [Development log](DEVELOPMENT_LOG.md#matched-t7-serial-slot-comparison).
 
 Local table preload produces chip-0 serial activity before the T7 command. Both reply controls show the same aggregate counts and peak. [Development log](DEVELOPMENT_LOG.md#local-table-preload-and-t7-serial-output-control).
@@ -189,8 +191,9 @@ presence signal did not enable SCI0. The matched service-panel
 control executes T6 in both engines and a synthetic SCI1 echo
 opens T7. The command dispatch timing now matches. The default table state yielded zero serial output with the sample
 clock enabled. Table preload produces a nonzero baseline. The T7 reply changes
-slot 0 at the first sample edge after the two writes. Isolate their
-contribution with a write-pair suppression control under the correct reply.
+slot 0 at the first sample edge after the two writes. Sink-side suppression isolates the change to the write at 0x440016.
+Trace the selected VOP3 step and its path to serial slot 0, including
+why the preceding selector write is redundant in this profile.
 The normal SCI0 note gate remains open.
 
 The project scan and pinned-source MAME both reach the `EA90` / `6A28` panel-read instruction, but the first measured reads occur at 92,381,680 and 63,025,100 cycles. Under the same reset-relative 4.2-second panel chord, they therefore sample different input states (`FF` and `F7`). A longer project chord still ends at Welcome. This is an observed timing/input difference, not yet an identified cause of the service-mode decision. The exact locked-source MAME repeats also differ from the older #362 reference; its executable identity was not recorded, so that discrepancy remains unresolved.
