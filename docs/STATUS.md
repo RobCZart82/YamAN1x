@@ -1,5 +1,7 @@
 # Development status
 
+The T7 write to 0x440016 causes the measured chip 0 slot 0 change in the local table-loaded profile. Suppressing that write restores the altered-reply samples. [Development log](DEVELOPMENT_LOG.md#isolated-t7-vop3-write).
+
 With the local table loaded, chip 0 serial slot 0 first differs on pass 723, the first sample edge after the T7 writes. The other slots match. [Development log](DEVELOPMENT_LOG.md#matched-t7-serial-slot-comparison).
 
 Local table preload produces chip-0 serial activity before the T7 command. Both reply controls show the same aggregate counts and peak. [Development log](DEVELOPMENT_LOG.md#local-table-preload-and-t7-serial-output-control).
