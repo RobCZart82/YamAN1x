@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+With the local table loaded, chip 0 serial slot 0 first differs on pass 723, the first sample edge after the T7 writes. The other slots match. [Development log](DEVELOPMENT_LOG.md#matched-t7-serial-slot-comparison).
+
 Local table preload produces chip-0 serial activity before the T7 command. Both reply controls show the same aggregate counts and peak. [Development log](DEVELOPMENT_LOG.md#local-table-preload-and-t7-serial-output-control).
 
 The clocked T7 probe executed 27,000 passes per chip and observed zero serial output. [Development log](DEVELOPMENT_LOG.md#clocked-t7-serial-output-control).
@@ -186,8 +188,9 @@ startup state that can reach a receive-enable write. The DMS
 presence signal did not enable SCI0. The matched service-panel
 control executes T6 in both engines and a synthetic SCI1 echo
 opens T7. The command dispatch timing now matches. The default table state yielded zero serial output with the sample
-clock enabled. Table preload produces a nonzero baseline. Compare
-individual serial slots across the T7 command and altered-reply control.
+clock enabled. Table preload produces a nonzero baseline. The T7 reply changes
+slot 0 at the first sample edge after the two writes. Isolate their
+contribution with a write-pair suppression control under the correct reply.
 The normal SCI0 note gate remains open.
 
 The project scan and pinned-source MAME both reach the `EA90` / `6A28` panel-read instruction, but the first measured reads occur at 92,381,680 and 63,025,100 cycles. Under the same reset-relative 4.2-second panel chord, they therefore sample different input states (`FF` and `F7`). A longer project chord still ends at Welcome. This is an observed timing/input difference, not yet an identified cause of the service-mode decision. The exact locked-source MAME repeats also differ from the older #362 reference; its executable identity was not recorded, so that discrepancy remains unresolved.

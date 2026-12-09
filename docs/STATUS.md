@@ -1,5 +1,7 @@
 # Development status
 
+With the local table loaded, chip 0 serial slot 0 first differs on pass 723, the first sample edge after the T7 writes. The other slots match. [Development log](DEVELOPMENT_LOG.md#matched-t7-serial-slot-comparison).
+
 Local table preload produces chip-0 serial activity before the T7 command. Both reply controls show the same aggregate counts and peak. [Development log](DEVELOPMENT_LOG.md#local-table-preload-and-t7-serial-output-control).
 
 The clocked T7 probe executed 27,000 passes per chip and observed zero serial output. [Development log](DEVELOPMENT_LOG.md#clocked-t7-serial-output-control).
