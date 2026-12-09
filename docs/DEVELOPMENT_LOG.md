@@ -1,4 +1,33 @@
+## Matched T7 coefficient state and slot 0
+
+Read-only snapshots immediately before and after each store repeated
+the four #454 sink controls at both slice sizes. Chip 0 SELECT was
+already 0x001A at cycle 103,240,966 and stayed there in all controls.
+Step 0x1A COEF was zero until the store at cycle 103,240,978. It
+became 0x0800 only when that second write reached VOP3. Suppressing
+the first store therefore leaves the coefficient destination unchanged
+in this profile.
+
+The pinned decoder routes the step 0x1A product from cell 1 into
+cell 2, which step 0x1E sends to slot 0, as documented in the earlier
+[T7 route analysis](#t7-coefficient-state-and-serial-route--2026-11-29).
+The fresh snapshots establish the coefficient destination, and the
+#454 intervention establishes the observed slot response. All eight
+runs reproduced the #454 dispatch, sample and end-cycle captures
+exactly apart from the added snapshots. The reference stays pinned
+to the #450 MAME firmware trace.
+
+Slot 0 held −0.0859375 from pass 723 through pass 27,000 when the
+coefficient write reached VOP3. It held zero over the same interval
+when that write was suppressed. This constant diagnostic level leaves
+the firmware-driven musical note unverified. Next, return to matched
+normal boot and identify the state that enables SCI0 receive, with an
+otherwise identical no-note control. Hardware output remains open.
+
 ## Isolated T7 VOP3 write
+
+PR #454 merged as `f9a80e2`. Platform CI and MSan passed on the final
+head and main. Codex review reported no findings on the final head.
 
 Eight local runs used the correct SCI1 reply and the #453 table preload.
 The probe advanced the sample clock and retained bus timing at both

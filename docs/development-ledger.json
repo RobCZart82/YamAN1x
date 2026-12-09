@@ -13564,7 +13564,13 @@
     "hardware_validated": false
   },
   "startup_service_t7_write_control_20261209": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 454,
+    "head": "591d7a28c4601ad758ce2bdad0b498c9ce096f06",
+    "merge_commit": "f9a80e2a39459080af42edbd3d4b1c271bbd67d5",
+    "pr_ci_runs": [48383986619, 48383986858],
+    "main_ci_runs": [48391567330, 48391567048],
+    "automated_review": "Completed without findings on the final PR head.",
     "base_commit": "795b0354f86c5bb6d41e25c162ca45be4e27e1b0",
     "profile": "startup_service_t7_slots_20261209",
     "firmware_reference": "startup_service_t7_command_20261208",
@@ -13583,6 +13589,33 @@
       "aim": "altered",
       "both": "altered"
     },
+    "hardware_validated": false
+  },
+  "startup_service_t7_route_control_20261209": {
+    "status": "candidate",
+    "base_commit": "f9a80e2a39459080af42edbd3d4b1c271bbd67d5",
+    "profile": "startup_service_t7_write_control_20261209",
+    "firmware_reference": "startup_service_t7_command_20261208",
+    "native_executable_sha256": "7274f8663957481e5570cc15b383cb4991387bf3888cf247e3f4f822c8dc795f",
+    "native_slices": [
+      4096,
+      1000000
+    ],
+    "runs": 8,
+    "select_before_first_write": "0x001A",
+    "coefficient_step": "0x1A",
+    "coefficient_before_second_write": "0x0000",
+    "coefficient_after_forwarded_second_write": "0x0800",
+    "constant_slot0_pass_range": [
+      723,
+      27000
+    ],
+    "constant_slot0_forwarded_and_suppressed": [
+      -0.0859375,
+      0
+    ],
+    "matched_dispatches_per_run": 33,
+    "dispatch_drops": 0,
     "hardware_validated": false
   }
 }
