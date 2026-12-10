@@ -1,4 +1,34 @@
+## Normal boot SCI vector control
+
+The pinned H83002 source assigns vectors 52–55 to SCI0 and
+56–59 to SCI1. A read-only decode of the local 1.04 image
+resolves the four SCI0 entries to 0x000DFA, 0x000DFE, 0x000E02
+and 0x000E06. Each is a JSR to the same exception routine at
+0x0008F8. In contrast, the SCI1 RXI entry at 0x0016CA leads
+to a read from SCI1 RDR at 0x0016F4, and the TXI entry is
+0x00186A. The SCI1 TEI entry uses the same exception stub pattern.
+
+A bounded 13-second no-note replay watched these vector targets,
+the shared routine and the reset SCI0 write at 0x000AD2.
+Pinned MAME and both native slice sizes (4,096 and 1,000,000)
+matched all 67 watched dispatches in PC, opcode, raw CCR and cycle.
+One was the reset writer at cycle 362. The remaining 66 were
+SCI1 TXI entries, beginning at cycle 88,528,090. SCI0 retained
+the three setup writes and zero RDR reads from #456. All runs
+reached the cycle limit and the SCI captures had zero drops.
+
+This identifies the ROM vector destinations and exercises the
+observer with an active SCI1 handler. Polling, indirect register
+access and other startup profiles remain open. Next, inspect
+indirect accesses and test their effective addresses against the
+matched SCI0 setup control. The first firmware note remains open.
+
 ## Matched normal-boot MIDI input
+
+PR #457 merged as `979f6c4`. Platform CI and MSan passed on the final
+head and main. The PR macOS check passed on attempt two after a
+runner-capacity cancellation. Codex review reported no findings
+on the final head.
 
 The #456 profile was repeated with a channel-1 Note On for middle C
 at velocity 100 and with a no-note control. Each model delivered
