@@ -1,5 +1,7 @@
 # Development status
 
+The no-note normal-boot control matched all three SCI0 setup writes through 13 nominal seconds. Both engines observed zero receive-register reads. [Development log](DEVELOPMENT_LOG.md#normal-boot-sci0-no-note-control).
+
 The T7 coefficient write updates step 0x1A, which was already selected. Slot 0 then holds a constant value through the local capture. Normal MIDI receive remains the next acceptance step. [Development log](DEVELOPMENT_LOG.md#matched-t7-coefficient-state-and-slot-0).
 
 The T7 write to 0x440016 causes the measured chip 0 slot 0 change in the local table-loaded profile. Suppressing that write restores the altered-reply samples. [Development log](DEVELOPMENT_LOG.md#isolated-t7-vop3-write).

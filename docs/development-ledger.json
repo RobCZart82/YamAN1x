@@ -13592,7 +13592,13 @@
     "hardware_validated": false
   },
   "startup_service_t7_route_control_20261209": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 455,
+    "head": "99f2f2e50a0063908ce506ef6e135f851c3ff724",
+    "merge_commit": "7aed7e4d695007a026cfec5f96295c18fb534445",
+    "pr_ci_runs": [48399649368, 48399648933],
+    "main_ci_runs": [48406991818, 48406991675],
+    "automated_review": "Completed without findings on the final PR head.",
     "base_commit": "f9a80e2a39459080af42edbd3d4b1c271bbd67d5",
     "profile": "startup_service_t7_write_control_20261209",
     "firmware_reference": "startup_service_t7_command_20261208",
@@ -13616,6 +13622,38 @@
     ],
     "matched_dispatches_per_run": 33,
     "dispatch_drops": 0,
+    "hardware_validated": false
+  },
+  "startup_normal_sci0_no_note_20261209": {
+    "status": "candidate",
+    "base_commit": "7aed7e4d695007a026cfec5f96295c18fb534445",
+    "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "mame_executable_sha256": "255863c000cb075fe491a6d596f67b6f1b3a734a01f5aa42973fb19ad75daa3b",
+    "native_executable_sha256": "44ce4f7edaa5ed538349a6bf90cfcd0b40abe4b10edb7d558fbb22fccc79ebe1",
+    "native_slices": [
+      4096,
+      1000000
+    ],
+    "cycle_limit": 208000000,
+    "sci0_writes": [
+      {
+        "address": "0xFFFFB0",
+        "value": 0,
+        "cycle": 360
+      },
+      {
+        "address": "0xFFFFB2",
+        "value": 0,
+        "cycle": 366
+      },
+      {
+        "address": "0xFFFFB1",
+        "value": 15,
+        "cycle": 372
+      }
+    ],
+    "sci0_rdr_reads": 0,
+    "capture_drops": 0,
     "hardware_validated": false
   }
 }

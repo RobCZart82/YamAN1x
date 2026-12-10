@@ -1,4 +1,34 @@
+## Normal boot SCI0 no-note control
+
+The native probe and pinned MAME started with unchanged local 1.04
+firmware, zero ADC inputs, idle panel, no serial input and no DSP sample
+advancement. The native probe used the zero-byte idle-panel control and
+the two-cycle timing controls. A preliminary native run with the
+0xFF idle panel differed from MAME by the first SCI1 enable and its
+unfiltered write trace overflowed. The final native runs filtered the
+SCI0 range before capture and recorded byte writes and both lanes of
+word writes. The two native slice sizes were 4,096 and 1,000,000.
+
+Through 208,000,000 cycles (13 nominal seconds), SCI0 writes matched in
+address, value and cycle. SMR received 0 at cycle 360, SCR received 0 at
+366, and BRR received 0x0F at 372. Both native runs matched all 47
+dispatches within the reset window previously verified in #445 and
+reached the cycle limit. There were zero SCI0 receive-register reads
+and zero drops in the final captures. MAME sampled SCR as zero
+throughout, including its final sample. This agreement covers the SCI0
+boundary and the sampled reset window.
+
+The MAME build uses source pinned at
+`706dbb73281320c54d7c2f16262c1c3786f2be01` with local instrumentation
+and the firmware-contract profile. Next, replay the same reset-relative
+MIDI frames in both engines, confirm physical RXD0 stimulus in the
+models and compare against this no-note control. Normal MIDI reception
+and hardware audio remain open.
+
 ## Matched T7 coefficient state and slot 0
+
+PR #455 merged as `7aed7e4`. Platform CI and MSan passed on the final
+head and main. Codex review reported no findings on the final head.
 
 Read-only snapshots immediately before and after each store repeated
 the four #454 sink controls at both slice sizes. Chip 0 SELECT was
