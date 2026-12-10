@@ -1,5 +1,7 @@
 # Development status
 
+Both normal-boot models received the same MIDI Note On bit schedule on RXD0. SCI0 SCR stayed clear and neither firmware run read RDR. [Development log](DEVELOPMENT_LOG.md#matched-normal-boot-midi-input).
+
 The no-note normal-boot control matched all three SCI0 setup writes through 13 nominal seconds. Both engines observed zero receive-register reads. [Development log](DEVELOPMENT_LOG.md#normal-boot-sci0-no-note-control).
 
 The T7 coefficient write updates step 0x1A, which was already selected. Slot 0 then holds a constant value through the local capture. Normal MIDI receive remains the next acceptance step. [Development log](DEVELOPMENT_LOG.md#matched-t7-coefficient-state-and-slot-0).

@@ -1,4 +1,32 @@
+## Matched normal-boot MIDI input
+
+The #456 profile was repeated with a channel-1 Note On for middle C
+at velocity 100 and with a no-note control. Each model delivered
+the same 30 RXD0 bit levels for 0x90 0x3C 0x64, starting at cycle
+192,000,000 with 512 cycles per bit. Native captures at slices of
+4,096 and 1,000,000 recorded each delivered level at the same cycle
+as the instrumented MAME callback. MAME counted 13 transitions in
+the stimulus run and zero in the control.
+
+Through cycle 208,000,000, both models repeated the three #456
+SCI0 configuration writes with the same addresses, values and
+cycles. SCI0 SCR was written with zero at cycle 366 and no later
+SCI0 write enabled it. Neither model read SCI0 RDR. The two
+MAME runs also had identical 2,742-event SCI access streams with
+zero drops. Native reset dispatch captures, final display and the
+cycle limit matched their corresponding no-note controls.
+
+The MAME source remains pinned at
+`706dbb73281320c54d7c2f16262c1c3786f2be01`, with local diagnostic
+instrumentation. This bounds the observed block to receiver
+enable in this boot profile. Next, trace indirect SCI0 control
+writers and the startup conditions that reach them. The firmware
+note and hardware audio acceptance remain open.
+
 ## Normal boot SCI0 no-note control
+
+PR #456 merged as `fef6b39`. Platform CI and MSan passed on the final
+head and main. Codex review reported no findings on the final PR head.
 
 The native probe and pinned MAME started with unchanged local 1.04
 firmware, zero ADC inputs, idle panel, no serial input and no DSP sample
