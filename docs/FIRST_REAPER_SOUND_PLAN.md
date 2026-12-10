@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+The local firmware maps SCI0 vectors 52–55 to shared exception stubs. The bounded normal-boot captures agree on 66 SCI1 transmit-handler entries and show no dispatch to the SCI0 stubs. [Development log](DEVELOPMENT_LOG.md#normal-boot-sci-vector-control).
+
 Both normal-boot models received the same MIDI Note On bit schedule on RXD0. SCI0 SCR stayed clear and neither firmware run read RDR. [Development log](DEVELOPMENT_LOG.md#matched-normal-boot-midi-input).
 
 The no-note normal-boot control matched all three SCI0 setup writes through 13 nominal seconds. Both engines observed zero receive-register reads. [Development log](DEVELOPMENT_LOG.md#normal-boot-sci0-no-note-control).
@@ -206,6 +208,8 @@ The 13-second no-note control now agrees at the SCI0 boundary.
 A matched Note On reached RXD0 in both engines with SCR still clear.
 Trace the normal-startup state that prevents SCI0 receive enable,
 starting with indirect control-register writers and their callers.
+The SCI0 vector stubs point to a shared exception routine. Check
+polling and indirect register access as separate candidate paths.
 
 The project scan and pinned-source MAME both reach the `EA90` / `6A28` panel-read instruction, but the first measured reads occur at 92,381,680 and 63,025,100 cycles. Under the same reset-relative 4.2-second panel chord, they therefore sample different input states (`FF` and `F7`). A longer project chord still ends at Welcome. This is an observed timing/input difference, not yet an identified cause of the service-mode decision. The exact locked-source MAME repeats also differ from the older #362 reference; its executable identity was not recorded, so that discrepancy remains unresolved.
 

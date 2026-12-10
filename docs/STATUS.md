@@ -1,5 +1,7 @@
 # Development status
 
+The local firmware maps SCI0 vectors 52–55 to shared exception stubs. The bounded normal-boot captures agree on 66 SCI1 transmit-handler entries and show no dispatch to the SCI0 stubs. [Development log](DEVELOPMENT_LOG.md#normal-boot-sci-vector-control).
+
 Both normal-boot models received the same MIDI Note On bit schedule on RXD0. SCI0 SCR stayed clear and neither firmware run read RDR. [Development log](DEVELOPMENT_LOG.md#matched-normal-boot-midi-input).
 
 The no-note normal-boot control matched all three SCI0 setup writes through 13 nominal seconds. Both engines observed zero receive-register reads. [Development log](DEVELOPMENT_LOG.md#normal-boot-sci0-no-note-control).
