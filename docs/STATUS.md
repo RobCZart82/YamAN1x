@@ -1,5 +1,7 @@
 # Development status
 
+Neither normal-boot model accessed SCI0 for reads through 13 nominal seconds at either AN3 extreme. The three reset writes were the only SCI0 writes observed. [Development log](DEVELOPMENT_LOG.md#normal-boot-sci0-polling-control).
+
 The local firmware maps SCI0 vectors 52–55 to shared exception stubs. The bounded normal-boot captures agree on 66 SCI1 transmit-handler entries and show no dispatch to the SCI0 stubs. [Development log](DEVELOPMENT_LOG.md#normal-boot-sci-vector-control).
 
 Both normal-boot models received the same MIDI Note On bit schedule on RXD0. SCI0 SCR stayed clear and neither firmware run read RDR. [Development log](DEVELOPMENT_LOG.md#matched-normal-boot-midi-input).
