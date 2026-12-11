@@ -1,4 +1,29 @@
+## Matched normal-boot SCI1 FE train
+
+Four fresh native runs repeated the #459 inputs with a dedicated
+byte-write observer for SCI1 TDR (0xFFFFBB). Both slice sizes
+(4,096 and 1,000,000) reproduced their corresponding #459 reports
+and matched every TDR write by value and cycle against the pinned
+MAME captures. Both AN3 settings sent E0 00 20 E0 00 00, then 28 FE
+bytes through the 208,000,000-cycle budget. The MAME access traces
+had zero drops. SCI0 retained the three reset writes and zero reads.
+
+At AN3 zero, the first and last FE writes occurred at 92,674,076
+and 205,919,800 cycles. The 27 intervals were 4,193,690–4,194,914
+cycles. At AN3 1023 the endpoints were 92,673,596 and 205,920,102,
+with intervals of 4,193,786–4,194,824 cycles. This bounds the
+transmit continuation in the no-input startup profile, with no
+SCI1 byte other than FE after the two initial triplets.
+
+Use this repeatable train as the no-reply control for a matched
+SCI1 input after an FE send. Observe the first RDR read, its
+dispatch continuation and the resulting SCR state on SCI0. The
+test branch and the normal startup path remain distinct profiles.
+
 ## Normal boot SCI0 polling control
+
+PR #459 merged as `a4dc245`. Platform CI and MSan passed on the final
+head and main. Codex review reported no findings on the final head.
 
 A read-only aligned opcode scan found four short-form RDR-looking
 words below 0x020000 at 0x0142C0, 0x0142E0, 0x01432E and 0x01453E.

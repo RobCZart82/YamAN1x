@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+Both models match all 34 SCI1 transmit-register writes through 13 nominal seconds at either AN3 extreme. The stream ends in a repeating sequence of 28 FE bytes. [Development log](DEVELOPMENT_LOG.md#matched-normal-boot-sci1-fe-train).
+
 Neither normal-boot model accessed SCI0 for reads through 13 nominal seconds at either AN3 extreme. The three reset writes were the only SCI0 writes observed. [Development log](DEVELOPMENT_LOG.md#normal-boot-sci0-polling-control).
 
 The local firmware maps SCI0 vectors 52–55 to shared exception stubs. The bounded normal-boot captures agree on 66 SCI1 transmit-handler entries and show no dispatch to the SCI0 stubs. [Development log](DEVELOPMENT_LOG.md#normal-boot-sci-vector-control).
@@ -213,8 +215,9 @@ starting with indirect control-register writers and their callers.
 The SCI0 vector stubs point to a shared exception routine. Check
 polling and indirect register access as separate candidate paths.
 Both AN3 controls ruled out observed SCI0 reads at this horizon.
-Trace the next normal-startup event after the repeated SCI1 FE path
-and identify which peer input or firmware state it depends on.
+Use the matched 28-FE train as the no-reply control. Compare a
+bounded SCI1 input after the train starts, with RDR, dispatch and
+SCI0 SCR observations in both engines.
 
 The project scan and pinned-source MAME both reach the `EA90` / `6A28` panel-read instruction, but the first measured reads occur at 92,381,680 and 63,025,100 cycles. Under the same reset-relative 4.2-second panel chord, they therefore sample different input states (`FF` and `F7`). A longer project chord still ends at Welcome. This is an observed timing/input difference, not yet an identified cause of the service-mode decision. The exact locked-source MAME repeats also differ from the older #362 reference; its executable identity was not recorded, so that discrepancy remains unresolved.
 

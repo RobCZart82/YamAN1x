@@ -13736,7 +13736,13 @@
     "hardware_validated": false
   },
   "startup_normal_sci0_polling_20261210": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 459,
+    "head": "27399cd5077237acd5a77e8eef852b162c715259",
+    "merge_commit": "a4dc245c093578b657705eb0fc4307c2bee6b9b6",
+    "pr_ci_runs": [48654865513, 48654865523],
+    "main_ci_runs": [48834144770, 48834145006],
+    "automated_review": "Completed without findings on the final PR head.",
     "base_commit": "c57468ec1bcd577e27aebecb349a0a6315806245",
     "profile": "startup_normal_sci0_no_note_20261209",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
@@ -13766,6 +13772,50 @@
     "sci0_writes_per_run": 3,
     "sci0_reads_per_run": 0,
     "sci_capture_drops": 0,
+    "hardware_validated": false
+  },
+  "startup_normal_sci1_fe_train_20261211": {
+    "status": "candidate",
+    "base_commit": "a4dc245c093578b657705eb0fc4307c2bee6b9b6",
+    "profile": "startup_normal_sci0_polling_20261210",
+    "mame_reference": "startup_normal_sci0_polling_20261210",
+    "native_executable_sha256": "c9322879c995d9b449f38da63326925091e123b31bdcd27de5a5298a03580acf",
+    "native_slices": [
+      4096,
+      1000000
+    ],
+    "cycle_budget": 208000000,
+    "an3_inputs": [
+      0,
+      1023
+    ],
+    "matched_sci1_tdr_writes": [
+      34,
+      34
+    ],
+    "fe_writes": [
+      28,
+      28
+    ],
+    "first_fe_cycles": [
+      92674076,
+      92673596
+    ],
+    "last_fe_cycles": [
+      205919800,
+      205920102
+    ],
+    "fe_interval_cycle_ranges": [
+      [
+        4193690,
+        4194914
+      ],
+      [
+        4193786,
+        4194824
+      ]
+    ],
+    "mame_sci_capture_drops": 0,
     "hardware_validated": false
   }
 }
