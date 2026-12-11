@@ -1,4 +1,36 @@
+## Normal boot SCI0 polling control
+
+A read-only aligned opcode scan found four short-form RDR-looking
+words below 0x020000 at 0x0142C0, 0x0142E0, 0x01432E and 0x01453E.
+These are raw candidates. Neither engine dispatched those PCs in
+the bounded runs. The observer also watched the two known SCI0
+reset-site PCs and the SCI1 transmit-handler entry.
+
+The no-note boot profile used AN3 values 0 and 1023, changing
+only that input. Both native slice sizes (4,096 and 1,000,000)
+matched the pinned MAME watched dispatches in PC, opcode,
+raw CCR and cycle: 67 at AN3 zero and 65 at AN3 high. The reset
+writer at 0x000AD2 ran once and 0x000C56 did not run. The two
+profiles reached the 208,000,000-cycle budget. Native peripheral
+time ended at 208,000,000 or 208,000,002 respectively.
+
+Across these runs both engines observed the same three SCI0
+configuration writes, with zero SCI0 data reads, including SSR
+and RDR. The project probe covered CPU byte and word reads in
+the SCI0 range and the pinned MAME tap covered bus lanes.
+MAME retained 2,742 SCI accesses at AN3 zero and 2,746 at AN3
+high, with zero drops. The firmware image stayed local and
+unchanged. This bounds polling and effective register access
+under these inputs. Next, trace the normal-startup continuation
+after the repeated SCI1 FE sends and identify its input or state
+dependency. The musical note remains unverified.
+
 ## Normal boot SCI vector control
+
+PR #458 merged as `c57468e`. Platform CI and MSan passed on the final
+head and main. The PR macOS check passed on attempt two after a
+runner-capacity cancellation. Codex review reported no findings
+on the final head.
 
 The pinned H83002 source assigns vectors 52–55 to SCI0 and
 56–59 to SCI1. A read-only decode of the local 1.04 image
