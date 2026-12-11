@@ -1,5 +1,7 @@
 # Development status
 
+Both models accept synthetic A5 and F8 triplets on SCI1 in normal boot. The subsequent FE timing changes and SCI0 stays disabled. [Development log](DEVELOPMENT_LOG.md#matched-sci1-input-after-normal-boot-fe).
+
 Both models match all 34 SCI1 transmit-register writes through 13 nominal seconds at either AN3 extreme. The stream ends in a repeating sequence of 28 FE bytes. [Development log](DEVELOPMENT_LOG.md#matched-normal-boot-sci1-fe-train).
 
 Neither normal-boot model accessed SCI0 for reads through 13 nominal seconds at either AN3 extreme. The three reset writes were the only SCI0 writes observed. [Development log](DEVELOPMENT_LOG.md#normal-boot-sci0-polling-control).

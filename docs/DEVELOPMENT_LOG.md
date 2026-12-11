@@ -1,4 +1,33 @@
+## Matched SCI1 input after normal-boot FE
+
+Three control settings used AN3 zero and the normal-boot
+idle-panel profile. The native probe repeated each at slices of
+4,096 and 1,000,000 cycles. The stimulus cases reused the #430
+synthetic A5 and F8 triplets, each starting at cycle 95,000,000
+with 512 cycles per bit. A third case supplied no input. All
+native runs reached cycle 112,000,000 and MAME ran seven nominal
+seconds.
+
+Both models dispatched the SCI1 RXI handler at cycle 95,004,918
+with CCR 0xC0 for each stimulus. The three reads at 0xFFFFBD
+matched by byte and cycle. A5 reads occurred at 95,005,010,
+95,010,524 and 95,015,244. F8 reads occurred at 95,005,010,
+95,010,128 and 95,015,594. The no-input run had zero RDR reads.
+The 95,004,900–95,005,050 dispatch windows agreed in PC, opcode,
+CCR and cycle, with 42 control dispatches and 16 per stimulus.
+All captured windows had zero drops.
+
+The next FE write at 0xFFFFBB shifted from cycle 96,868,282 in the
+control to 96,867,900 for A5 and 96,868,784 for F8. Every TDR write
+matched the corresponding MAME run. SCI0 retained the three
+reset writes and zero reads. Next, follow where the receive-handler
+continuations first differ and identify their state writes. The
+synthetic triplets establish no hardware peer protocol or MIDI note.
+
 ## Matched normal-boot SCI1 FE train
+
+PR #460 merged as `184f2b8`. Platform CI and MSan passed on the final
+head and main. Codex review reported no findings on the final head.
 
 Four fresh native runs repeated the #459 inputs with a dedicated
 byte-write observer for SCI1 TDR (0xFFFFBB). Both slice sizes
