@@ -1,5 +1,7 @@
 # Development status
 
+Both models match all 34 SCI1 transmit-register writes through 13 nominal seconds at either AN3 extreme. The stream ends in a repeating sequence of 28 FE bytes. [Development log](DEVELOPMENT_LOG.md#matched-normal-boot-sci1-fe-train).
+
 Neither normal-boot model accessed SCI0 for reads through 13 nominal seconds at either AN3 extreme. The three reset writes were the only SCI0 writes observed. [Development log](DEVELOPMENT_LOG.md#normal-boot-sci0-polling-control).
 
 The local firmware maps SCI0 vectors 52–55 to shared exception stubs. The bounded normal-boot captures agree on 66 SCI1 transmit-handler entries and show no dispatch to the SCI0 stubs. [Development log](DEVELOPMENT_LOG.md#normal-boot-sci-vector-control).
