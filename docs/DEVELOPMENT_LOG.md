@@ -1,4 +1,34 @@
+## Matched A5 and F8 receive-handler branches
+
+Fresh six-second captures reused the #461 executables and
+stimuli, with a dispatch window at cycles 95,005,042–95,005,400.
+Pinned MAME and both native slice sizes agreed on all 71 A5
+and 59 F8 dispatches in PC, opcode, raw CCR and cycle, with
+zero drops. Native runs reached cycle 96,000,000.
+
+Both inputs dispatch the CMP at 0x001750 at cycle 95,005,076.
+At the BEQ at 0x001752 two cycles later, A5 has raw CCR 0xE9
+and branches to 0x001762. F8 has raw CCR 0xC4 and falls
+through to 0x001756. Both continuations first dispatch at
+cycle 95,005,084. The differing Z flag agrees with the
+immediate comparison against 0xF8 in the local image.
+
+The A5 path dispatches stores at 0x00390E and 0x003922.
+Their decoded destinations are 0x234ECC plus an ER2 index
+and 0x23C960. The F8 path dispatches stores at 0x005140,
+0x005152 and 0x00516E, with decoded destinations 0x234A78,
+0x234A76 and 0x234A74. These addresses come from instruction
+decode. Next, measure data, effective addresses and cycles
+at these sites and trace which state is consumed before
+the next FE. Both native runs for each stimulus retained the
+three reset SCI0 writes and zero SCI0 receive reads.
+
 ## Matched SCI1 input after normal-boot FE
+
+PR #461 merged as `37862e6`. Platform CI and MSan passed on the final
+head and main. Main macOS passed on attempt two after an annotated
+runner-capacity cancellation. Codex review reported no findings
+on the final head.
 
 Three control settings used AN3 zero and the normal-boot
 idle-panel profile. The native probe repeated each at slices of

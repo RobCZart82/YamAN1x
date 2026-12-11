@@ -13825,7 +13825,15 @@
     "hardware_validated": false
   },
   "startup_normal_sci1_fe_reply_20261211": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 461,
+    "head": "48f320efbed2a502b27383d6f065c9482d160b2e",
+    "merge_commit": "37862e6876043362ee979f4ee919ae5506970a19",
+    "pr_ci_runs": [48856506663, 48856506540],
+    "main_ci_runs": [48863308207, 48863308145],
+    "main_platform_ci_successful_attempt": 2,
+    "main_macos_runner_capacity_cancelled_job": 150259793900,
+    "automated_review": "Completed without findings on the final PR head.",
     "base_commit": "184f2b8ba8112f339789f8f4b02c1fa461dfdb7c",
     "profile": "startup_normal_sci1_fe_train_20261211",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
@@ -13859,6 +13867,41 @@
       96868784
     ],
     "sci0_reads_per_run": 0,
+    "capture_drops": 0,
+    "hardware_validated": false
+  },
+  "startup_normal_sci1_fe_branch_20261211": {
+    "status": "candidate",
+    "base_commit": "37862e6876043362ee979f4ee919ae5506970a19",
+    "profile": "startup_normal_sci1_fe_reply_20261211",
+    "native_slices": [
+      4096,
+      1000000
+    ],
+    "cycle_budget": 96000000,
+    "dispatch_window": [
+      95005042,
+      95005400
+    ],
+    "stimulus_order": [
+      "A5",
+      "F8"
+    ],
+    "matched_dispatches": [
+      71,
+      59
+    ],
+    "branch_pc": "0x001752",
+    "branch_cycle": 95005078,
+    "raw_ccr": [
+      "0xE9",
+      "0xC4"
+    ],
+    "next_pc": [
+      "0x001762",
+      "0x001756"
+    ],
+    "next_dispatch_cycle": 95005084,
     "capture_drops": 0,
     "hardware_validated": false
   }
