@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+Both models match the observed A5 buffer writes and F8 timer-related state writes, plus their first subsequent reads. [Development log](DEVELOPMENT_LOG.md#matched-a5-and-f8-ram-accesses).
+
 Both models reproduce the first SCI1 handler split for A5 and F8 at 0x001752. The two paths reach different RAM-store sites. [Development log](DEVELOPMENT_LOG.md#matched-a5-and-f8-receive-handler-branches).
 
 Both models accept synthetic A5 and F8 triplets on SCI1 in normal boot. The subsequent FE timing changes and SCI0 stays disabled. [Development log](DEVELOPMENT_LOG.md#matched-sci1-input-after-normal-boot-fe).
@@ -225,8 +227,9 @@ SCI0 SCR observations in both engines. Matched A5 and F8 controls
 change FE timing while SCI0 stays disabled. Follow the first
 receive-handler branch that differs between the two inputs and
 identify its downstream state writes. The split is at 0x001752.
-Observe the decoded RAM-store sites on the bus and follow the first
-consumer of their values before the next SCI1 FE.
+The RAM addresses, values and readback cycles now match on the bus.
+Identify the first consumer instruction for each path and test whether
+its branch changes the subsequent FE timing.
 
 The project scan and pinned-source MAME both reach the `EA90` / `6A28` panel-read instruction, but the first measured reads occur at 92,381,680 and 63,025,100 cycles. Under the same reset-relative 4.2-second panel chord, they therefore sample different input states (`FF` and `F7`). A longer project chord still ends at Welcome. This is an observed timing/input difference, not yet an identified cause of the service-mode decision. The exact locked-source MAME repeats also differ from the older #362 reference; its executable identity was not recorded, so that discrepancy remains unresolved.
 
