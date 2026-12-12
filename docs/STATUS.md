@@ -1,6 +1,6 @@
 # Development status
 
-ITU2 writes and vector order agree. Request timestamps differ by up to 18 cycles in the no-input control. [Timing evidence](DEVELOPMENT_LOG.md#itu2-writes-and-interrupt-observations).
+All 17 observed ITU2 deadlines match. The 18-cycle difference came from sampling the CPU clock in the callback. [Timing evidence](DEVELOPMENT_LOG.md#itu2-deadlines-and-cpu-time).
 
 The A5 buffer read reaches its caller, while the F8 state read feeds an ITU2 compare-register update. Both continuation windows match pinned MAME. [Development log](DEVELOPMENT_LOG.md#matched-a5-and-f8-ram-consumers).
 
