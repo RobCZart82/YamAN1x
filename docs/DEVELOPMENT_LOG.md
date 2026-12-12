@@ -1,3 +1,31 @@
+## ITU2 deadlines and CPU time
+
+PR #465 merged as `800f0f5`. Platform checks and MSan passed on
+the final head and main. Codex completed review without findings.
+
+Candidate on #465. Repeat the same three profiles with the same native
+binary at both slice sizes. In the pinned MAME build, log m_event_time,
+current_time and m_cpu->total_cycles() before update_counter in
+h8_timer16_channel_device::internal_update, filtered to the prior
+window. Select timer16:2. The deadline and update argument agree
+with the native request cycle at all 17 per-profile event times.
+All 29 ordered requests match by vector and deadline, including pairs.
+The CPU clock reproduces the previous callback timestamps exactly.
+MAME register writes and IRQ records and native IRQ records repeat #465.
+
+Without input, both CPUs dispatch 0x5235 at PC 0x001E12 on cycle
+96,344,948 and 0x0AD0 at PC 0x001E14 on 96,344,970 with CCR 0xA1.
+The timer was due at 96,344,952. Reading the CPU clock inside the
+callback therefore adds 18 cycles to the reported timestamp.
+The later control and F8 offsets of two cycles have the same explanation.
+
+Across cycles 96,344,880–96,345,180 both slice sizes match MAME
+by PC, opcode, raw CCR and cycle for 51 control, 53 A5 and 50 F8
+dispatches. Native capture dropped none. This window targets only
+the first control discrepancy. Leave scheduling unchanged. Next
+trace the path from ITU2 to the next FE decision. SCI0 readiness
+and hardware timing remain open.
+
 ## ITU2 writes and interrupt observations
 
 PR #464 merged as `0ed7022`. Codex reported no findings on the final
