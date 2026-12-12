@@ -1,5 +1,7 @@
 # Development status
 
+Both models match the observed A5 buffer writes and F8 timer-related state writes, plus their first subsequent reads. [Development log](DEVELOPMENT_LOG.md#matched-a5-and-f8-ram-accesses).
+
 Both models reproduce the first SCI1 handler split for A5 and F8 at 0x001752. The two paths reach different RAM-store sites. [Development log](DEVELOPMENT_LOG.md#matched-a5-and-f8-receive-handler-branches).
 
 Both models accept synthetic A5 and F8 triplets on SCI1 in normal boot. The subsequent FE timing changes and SCI0 stays disabled. [Development log](DEVELOPMENT_LOG.md#matched-sci1-input-after-normal-boot-fe).

@@ -1,4 +1,30 @@
+## Matched A5 and F8 RAM accesses
+
+Both native slice sizes and the instrumented MAME build pinned at
+`706dbb73281320c54d7c2f16262c1c3786f2be01` repeated the #461
+stimuli and no-input control. The local observers compared byte lanes
+at 0x234ECC–0x234F0B, 0x234A74–0x234A78 and 0x23C960–0x23C961
+from cycle 95,005,042 through 97,000,000. Address, byte value,
+direction and cycle matched across 0 control, 30 A5 and 48 F8 lane
+events.
+
+A5 wrote the three bytes to 0x234ECC–0x234ECE, advancing the word at
+0x23C960 through 1, 2 and 3. The first byte was written at cycle
+95,005,160 and read back at 95,007,634. F8 first wrote zero to
+0x234A78, then 0x72B4 to 0x234A76 and 0x1CAD to 0x234A74.
+The second F8 handler read back 0x72B4 at cycle 95,010,292.
+The later continuation read 0x00AB from 0x234A74 at cycle 95,296,604.
+
+All native runs reached cycle 112,000,000 with the three SCI0 setup
+writes and zero SCI0 receive reads. The corresponding MAME dispatch
+windows and SCI traces had zero dropped entries. Next, identify the
+consumer instructions for the A5 buffer and F8 state and test the
+connection to FE timing. This profile leaves MIDI acceptance open.
+
 ## Matched A5 and F8 receive-handler branches
+
+PR #462 merged as `ce8df70`. Platform CI and MSan passed on the final
+head and main. Codex review reported no findings on the final head.
 
 Fresh six-second captures reused the #461 executables and
 stimuli, with a dispatch window at cycles 95,005,042–95,005,400.
