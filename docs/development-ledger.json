@@ -13947,7 +13947,13 @@
     "hardware_validated": false
   },
   "startup_normal_sci1_fe_consumers_20261212": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 464,
+    "head": "d92eadf63cdbbc7ec624373710b27564a6f07395",
+    "merge_commit": "0ed70221e7c17ba5cee2c0f850f1faa2e9fa2675",
+    "pr_ci_runs": [48969585456, 48969585396],
+    "main_ci_runs": [48973110870, 48973110912],
+    "automated_review": "Completed without findings on final head",
     "base_commit": "20e867cf2763070e3e0eab81c5cc112f778f47b2",
     "profile": "startup_normal_sci1_fe_ram_20261212",
     "native_slices": [
@@ -13986,6 +13992,23 @@
       95296604
     ],
     "dispatch_drops": 0,
+    "hardware_validated": false
+  },
+  "startup_normal_itu2_20261212": {
+    "status": "candidate",
+    "base_commit": "0ed70221e7c17ba5cee2c0f850f1faa2e9fa2675",
+    "profile": "startup_normal_sci1_fe_consumers_20261212",
+    "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "mame_driver_diff_sha256": "6cf232a1628355c546c2add24bdf01e430a293a81d5f69ef971bc0d51eed0715",
+    "mame_binary_sha256": "15e520c8bb12d9c82e2cb26af12a0ef1cd0fda06eff33a436ce13fdd69f5032c",
+    "native_binary_sha256": "d5e2f51694201369a882bf4f4d67bac1fd1cedf8408f287cf0aaa35078467759",
+    "window": [95295000, 97000000],
+    "native_slices": [4096, 1000000],
+    "matched_writes": {"a5": 8, "f8": 25, "no_input": 8},
+    "irq_event_counts": {"a5": 16, "f8": 26, "no_input": 16},
+    "native_irq_drops": 0,
+    "accept_hook_delta_cycles_mame_minus_native": 2,
+    "request_differences_native_mame": {"no_input": [[96344952, 96344970], [96869240, 96869242]], "f8": [[96350424, 96350426]], "a5": []},
     "hardware_validated": false
   }
 }

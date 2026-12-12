@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+ITU2 writes and vector order agree. Request timestamps differ by up to 18 cycles in the no-input control. [Timing evidence](DEVELOPMENT_LOG.md#itu2-writes-and-interrupt-observations).
+
 The A5 buffer read reaches its caller, while the F8 state read feeds an ITU2 compare-register update. Both continuation windows match pinned MAME. [Development log](DEVELOPMENT_LOG.md#matched-a5-and-f8-ram-consumers).
 
 Both models match the observed A5 buffer writes and F8 timer-related state writes, plus their first subsequent reads. [Development log](DEVELOPMENT_LOG.md#matched-a5-and-f8-ram-accesses).
@@ -231,8 +233,9 @@ receive-handler branch that differs between the two inputs and
 identify its downstream state writes. The split is at 0x001752.
 The RAM addresses, values and readback cycles now match on the bus.
 The matched consumers separate the A5 buffer path from the F8
-ITU2 compare path. Measure the latter’s compare write, interrupt
-request and handler entry before testing its effect on FE timing.
+ITU2 compare path. The writes and accepted vectors agree. Compare timer deadlines
+with CPU callback times at the first request timestamp differences
+before testing the effect on FE timing.
 
 The project scan and pinned-source MAME both reach the `EA90` / `6A28` panel-read instruction, but the first measured reads occur at 92,381,680 and 63,025,100 cycles. Under the same reset-relative 4.2-second panel chord, they therefore sample different input states (`FF` and `F7`). A longer project chord still ends at Welcome. This is an observed timing/input difference, not yet an identified cause of the service-mode decision. The exact locked-source MAME repeats also differ from the older #362 reference; its executable identity was not recorded, so that discrepancy remains unresolved.
 

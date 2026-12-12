@@ -1,5 +1,7 @@
 # Development status
 
+ITU2 writes and vector order agree. Request timestamps differ by up to 18 cycles in the no-input control. [Timing evidence](DEVELOPMENT_LOG.md#itu2-writes-and-interrupt-observations).
+
 The A5 buffer read reaches its caller, while the F8 state read feeds an ITU2 compare-register update. Both continuation windows match pinned MAME. [Development log](DEVELOPMENT_LOG.md#matched-a5-and-f8-ram-consumers).
 
 Both models match the observed A5 buffer writes and F8 timer-related state writes, plus their first subsequent reads. [Development log](DEVELOPMENT_LOG.md#matched-a5-and-f8-ram-accesses).
