@@ -13912,7 +13912,13 @@
     "hardware_validated": false
   },
   "startup_normal_sci1_fe_ram_20261212": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 463,
+    "head": "c04360edc6a937d7ba81cfac4305629253c1de88",
+    "merge_commit": "20e867cf2763070e3e0eab81c5cc112f778f47b2",
+    "pr_ci_runs": [48962344817, 48962344921],
+    "main_ci_runs": [48965809383, 48965809479],
+    "automated_review": "Completed without findings on the final PR head.",
     "base_commit": "ce8df7012ebe93daaad016a38aa084d6d54f1d7c",
     "profile": "startup_normal_sci1_fe_reply_20261211",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
@@ -13938,6 +13944,48 @@
       48
     ],
     "sci0_reads_per_run": 0,
+    "hardware_validated": false
+  },
+  "startup_normal_sci1_fe_consumers_20261212": {
+    "status": "candidate",
+    "base_commit": "20e867cf2763070e3e0eab81c5cc112f778f47b2",
+    "profile": "startup_normal_sci1_fe_ram_20261212",
+    "native_slices": [
+      4096,
+      1000000
+    ],
+    "cycle_budget": 112000000,
+    "control_order": [
+      "A5",
+      "F8"
+    ],
+    "dispatch_windows": [
+      [
+        95007600,
+        95007730
+      ],
+      [
+        95296585,
+        95296720
+      ]
+    ],
+    "matched_dispatches": [
+      25,
+      29
+    ],
+    "consumer_pcs": [
+      "0x00FA20",
+      "0x004408"
+    ],
+    "consumer_addresses": [
+      "0x234ECC",
+      "0x234A74"
+    ],
+    "consumer_read_cycles": [
+      95007634,
+      95296604
+    ],
+    "dispatch_drops": 0,
     "hardware_validated": false
   }
 }

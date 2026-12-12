@@ -1,4 +1,29 @@
+## Matched A5 and F8 RAM consumers
+
+Four native runs and two pinned MAME runs reused the #463 binaries
+and inputs. Both 4,096- and 1,000,000-cycle native slices agreed with
+MAME by PC, opcode, raw CCR and cycle across 25 A5 dispatches and
+29 F8 dispatches. The dispatch and SCI captures had zero drops, and
+the native RAM traces reproduced #463 through the same cycle limit.
+
+A5's consumer loads the 0x23C960 count at PC 0x00FA0C and reads the
+indexed buffer at PC 0x00FA20. The first byte read completed as A5
+at 0x234ECC on cycle 95,007,634. The path returned to PC 0x057AE2
+at cycle 95,007,696 before branching onward.
+
+F8's later consumer at PC 0x004408 reads 0x00AB from 0x234A74
+at cycle 95,296,604. It adds that word to R1 and reaches the
+decoded word store to 0xFFFF7E (ITU2 GRA) at PC 0x004410,
+followed by a decoded bit set on ITU2 TIER at PC 0x004414.
+The target addresses here come from instruction decode and the
+pinned H83002 register map. Next, measure the compare write and
+interrupt timing at the bus and CPU boundaries. The probe has
+yet to isolate any effect on the next FE or on SCI0 enable.
+
 ## Matched A5 and F8 RAM accesses
+
+PR #463 merged as `20e867c`. Platform CI and MSan passed on the final
+head and main. Codex review reported no findings on the final head.
 
 Both native slice sizes and the instrumented MAME build pinned at
 `706dbb73281320c54d7c2f16262c1c3786f2be01` repeated the #461
