@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+The A5 buffer read reaches its caller, while the F8 state read feeds an ITU2 compare-register update. Both continuation windows match pinned MAME. [Development log](DEVELOPMENT_LOG.md#matched-a5-and-f8-ram-consumers).
+
 Both models match the observed A5 buffer writes and F8 timer-related state writes, plus their first subsequent reads. [Development log](DEVELOPMENT_LOG.md#matched-a5-and-f8-ram-accesses).
 
 Both models reproduce the first SCI1 handler split for A5 and F8 at 0x001752. The two paths reach different RAM-store sites. [Development log](DEVELOPMENT_LOG.md#matched-a5-and-f8-receive-handler-branches).
@@ -228,8 +230,9 @@ change FE timing while SCI0 stays disabled. Follow the first
 receive-handler branch that differs between the two inputs and
 identify its downstream state writes. The split is at 0x001752.
 The RAM addresses, values and readback cycles now match on the bus.
-Identify the first consumer instruction for each path and test whether
-its branch changes the subsequent FE timing.
+The matched consumers separate the A5 buffer path from the F8
+ITU2 compare path. Measure the latter’s compare write, interrupt
+request and handler entry before testing its effect on FE timing.
 
 The project scan and pinned-source MAME both reach the `EA90` / `6A28` panel-read instruction, but the first measured reads occur at 92,381,680 and 63,025,100 cycles. Under the same reset-relative 4.2-second panel chord, they therefore sample different input states (`FF` and `F7`). A longer project chord still ends at Welcome. This is an observed timing/input difference, not yet an identified cause of the service-mode decision. The exact locked-source MAME repeats also differ from the older #362 reference; its executable identity was not recorded, so that discrepancy remains unresolved.
 
