@@ -1,3 +1,33 @@
+## ITU2 writes and interrupt observations
+
+PR #464 merged as `0ed7022`. Codex reported no findings on the final
+head. Platform checks and MSan passed on that head and main.
+
+Candidate measurement on #464. Repeat normal startup with three A5
+or three F8 bytes from cycle 95,000,000 on SCI1, or no input. Observe
+95,295,000 through 97,000,000 inclusive. The native IRQ buffer filled
+before this interval in the unrestricted trial. Filtering before storage
+gave zero drops at both slice sizes. The local MAME driver logged
+write taps at 0xFFFF7A–7F and IRQ callbacks for vectors 32–34 using
+total_cycles(). Decode byte lanes from the 16-bit masks.
+
+All writes match by address, width, value and cycle (A5 8, F8 25,
+control 8). F8 writes 0x00AA to GRA at 95,296,612 and 0xFB to TIER
+at 95,296,620. Both report vector 32 requested at 95,297,744.
+Native records the last vector read at 95,305,782 and MAME records
+acceptance at 95,305,784. Both identify handler 0x003CCE with raw
+CCR 0xE1. Both write 0xFE to TSR at 95,305,920 and 0x0155 to GRA
+at 95,306,006.
+
+All observed IRQ sequences, accepted PCs and CCRs agree. Acceptance
+timestamps are consistently two cycles later at the MAME hook.
+Request times differ for paired vectors 32 and 33. Native/MAME first
+differ at 96,344,952/96,344,970 without input and 96,350,424/96,350,426
+with F8. A5 request times agree. Next capture the scheduled compare
+time separately from the CPU callback and compare adjacent dispatches
+at the control mismatch before changing timing. No conclusion yet
+about FE causality, MIDI readiness or hardware timing.
+
 ## Matched A5 and F8 RAM consumers
 
 Four native runs and two pinned MAME runs reused the #463 binaries
