@@ -1,3 +1,32 @@
+## SCI0 short store candidate at 0x0183C0
+
+PR #468 merged as `48749b0`. Platform checks and MSan passed on
+the final head and main. Codex completed review without findings.
+
+Candidate on #468. A read-only aligned scan of the first 0x80000
+bytes of the local 1.04 swap16 view found nine words matching
+the H8 short byte store encoding for 0xFFFFB2. This scan has an
+explicit range and does not assume each word starts an instruction.
+Pinned MAME h8.lst defines 5C00 as BSR rel16. At 0x0183BE the
+following word at 0x0183C0 supplies the displacement to 0x01BF74.
+
+With no input, A5 and F8, the two native slice sizes and instrumented
+MAME agree on all five watched dispatches per run. Of the nine
+candidate addresses only the reset writer at 0x000AD2 ran. Both
+engines recorded only a zero SCR write. The branch at 0x0183B2
+and continuation at 0x0183C2 each ran twice before the stimulus.
+
+A second no-input comparison matched 181 dispatches by PC, opcode,
+raw CCR and cycle without drops. Caller 0x01BE18 reached 0x0183A0.
+The read instruction at 0x0183AA targets 0x236994. Masking bit 0
+left Z set (CCR 04), so BNE at 88,934,562 fell through to the call
+at 0x0183B6. Execution reached 0x01BF0E, returned to 0x0183BA
+and branched to 0x0183C2 at 88,934,674. The other call is decoded
+only. No alternate entry or indirect writer is ruled out.
+
+Next compare effective addresses and values of indirect stores
+during serial initialization. MIDI readiness remains open.
+
 ## Interrupt eligibility before FE
 
 PR #467 merged as `21eb3bc`. Platform checks and MSan passed on
