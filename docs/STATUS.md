@@ -1,5 +1,7 @@
 # Development status
 
+The apparent SCI0 store at 0x0183C0 is a call displacement on the decoded path. SCI0 receive remains disabled. [Branch evidence](DEVELOPMENT_LOG.md#sci0-short-store-candidate-at-0x0183c0).
+
 A5 allows immediate interrupt service. With F8, vectors 26 and 30 wait together and 26 runs first. [Timing comparison](DEVELOPMENT_LOG.md#interrupt-eligibility-before-fe).
 
 The first post-input FE write tracks vector 30 acceptance. SCI0 stays disabled. [Comparison](DEVELOPMENT_LOG.md#vector-30-and-the-next-fe-write).
