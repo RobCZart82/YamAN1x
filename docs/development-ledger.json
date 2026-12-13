@@ -14089,7 +14089,13 @@
     "hardware_validated": false
   },
   "startup_sci0_short_store_20261213": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 469,
+    "head": "dcc9cf7f7dcf7f2041f7cf507a6c02a9d6b3aad8",
+    "merge_commit": "bd9ef7b146aba0f72a1892a9a3da04c39c59a104",
+    "pr_ci_runs": [49158213160, 49158213010],
+    "main_ci_runs": [49161288705, 49161288851],
+    "automated_review": "Completed without findings on final head",
     "base_commit": "48749b0c90bcc89877ff5900096abf4ee588654a",
     "profile": "startup_normal_fe_eligibility_20261213",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
@@ -14105,6 +14111,25 @@
     "matched_dispatches": 181,
     "branch_ccr": "0x04",
     "continuation_cycle": 88934674,
+    "hardware_validated": false
+  },
+  "startup_sci_store_targets_20261213": {
+    "status": "candidate",
+    "base_commit": "bd9ef7b146aba0f72a1892a9a3da04c39c59a104",
+    "profile": "startup_sci0_short_store_20261213",
+    "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "mame_driver_diff_sha256": "d1ce6fa5b770184839b1be58e366618d87424e185dbaef3c8351c21584551851",
+    "mame_binary_sha256": "8caa315ca1cf51a6f2d4367354dd3d4841ace77e8c3120ea162e8feb9652dd92",
+    "native_binary_sha256": "9f15b3a3c722a8ae1e9ea2f98cfd558cc4f9476dec9d5c196fc6a5f486f096f3",
+    "native_slices": [4096, 1000000],
+    "profiles": ["no_input", "a5", "f8"],
+    "windows_inclusive": [[0, 599], [88439000, 88444000]],
+    "matched_dispatches_per_run": 1654,
+    "matched_ram_byte_writes_per_run": 73,
+    "indirect_byte_stores_per_run": 56,
+    "matched_sci_writes_through_112000000": [548, 551, 551],
+    "sci1_enable_cycle": 88441634,
+    "sci0_receive_enabled": false,
     "hardware_validated": false
   }
 }
