@@ -1,3 +1,33 @@
+## Serial initialization store targets
+
+PR #469 merged as `bd9ef7b`. Platform checks and MSan passed on
+the final head and main. Codex completed review without findings.
+
+Candidate on #469. Reuse the three startup profiles and both slice
+sizes. Compare cycles 0–599 and 88,439,000–88,444,000. Both windows
+precede the SCI1 stimuli. Per run, 1,654 dispatches match pinned MAME
+in PC, opcode, CCR, cycle and the sampled ER register. All 73 byte
+writes in 0x230000–0x23FFFF match by lane, value and cycle.
+
+For the H8 MOV.B indirect, predecrement and displacement forms in
+the pinned h8.lst, reconstruct the address from the dispatch register
+and signed offset, masking to 24 bits. Match it to a native write
+through the next dispatch and independently decode MAME byte lanes.
+All 56 observed indirect stores land between 0x2301D1 and 0x23FF75.
+
+The SCI0 reset instruction at 0x000AD2 writes 00 to 0xFFFFB2 at
+cycle 366. At 88,441,598 the call at 0x00F124 enters 0x00F7B4.
+At 88,441,630 the direct store at 0x00F7C6 has CCR 00. It writes
+70 hex to SCI1 SCR at 0xFFFFBA at 88,441,634. Execution continues
+at 0x00F7C8 and reaches 0x004E80 ten cycles later.
+
+Across the full 112,000,000-cycle comparison the ordered SCI
+writes match in address, value and cycle (548 without input,
+551 each for A5 and F8). SCI0 SCR receives only the reset write.
+The two windows cannot exclude indirect writes in other routines
+or boot modes. Next trace the caller's continuation and setup
+branches. MIDI readiness and hardware acceptance remain open.
+
 ## SCI0 short store candidate at 0x0183C0
 
 PR #468 merged as `48749b0`. Platform checks and MSan passed on

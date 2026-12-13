@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+The 56 indirect byte stores in the two startup windows target RAM. SCI1 receive is enabled by a direct write and SCI0 stays disabled. [Comparison](DEVELOPMENT_LOG.md#serial-initialization-store-targets).
+
 The apparent SCI0 store at 0x0183C0 is a call displacement on the decoded path. SCI0 receive remains disabled. [Branch evidence](DEVELOPMENT_LOG.md#sci0-short-store-candidate-at-0x0183c0).
 
 A5 allows immediate interrupt service. With F8, vectors 26 and 30 wait together and 26 runs first. [Timing comparison](DEVELOPMENT_LOG.md#interrupt-eligibility-before-fe).
@@ -242,11 +244,11 @@ The matched consumers separate the A5 buffer path from the F8
 ITU2 compare path. The writes and accepted vectors agree. The scheduled deadlines also match. The next FE write follows vector 30 acceptance at a fixed offset.
 The CPU mask and concurrent ITU0 request account for the observed
 service order. Return to SCI0 receive enable. The branch at 0x0183B2 selects between calls. Neither arm
-dispatches 0x0183C0 as a store in the decoded sequence. Next trace
-register-indirect byte stores in the executed SCI initialization
-routines, recording the base register, displacement, effective
-address and data. Use the known SCI1 enable and SCI0 reset as
-positive controls before inferring a missing SCI0 receive path.
+dispatches 0x0183C0 as a store in the decoded sequence. The two initialization windows show only RAM targets for
+indirect byte stores. Trace the startup caller around 0x00F124
+through its return from 0x00F7B4. Compare the next conditional
+initialization calls and their inputs before looking for a skipped
+SCI0 setup. Keep the note test gated on observed receive enable.
 
 The project scan and pinned-source MAME both reach the `EA90` / `6A28` panel-read instruction, but the first measured reads occur at 92,381,680 and 63,025,100 cycles. Under the same reset-relative 4.2-second panel chord, they therefore sample different input states (`FF` and `F7`). A longer project chord still ends at Welcome. This is an observed timing/input difference, not yet an identified cause of the service-mode decision. The exact locked-source MAME repeats also differ from the older #362 reference; its executable identity was not recorded, so that discrepancy remains unresolved.
 
