@@ -1,5 +1,7 @@
 # Development status
 
+A5 allows immediate interrupt service. With F8, vectors 26 and 30 wait together and 26 runs first. [Timing comparison](DEVELOPMENT_LOG.md#interrupt-eligibility-before-fe).
+
 The first post-input FE write tracks vector 30 acceptance. SCI0 stays disabled. [Comparison](DEVELOPMENT_LOG.md#vector-30-and-the-next-fe-write).
 
 All 17 observed ITU2 deadlines match. The 18-cycle difference came from sampling the CPU clock in the callback. [Timing evidence](DEVELOPMENT_LOG.md#itu2-deadlines-and-cpu-time).

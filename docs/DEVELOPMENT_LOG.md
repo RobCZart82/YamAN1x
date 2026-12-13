@@ -1,3 +1,37 @@
+## Interrupt eligibility before FE
+
+PR #467 merged as `21eb3bc`. Platform checks and MSan passed on
+the final head and main. Codex completed review without findings.
+
+Candidate using #467 inputs and time limits. Both native slice sizes
+match the instrumented MAME reference on every ITU0 TIER byte write
+at 0xFFFF66 from 95,000,000 through 96,867,376. Decode the upper
+byte separately from TSR on the lower lane. Only F8 sets overflow
+enable (bit 2), first observed at 95,005,164 with value 0xFE.
+
+| Input | Writes | Last cycle | TIER | Pending low word after vector 30 | ICR filter |
+| --- | ---: | ---: | --- | --- | ---: |
+| None | 88 | 96,850,920 | FA | 40000000 | 2 |
+| A5 | 86 | 96,852,862 | FA | 40000000 | 0 |
+| F8 | 92 | 96,847,616 | FE | 44000000 | 2 |
+
+At the common deadline 96,867,376, both controllers agree on the
+pending bits after latching and the IPR filter is −1. Align native
+request records to the last 26/30 requests before the first post-input
+FE write. The full run continues beyond the IRQ capture window.
+
+A5 has CCR 00 at the request callback and accepts vector 30 first.
+Without input, CCR C0 masks the request until the return at PC 0x0007E0
+on 96,867,752. F8 has CCR C4 and latches 26 before 30. The same
+return runs at 96,867,884 and again at 96,868,254, with vector 26
+serviced between them. The vector 30 entry times repeat #467.
+PC, opcode, raw CCR and cycle match for 182/137/177 dispatches
+respectively from 96,867,330 through 96,868,310 with no drops.
+
+This explains the local service order. It does not establish a direct
+ITU2 cause or MIDI readiness. Next trace the firmware gate for SCI0
+receive enable. Full hardware timing remains open.
+
 ## Vector 30 and the next FE write
 
 PR #466 merged as `b8b8b77`. Platform checks and MSan passed on
