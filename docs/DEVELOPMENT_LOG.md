@@ -1,3 +1,37 @@
+## Vector 30 and the next FE write
+
+PR #466 merged as `b8b8b77`. Platform checks and MSan passed on
+the final head and main. Codex completed review without findings.
+
+Candidate using the #466 inputs, clock and 112,000,000-cycle native
+budget. Both slice sizes and the instrumented pinned MAME agree on
+the ITU1 deadline at 96,867,376. For vector 30 at handler 0x0014AC,
+the native timestamp is the final vector read. The MAME acceptance
+callback follows two cycles later, as in #465.
+
+| Input | Native vector read | MAME acceptance | SCI1 FE write |
+| --- | ---: | ---: | ---: |
+| None | 96,867,772 | 96,867,774 | 96,868,282 |
+| A5 | 96,867,390 | 96,867,392 | 96,867,900 |
+| F8 | 96,868,274 | 96,868,276 | 96,868,784 |
+
+Only F8 has a concurrent vector 26 request here. Its handler at
+0x0012AE precedes vector 30. Both traces read 03 at 0x234A78 on
+96,867,948 and write 04 ten cycles later. This ordering alone
+does not establish that the byte controls FE transmission.
+
+Relative to each FE write, both engines read 07 at 0x234A63
+at −260 cycles and 00 at 0x234940 at −242. Vector 58 reaches
+0x00186A with CCR 0xE9. The FE write follows the vector 30
+callback by 508 cycles in every case. Each window from −294 to
++46 matches across engines for 54 dispatches by PC, opcode, CCR
+and cycle. Native dispatch, IRQ and SCI write captures dropped
+no events. Both engines recorded only a zero write to SCI0 SCR.
+
+The timing spread is already present at vector 30 acceptance.
+Next compare pending requests, CPU masking and ITU0 setup before
+this boundary. No MIDI readiness or hardware timing claim.
+
 ## ITU2 deadlines and CPU time
 
 PR #465 merged as `800f0f5`. Platform checks and MSan passed on

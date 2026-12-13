@@ -1,5 +1,7 @@
 # Development status
 
+The first post-input FE write tracks vector 30 acceptance. SCI0 stays disabled. [Comparison](DEVELOPMENT_LOG.md#vector-30-and-the-next-fe-write).
+
 All 17 observed ITU2 deadlines match. The 18-cycle difference came from sampling the CPU clock in the callback. [Timing evidence](DEVELOPMENT_LOG.md#itu2-deadlines-and-cpu-time).
 
 The A5 buffer read reaches its caller, while the F8 state read feeds an ITU2 compare-register update. Both continuation windows match pinned MAME. [Development log](DEVELOPMENT_LOG.md#matched-a5-and-f8-ram-consumers).
