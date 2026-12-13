@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+The first post-input FE write tracks vector 30 acceptance. SCI0 stays disabled. [Comparison](DEVELOPMENT_LOG.md#vector-30-and-the-next-fe-write).
+
 All 17 observed ITU2 deadlines match. The 18-cycle difference came from sampling the CPU clock in the callback. [Timing evidence](DEVELOPMENT_LOG.md#itu2-deadlines-and-cpu-time).
 
 The A5 buffer read reaches its caller, while the F8 state read feeds an ITU2 compare-register update. Both continuation windows match pinned MAME. [Development log](DEVELOPMENT_LOG.md#matched-a5-and-f8-ram-consumers).
@@ -233,9 +235,11 @@ receive-handler branch that differs between the two inputs and
 identify its downstream state writes. The split is at 0x001752.
 The RAM addresses, values and readback cycles now match on the bus.
 The matched consumers separate the A5 buffer path from the F8
-ITU2 compare path. The writes and accepted vectors agree. The scheduled deadlines also match. Follow the F8 handler’s
-state writes to the next SCI1 FE transmit decision and check SCI0 SCR
-against A5 and no input before inferring any causal link.
+ITU2 compare path. The writes and accepted vectors agree. The scheduled deadlines also match. The next FE write follows vector 30 acceptance at a fixed offset.
+Trace the first difference in interrupt eligibility at cycle 96,867,376,
+including the F8-only vector 26 request and the preceding ITU0 enable
+write. Check the CPU mask and pending vectors before attributing any
+FE delay to ITU2.
 
 The project scan and pinned-source MAME both reach the `EA90` / `6A28` panel-read instruction, but the first measured reads occur at 92,381,680 and 63,025,100 cycles. Under the same reset-relative 4.2-second panel chord, they therefore sample different input states (`FF` and `F7`). A longer project chord still ends at Welcome. This is an observed timing/input difference, not yet an identified cause of the service-mode decision. The exact locked-source MAME repeats also differ from the older #362 reference; its executable identity was not recorded, so that discrepancy remains unresolved.
 
