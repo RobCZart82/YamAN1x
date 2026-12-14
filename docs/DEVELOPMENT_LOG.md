@@ -1,3 +1,39 @@
+## Later flag writers and branch timing
+
+PR #472 merged as `1f14837`. Codex completed review without findings.
+The PR passed after a hosted macOS runner capacity cancellation and
+targeted retry. Main passed all three platforms and MSan.
+
+Candidate based on #472. Repeat its inputs and native slices. Watch
+0x058000–0x062FFF plus 0x00F148, 0x00F15E and 0x017A14 through
+112,000,000 cycles. PC, opcode, CCR, R0 and cycle match pinned MAME
+for 43,825 / 43,987 / 43,825 dispatches (control / A5 / F8).
+All runs visit 587 distinct watched PCs. None are in 0x05D000–0x05EFFF.
+Neither proposed writer nor its nearby conditions execute. SCI writes
+and all 500 accesses to 0x23F7B8 still match #472.
+
+Correction to #472. MAME h8.lst MOV.B abs32 store uses h8.h r8_r.
+Register index 6 selects R6H, not R6L. The static path at 0x05E244
+loads 1 into R6H before three calls and the store at 0x05E260.
+Preservation across those calls is unproven. At 0x05DE7E a word
+comparison against 5 precedes BNE at 0x05DE82. Inequality skips
+the immediate 1 and store at 0x05DE86.
+
+All 499 reads per run pair with BEQ (Z set) and continuation at
+0x00F15E with unchanged CCR. Normally the branch dispatch coincides
+with the read and continuation follows four cycles later. Exceptions
+are identical across engines and slice sizes (one-based passes).
+
+| Input | Pass | Read cycle | Cycles to branch | Branch to continuation |
+| --- | ---: | ---: | ---: | ---: |
+| Control | 340 | 104712790 | 0 | 2216 |
+| A5 | 369 | 106042682 | 1894 | 4 |
+| F8 | 222 | 99322680 | 892 | 4 |
+
+Next compare accepted vectors and returns inside these intervals
+and isolate the extra 162 A5 dispatches by PC before attributing
+any delay to serial input. No MIDI, hardware or sound acceptance.
+
 ## Serial loop flag provenance
 
 PR #471 merged as `4e91163`. Codex reported no findings on the final head.
