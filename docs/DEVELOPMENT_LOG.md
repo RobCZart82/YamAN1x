@@ -1,3 +1,33 @@
+## Serial loop flag provenance
+
+PR #471 merged as `4e91163`. Codex reported no findings on the final head.
+PR and main passed platform checks and MSan. On main GitHub reported
+no hosted runner acquired for macOS. Attempt 2 passed.
+
+Candidate based on #471. Repeat its three profiles and two native slice
+sizes through 112,000,000 cycles. Compare dispatch PC, opcode, CCR and R0
+at cycles 304,840–304,980 inclusive and at the four PCs listed in the
+ledger throughout. All 538 records per run agree with pinned MAME.
+
+The zero at 0x23F7B8 is the high byte of a word store in a copy loop.
+MOV.W at 0x09AE0A starts at 304,906. The byte tap fires at 304,910,
+when execution reaches 0x09AE0C with CCR 0xC4. The comparison at
+304,912 leaves CCR 0xC0 for the branch at 304,914. The next load
+at 0x09AE08 starts at 304,918. Both engines record this one write
+and 499 zero reads, the first at 88,576,602. All 499 BEQ dispatches
+at 0x00F148 have Z set. Neither the call, its fallthrough at 0x00F14E,
+nor the callee entry executes. Serial writes still match (548/551/551).
+SCI0 SCR receives only zero at cycle 366.
+
+Static decode using MAME src/devices/cpu/h8/h8.lst shows a wrapper
+at 0x017A14 saving ER0–ER6, calling 0x0118D6, 0x0110F4, 0x010F22
+and 0x010FE8, then writing 1 to 0x2367AC if all return. An aligned
+scan finds 16 possible absolute calls including 0x00F14A. These
+are patterns, not established callers. Next trace candidate byte
+stores at 0x05DE86 (possible constant 1) and 0x05E260 (R6L)
+and their upstream conditions before attributing any MIDI role.
+Keep the flag untouched. No hardware or playable-note acceptance.
+
 ## Startup return and serial loop
 
 PR #470 merged as `7783a33`. The final head and main passed platform
