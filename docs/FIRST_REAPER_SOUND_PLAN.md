@@ -1,5 +1,7 @@
 # First REAPER Sound Plan
 
+Both engines copy zero to 0x23F7B8 and skip the call on all 499 observed passes. Next trace the two possible later writers. [Evidence](DEVELOPMENT_LOG.md#serial-loop-flag-provenance).
+
 Startup returns to a loop that sets SCI1 receive enable. A zero flag skips a separate call on the first pass. [Caller trace](DEVELOPMENT_LOG.md#startup-return-and-serial-loop).
 
 The 56 indirect byte stores in the two startup windows target RAM. SCI1 receive is enabled by a direct write and SCI0 stays disabled. [Comparison](DEVELOPMENT_LOG.md#serial-initialization-store-targets).
