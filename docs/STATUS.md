@@ -1,6 +1,8 @@
 # Development status
 
-Neither later writer ran. Next identify the three matching timing gaps and the extra A5 dispatches. [Timing evidence](DEVELOPMENT_LOG.md#later-flag-writers-and-branch-timing).
+Vectors 28 and 40 account for the timing gaps. Next compare A5 and F8 after vector 57 to locate the decision leading to 0x05A080. [Interrupt evidence](DEVELOPMENT_LOG.md#interrupts-inside-serial-loop-gaps).
+
+Neither later writer ran. [Timing evidence](DEVELOPMENT_LOG.md#later-flag-writers-and-branch-timing).
 
 Both engines copy zero to 0x23F7B8 and skip the call on all 499 observed passes. [Evidence](DEVELOPMENT_LOG.md#serial-loop-flag-provenance).
 

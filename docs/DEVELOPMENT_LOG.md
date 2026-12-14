@@ -1,3 +1,38 @@
+## Interrupts inside serial loop gaps
+
+PR #473 merged as `6188e06`. PR and main passed platform checks and
+MSan. Codex completed review without findings on the final head.
+
+Candidate based on #473. Keep its three inputs and both slice sizes.
+Add the inclusive cycle windows in the ledger to the previous PC filter.
+The expanded traces match pinned MAME by cycle, PC, opcode, CCR and R0.
+From 95,000,000 through 112,000,000 the accepted vector, handler and
+CCR sequences agree. The raw MAME acceptance callback consistently
+reports two cycles later than the native callback. Retain that difference.
+In each gap the first handler instruction dispatches at the same cycle
+on both machines, four cycles after the native callback.
+
+| Input | Native acceptance | Vector | Handler PC | RTE at 0x07E0 |
+| --- | ---: | ---: | --- | ---: |
+| Control | 104712804 | 28 | 0x133E | 104714996 |
+| A5 | 106042692 | 40 | 0x15B8 | 106043564 |
+| A5 | 106043584 | 28 | 0x133E | 106044566 |
+| F8 | 99322690 | 40 | 0x15B8 | 99323562 |
+
+CCR is 0xC4 at each listed entry and RTE. Ten cycles after the last
+RTE, CCR is 0x04. Control resumes at 0xF15E at 104715006. A5 and F8
+resume at 0xF148 at 106044576 and 99323572 respectively. These
+interrupts account for the gaps without changing the branch outcome.
+
+Under the original #473 filter, A5 adds three visits to each of 54 PCs.
+After cycle 95,000,000 only A5 visits 0x05A080–0x05A1C8. The three
+sequences start at 95007914, 95014196 and 95016518. Their PC order
+and relative timing match, with RTS at +666 cycles. Both A5 and F8
+accept vector 57 three times. Next compare the path from the first
+0x16CA entry to the A5 call and the corresponding F8 decision.
+The routine also runs before injection. Its MIDI role is unproven.
+No hardware or playable-note acceptance.
+
 ## Later flag writers and branch timing
 
 PR #472 merged as `1f14837`. Codex completed review without findings.
