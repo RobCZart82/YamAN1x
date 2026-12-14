@@ -1,3 +1,34 @@
+## Startup return and serial loop
+
+PR #470 merged as `7783a33`. The final head and main passed platform
+checks and MSan. Codex completed review without findings.
+
+Candidate on #470. Repeat the three profiles and both slice sizes.
+From cycle 88,441,598 through 88,999,999 watch dispatches between
+0x00F120 and 0x00F7DA inclusive. Continue watching 0x00F128,
+0x00F12C and 0x00F134 through 112,000,000. All 1,184 selected
+dispatches per run match pinned MAME by PC, opcode, raw CCR, R0
+and cycle. The three extended sites occur 1, 499 and 499 times.
+
+The return at 0x00F7D8 reaches 0x00F128 at 88,575,970. Two jumps
+lead through 0x00F736 to 0x00F12C. Reading zero at 0x22B6E8
+leaves CCR 0x24 at 0x00F132. The branch falls through to BSET
+bit 4 at 0x00F134. It writes 0x70 to SCI1 SCR at 88,576,002.
+This repeats an existing enable. SCI0 SCR still receives only zero.
+
+On the first pass 0x23F7B8 reads zero at 88,576,602. BEQ at
+0x00F148 has CCR 0x04 and skips the call at 0x00F14A to 0x017A14.
+The next two checks read 01 at 0x23C950 and 0x2367AB and reach
+the calls at 0x00F170 and 0x00F18E. The first flag clears at
+88,577,340. Both engines match all 43 accesses to the four watched
+bytes in the early window through 89,000,000 and all serial writes
+through the full bound (548 control, 551 A5, 551 F8).
+
+The longer MAME tap alone records one zero write to 0x23F7B8 at
+304,910 and 499 zero reads per profile. Next cross-check that
+writer and classify the skipped routine. Its relationship to
+MIDI remains unknown. No hardware or playable-note acceptance.
+
 ## Serial initialization store targets
 
 PR #469 merged as `bd9ef7b`. Platform checks and MSan passed on

@@ -1,5 +1,7 @@
 # Development status
 
+Startup returns to a loop that sets SCI1 receive enable. A zero flag skips a separate call on the first pass. [Caller trace](DEVELOPMENT_LOG.md#startup-return-and-serial-loop).
+
 The 56 indirect byte stores in the two startup windows target RAM. SCI1 receive is enabled by a direct write and SCI0 stays disabled. [Comparison](DEVELOPMENT_LOG.md#serial-initialization-store-targets).
 
 The apparent SCI0 store at 0x0183C0 is a call displacement on the decoded path. SCI0 receive remains disabled. [Branch evidence](DEVELOPMENT_LOG.md#sci0-short-store-candidate-at-0x0183c0).
