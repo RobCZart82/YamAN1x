@@ -1,6 +1,8 @@
 # Development status
 
-Both engines copy zero to 0x23F7B8 and skip the call on all 499 observed passes. Next trace the two possible later writers. [Evidence](DEVELOPMENT_LOG.md#serial-loop-flag-provenance).
+Neither later writer ran. Next identify the three matching timing gaps and the extra A5 dispatches. [Timing evidence](DEVELOPMENT_LOG.md#later-flag-writers-and-branch-timing).
+
+Both engines copy zero to 0x23F7B8 and skip the call on all 499 observed passes. [Evidence](DEVELOPMENT_LOG.md#serial-loop-flag-provenance).
 
 Startup returns to a loop that sets SCI1 receive enable. A zero flag skips a separate call on the first pass. [Caller trace](DEVELOPMENT_LOG.md#startup-return-and-serial-loop).
 
