@@ -1,3 +1,37 @@
+## Ordered SCI1 input and Note On bytes
+
+PR #476 merged as `92a95dc`. PR and main passed platform checks
+and MSan. Codex completed review without findings on the final head.
+
+Candidate based on #476. Keep its native binary, windows and slices.
+Send three SCI1 frames starting at cycle 95,000,000 with 512 cycles
+per bit, one start bit, eight data bits LSB first and one stop bit.
+The local MAME driver selects a separate byte for each frame.
+All six native runs match the corresponding pinned MAME dispatches,
+five-register samples, RAM byte accesses and SCI writes. Accepted
+vectors match with the previously measured two-cycle callback offset.
+
+Both A5 A6 A7 and A7 A6 A5 retain their order at R2L (0x1750),
+buffer slots 0x234ECC–0x234ECE on write and read, and R1L (0x05A080).
+The same holds for 90 3C 64, a channel 1 Note On for note 60 at
+velocity 100. For this input CCR at 0x1752 is E9, C1, E1. Execution
+resumes at 0x057D4A at cycles 95008800, 95015094 and 95017438.
+
+Only the Note On probe among these three reaches the following
+copy in the RAM window ending at 95,018,000. The firmware reads
+90, 3C, 64 from 0x23FAEF–0x23FAF1 at 95017746, 95017760 and
+95017774 and writes them eight cycles later to 0x23FB0A–0x23FB0C.
+It writes 0x0002 at 0x23FB0E at 95017790. The three destination
+bytes have no further accesses before the window closes.
+
+By 112 million cycles native VOP3 write counts are 22207/11118
+for Note On and 22149/11102 for either ordering control. These
+aggregate differences cannot identify a voice. Both sample pass
+counts remain zero. Next compare 90 3C 64 against 90 3C 00 and
+idle, following the copy into its consumer and the first differing
+VOP3 transactions. Internal SCI1 injection alone establishes neither
+external MIDI support nor REAPER sound or hardware acceptance.
+
 ## A5 buffer to caller
 
 PR #475 merged as `7dbea55`. PR and main passed platform checks

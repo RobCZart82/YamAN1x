@@ -1,6 +1,8 @@
 # First REAPER Sound Plan
 
-All three A5 reads reach the caller with A5 in R1L. Next test byte order and downstream effects with distinct values. [Buffer evidence](DEVELOPMENT_LOG.md#a5-buffer-to-caller).
+SCI1 preserves byte order and the firmware copies 90 3C 64 to 0x23FB0A. Next compare zero velocity and idle at the consumer and VOP3. No audio verified. [Order test](DEVELOPMENT_LOG.md#ordered-sci1-input-and-note-on-bytes).
+
+All three A5 reads reach the caller with A5 in R1L. [Buffer evidence](DEVELOPMENT_LOG.md#a5-buffer-to-caller).
 
 A5 and F8 diverge at 0x1752. [Input comparison](DEVELOPMENT_LOG.md#vector-57-input-decision).
 
