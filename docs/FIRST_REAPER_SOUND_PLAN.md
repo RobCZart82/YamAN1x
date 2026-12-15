@@ -1,6 +1,8 @@
 # First REAPER Sound Plan
 
-SCI1 preserves byte order and the firmware copies 90 3C 64 to 0x23FB0A. Next compare zero velocity and idle at the consumer and VOP3. No audio verified. [Order test](DEVELOPMENT_LOG.md#ordered-sci1-input-and-note-on-bytes).
+Velocity 100 produces 51 VOP3 accesses before either control. Next measure both chips with the sample clock enabled. [Velocity comparison](DEVELOPMENT_LOG.md#velocity-branch-and-first-vop3-accesses).
+
+SCI1 preserves byte order and the firmware copies 90 3C 64 to 0x23FB0A. No audio verified. [Order test](DEVELOPMENT_LOG.md#ordered-sci1-input-and-note-on-bytes).
 
 All three A5 reads reach the caller with A5 in R1L. [Buffer evidence](DEVELOPMENT_LOG.md#a5-buffer-to-caller).
 

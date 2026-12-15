@@ -14287,7 +14287,13 @@
     "hardware_validated": false
   },
   "ordered_sci1_20261215": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 477,
+    "head": "7558bb3ef6d39014095c122a300d4893bf3d7c4b",
+    "merge_commit": "d2503822bdf2c241510e1473b865631e06dff7f1",
+    "pr_ci_runs": [49457272488, 49457272452],
+    "main_ci_runs": [49462430248, 49462430255],
+    "automated_review": "Completed without findings on final head",
     "base_commit": "92a95dc188183bd9b17e1fdb73f2d2bdada405ba",
     "profile": "a5_buffer_caller_20261215",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
@@ -14302,6 +14308,24 @@
     "matched_ram_bytes": [3429, 3429, 3384],
     "note_copy_cycles": [95017754, 95017768, 95017782],
     "native_vop3_writes": [[22149,11102],[22149,11102],[22207,11118]],
+    "audio_accepted": false,
+    "hardware_validated": false
+  },
+  "velocity_ports_20261215": {
+    "status": "candidate",
+    "base_commit": "d2503822bdf2c241510e1473b865631e06dff7f1",
+    "profile": "ordered_sci1_20261215",
+    "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "mame_driver_diff_sha256": "597fbe80234afbdde93717553ee4d77b679648c3e9de6caaeb21323366e13117",
+    "mame_binary_sha256": "ffc700c4f319a1ea1ae2dc1ca506263a292c1628b4dd2e2f656cea89758c4d0e",
+    "native_binary_sha256": "b2c7ae89776e3ea1266d5e4ca784ad4d4920a6bc5b7a37472b180fcf706751df",
+    "native_slices": [4096, 1000000],
+    "profiles": ["no_input", "903c00", "903c64"],
+    "port_window_inclusive": [95000000, 112000000],
+    "matched_port_accesses": [13480, 13140, 13491],
+    "first_port_cycles": [95052632, 95052928, 95023816],
+    "branch_ccr": [null, "0x25", "0x21"],
+    "sample_clock_enabled": false,
     "audio_accepted": false,
     "hardware_validated": false
   }
