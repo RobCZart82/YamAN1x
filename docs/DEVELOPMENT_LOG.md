@@ -1,3 +1,33 @@
+## A5 buffer to caller
+
+PR #475 merged as `7dbea55`. PR and main passed platform checks
+and MSan. Codex completed review without findings on the final head.
+
+Candidate based on #475. Repeat the same profiles and slice sizes.
+From 95,004,890 through 95,018,000 inclusive compare R0, R1, R2,
+R5 and R6 at dispatch and each accessed byte in 0x200000–0x23FFFF
+by cycle, direction, address and value. Both slices match pinned
+MAME exactly, including the previous flag and continuation checks.
+
+At 0x1750 R2L directly reads A5 or F8 on all three respective passes.
+The A5 path enters 0x38EC with A5 in R1L on the first pass. Extending
+the earlier 0x00FA20 observation gives the following matched timeline.
+
+| Slot | A5 written | A5 read | Entry at 0x05A080 |
+| --- | ---: | ---: | ---: |
+| 0x234ECC | 95005160 | 95007634 | 95007914 |
+| 0x234ECD | 95010674 | 95013916 | 95014196 |
+| 0x234ECE | 95015394 | 95016238 | 95016518 |
+
+Relative to each slot read, 0x22E227 receives A5 at +4 and returns
+it at +74. At +280 the callee sees R1=0x00A5, R5=0xFFA5 and
+R0=R6=2. At +422 and +426 the firmware writes then reads A5 at
+0x23FB00. Neither control nor F8 touches these five addresses in
+the window. Repeated identical bytes cannot prove ordering by
+value alone. Next use distinguishable bytes under matched serial
+timing to test order and identify which downstream writes persist.
+This internal SCI1 experiment establishes no MIDI or audio acceptance.
+
 ## Vector 57 input decision
 
 PR #474 merged as `6802553`. The initial Codex review failed without
