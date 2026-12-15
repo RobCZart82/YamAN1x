@@ -1,3 +1,33 @@
+## Vector 57 input decision
+
+PR #474 merged as `6802553`. The initial Codex review failed without
+a reported cause. A requested retry completed without findings on the
+same head. PR and main passed the platform checks and MSan.
+
+Candidate based on #474. Add all dispatches from 95,004,890 through
+95,018,000 inclusive to the prior filter. Both native slices match
+pinned MAME for PC, opcode, CCR, R0 and cycle in all three profiles.
+The prior RAM, SCI and interrupt assertions still pass.
+
+Both injected profiles first enter 0x16CA at 95,004,918. The first
+control-flow split follows CMP.B #0xF8,R2L at 0x1750. The instruction
+decode uses MAME h8.lst and h8.h. R2L itself was not sampled. On all
+three entries per input the comparison starts at entry +158 cycles
+with CCR 0xC4 and R0 0x004E. BNE at 0x1752 follows two cycles later.
+
+| Input | CCR at BNE | PC at entry +166 | Subsequent dispatch |
+| --- | --- | --- | --- |
+| A5 | 0xE9 | 0x1762 | 0x38EC at +188 |
+| F8 | 0xC4 | 0x1756 | 0x5072 at +184 |
+
+Only A5 reaches BSR at 0x057D46 in this window. Each of the three
+calls enters 0x05A080 after 10 cycles and resumes at 0x057D4A after
+896 cycles measured from BSR. The first call follows intervening
+RTE instructions. The branch alone does not establish how the data
+reaches this caller. Next compare writes from the 0x38EC path with
+reads around 0x057AA2–0x057AEE and sample R2L directly. Preserve
+the F8 and idle controls. No MIDI, hardware or sound acceptance.
+
 ## Interrupts inside serial loop gaps
 
 PR #473 merged as `6188e06`. PR and main passed platform checks and

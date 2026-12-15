@@ -1,6 +1,8 @@
 # First REAPER Sound Plan
 
-Vectors 28 and 40 account for the timing gaps. Next compare A5 and F8 after vector 57 to locate the decision leading to 0x05A080. [Interrupt evidence](DEVELOPMENT_LOG.md#interrupts-inside-serial-loop-gaps).
+A5 and F8 diverge at 0x1752. Next trace how the A5 data reaches the later caller. [Input comparison](DEVELOPMENT_LOG.md#vector-57-input-decision).
+
+Vectors 28 and 40 account for the timing gaps. [Interrupt evidence](DEVELOPMENT_LOG.md#interrupts-inside-serial-loop-gaps).
 
 Neither later writer ran. [Timing evidence](DEVELOPMENT_LOG.md#later-flag-writers-and-branch-timing).
 
