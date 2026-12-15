@@ -1,6 +1,8 @@
 # Development status
 
-A5 and F8 diverge at 0x1752. Next trace how the A5 data reaches the later caller. [Input comparison](DEVELOPMENT_LOG.md#vector-57-input-decision).
+All three A5 reads reach the caller with A5 in R1L. Next test byte order and downstream effects with distinct values. [Buffer evidence](DEVELOPMENT_LOG.md#a5-buffer-to-caller).
+
+A5 and F8 diverge at 0x1752. [Input comparison](DEVELOPMENT_LOG.md#vector-57-input-decision).
 
 Vectors 28 and 40 account for the timing gaps. [Interrupt evidence](DEVELOPMENT_LOG.md#interrupts-inside-serial-loop-gaps).
 
