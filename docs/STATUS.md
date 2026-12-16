@@ -1,6 +1,8 @@
 # Development status
 
-Velocity 100 produces 51 VOP3 accesses before either control. Next measure both chips with the sample clock enabled. [Velocity comparison](DEVELOPMENT_LOG.md#velocity-branch-and-first-vop3-accesses).
+Both chips stayed silent in the clocked normal-boot probe. Next align the clocks at the first differing read, 0x440044. [Clocked comparison](DEVELOPMENT_LOG.md#clocked-velocity-comparison).
+
+Velocity 100 produces 51 VOP3 accesses before either control. [Velocity comparison](DEVELOPMENT_LOG.md#velocity-branch-and-first-vop3-accesses).
 
 SCI1 preserves byte order and the firmware copies 90 3C 64 to 0x23FB0A. No audio verified. [Order test](DEVELOPMENT_LOG.md#ordered-sci1-input-and-note-on-bytes).
 
