@@ -1,3 +1,36 @@
+## Velocity branch and first VOP3 accesses
+
+PR #477 merged as `d250382`. PR and main passed platform checks
+and MSan. Codex completed review without findings on the final head.
+
+Candidate based on #477. Keep its serial framing and native slices.
+Compare idle, 90 3C 00 and 90 3C 64. Extend the byte watch at
+0x23FB0A–0x23FB0F to 112 million cycles. From cycle 95000000
+compare every CPU access in the 256-byte windows at 0x440000 and
+0x480000 by cycle, direction, address, data and mask. Both slices
+match the pinned MAME harness for all three profiles, including
+the earlier dispatch, register, RAM, SCI and IRQ comparisons.
+
+Both messages read velocity from 0x23FB0C at 95018280. At 95018364
+BEQ at 0x059854 (MAME h8.lst) sees CCR 0x25 for zero and 0x21
+for 100. Four cycles later zero reaches 0x05985E and 100 reaches
+0x059856. Idle never accesses the six watched bytes in the window.
+
+| Input | First write to 0x440000 | Value | Total port accesses |
+| --- | ---: | ---: | ---: |
+| Idle | 95052632 | 3 | 13480 |
+| Zero velocity | 95052928 | 3 | 13140 |
+| Velocity 100 | 95023816 | 6 | 13491 |
+
+Velocity 100 alone produces 51 transactions before 95052632,
+including a write of 0x00FF to 0x440056 at 95023840. This is a
+velocity-dependent bus response. The register-only research sink
+does not advance samples, so zero sample passes cannot establish
+silence. Next adapt the clocked T7 serial probe to these same inputs
+and check both chips for nonzero output, timing and slice invariance.
+Keep clocked results separate from the bus reference. No external
+MIDI, hardware or REAPER audio acceptance.
+
 ## Ordered SCI1 input and Note On bytes
 
 PR #476 merged as `92a95dc`. PR and main passed platform checks
