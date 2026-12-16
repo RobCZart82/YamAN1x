@@ -1,3 +1,34 @@
+## Clocked velocity comparison
+
+PR #478 merged as `ec786c5`. PR and main passed platform checks
+and MSan. Codex completed review without findings on the final head.
+
+Candidate based on #478. Repeat the three normal-boot inputs and both
+slice sizes with default tables and the #453 read-only chip 0 preload.
+Start the local 48 kHz clock at cycle 94,000,000 to include 3,000
+passes before injection. As in the T7 experiment, advance before
+VOP3 writes and at slice ends. Reads do not independently advance time.
+
+All twelve runs reach cycle 112,000,000. Each chip executes 54,000
+passes per run. All 16 serial slots on both chips are zero on every
+pass, including with the preload. This result is limited to this
+native clock profile. The earlier T7 service experiment used a
+different startup path.
+
+Compare against the saved #478 pinned MAME bus traces with the
+firmware contract and no sample clock. Idle and zero velocity match
+all 13,480 and 13,140 accesses respectively. For velocity 100 the
+first 33 accesses match. At cycle 95,044,478 the word read at
+0x440044 returns 0xFF01 locally and zero in the reference. Both
+table settings and slice sizes reproduce it. In total two reads
+and three writes differ among 13,491 accesses. The selected CPU
+dispatch records still match. They do not cover every instruction.
+
+Next align sample advancement before reads and writes in both
+harnesses and check register 0x22 selection, clock phase and
+readback at that first difference. The unclocked reference cannot
+decide which value is hardware-correct. REAPER sound remains open.
+
 ## Velocity branch and first VOP3 accesses
 
 PR #477 merged as `d250382`. PR and main passed platform checks

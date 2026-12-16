@@ -14312,7 +14312,13 @@
     "hardware_validated": false
   },
   "velocity_ports_20261215": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 478,
+    "head": "473f82006b9e3999185cf42fe6e68d8645e0c0e3",
+    "merge_commit": "ec786c55a33eb8163dd28d55c2f93f7db51ba2af",
+    "pr_ci_runs": [49467897580, 49467897484],
+    "main_ci_runs": [49846261431, 49846261360],
+    "automated_review": "Completed without findings on final head",
     "base_commit": "d2503822bdf2c241510e1473b865631e06dff7f1",
     "profile": "ordered_sci1_20261215",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
@@ -14326,6 +14332,26 @@
     "first_port_cycles": [95052632, 95052928, 95023816],
     "branch_ccr": [null, "0x25", "0x21"],
     "sample_clock_enabled": false,
+    "audio_accepted": false,
+    "hardware_validated": false
+  },
+  "clocked_velocity_20261216": {
+    "status": "candidate",
+    "base_commit": "ec786c55a33eb8163dd28d55c2f93f7db51ba2af",
+    "profile": "velocity_ports_20261215",
+    "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "mame_binary_sha256": "ffc700c4f319a1ea1ae2dc1ca506263a292c1628b4dd2e2f656cea89758c4d0e",
+    "mame_clock_enabled": false,
+    "native_binary_sha256": "a0a9ed263b3406c78ca6403e51217ff808ef9cfd20bbc0b6a89484b12b9039dc",
+    "native_slices": [4096, 1000000],
+    "profiles": ["no_input", "903c00", "903c64"],
+    "table_modes": ["default", "chip0_preload"],
+    "native_clock_hz": 48000,
+    "clock_cycles": [94000000, 112000000],
+    "passes_per_chip": 54000,
+    "nonzero_passes": [0, 0],
+    "port_differences": [0, 0, 5],
+    "first_difference": {"cycle": 95044478, "address": "0x440044", "native": "0xFF01", "reference": "0x0000"},
     "audio_accepted": false,
     "hardware_validated": false
   }
