@@ -482,6 +482,16 @@ def main(binary):
             require(code == 0 and report["vop3_writes"] == [2,1] and report["vop3_metrics_available"], "Native two-chip writes and explicit upload control")
             require(report["vop3_sample_passes"] == [0,0] and report["audio_accepted"] is False, "Register-only experiment never claims samples/audio")
             require(report["vop3_profile"] == "native-registers-experimental-upload" and report["lcd_profile"] == native, "Explicit assumptions in report")
+        image([0x40fe])
+        for slice_size in (1,8,64):
+            code, report = run([400,slice_size,10000], profile=native, extra=("--vop3-clock-48k",))
+            require(code == 0 and report["vop3_sample_passes"] == [1,1], "Clocked sample edge advances at the first access after cycle 333")
+            require(report["vop3_profile"] == "clocked-native-registers-experimental-upload" and report["vop3_sample_clock_hz"] == 48000, "Clocked profile and assumed rate are explicit")
+        code, report = run([400,8,10000], extra=("--vop3-clock-48k",))
+        require(code == 1 and report["status"] == "input_error", "Sample clock cannot be selected without a native VOP3 profile")
+        code, report = run([400,8,10000], profile=native, extra=("--vop3-clock-48k", "--vop3-clock-48k"))
+        require(code == 1 and report["status"] == "input_error", "Duplicate sample-clock selection is rejected")
+        image([0x7a00,0x44,0x16,0x7901,0x1234,0x6981])
         code, report = run([128,8,10000], profile="lcd-meg-source-stubs-16mhz")
         require(code == 2 and report["vop3_profile"] == "disabled" and report["vop3_writes"] == [0,0], "Old profile remains strict")
         for address,width,write in ((0x440044,2,False),(0x440000,1,True)):

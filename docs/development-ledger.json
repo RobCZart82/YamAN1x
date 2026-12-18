@@ -8957,7 +8957,18 @@
       "review": "Codex completed on final head without findings. No unresolved review threads."
     }
   ],
-  "pending_changes": [],
+  "pending_changes": [
+    {
+      "title": "Add opt-in sample clock to native VOP3 firmware probe",
+      "branch": "research/clocked-vop3-alignment",
+      "status": "candidate",
+      "base_commit": "5d1c293414c3d78c1e009fd608025c23ddc968ef",
+      "scope": "Local diagnostic only: advance the native VOP3 model at an explicitly assumed 48 kHz rate on the 16 MHz CPU timeline; preserve unclocked defaults.",
+      "local_validation": "yamanix_an1x_boot_probe and yamanix_an1x_vop3_research passed (2/2); test covers cycle-333 edge, 48 kHz counts, three slice sizes, labeling and invalid-option rejection.",
+      "limitations": "No matched clocked MAME readback comparison, hardware validation, nonzero output or REAPER sound acceptance.",
+      "next_step": "After candidate merge and required main checks, compare the same bounded input with sample clocks enabled in both models through the first differing VOP3 transaction and CPU continuation."
+    }
+  ],
   "audit_correction": {
     "branch": "fix/audit-adc-pks-validation",
     "scope": "ADC time guard,PKS manifest validation,documentation reconciliation",

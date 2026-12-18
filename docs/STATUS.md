@@ -2,6 +2,12 @@
 
 Both chips stayed silent in the clocked normal-boot probe. Next align the clocks at the first differing read, 0x440044. [Clocked comparison](DEVELOPMENT_LOG.md#clocked-velocity-comparison).
 
+Candidate change (not merged): the local native VOP3 probe can opt into an
+assumed 48 kHz sample clock, advancing it before VOP3 reads/writes and at
+completed CPU-slice boundaries. Two focused tests pass. This does not establish
+clocked MAME readback agreement or audio output; the first matched-input
+comparison remains open.
+
 Velocity 100 produces 51 VOP3 accesses before either control. [Velocity comparison](DEVELOPMENT_LOG.md#velocity-branch-and-first-vop3-accesses).
 
 SCI1 preserves byte order and the firmware copies 90 3C 64 to 0x23FB0A. No audio verified. [Order test](DEVELOPMENT_LOG.md#ordered-sci1-input-and-note-on-bytes).

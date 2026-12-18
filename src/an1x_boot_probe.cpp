@@ -221,11 +221,11 @@ struct Sink {
  std::array<std::optional<uint64_t>,8> adc_scan_first_sample_cycles{};
  bool observe_sci_tx=false;
  An1xSciTxObserver sci_tx_observer;
- explicit Sink(bool enabled,bool meg_enabled,bool source_status,bool native,bool level,bool panel):idle_panel(panel){
+ explicit Sink(bool enabled,bool meg_enabled,bool source_status,bool native,bool level,bool panel,bool vop3_clocked):idle_panel(panel){
   if(native)vop3=std::make_unique<yamanix::An1xVop3ResearchSink>(16,
    yamanix::An1xVop3ResearchSink::Adapter::ControlPolicy::experimental_firmware_contract,
    yamanix::MegSourceStatus::Policy::original_zero_stubs,
-   level?yamanix::Vop3LevelReadPolicy::experimental_an1x_level:yamanix::Vop3LevelReadPolicy::reject);
+   level?yamanix::Vop3LevelReadPolicy::experimental_an1x_level:yamanix::Vop3LevelReadPolicy::reject,vop3_clocked);
   else if(meg_enabled)meg=std::make_unique<yamanix::An1xMegResearchSink>(16,source_status?yamanix::MegSourceStatus::Policy::original_zero_stubs:yamanix::MegSourceStatus::Policy::reject);
   else if(enabled)lcd=std::make_unique<yamanix::An1xLcdResearchSink>(16);
  }
@@ -389,10 +389,10 @@ std::vector<uint8_t>load(const char*path){
 #ifndef YAMANIX_AN1X_BOOT_PROBE_OBSERVER_TEST
 int main(int argc,char**argv){
  try{
-  if(argc<6||argc>18)throw std::invalid_argument("Usage: yamanix_an1x_boot_probe ROM cycles slice callbacks raw|swap16 [LCD_PROFILE] [--adc-an3=0..1023|--adc-scan=AN0,AN1,AN2,AN3,AN4,AN5,AN6,AN7] [--observe-tstr] [--observe-sci-tx] [--observe-sci-writes[=FIRST:LAST]] [--midi-byte=CYCLE:BYTE] [--observe-sci0-rx-reads] [--observe-sci1-rx-reads] [--observe-irq] [--observe-startup-prefix[=FIRST:LAST]] [--observe-panel=FIRST:LAST]");
+  if(argc<6||argc>19)throw std::invalid_argument("Usage: yamanix_an1x_boot_probe ROM cycles slice callbacks raw|swap16 [LCD_PROFILE] [--vop3-clock-48k] [--adc-an3=0..1023|--adc-scan=AN0,AN1,AN2,AN3,AN4,AN5,AN6,AN7] [--observe-tstr] [--observe-sci-tx] [--observe-sci-writes[=FIRST:LAST]] [--midi-byte=CYCLE:BYTE] [--observe-sci0-rx-reads] [--observe-sci1-rx-reads] [--observe-irq] [--observe-startup-prefix[=FIRST:LAST]] [--observe-panel=FIRST:LAST]");
   const auto cycles=number(argv[2],max_probe_cycles),slice=number(argv[3],max_probe_slice_cycles),limit=number(argv[4],max_probe_callbacks);
   const std::string view=argv[5];if(view!="raw"&&view!="swap16")throw std::invalid_argument("Expected raw or swap16 ROM view");
-  std::string_view profile="disabled";bool profile_seen=false,observe_startup_prefix=false,observe_irq=false,observe_tstr=false,observe_sci_tx=false,observe_sci_writes=false;std::optional<uint16_t> adc_sample;std::optional<std::array<uint16_t,8>> adc_scan_samples;
+  std::string_view profile="disabled";bool profile_seen=false,observe_startup_prefix=false,observe_irq=false,observe_tstr=false,observe_sci_tx=false,observe_sci_writes=false,vop3_clocked=false;std::optional<uint16_t> adc_sample;std::optional<std::array<uint16_t,8>> adc_scan_samples;
   uint64_t sci_first_cycle=0,sci_last_cycle=UINT64_MAX;
   std::optional<CycleWindow> prefix_window;
   std::optional<CycleWindow> panel_observation_window;
@@ -404,7 +404,8 @@ int main(int argc,char**argv){
   bool observe_sci0_rx_reads=false,observe_sci1_rx_reads=false;
   for(int i=6;i<argc;++i){
    const std::string_view option(argv[i]);
-   if(option.starts_with("--adc-an3=")){if(adc_sample)throw std::invalid_argument("Duplicate AN3 sample");adc_sample=parse_adc_an3(option);}
+   if(option=="--vop3-clock-48k"){if(vop3_clocked)throw std::invalid_argument("Duplicate VOP3 clock option");vop3_clocked=true;}
+   else if(option.starts_with("--adc-an3=")){if(adc_sample)throw std::invalid_argument("Duplicate AN3 sample");adc_sample=parse_adc_an3(option);}
    else if(option.starts_with("--adc-scan=")){if(adc_scan_samples)throw std::invalid_argument("Duplicate ADC scan samples");adc_scan_samples=parse_adc_scan(option);}
    else if(option.starts_with("--panel-window=")){
     if(panel_window)throw std::invalid_argument("Duplicate panel window");
@@ -508,16 +509,18 @@ int main(int argc,char**argv){
   if(panel_observation_window&&!panel)throw std::invalid_argument("Panel observer requires a panel profile");
   const bool level=panel||profile=="lcd-meg-vop3-level-experiment-16mhz";
   const bool native=level||profile=="lcd-meg-vop3-register-experiment-16mhz";
+  if(vop3_clocked&&!native)throw std::invalid_argument("VOP3 sample clock requires a native VOP3 profile");
   const bool source_status=native||profile=="lcd-meg-source-stubs-16mhz";
   const bool meg_enabled=source_status||profile=="lcd-meg-observe-16mhz";
   if(lcd_enabled&&!meg_enabled&&profile!="lcd-16mhz")throw std::invalid_argument("Unknown LCD profile");
   auto rom=load(argv[1]);if(view=="swap16")for(std::size_t i=0;i<rom.size();i+=2)std::swap(rom[i],rom[i+1]);
   const auto reset_target=((uint32_t(rom[1])<<16)|(uint32_t(rom[2])<<8)|rom[3]);
   if(reset_target&1)throw std::invalid_argument("Odd reset target;verify explicit ROM byte order");
-  Sink sink(lcd_enabled,meg_enabled,source_status,native,level,panel);sink.service_panel=service_panel;if(panel_chord_end)sink.panel_chord_end=*panel_chord_end;sink.panel_menu_delay=panel_menu_delay.value_or(0);sink.panel_rows5=uint8_t(panel_rows5);sink.panel_rows6=uint8_t(panel_rows6);sink.panel_window=panel_window;sink.panel_observer.enabled=panel_observation_window.has_value();sink.panel_observer.window=panel_observation_window;sink.irq_observer.enabled=observe_irq;sink.an3_sample=adc_sample;sink.adc_scan_samples=adc_scan_samples;sink.observe_sci_tx=observe_sci_tx;Host host(rom,sink,observe_tstr,sci1_reply ? std::span<const yamanix::SciCycleTimeline::RxEvent>(*sci1_reply) : midi ? std::span<const yamanix::SciCycleTimeline::RxEvent>(*midi) : std::span<const yamanix::SciCycleTimeline::RxEvent>{});host.observe_startup_prefix=observe_startup_prefix;host.startup_prefix.window=prefix_window;host.observe_panel_reads=panel_observation_window.has_value();host.observe_sci0_rx_reads=observe_sci0_rx_reads;host.observe_sci1_rx_reads=observe_sci1_rx_reads;host.observe_sci_writes=observe_sci_writes;host.sci_first_cycle=sci_first_cycle;host.sci_last_cycle=sci_last_cycle;yamanix::H8FirstInstructions<Host>cpu(host,0,&host.bus.irq());
+  Sink sink(lcd_enabled,meg_enabled,source_status,native,level,panel,vop3_clocked);sink.service_panel=service_panel;if(panel_chord_end)sink.panel_chord_end=*panel_chord_end;sink.panel_menu_delay=panel_menu_delay.value_or(0);sink.panel_rows5=uint8_t(panel_rows5);sink.panel_rows6=uint8_t(panel_rows6);sink.panel_window=panel_window;sink.panel_observer.enabled=panel_observation_window.has_value();sink.panel_observer.window=panel_observation_window;sink.irq_observer.enabled=observe_irq;sink.an3_sample=adc_sample;sink.adc_scan_samples=adc_scan_samples;sink.observe_sci_tx=observe_sci_tx;Host host(rom,sink,observe_tstr,sci1_reply ? std::span<const yamanix::SciCycleTimeline::RxEvent>(*sci1_reply) : midi ? std::span<const yamanix::SciCycleTimeline::RxEvent>(*midi) : std::span<const yamanix::SciCycleTimeline::RxEvent>{});host.observe_startup_prefix=observe_startup_prefix;host.startup_prefix.window=prefix_window;host.observe_panel_reads=panel_observation_window.has_value();host.observe_sci0_rx_reads=observe_sci0_rx_reads;host.observe_sci1_rx_reads=observe_sci1_rx_reads;host.observe_sci_writes=observe_sci_writes;host.sci_first_cycle=sci_first_cycle;host.sci_last_cycle=sci_last_cycle;yamanix::H8FirstInstructions<Host>cpu(host,0,&host.bus.irq());
   uint64_t completed=0,calls=0;std::string error;
   try{while(completed<cycles){const auto count=std::min(slice,cycles-completed);
    calls+=cpu.run(completed,int(count),std::size_t(limit-calls));completed+=count;
+   if(sink.vop3)sink.vop3->advance_vop3_clock(host.bus.cycle());
   }}catch(const std::exception&e){error=e.what();}
   const auto state=cpu.snapshot();
   yamanix_vop3_metrics metrics{};bool metrics_available=true;
@@ -539,7 +542,8 @@ int main(int argc,char**argv){
   std::cout
    <<",\"meg_observed_controls\":"<<(sink.meg_sink()?sink.meg_sink()->meg_observation().count:0)
    <<",\"meg_source_status_reads\":"<<(sink.meg_sink()?sink.meg_sink()->meg_status_reads():0)
-   <<",\"vop3_profile\":"<<std::quoted(level?"native-registers-experimental-upload-and-level":native?"native-registers-experimental-upload":"disabled")
+   <<",\"vop3_profile\":"<<std::quoted(vop3_clocked?"clocked-native-registers-experimental-upload":level?"native-registers-experimental-upload-and-level":native?"native-registers-experimental-upload":"disabled")
+   <<",\"vop3_sample_clock_hz\":"<<(vop3_clocked?48000:0)
    <<",\"vop3_metrics_available\":"<<(metrics_available?"true":"false")
    <<",\"vop3_writes\":";pair(metrics.writes);
   std::cout<<",\"vop3_reads\":";pair(metrics.reads);

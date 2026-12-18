@@ -1,3 +1,24 @@
+## Candidate — opt-in native VOP3 sample clock (not merged)
+
+The candidate adds an opt-in assumed 48 kHz sample clock to the native VOP3
+probe. At 16 MHz, the CPU-cycle endpoint is converted to integer nanoseconds;
+the model advances before VOP3 accesses and at each completed slice boundary.
+Default register-only profiles remain unclocked. The JSON names the assumed
+rate and clocked profile; it continues to report `audio_accepted=false`.
+
+Focused validation on the candidate build: `yamanix_an1x_boot_probe` and
+`yamanix_an1x_vop3_research` passed (2/2). The CLI fixture verifies the first
+sample edge at cycle 333, 48 kHz sample totals at the bounded endpoint, slice
+invariance for three slice sizes, explicit profile labeling, and rejection of
+duplicate or inapplicable clock options. This is test coverage for the local
+model, not validation against hardware.
+
+No matched clocked MAME VOP3 readback comparison or nonzero audio result is
+recorded here. Next, after merge and required main checks, run the exact same
+bounded input in both models with their sample clocks enabled, then compare the
+first differing transaction and CPU continuation. The earlier unclocked MAME
+value at `0x440044` remains a reference point only.
+
 ## Clocked velocity comparison
 
 PR #478 merged as `ec786c5`. PR and main passed platform checks
