@@ -1,18 +1,20 @@
 # First REAPER Sound Plan
 
-## Active next step — compare ADC result and later SCI reads
+## Active next step — compare the SCI receive and MIDI boundary
 
-PR #488 merged at `7a888cbb7d97f4364fe7698456aa7aaeb3cdc829`; all required
-checks passed on that exact main commit. The candidate matches the first
-16 ADC control reads and 16 SCI reads against pinned MAME at both native
-slice sizes, including address, lane, value, exposed PC, raw CCR, CPU time
-and following dispatch. See the [measured comparison](DEVELOPMENT_LOG.md#adc-and-sci-initialization-reads--2026-12-18-candidate).
+PR #489 merged at `e235eebab004687bcd2adef6d3f438b79d7fd1df`; all required
+checks passed on that exact main commit. The candidate matches eight ADC
+result reads, eight SCI status reads and eight SCI receive reads against
+pinned MAME in both native slice sizes, including address, lane, value,
+exposed PC, raw CCR, CPU time and following dispatch.
+See the [measured comparison](DEVELOPMENT_LOG.md#adc-results-and-sci-statusreceive-reads--2026-12-18-candidate).
 
-After the candidate merges and main checks pass, compare the first ADC result
-read and subsequent SCI receive/status reads with matched inputs. Stop at the
-first reproducible difference. Normal runs retain the selected wait profile.
-The fixed control, zero ADC and shared experimental DSP do not validate
-physical timing, full boot, hardware or REAPER audio.
+After the candidate merges and main checks pass, compare the next bounded
+SCI receive-enable and ordered MIDI input boundary with matched stimuli.
+Stop at the first reproducible difference. If the two instruments cannot
+express equivalent inputs, record the missing condition. Normal runs retain
+the selected wait profile. The fixed control, zero ADC and shared experimental
+DSP do not validate physical timing, full boot, hardware or REAPER audio.
 
 ## Active comparison note — 2026-12-18
 

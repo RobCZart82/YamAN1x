@@ -83,6 +83,8 @@ def main():
     parser.add_argument("--mame", type=Path, required=True)
     parser.add_argument("--rom", type=Path, required=True)
     parser.add_argument("--member")
+    parser.add_argument("--observe-result-reads", action="store_true",
+                        help="Capture bounded ADC result and SCI status/receive reads")
     parser.add_argument("--observe-init-reads", action="store_true",
                         help="Capture up to 16 reads per ADC/SCI device after the first timer IRQ")
     parser.add_argument("--observe-init-writes", action="store_true",
@@ -137,9 +139,12 @@ def main():
         if midi_file:
             command.extend(["-midiin", str(midi_file)])
         environment = os.environ.copy()
-        if args.observe_init_writes or args.observe_init_reads:
+        if args.observe_init_writes or args.observe_init_reads or args.observe_result_reads:
             # The matched-input comparison must not inherit unrelated experiments.
             environment = {k: v for k, v in environment.items() if not k.startswith("YAMANIX_")}
+        environment.pop("YAMANIX_RESULT_READ_TRACE", None)
+        if args.observe_result_reads:
+            environment["YAMANIX_RESULT_READ_TRACE"] = "1"
         environment.pop("YAMANIX_INIT_READ_TRACE", None)
         if args.observe_init_reads:
             environment["YAMANIX_INIT_READ_TRACE"] = "1"
@@ -170,6 +175,7 @@ def main():
                     "midi_input": ({"filename": midi_file.name, "bytes": midi_file.stat().st_size,
                                     "sha256": hashlib.sha256(midi_file.read_bytes()).hexdigest()}
                                    if midi_file else None),
+                    "result_read_observation_enabled": args.observe_result_reads,
                     "init_read_observation_enabled": args.observe_init_reads,
                     "init_write_observation_enabled": args.observe_init_writes,
                     "dsp_profile": args.dsp_profile, "dsp_hardware_validated": False,

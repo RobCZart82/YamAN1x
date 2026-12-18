@@ -9201,19 +9201,29 @@
         "failure": "Clang treated a range-loop pair copy as an error. The observer patch now binds the pair by const reference; the local MAME rebuild and identical comparison passed.",
         "automated_review": "Codex summary failed with unresolved-finding flags; separate comment 7843810146 explicitly reported the code-review usage limit. GitHub submitted reviews and threads: 0."
       }
-    }
-  ],
-  "pending_changes": [
+    },
     {
+      "pr": 489,
       "title": "Compare bounded ADC and SCI initialization reads",
-      "branch": "research/adc-sci-readback-comparison-20261218",
-      "status": "candidate",
-      "base_commit": "7a888cbb7d97f4364fe7698456aa7aaeb3cdc829",
-      "scope": "Compare the first 16 ADC and 16 SCI reads after the first timer IRQ, including lane, value, exposed PC, raw CCR, CPU time and following dispatch.",
-      "reference": {
-        "mame_commit": "706dbb73281320c54d7c2f16262c1c3786f2be01",
-        "mame_archive_sha256": "acffc3d3c4d8ffab148d07de5ab0416e54841a1ac99375cfdf641eec5eca7a6e"
-      },
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/489",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "f869b27608cda04dfa17c3e78a4606bcaef45ed8",
+      "merge_commit": "e235eebab004687bcd2adef6d3f438b79d7fd1df",
+      "merged_at_utc": "2026-12-18T18:02:10Z",
+      "pr_head_check_runs": [
+        50342484454,
+        50342484683,
+        50342484781
+      ],
+      "main_check_runs": [
+        50355944280,
+        50355944320,
+        50355944253
+      ],
+      "pr_head_checks": "All five checks passed on the exact head. Hosted macOS acquisition failed twice with zero steps and explicit capacity annotations; targeted retries followed completion of the platform workflow.",
+      "main_checks": "All three workflows passed on the exact merge commit. Hosted macOS acquisition failures in the platform and MAME workflows were confirmed by annotations and retried after each workflow completed.",
+      "review": "Codex summary failed on the exact head; a separate comment explicitly reported the code-review usage limit. GitHub recorded zero submitted reviews, inline comments and threads. Ruleset 25910947 required zero approvals and resolved threads; no bypass used.",
       "local_observations": {
         "rom_sha256": "4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe",
         "mame_binary_sha256": "587dbe5582ab61f4b936966d6f63e0e7b0375c9517df6ef1e1860c650ba7faa2",
@@ -9250,9 +9260,67 @@
         "input_profile": "Unchanged local 1.04 ROM, idle panel, zero ADC, shared experimental VOP3 without sample clock or MIDI; native fixed two-cycle control."
       },
       "local_validation": "Full CTest 142/142 passed; locked MAME patch preflight passed. Independent observer and comparison tests cover address, lane, value, flags, timing and following dispatch.",
-      "limitations": "The ADC quota contains only repeated control reads at 0xFFFFE8. SCI reads cover 0xFFFFBA and 0xFFFFBC. Later reads, physical hardware, full boot, MIDI and REAPER audio remain unverified.",
-      "next_step": "After merge and exact-main checks, compare the first ADC result read and subsequent SCI receive/status reads with matched inputs, stopping at the first reproducible difference.",
-      "automated_review": "Pending diagnostics on the new head; no successful automated review claimed."
+      "limitations": "The ADC quota contains only repeated control reads at 0xFFFFE8. SCI reads cover 0xFFFFBA and 0xFFFFBC. Later reads, physical hardware, full boot, MIDI and REAPER audio remain unverified."
+    }
+  ],
+  "pending_changes": [
+    {
+      "title": "Compare bounded ADC results and SCI status and receive reads",
+      "branch": "research/adc-result-sci-read-comparison-20261218",
+      "status": "candidate",
+      "base_commit": "e235eebab004687bcd2adef6d3f438b79d7fd1df",
+      "scope": "Compare the first eight ADC result reads, eight SCI status reads and eight SCI receive reads after the first timer IRQ, including lane, data, exposed PC, raw CCR, CPU time and following dispatch.",
+      "reference": {
+        "mame_commit": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+        "mame_archive_sha256": "acffc3d3c4d8ffab148d07de5ab0416e54841a1ac99375cfdf641eec5eca7a6e"
+      },
+      "local_observations": {
+        "rom_sha256": "4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe",
+        "mame_binary_sha256": "7115d81e63b6ff81095bbd976b850cd4da99f94c0751d59466e27b48b96bb9c5",
+        "bridge_sha256": "d783c6940a5db5e45007a8d7555a0cb054ba63605b1fc3307650856b25fdc0a4",
+        "native_binary_sha256": "848b8291b913a86a86ff212a594b5573a52f6335a92d70c1d09b5aa71a809998",
+        "mame_trace_sha256": "37c7234ea22b7c89f63d2e30a3d074e5557f43512f69fcc2e7005364a1013549",
+        "native_report_sha256": [
+          "6f7b846145b33d0e18b541ec5abebaade9c9251fa5ad7cce0871617859c05980",
+          "89ceda3ae96ce026841a034817939dc05a3040430c22560fdbfb8f7ff1348dda"
+        ],
+        "native_slices": [
+          4096,
+          1000000
+        ],
+        "cycle_budget": 112000000,
+        "first_cycle": 65442118,
+        "adc_reads": 8,
+        "sci_status_reads": 8,
+        "sci_receive_reads": 8,
+        "first_difference": null,
+        "first_adc": {
+          "address": "0xFFFFE6",
+          "value": "0x0000",
+          "cycle": 65635182,
+          "pc": "0x001B6C",
+          "ccr": "0x21"
+        },
+        "first_status": {
+          "address": "0xFFFFBA",
+          "value": "0x70",
+          "cycle": 86804210,
+          "pc": "0x00F134",
+          "ccr": "0x24"
+        },
+        "first_receive": {
+          "address": "0xFFFFBC",
+          "value": "0x84",
+          "cycle": 87035736,
+          "pc": "0x0018BE",
+          "ccr": "0xC0"
+        },
+        "input_profile": "Unchanged local 1.04 ROM, idle panel, zero ADC, shared experimental VOP3 without sample clock or MIDI; native fixed two-cycle control."
+      },
+      "local_validation": "Full CTest 143/143 passed; locked MAME patch preflight and local MAME build passed. Independent tests cover address, lane, value, flags, timing and following dispatch.",
+      "limitations": "Bounded selected reads only. The SCI receive read is from SCI1 with no MIDI stimulus; it does not establish MIDI acceptance. No full boot, hardware or REAPER audio acceptance.",
+      "next_step": "After merge and exact-main checks, compare the next bounded SCI receive-enable and ordered MIDI input boundary with matched stimuli; stop at the first reproducible difference.",
+      "automated_review": "Pending diagnostics on the exact candidate head; no successful automated review claimed."
     }
   ],
   "audit_correction": {

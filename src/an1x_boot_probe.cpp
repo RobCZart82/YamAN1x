@@ -1,6 +1,7 @@
 #include "an1x_sci_bus.h"
 #include "an1x_init_write_observer.h"
 #include "an1x_init_read_observer.h"
+#include "an1x_result_read_observer.h"
 #include <functional>
 #include "an1x_lcd_research_sink.h"
 #include "an1x_meg_research_sink.h"
@@ -272,6 +273,8 @@ struct Host {
  bool fixed_two_cycle_bus_control=false;
  bool fault=false;const char*kind="none";uint32_t address=0;unsigned width=0;
  bool fault_has_value=false;uint16_t fault_value=0;
+ bool observe_result_reads=false;
+ yamanix::An1xResultReadObserver result_reads;
  bool observe_init_reads=false;
  yamanix::An1xInitReadObserver init_reads;
  bool observe_init_writes=false;
@@ -287,6 +290,8 @@ struct Host {
  std::size_t tstr_observation_count=0,tstr_observation_dropped=0;
  Host(std::span<const uint8_t>rom,Sink&s,bool observe=false,std::span<const yamanix::SciCycleTimeline::RxEvent> input={}):sink(s),bus(rom,input,s),observe_tstr(observe){}
  void observe_cpu_dispatch(uint32_t pc,uint32_t ppc,uint32_t state,uint32_t substate,uint8_t ccr,uint64_t cpu_cycle){
+  if(observe_result_reads&&result_reads.pending()&&state<0x10000&&substate==0)
+   result_reads.dispatch(ppc,init_cpu_sample().opcode,ccr,cpu_cycle);
   if(observe_init_reads&&init_reads.pending()&&state<0x10000&&substate==0)
    init_reads.dispatch(ppc,init_cpu_sample().opcode,ccr,cpu_cycle);
   if(observe_init_writes&&init_writes.pending()&&state<0x10000&&substate==0)
@@ -350,7 +355,12 @@ struct Host {
    return value;
   });
  }
+ void observe_result_read(uint32_t a,unsigned width,uint16_t value){
+  if(observe_result_reads&&result_reads.wants(a,width,bus.cycle()))
+   result_reads.read(a,width,value,bus.cycle(),init_cpu_sample());
+ }
  void observe_init_read(uint32_t a,unsigned width,uint16_t value){
+  observe_result_read(a,width,value);
   if(observe_init_reads&&init_reads.wants(a,width,bus.cycle()))
    init_reads.read(a,width,value,bus.cycle(),init_cpu_sample());
  }
@@ -414,10 +424,10 @@ std::vector<uint8_t>load(const char*path){
 #ifndef YAMANIX_AN1X_BOOT_PROBE_OBSERVER_TEST
 int main(int argc,char**argv){
  try{
-  if(argc<6||argc>20)throw std::invalid_argument("Usage: yamanix_an1x_boot_probe ROM cycles slice callbacks raw|swap16 [LCD_PROFILE] [--fixed-two-cycle-bus-control] [--vop3-clock-48k] [--adc-an3=0..1023|--adc-scan=AN0,AN1,AN2,AN3,AN4,AN5,AN6,AN7] [--observe-tstr] [--observe-sci-tx] [--observe-sci-writes[=FIRST:LAST]] [--observe-init-writes] [--observe-init-reads] [--midi-byte=CYCLE:BYTE ...] [--observe-sci0-rx-reads] [--observe-sci1-rx-reads] [--observe-irq] [--observe-startup-prefix[=FIRST:LAST]] [--observe-panel=FIRST:LAST]");
+  if(argc<6||argc>20)throw std::invalid_argument("Usage: yamanix_an1x_boot_probe ROM cycles slice callbacks raw|swap16 [LCD_PROFILE] [--fixed-two-cycle-bus-control] [--vop3-clock-48k] [--adc-an3=0..1023|--adc-scan=AN0,AN1,AN2,AN3,AN4,AN5,AN6,AN7] [--observe-tstr] [--observe-sci-tx] [--observe-sci-writes[=FIRST:LAST]] [--observe-init-writes] [--observe-init-reads] [--observe-result-reads] [--midi-byte=CYCLE:BYTE ...] [--observe-sci0-rx-reads] [--observe-sci1-rx-reads] [--observe-irq] [--observe-startup-prefix[=FIRST:LAST]] [--observe-panel=FIRST:LAST]");
   const auto cycles=number(argv[2],max_probe_cycles),slice=number(argv[3],max_probe_slice_cycles),limit=number(argv[4],max_probe_callbacks);
   const std::string view=argv[5];if(view!="raw"&&view!="swap16")throw std::invalid_argument("Expected raw or swap16 ROM view");
-  std::string_view profile="disabled";bool profile_seen=false,observe_init_reads=false,observe_init_writes=false,observe_startup_prefix=false,observe_irq=false,observe_tstr=false,observe_sci_tx=false,observe_sci_writes=false,vop3_clocked=false;std::optional<uint16_t> adc_sample;std::optional<std::array<uint16_t,8>> adc_scan_samples;
+  std::string_view profile="disabled";bool profile_seen=false,observe_result_reads=false,observe_init_reads=false,observe_init_writes=false,observe_startup_prefix=false,observe_irq=false,observe_tstr=false,observe_sci_tx=false,observe_sci_writes=false,vop3_clocked=false;std::optional<uint16_t> adc_sample;std::optional<std::array<uint16_t,8>> adc_scan_samples;
   uint64_t sci_first_cycle=0,sci_last_cycle=UINT64_MAX;
   std::optional<CycleWindow> prefix_window;
   std::optional<CycleWindow> panel_observation_window;
@@ -516,6 +526,10 @@ int main(int argc,char**argv){
    }
    else if(option=="--observe-irq"){if(observe_irq)throw std::invalid_argument("Duplicate IRQ observer option");observe_irq=true;}
    else if(option=="--observe-tstr"){if(observe_tstr)throw std::invalid_argument("Duplicate TSTR observer option");observe_tstr=true;}
+   else if(option=="--observe-result-reads"){
+    if(observe_result_reads)throw std::invalid_argument("Duplicate result read observer option");
+    observe_result_reads=true;
+   }
    else if(option=="--observe-init-reads"){
     if(observe_init_reads)throw std::invalid_argument("Duplicate initialization read observer option");
     observe_init_reads=true;
@@ -561,7 +575,8 @@ int main(int argc,char**argv){
   Sink sink(lcd_enabled,meg_enabled,source_status,native,level,panel,vop3_clocked);sink.service_panel=service_panel;if(panel_chord_end)sink.panel_chord_end=*panel_chord_end;sink.panel_menu_delay=panel_menu_delay.value_or(0);sink.panel_rows5=uint8_t(panel_rows5);sink.panel_rows6=uint8_t(panel_rows6);sink.panel_window=panel_window;sink.panel_observer.enabled=panel_observation_window.has_value();sink.panel_observer.window=panel_observation_window;sink.irq_observer.enabled=observe_irq;sink.an3_sample=adc_sample;sink.adc_scan_samples=adc_scan_samples;sink.observe_sci_tx=observe_sci_tx;Host host(rom,sink,observe_tstr,sci1_reply ? std::span<const yamanix::SciCycleTimeline::RxEvent>(*sci1_reply) : std::span<const yamanix::SciCycleTimeline::RxEvent>(midi));host.observe_startup_prefix=observe_startup_prefix;host.startup_prefix.window=prefix_window;host.observe_panel_reads=panel_observation_window.has_value();host.observe_sci0_rx_reads=observe_sci0_rx_reads;host.observe_sci1_rx_reads=observe_sci1_rx_reads;host.observe_sci_writes=observe_sci_writes;host.sci_first_cycle=sci_first_cycle;host.sci_last_cycle=sci_last_cycle;yamanix::H8FirstInstructions<Host>cpu(host,0,&host.bus.irq());
   host.observe_init_writes=observe_init_writes;
   host.observe_init_reads=observe_init_reads;
-  if(observe_init_writes||observe_init_reads)host.init_cpu_sample=[&]{
+  host.observe_result_reads=observe_result_reads;
+  if(observe_init_writes||observe_init_reads||observe_result_reads)host.init_cpu_sample=[&]{
    const auto state=cpu.snapshot();
    return yamanix::An1xInitWriteObserver::Cpu{state.npc,state.pir,state.ccr};
   };
@@ -616,6 +631,23 @@ int main(int argc,char**argv){
   std::cout<<",\"startup_prefix_window\":";host.startup_prefix.write_window();
   std::cout<<",\"irq_observations\":";sink.irq_observer.write();
   std::cout<<",\"tstr_observations\":";host.write_tstr_observations();
+  std::cout<<",\"result_read_observations\":";
+  if(!observe_result_reads)std::cout<<"null";
+  else{
+   std::cout<<"{\"capacity_per_group\":"<<yamanix::An1xResultReadObserver::per_group
+    <<",\"first_cycle\":"<<yamanix::An1xResultReadObserver::first_cycle<<",\"events\":[";
+   bool first=true;
+   for(const auto&e:host.result_reads.events()){
+    if(!first)std::cout<<',';first=false;
+    std::cout<<"{\"address\":"<<e.address<<",\"data\":"<<e.data<<",\"mask\":"<<e.mask
+     <<",\"pc\":"<<e.pc<<",\"ccr\":"<<unsigned(e.ccr)<<",\"cycle\":"<<e.cycle<<",\"continuation\":";
+    if(!e.continuation)std::cout<<"null";
+    else {const auto&c=*e.continuation;
+     std::cout<<"{\"pc\":"<<c.pc<<",\"opcode\":"<<c.opcode<<",\"ccr\":"<<unsigned(c.ccr)<<",\"cycle\":"<<c.cycle<<'}';}
+    std::cout<<'}';
+   }
+   std::cout<<"]}";
+  }
   std::cout<<",\"init_read_observations\":";
   if(!observe_init_reads)std::cout<<"null";
   else{
