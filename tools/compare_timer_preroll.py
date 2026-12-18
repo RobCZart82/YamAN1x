@@ -10,6 +10,7 @@ TSTR_ADDRESS = 0xFFFF60
 TSTR_FIELDS = ("address", "width", "value", "pc", "ccr", "cycle")
 IRQ_REQUEST_FIELDS = ("vector", "cycle")
 IRQ_ACCEPT_FIELDS = ("vector", "handler_pc", "ccr", "cycle")
+IRQ_DISPATCH_FIELDS = ("pc", "opcode", "ccr", "cycle")
 WINDOW_FIELDS = ("pc", "opcode", "ccr", "relative_cycle")
 
 IRQ_LINE = re.compile(
@@ -25,7 +26,7 @@ def cycles_at_16mhz(time_ns):
     return (time_ns * 2 + 62) // 125
 
 
-def mame_events(lines):
+def mame_events(lines, include_dispatch=False):
     first = {}
     complete = False
     panel_profile = False
@@ -49,7 +50,10 @@ def mame_events(lines):
             first[kind] = dict(vector=value, cycle=cycle)
         elif kind == "accepted" and "accepted" not in first:
             first[kind] = dict(vector=value, handler_pc=pc, ccr=ccr, cycle=cycle)
-    if not panel_profile or not complete or set(first) != {"tstr", "request", "accepted"}:
+        elif kind == "dispatch" and include_dispatch and "accepted" in first and "dispatch" not in first:
+            first[kind] = dict(pc=pc, opcode=value, ccr=ccr, cycle=cycle)
+    expected = {"tstr", "request", "accepted"} | ({"dispatch"} if include_dispatch else set())
+    if not panel_profile or not complete or set(first) != expected:
         raise ValueError("MAME capture is incomplete or lacks a TSTR, request or acceptance")
     return first
 
@@ -72,7 +76,7 @@ def validate_native_profile(report, fixed_two_cycle=False):
         raise ValueError("Native bus cost does not match the explicitly selected comparison")
 
 
-def native_events(report, fixed_two_cycle=False):
+def native_events(report, fixed_two_cycle=False, cpu_acceptance_cycle=False):
     validate_native_profile(report, fixed_two_cycle)
     tstr, irq = report["tstr_observations"], report["irq_observations"]
     if tstr["dropped"] or irq["dropped"]:
@@ -83,13 +87,31 @@ def native_events(report, fixed_two_cycle=False):
         accepted = next(e for e in irq["events"] if e["kind"] == "accepted")
     except (IndexError, StopIteration) as exc:
         raise ValueError("Native capture lacks a TSTR, request or acceptance") from exc
-    return {
+    result = {
         "tstr": dict(address=write["address"], width=write["width"], value=write["value"],
                      pc=write["before"]["pc"], ccr=write["raw_ccr"], cycle=write["cycle"]),
         "request": dict(vector=request["vector"], cycle=request["bus_cycle"]),
         "accepted": dict(vector=accepted["vector"], handler_pc=accepted["handler_pc"],
                          ccr=accepted["raw_ccr"], cycle=accepted["bus_cycle"]),
     }
+    if cpu_acceptance_cycle:
+        if "cpu_cycle" not in accepted:
+            raise ValueError("Native acceptance lacks a CPU timestamp")
+        if accepted["cpu_cycle"] < accepted["bus_cycle"]:
+            raise ValueError("Native acceptance precedes its last bus access")
+        result["accepted"]["cycle"] = accepted["cpu_cycle"]
+        window = report.get("startup_prefix_window")
+        if (not window or window["dropped"] or window["first_cycle"] > accepted["bus_cycle"] or
+                window["last_cycle"] < accepted["cpu_cycle"]):
+            raise ValueError("Native IRQ dispatch window is absent or incomplete")
+        try:
+            dispatch = next(e for e in report["startup_prefix"]
+                            if e["cpu_cycle"] >= accepted["cpu_cycle"])
+        except StopIteration as exc:
+            raise ValueError("Native capture lacks the first IRQ dispatch") from exc
+        result["dispatch"] = dict(pc=dispatch["pc"], opcode=dispatch["opcode"],
+                                  ccr=dispatch["raw_ccr"], cycle=dispatch["cpu_cycle"])
+    return result
 
 
 def first_difference(reference, actual, fields):
@@ -159,6 +181,8 @@ def main():
     parser.add_argument("--anchor-pc", type=lambda x: int(x, 0))
     parser.add_argument("--fixed-two-cycle-bus-control", action="store_true",
                         help="Require explicitly labelled fixed two-cycle native captures")
+    parser.add_argument("--cpu-acceptance-cycle", action="store_true",
+                        help="Compare CPU-time acceptance and first handler dispatch; requires a bounded native prefix")
     args = parser.parse_args()
     if len(args.native_report) != 2 or len(set(args.native_report)) != 2:
         parser.error("Provide two distinct --native-report paths")
@@ -168,9 +192,10 @@ def main():
     try:
         trace = checked_trace(args.mame_run)
         with trace.open(errors="replace") as stream:
-            reference = mame_events(stream)
+            reference = mame_events(stream, args.cpu_acceptance_cycle)
         reports = [json.loads(path.read_text()) for path in args.native_report]
-        actual = [native_events(report, args.fixed_two_cycle_bus_control) for report in reports]
+        actual = [native_events(report, args.fixed_two_cycle_bus_control, args.cpu_acceptance_cycle)
+                  for report in reports]
         for field in ("tstr_observations", "irq_observations", "sci_write_observations",
                       "sci0_rx_read_observations", "sci1_rx_read_observations"):
             if reports[0][field] != reports[1][field]:
@@ -178,6 +203,12 @@ def main():
         result = {kind: first_difference(reference[kind], actual[0][kind], fields)
                   for kind, fields in (("tstr", TSTR_FIELDS), ("request", IRQ_REQUEST_FIELDS),
                                        ("accepted", IRQ_ACCEPT_FIELDS))}
+        if args.cpu_acceptance_cycle:
+            for field in ("startup_prefix", "startup_prefix_window"):
+                if reports[0][field] != reports[1][field]:
+                    raise ValueError(f"Native slice-size reports disagree on {field}")
+            result["dispatch"] = first_difference(reference["dispatch"], actual[0]["dispatch"],
+                                                  IRQ_DISPATCH_FIELDS)
         if args.mame_window:
             if checked_trace(args.mame_window.parent) != args.mame_window:
                 raise ValueError("MAME window must be the manifest's trace.log")
@@ -199,6 +230,7 @@ def main():
             result["dispatch_window"] = compare_window(mame_window(lines), native, args.anchor_pc)
         print(json.dumps({"scope": "bounded experimental profiles only",
                           "native_bus_cost": "fixed-two-cycle-control" if args.fixed_two_cycle_bus_control else "an1x-wait-profile",
+                          "acceptance_clock": "cpu" if args.cpu_acceptance_cycle else "last-bus-access",
                           "first_differences": result},
                          indent=2))
     except (OSError, KeyError, ValueError, TypeError) as exc:

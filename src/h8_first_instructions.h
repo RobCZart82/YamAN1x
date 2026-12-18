@@ -602,7 +602,10 @@ private:
     void interrupt_taken(){
         if(!irq_)throw std::logic_error("Missing IRQ owner");
         irq_->taken(m_taken_irq_vector);
-        if constexpr(requires{host_.observe_irq_taken(m_taken_irq_vector,m_PC,m_CCR);})
+        // This is the CPU time after entry's internal cycles, before handler prefetch.
+        if constexpr(requires{host_.observe_irq_taken(m_taken_irq_vector,m_PC,m_CCR,uint64_t{});})
+            host_.observe_irq_taken(m_taken_irq_vector,m_PC,m_CCR,runner_.slice_end()-uint64_t(m_icount));
+        else if constexpr(requires{host_.observe_irq_taken(m_taken_irq_vector,m_PC,m_CCR);})
             host_.observe_irq_taken(m_taken_irq_vector,m_PC,m_CCR);
     }
     void debugger_exception_hook(int vector){if constexpr(requires{host_.exception_hook(vector);})host_.exception_hook(vector);}

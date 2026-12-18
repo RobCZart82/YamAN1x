@@ -1,12 +1,12 @@
 # Development status
 
-The matched fixed two-cycle diagnostic control now reproduces the first TSTR
-write and vector-40 request in pinned MAME. The accepted handler, vector and
-raw CCR also match, but its timestamp differs by two cycles. Independent
-ROM-free tests compare the original H8 dispatch boundary and the selected
-wait cost. The next step is a bounded interrupt-entry and continuation
-comparison. The normal wait profile remains unchanged. See the
-[development log](DEVELOPMENT_LOG.md#rom-free-dispatch-timing-and-fixed-bus-control--2026-12-18-candidate).
+The bounded fixed-control comparison now matches the first TSTR write,
+vector-40 request, CPU acceptance and short handler continuation in pinned
+MAME. The previous two-cycle difference was a sampling-point difference.
+Synthetic original-reference tests also cover vector reads, flags and RTE
+continuation. Next compare ADC and SCI initialization with matched inputs.
+The selected wait profile is unchanged. See the
+[development log](DEVELOPMENT_LOG.md#interrupt-entry-cpu-sampling-and-continuation--2026-12-18-candidate).
 No full boot, hardware or audio acceptance is claimed.
 
 
