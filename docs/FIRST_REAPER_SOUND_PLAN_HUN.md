@@ -1,13 +1,17 @@
 # Az első REAPER-hang terve — magyar összefoglaló
 
-## Aktív következő lépés — az SCI0 engedélyezési döntése
+## Aktív következő lépés — az elérhető SCI0 döntés azonosítása
 
-A #490 beolvadt, a főág ellenőrzései sikeresek. A jelöltben a 30 MIDI-vonalszint
-és az SCI0 SCR/SSR állapota mindkét natív futtatásban egyezett a MAME-mel.
-Az SCR 00, az SSR 84 maradt, a vizsgált ablakban nem volt SCI0-hozzáférés.
-A jelölt beolvadása után a korábbi utolsó SCR-írást és az engedélyezéshez
-vezető firmware-döntést kell összevetni. Hang és teljes hardverelfogadás
-továbbra sincs igazolva. [Mérési napló](DEVELOPMENT_LOG.md#matched-midi-input-and-sci0-boundary--2026-12-18-candidate).
+A #491 beolvadt, a főági ellenőrzések sikeresek. A korábbi MIDI-próba
+vizsgált ablakában nem volt SCI0-hozzáférés. A jelöltben a 300–550. ciklus
+közötti hat kiválasztott írás mindkét natív futtatásban egyezett a
+MAME-referenciával. Az SCI0 SCR nullázása a 366. ciklusban történt,
+0x000AD4 megfigyelt PC és C4 jelzőbit mellett.
+[Mérési napló](DEVELOPMENT_LOG.md#sci0-reset-write-and-dispatch-context--2026-12-18-candidate).
+
+A jelölt beolvadása után egy ténylegesen elérhető SCI0 beállítási útvonal
+feltételét kell azonosítani, majd mindkét gépen összevetni. A nullázás
+egyezése nem igazolja a vétel engedélyezését vagy a hangot.
 
 A kétciklusos kontroll és a MAME mintavételezett nyoma 6,5 millió ciklusnál még egyezett, 6,6 milliónál már eltért. [Development log](DEVELOPMENT_LOG.md#startup-timing-gap-bracket--2026-12-03).
 

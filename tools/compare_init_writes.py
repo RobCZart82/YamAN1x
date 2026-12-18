@@ -25,16 +25,17 @@ def selected(address, mask):
                 (address in (0xffffb2, 0xffffba, 0xffffe8) and mask & 0xff00)))
 
 
-def validate(events):
+def validate(events, first=FIRST, last_cycle=None):
     if not events or len(events) > CAPACITY:
         raise ValueError("Missing or excessive initialization writes")
-    last = FIRST
+    last = first
     for event in events:
         if set(event) != set(FIELDS) | {"continuation"}:
             raise ValueError("Invalid initialization write fields")
         address, data, mask, pc, ccr, cycle = (event[k] for k in ("address", "data", "mask", "pc", "ccr", "cycle"))
         if (address & 1 or not selected(address, mask) or mask not in (0xff00, 0x00ff, 0xffff)
-                or data & ~mask or not 0 <= pc <= 0xffffff or not 0 <= ccr <= 255 or cycle < last):
+                or data & ~mask or not 0 <= pc <= 0xffffff or not 0 <= ccr <= 255 or cycle < last
+                or (last_cycle is not None and cycle > last_cycle)):
             raise ValueError("Invalid initialization write address, mask, data, flags or time")
         continuation = event["continuation"]
         if (not isinstance(continuation, dict) or set(continuation) != set(CONT_FIELDS)
@@ -45,7 +46,7 @@ def validate(events):
     return events
 
 
-def mame_events(lines):
+def mame_events(lines, first=FIRST, last=None):
     begun, ended, events = False, False, []
     for line in lines:
         if "YAMANIX INIT_WRITE" not in line:
@@ -53,7 +54,7 @@ def mame_events(lines):
         body = line.split("YAMANIX ", 1)[1].strip()
         if ended:
             raise ValueError("Initialization records after footer")
-        if body == BEGIN:
+        if body == f"INIT_WRITE_BEGIN version=1 capacity={CAPACITY} first_cycle={first}":
             if begun:
                 raise ValueError("Repeated initialization header")
             begun = True
@@ -81,15 +82,19 @@ def mame_events(lines):
             raise ValueError("Malformed initialization record")
     if not ended:
         raise ValueError("Initialization completion footer missing")
-    return validate(events)
+    return validate(events, first, last)
 
 
-def native_events(report):
+def native_events(report, first=FIRST, last=None):
     validate_native_profile(report, fixed_two_cycle=True)
     capture = report.get("init_write_observations")
-    if not capture or capture.get("capacity") != CAPACITY or capture.get("first_cycle") != FIRST:
+    if not capture or capture.get("capacity") != CAPACITY or capture.get("first_cycle") != first:
         raise ValueError("Native initialization observer contract missing")
-    return validate(capture["events"])
+    if last is not None and capture.get("last_cycle") != last:
+        raise ValueError("Native initialization window differs")
+    if last is None and "last_cycle" in capture:
+        raise ValueError("Unexpected native initialization window")
+    return validate(capture["events"], first, last)
 
 
 def first_difference(reference, actual):

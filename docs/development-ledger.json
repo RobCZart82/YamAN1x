@@ -9329,19 +9329,29 @@
       },
       "local_validation": "Full CTest 143/143 passed; locked MAME patch preflight and local MAME build passed. Independent tests cover address, lane, value, flags, timing and following dispatch.",
       "limitations": "Bounded selected reads only. The SCI receive read is from SCI1 with no MIDI stimulus; it does not establish MIDI acceptance. No full boot, hardware or REAPER audio acceptance."
-    }
-  ],
-  "pending_changes": [
+    },
     {
+      "pr": 491,
       "title": "Compare matched MIDI input and bounded SCI0 boundary",
-      "branch": "research/matched-midi-boundary-20261218",
-      "status": "candidate",
-      "base_commit": "3825b428f8bec99627f4b9b31353d2d0b73ec6d2",
-      "scope": "Match synthetic MIDI line timing and SCI0 SCR/SSR snapshots; capture bounded SCI0 control/status/receive accesses and following dispatch.",
-      "reference": {
-        "mame_commit": "706dbb73281320c54d7c2f16262c1c3786f2be01",
-        "mame_archive_sha256": "acffc3d3c4d8ffab148d07de5ab0416e54841a1ac99375cfdf641eec5eca7a6e"
-      },
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/491",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "53127447a809d4102f62594cde69067b9287dbbd",
+      "merge_commit": "198745c08d0d0a66cb03512c0c98435b92c2e4fe",
+      "merged_at_utc": "2026-12-18T20:56:13Z",
+      "pr_head_check_runs": [
+        50380838885,
+        50380838985,
+        50380839299
+      ],
+      "main_check_runs": [
+        50386672804,
+        50386672905,
+        50386672763
+      ],
+      "pr_head_checks": "All five passed on the exact head.",
+      "main_checks": "All three exact-main workflows passed.",
+      "review": "Codex summary failed on exact head; a separate comment explicitly reported the code-review usage limit. Zero submitted reviews, inline comments and threads. Ruleset 25910947 requires zero approvals and resolved threads. No bypass.",
       "local_observations": {
         "rom_sha256": "4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe",
         "mame_binary_sha256": "21806e0c9b9d00993bd6acaf146ddfc2d8fc559c31c21bcd1401e7b192f985c8",
@@ -9371,8 +9381,56 @@
         "input_profile": "Unchanged local 1.04 ROM, idle panel, zero ADC, shared experimental VOP3 without sample clock; fixed two-cycle native control; synthetic 90 3C 64."
       },
       "local_validation": "Full CTest 144/144 passed, locked patch preflight and local MAME build passed. Independent synthetic tests cover address, lane, data, flags, time, continuation and input state.",
-      "limitations": "No SCI0 access in the bounded window; no MIDI acceptance, physical timing, complete boot or REAPER audio established.",
-      "next_step": "After merge and exact-main checks, compare the earlier last SCI0 control write and firmware receive-enable decision with matched inputs.",
+      "limitations": "No SCI0 access in the bounded window; no MIDI acceptance, physical timing, complete boot or REAPER audio established."
+    }
+  ],
+  "pending_changes": [
+    {
+      "title": "Compare bounded SCI0 reset writes and dispatch context",
+      "branch": "research/sci0-reset-decision-20261218",
+      "status": "candidate",
+      "base_commit": "198745c08d0d0a66cb03512c0c98435b92c2e4fe",
+      "scope": "Add an opt-in inclusive initialization-write window and compare the selected reset writes and dispatch context with pinned MAME.",
+      "reference": {
+        "mame_commit": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+        "mame_archive_sha256": "acffc3d3c4d8ffab148d07de5ab0416e54841a1ac99375cfdf641eec5eca7a6e"
+      },
+      "local_observations": {
+        "rom_sha256": "4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe",
+        "mame_binary_sha256": "2a75c6cb25ea5c8ea700f67e7b7b538d781d8b630fcf41963a92979796668b9a",
+        "bridge_sha256": "d783c6940a5db5e45007a8d7555a0cb054ba63605b1fc3307650856b25fdc0a4",
+        "native_binary_sha256": "3648ac8f7681ea42df47e67bfd77af6f447877ea7e1ee1e02d42385d1658b41d",
+        "mame_trace_sha256": "6c8e8cc30fe7dae72ce5901fd8e5218feb76086cad77eaa9c5f4d4517bfdded3",
+        "native_report_sha256": [
+          "fe8b611b966eb8de91eaff6e28a15d76daadaa73b15769b27c8aa98d2d2aa4ce",
+          "fe8b611b966eb8de91eaff6e28a15d76daadaa73b15769b27c8aa98d2d2aa4ce"
+        ],
+        "native_slices": [
+          4096,
+          1000000
+        ],
+        "cycle_budget": 2000,
+        "window": [
+          300,
+          550
+        ],
+        "selected_writes": 6,
+        "first_difference": null,
+        "sci0_reset": {
+          "address": "0xFFFFB2",
+          "data": "0x0000",
+          "mask": "0xFF00",
+          "instruction": "0x000AD2",
+          "exposed_pc": "0x000AD4",
+          "ccr": "0xC4",
+          "cycle": 366,
+          "dispatch_opcode": "0xF80F"
+        },
+        "input_profile": "Unchanged local 1.04 ROM, idle panel, zero ADC, no MIDI, shared experimental VOP3 without sample clock; fixed two-cycle native control."
+      },
+      "local_validation": "Full CTest 144/144, locked MAME patch preflight and local MAME build passed. Independent synthetic tests vary address, lane, value, flags, time, dispatch and window bounds.",
+      "limitations": "Reset control only. Receive-enable decision, full boot, MIDI acceptance, physical timing and REAPER audio remain unverified.",
+      "next_step": "After merge and exact-main checks, identify an actually reachable SCI0 setup path and compare one observable branch or board input before following an actual receive-enable write.",
       "automated_review": "Pending diagnostics on the exact candidate head; no successful automated review claimed."
     }
   ],

@@ -1,3 +1,42 @@
+## SCI0 reset write and dispatch context — 2026-12-18 (candidate)
+
+[PR #491](https://github.com/RobCZart82/YamAN1x/pull/491) merged as
+`198745c08d0d0a66cb03512c0c98435b92c2e4fe` from
+`53127447a809d4102f62594cde69067b9287dbbd`. All five head checks and
+three exact-main workflows passed. Codex's summary failed on the exact head;
+a separate comment explicitly reported the code-review usage limit. No
+submitted reviews, inline comments or threads were present. Ruleset 25910947
+required zero approvals and resolved threads. No bypass was used.
+
+The candidate adds an opt-in inclusive initialization-write window to the
+native probe and pinned MAME. With unchanged local 1.04 firmware, idle panel,
+zero ADC, no MIDI and the shared experimental VOP3, all six selected writes
+in cycles 300–550 match at native slices 4,096 and 1,000,000. The SCI0 SCR
+write at instruction 0x000AD2 writes 00 to 0xFFFFB2 at cycle 366. The exposed
+PC is 0x000AD4, CCR C4, and the recorded dispatch context is
+PC 0x000AD4, opcode F80F, CCR C4, cycle 366. The write and exposed PC
+are distinct observations. No differing selected event was found in this
+window.
+
+Pinned MAME source `706dbb73281320c54d7c2f16262c1c3786f2be01`;
+instrumented binary SHA-256
+`2a75c6cb25ea5c8ea700f67e7b7b538d781d8b630fcf41963a92979796668b9a`;
+trace SHA-256 `6c8e8cc30fe7dae72ce5901fd8e5218feb76086cad77eaa9c5f4d4517bfdded3`.
+Both native reports SHA-256
+`fe8b611b966eb8de91eaff6e28a15d76daadaa73b15769b27c8aa98d2d2aa4ce`;
+native binary `3648ac8f7681ea42df47e67bfd77af6f447877ea7e1ee1e02d42385d1658b41d`;
+bridge `d783c6940a5db5e45007a8d7555a0cb054ba63605b1fc3307650856b25fdc0a4`.
+The ROM remains local and unchanged, SHA-256
+`4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe`.
+
+Synthetic tests vary address, lane, value, flags, time, dispatch and window
+endpoints independently. The locked patch preflight and local MAME build
+passed. This control establishes the reset write only. It does not identify a
+receive-enable decision or establish full boot, MIDI acceptance, hardware
+timing or REAPER audio. The next step is to identify an actually reachable
+SCI0 setup path and compare one observable input or branch before following
+it to a nonzero receive-enable write.
+
 ## ADC results and SCI status/receive reads — 2026-12-18 (candidate)
 
 ## Matched MIDI input and SCI0 boundary — 2026-12-18 (candidate)

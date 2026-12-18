@@ -8,6 +8,18 @@ static void check(bool ok, const char* message) {
 }
 
 int main() {
+    Observer window(300, 550);
+    check(window.first() == 300 && window.last() == 550, "Explicit window metadata");
+    check(!window.wants(0xffffb2, 1, 299) && window.wants(0xffffb2, 1, 300) &&
+          window.wants(0xffffb2, 1, 550) && !window.wants(0xffffb2, 1, 551),
+          "Both explicit cycle endpoints are inclusive");
+    window.write(0xffffb2, 1, 0, 366, {0xad4, 0xf80f, 0xc4});
+    window.dispatch(0xad4, 0xf80f, 0xc4, 366);
+    check(window.events().size() == 1 && window.events()[0].address == 0xffffb2 &&
+          window.events()[0].data == 0 && window.events()[0].mask == 0xff00 &&
+          window.events()[0].ccr == 0xc4 && window.events()[0].cycle == 366 &&
+          window.events()[0].continuation && window.events()[0].continuation->opcode == 0xf80f,
+          "Early SCI0 reset retains address, value, flags, time and dispatch");
     Observer observer;
     constexpr auto first = Observer::first_cycle;
     check(!observer.wants(0xffffe8, 1, first-1), "Before IRQ boundary excluded");
