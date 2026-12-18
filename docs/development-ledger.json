@@ -8993,7 +8993,7 @@
       "base_commit": "a358538ae009ceda963518144b3f3dcbbaf36c7f",
       "scope": "Documentation only: log exact local MAME and project pre-roll artifacts, distinguish the profile-mismatched TSTR/IRQ readings from a firmware defect, and specify the required profile alignment before the next comparison.",
       "local_validation": "Development-ledger JSON parsed; repository audit verified 709 files and 201 upstream identities with 0 problems; git diff --check passed. No code changed.",
-      "automated_review": "Not requested or run for this candidate; no outcome is claimed.",
+      "automated_review": "Codex review was triggered on PR open and failed to complete on head dd7aa76509e8dd3c06343d93c10217df1df2f7a3. The connector's issue comment explicitly reports the code-review usage limit. GitHub formal reviews: 0; reviewDecision: empty. The connector status metadata marks the attempt failed/unresolved but supplies no finding text; record this as an incomplete review, not a clean review or a confirmed code defect.",
       "limitations": "The captures used different panel and DSP profiles, so they are not equivalent firmware evidence. No correction, accepted MIDI, hardware, audio, REAPER or complete-boot result is claimed.",
       "next_step": "After merge and exact-main required checks, align the all-released panel and VOP3 profiles between MAME and the project, then repeat bounded pre-roll and scheduled MIDI observations at two slice sizes with zero drops."
     }
