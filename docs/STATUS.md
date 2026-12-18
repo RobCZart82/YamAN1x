@@ -1,14 +1,25 @@
 # Development status
 
-Current candidate: ordered multi-byte MIDI input for the native probe on
-`research/clocked-midi-sequence`, based on main `9a6fdcc`. Its synthetic
-three-byte Note On schedule and invalid-order checks pass; local build and
-CTest are green (140/140). This only verifies stimulus scheduling. Firmware
-acceptance, hardware behavior and audio remain unverified. Next compare the
-same bounded input against pinned MAME after the candidate merges and main
-checks pass.
+PR #482, ordered multi-byte MIDI input for the native probe, merged to main as
+`b9f4b213f76434bd2f15011502e2ca8e5251f2bc` on 2026-12-18. Its required
+Ubuntu, macOS and Windows checks passed on both the PR head and that exact
+main commit; initial-decode MSan and the ROM-free MAME research build also
+passed. The local 140/140 CTest result and synthetic three-byte fixture verify
+the bounded stimulus scheduler only. They do not show firmware acceptance,
+hardware behavior or sound. Next compare the same three-byte schedule on the
+project probe and pinned MAME, stopping at the first SCI/MMIO or CPU-continuation
+difference.
 
-Both chips stayed silent in the clocked normal-boot probe. Next align the clocks at the first differing read, 0x440044. [Clocked comparison](DEVELOPMENT_LOG.md#clocked-velocity-comparison).
+Codex's review did not complete: its PR comment explicitly reports the account
+code-review usage limit. GitHub has no submitted review or review thread for
+#482. The active ruleset requires three platform checks, zero approvals and
+resolved review threads; no ruleset bypass was used. This is recorded as a
+review limitation, not as a clean review.
+
+The earlier clocked normal-boot probe left both chips silent and first differed
+at read `0x440044`. This is recorded evidence, not the current milestone;
+compare the new ordered SCI input and timer/ADC/SCI continuation first.
+[Clocked comparison](DEVELOPMENT_LOG.md#clocked-velocity-comparison).
 
 PR #480 merged as `3a59ad2`. The local native VOP3 probe now has an opt-in,
 assumed 48 kHz sample clock. Its focused tests passed on the PR and the

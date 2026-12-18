@@ -3,7 +3,7 @@
   "recorded_date": "2026-12-18",
   "display_timezone": "Europe/Budapest",
   "source": "GitHub merged pull-request metadata and checks, verified against main Git history; local read-only firmware diagnostics",
-  "baseline_commit": "9a6fdcc83d39f76327854d1884e34ddafd9577d0",
+  "baseline_commit": "b9f4b213f76434bd2f15011502e2ca8e5251f2bc",
   "entries": [
     {
       "pr": 6,
@@ -8955,18 +8955,31 @@
         46328971655
       ],
       "review": "Codex completed on final head without findings. No unresolved review threads."
+    },
+    {
+      "pr": 482,
+      "status": "merged",
+      "title": "Support ordered multi-byte MIDI probe input",
+      "head_commit": "464c60d4ef581d2b05209ae4112b21c9595019d0",
+      "merge_commit": "b9f4b213f76434bd2f15011502e2ca8e5251f2bc",
+      "merged_at_utc": "2026-12-18T04:01:44Z",
+      "pr_head_checks": "Three platform checks, initial-decode MSan and ROM-free MAME research build passed",
+      "main_checks": "Three platform checks, initial-decode MSan and ROM-free MAME research build passed on exact merge commit",
+      "pr_head_check_runs": [50217423884, 50217423647, 50217423900],
+      "main_check_runs": [50221541498, 50221541515, 50221541504],
+      "review": "Codex review failed to complete; explicit code-review usage-limit comment. No GitHub review or review thread submitted. Ruleset required zero approvals and resolved threads; no bypass used."
     }
   ],
   "pending_changes": [
     {
-      "title": "Support ordered cycle-scheduled multi-byte MIDI input in the native probe",
-      "branch": "research/clocked-midi-sequence",
+      "title": "Reconcile merged MIDI-probe milestone and active first-sound plan",
+      "branch": "docs/reconcile-ordered-midi-merge",
       "status": "candidate",
-      "base_commit": "9a6fdcc83d39f76327854d1884e34ddafd9577d0",
-      "scope": "Local bounded probe input only: accept multiple non-overlapping ordered --midi-byte=CYCLE:BYTE frames and report their schedule.",
-      "local_validation": "Full local build completed; CTest 140/140 passed. Synthetic fixture checks three Note On bytes, 30 serial line levels, exact schedule manifest, overlap/order rejection and cycle-budget rejection.",
-      "limitations": "No evidence yet that the firmware reads or accepts this MIDI input; no hardware validation, nonzero audio, REAPER playback or full acceptance.",
-      "next_step": "After candidate merge and required exact-main checks, compare identical bounded three-byte input on the local probe and pinned MAME, recording the first SCI/MMIO or CPU-continuation difference."
+      "base_commit": "b9f4b213f76434bd2f15011502e2ca8e5251f2bc",
+      "scope": "Documentation only: record PR #482's merged state and exact-head checks, distinguish the failed quota-limited automated review from a clean review, and set the next bounded MAME comparison and receive-enable gate.",
+      "local_validation": "JSON ledger parsed; git diff --check passed. No code or test behavior changed.",
+      "limitations": "Documentation reconciliation only; firmware comparison and sound remain unverified.",
+      "next_step": "After this candidate merges and its exact-main required checks pass, run the bounded identical-input comparison against pinned MAME and stop at the first reproducible difference."
     }
   ],
   "audit_correction": {
@@ -14375,5 +14388,25 @@
     "first_difference": {"cycle": 95044478, "address": "0x440044", "native": "0xFF01", "reference": "0x0000"},
     "audio_accepted": false,
     "hardware_validated": false
+  },
+  "ordered_midi_probe_20261218": {
+    "status": "merged",
+    "pr": 482,
+    "head": "464c60d4ef581d2b05209ae4112b21c9595019d0",
+    "merge_commit": "b9f4b213f76434bd2f15011502e2ca8e5251f2bc",
+    "merged_at_utc": "2026-12-18T04:01:44Z",
+    "base_commit": "9a6fdcc83d39f76327854d1884e34ddafd9577d0",
+    "pr_head_check_runs": [50217423884, 50217423647, 50217423900],
+    "main_check_runs": [50221541498, 50221541515, 50221541504],
+    "automated_review": "Failed to complete; PR comment explicitly reports account code-review usage limit. GitHub submitted reviews: 0; review threads: 0.",
+    "ruleset": {
+      "required_platform_checks": ["build-and-test (ubuntu-24.04)", "build-and-test (macos-14)", "build-and-test (windows-2025)"],
+      "required_approving_review_count": 0,
+      "required_review_thread_resolution": true,
+      "bypass_used": false
+    },
+    "local_validation": "Full local build and CTest 140/140 passed. Synthetic fixture schedules 90 3C 64 at cycles 1024, 6144, 11264; verifies manifest, 30 serial line levels, order/overlap and cycle-budget rejection.",
+    "limitations": "Input scheduling only. No firmware-readback, accepted MIDI, hardware, nonzero audio or REAPER evidence.",
+    "next_step": "Run a bounded identical-input comparison against pinned MAME; stop at the first reproducible SCI/MMIO or CPU-continuation difference. Capture FFFF60 timer request, accepted vector, handler and continuation, then align ADC and SCI initialization. Record binaries, firmware identity, clock/reset assumptions, require repeats at two slice sizes and zero drops; stop if identical MAME stimulus cannot be expressed."
   }
 }

@@ -1,19 +1,32 @@
 # First REAPER Sound Plan
 
-## Candidate — ordered multi-byte MIDI input for the native probe
+## Merged — ordered multi-byte MIDI input for the native probe (#482)
 
-Candidate on branch `research/clocked-midi-sequence` from main
-`9a6fdcc83d39f76327854d1884e34ddafd9577d0`. The native probe accepts a
+PR #482 merged at `b9f4b213f76434bd2f15011502e2ca8e5251f2bc` from head
+`464c60d4ef581d2b05209ae4112b21c9595019d0`. The native probe accepts a
 bounded ordered sequence of cycle-scheduled MIDI bytes and reports the
 schedule. Synthetic tests cover a three-byte Note On, ten line levels per
 byte, ordering, overlap and cycle-limit validation; the full local CTest
 suite passes 140/140. This is input-harness validation only. It does not show
 that the firmware reads or accepts the note, and it does not produce audio.
 
-After merge and required main checks, compare the same unchanged local ROM and
-the pinned MAME build with identical three-byte input. Stop at the first
-SCI/MMIO or CPU-continuation difference; do not infer hardware acceptance or
-REAPER sound from this candidate.
+The exact PR-head required Ubuntu, macOS and Windows checks passed in ROM-free
+CI run `50217423884`; initial-decode MSan passed in `50217423647`; the separate
+ROM-free MAME research build passed in `50217423900`. On the merge commit, the
+three required platform checks passed in run `50221541498`, initial-decode
+MSan passed in `50221541515`, and the MAME research build passed in
+`50221541504`. The merged commit is `b9f4b213f76434bd2f15011502e2ca8e5251f2bc`.
+
+Codex review failed to complete, and its PR comment explicitly says the
+account reached its code-review usage limit. GitHub has zero submitted reviews
+and zero review threads. The active ruleset requires three platform checks,
+zero approvals and resolved review threads; no ruleset bypass was used. Do not
+describe this as a clean review.
+
+Next, compare the same explicit three-byte stimulus in the bounded local and
+pinned-MAME comparison. Record the first SCI/MMIO or CPU-continuation
+difference and keep the ROM unchanged. No REAPER or hardware acceptance is
+claimed.
 
 ## Merged — opt-in clock for the local VOP3 probe (#480)
 
@@ -251,7 +264,7 @@ For a Hungarian milestone summary, see [FIRST_REAPER_SOUND_PLAN_HUN.md](FIRST_RE
 
 ## Active development plan
 
-The current planning baseline is [main at 102c5dbd](https://github.com/RobCZart82/YamAN1x/commit/102c5dbd1d34b411d5506f4fc63ab14b6fc44a13), after [#364](https://github.com/RobCZart82/YamAN1x/pull/364). The earlier #331 baseline remains part of the evidence history. The current [status](STATUS.md), [development log](DEVELOPMENT_LOG.md) and [structured ledger](development-ledger.json) track subsequent evidence and candidate state.
+The current planning baseline is [main at b9f4b213](https://github.com/RobCZart82/YamAN1x/commit/b9f4b213f76434bd2f15011502e2ca8e5251f2bc), after [#482](https://github.com/RobCZart82/YamAN1x/pull/482). The earlier #331 baseline remains part of the evidence history. The current [status](STATUS.md), [development log](DEVELOPMENT_LOG.md) and [structured ledger](development-ledger.json) track subsequent evidence and candidate state.
 
 The first local acceptance is one firmware-driven note in native Apple Silicon
 REAPER. A saved MIDI clip starts and releases a reproducible voice using the
@@ -264,91 +277,55 @@ AU and public distribution have separate acceptance criteria.
 See [clock and table evidence](an1x-clock-and-table-rom.md) and
 [MEG research](an1x-meg-research.md).
 
-### 1. Locate the first firmware divergence
+### 1. Compare one bounded ordered MIDI input and locate the first divergence
 
-The active comparison uses the matched idle-panel profile. The AN3
-control exposed an ADC-result threshold branch and a flag at
-0x23CBAF. The later decision at 0x00F926 reaches a store to
-0x23C987 on the high-input path. Both profiles clear that byte
-without an observed read. The SCI1 startup messages proceed
-without a received byte in both profiles. The second FE caller
-tests bytes at 0x234A63 and 0x234940. ITU1 overflow drives
-the counter and the handler acknowledges overflow at 0xFFFF71.
-Follow SCI0 control-register writer paths and identify the earliest
-startup state that can reach a receive-enable write. The DMS
-presence signal did not enable SCI0. The matched service-panel
-control executes T6 in both engines and a synthetic SCI1 echo
-opens T7. The command dispatch timing now matches. The default table state yielded zero serial output with the sample
-clock enabled. Table preload produces a nonzero baseline. The T7 reply changes
-slot 0 at the first sample edge after the two writes. Sink-side suppression isolates the change to the write at 0x440016.
-The selector was already 0x001A and the second write updated that
-step’s coefficient. The resulting slot 0 level stayed constant. Return
-to matched normal boot and test the SCI0 receive gate before routing
-firmware-driven audio into the host.
-The 13-second no-note control now agrees at the SCI0 boundary.
-A matched Note On reached RXD0 in both engines with SCR still clear.
-Trace the normal-startup state that prevents SCI0 receive enable,
-starting with indirect control-register writers and their callers.
-The SCI0 vector stubs point to a shared exception routine. Check
-polling and indirect register access as separate candidate paths.
-Both AN3 controls ruled out observed SCI0 reads at this horizon.
-Use the matched 28-FE train as the no-reply control. Compare a
-bounded SCI1 input after the train starts, with RDR, dispatch and
-SCI0 SCR observations in both engines. Matched A5 and F8 controls
-change FE timing while SCI0 stays disabled. Follow the first
-receive-handler branch that differs between the two inputs and
-identify its downstream state writes. The split is at 0x001752.
-The RAM addresses, values and readback cycles now match on the bus.
-The matched consumers separate the A5 buffer path from the F8
-ITU2 compare path. The writes and accepted vectors agree. The scheduled deadlines also match. The next FE write follows vector 30 acceptance at a fixed offset.
-The CPU mask and concurrent ITU0 request account for the observed
-service order. Return to SCI0 receive enable. The branch at 0x0183B2 selects between calls. Neither arm
-dispatches 0x0183C0 as a store in the decoded sequence. The two initialization windows show only RAM targets for
-indirect byte stores. The return to 0x00F128 leads to SCI1 at 0x00F134.
-Trace the source of the zero at 0x23F7B8 in both engines and
-identify the callers and effects of the skipped 0x017A14 routine.
-Check for serial activity before treating this flag as MIDI-related.
-Do not force a branch or change RAM to manufacture a positive result. Keep the note test gated on observed receive enable.
+Use the merged cycle-scheduled byte interface for a bounded comparison of the
+project machine and MAME pinned at
+`706dbb73281320c54d7c2f16262c1c3786f2be01`. First verify that both runs use
+identical firmware bytes, reset/NVRAM state and an equivalent input schedule;
+record exact executable identities and all clock assumptions. Do not reuse the
+synthetic fixture's early cycles as firmware evidence without establishing
+that they correspond to the intended receive window. If either build cannot
+represent the same stimulus, stop and document that harness limitation.
 
-The project scan and pinned-source MAME both reach the `EA90` / `6A28` panel-read instruction, but the first measured reads occur at 92,381,680 and 63,025,100 cycles. Under the same reset-relative 4.2-second panel chord, they therefore sample different input states (`FF` and `F7`). A longer project chord still ends at Welcome. This is an observed timing/input difference, not yet an identified cause of the service-mode decision. The exact locked-source MAME repeats also differ from the older #362 reference; its executable identity was not recorded, so that discrepancy remains unresolved.
+At `0xFFFF60`, capture the timer interrupt request, ITU flags, the CPU-accepted
+vector, handler entry and continuation. Then align ADC activity and SCI setup,
+including the observed SCI0 receive-enable state. Compare addresses, widths,
+values, flags, event cycles and subsequent CPU state. Stop at the first
+reproducible difference. Require repeats at two cycle-slice sizes and zero
+observation drops before proposing a correction. Keep the firmware image
+unchanged and make no branch or RAM changes to manufacture a positive result.
 
-Continue with one bounded, reset-aligned comparison of the project machine and
-the MAME source locked at `706dbb73281320c54d7c2f16262c1c3786f2be01`. Record
-the observer patches and exact executable hashes, unchanged firmware identity,
-reset and NVRAM state, ADC inputs, panel waveform and time origin. Repeat the
-current 4.2-second chord waveform identically, then add a second matched
-control held through the later project scan so both machines sample the same
-active-low rows. Compare selector order, value, cycle, instruction context,
-branch result, panel/decision state and continuation. Keep timestamps in each
-implementation's own timebase and do not infer a machine defect from the
-different sampling times alone. If this does not expose the first firmware
-divergence, continue at the earliest common/changed state. Reuse the `0xFFFF60`
-TSTR windows from #331: observe address, width, value and cycle, ITU flags and
-IRQ request, accepted CPU vector, handler PC and raw CCR, and continuation; then
-align ADC activity, SCI1 setup/transmit and SCI0 control writes in event order.
+Existing evidence constrains this comparison: normal-boot controls found SCI0
+receive disabled through the observed 13-second interval; the T6 service
+control and synthetic SCI1 echo reached T7; the default VOP3 table path remained
+silent while a local table preload produced a nonzero baseline. A prior matched
+panel test sampled at different times and therefore returned `FF` and `F7`; it
+did not identify the cause of the service-mode decision. See the [development
+evidence](DEVELOPMENT_LOG.md), [active ITU contract](an1x-active-itu-contract.md)
+and [MAME source lock](../research/mame-source-lock.json).
 
-The result must reproduce across repeats and at least two cycle slice sizes
-with zero drops in the compared windows. It should identify the first relevant
-difference or the last shared state and firmware condition for leaving it.
-Correct only a demonstrated behavioral difference and test address, value,
-flags, timing and continuation against independent expectations. If both
-machines wait for a signal unavailable in their profiles, name the missing
-board observation before proposing a model change. A PKS/PKSCLK dependency
-needs evidence that firmware is waiting for it. Every longer run must answer a
-specific unresolved question.
-See the [active ITU contract](an1x-active-itu-contract.md) and
-[MAME source lock](../research/mame-source-lock.json).
+If the first divergence instead leads back to the panel/ADC path, repeat the
+bounded reset-aligned panel comparison with identical waveform and time origin.
+Record selector order, sampled value and cycle, branch result and continuation.
+A longer run must answer a specific unresolved question. Correct only a
+demonstrated behavioral difference and test address, value, flags, timing and
+continuation against independent expectations. If both machines wait for an
+unavailable signal, identify the missing board observation before proposing a
+model change.
 
-### 2. Prove that firmware consumes and acts on one MIDI note
+### 2. After SCI0 receive is observed enabled, prove one MIDI note is consumed
 
-Use the external MIDI path into SCI0. With the prepared receive channel set to
-1, send `90 3C 64`, hold for half a second, then send `80 3C 00`. Use an
-otherwise identical no-MIDI control. Test `90 3C 00` as a separate release
-encoding. Record the actual byte times; the existing MAME file player starts
-no earlier than ten seconds after reset. Capture the receiver enable, expected
-status and RDR byte reads, any IRQ acceptance or observed polling, and the
-firmware's corresponding voice start and release actions. Both note messages
-must be consumed in order and cause actions absent in the control.
+Only proceed after step 1 observes the firmware enable SCI0 receive; the
+current normal-boot evidence shows it disabled in the bounded window. Then use
+the external MIDI path into SCI0 with receive channel 1: send `90 3C 64`, hold
+for half a second, then send `80 3C 00`. Use an otherwise identical no-MIDI
+control. Test `90 3C 00` as a separate release encoding. Record actual byte
+times; the existing MAME file player starts no earlier than ten seconds after
+reset. Capture receiver enable, expected status and RDR byte reads, any IRQ
+acceptance or observed polling, and the firmware's corresponding voice start
+and release actions. Both note messages must be consumed in order and cause
+actions absent in the control. Do not force the receive gate open.
 See the [Yamaha AN1x Data List, printed p. 12](https://data.yamaha.com/files/download/other_assets/5/317965/AN1XE2.PDF)
 and [SCI0 input evidence](midi-input-milestone.md).
 
