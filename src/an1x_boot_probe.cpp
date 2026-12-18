@@ -158,14 +158,14 @@ struct TstrObservation {
 };
 struct IrqObserver {
  static constexpr std::size_t capacity=512;
- struct Event {unsigned vector;uint64_t cycle;std::optional<uint32_t> handler;uint8_t ccr;};
+ struct Event {unsigned vector;uint64_t cycle;std::optional<uint32_t> handler;uint8_t ccr;std::optional<uint64_t> cpu_cycle;};
  bool enabled=false;
  std::array<Event,capacity> events{};
  std::size_t count=0,dropped=0;
- void record(unsigned vector,uint64_t cycle,std::optional<uint32_t> handler={},uint8_t ccr=0){
+ void record(unsigned vector,uint64_t cycle,std::optional<uint32_t> handler={},uint8_t ccr=0,std::optional<uint64_t> cpu_cycle={}){
   if(!enabled)return;
   if(count==capacity){++dropped;return;}
-  events[count++]={vector,cycle,handler,ccr};
+  events[count++]={vector,cycle,handler,ccr,cpu_cycle};
  }
  void write()const{
   if(!enabled){std::cout<<"null";return;}
@@ -176,6 +176,7 @@ struct IrqObserver {
    std::cout<<"{\"vector\":"<<e.vector<<",\"bus_cycle\":"<<e.cycle<<",\"kind\":"
     <<std::quoted(e.handler?"accepted":"request");
    if(e.handler)std::cout<<",\"handler_pc\":"<<*e.handler<<",\"raw_ccr\":"<<unsigned(e.ccr);
+   if(e.cpu_cycle)std::cout<<",\"cpu_cycle\":"<<*e.cpu_cycle;
    std::cout<<'}';
   }
   std::cout<<"]}";
@@ -343,9 +344,9 @@ struct Host {
  uint64_t next_bus_event()const{return bus.next_bus_event();}
  uint8_t syscr_value()const{return bus.syscr_value();}
  void sync_cpu_ccr(uint8_t v){bus.sync_cpu_ccr(v);}
- // The bus timestamp is from the last vector read, before the handler fetch.
- void observe_irq_taken(unsigned vector,uint32_t handler,uint8_t ccr){
-  sink.irq_observer.record(vector,bus.cycle(),handler&0xffffff,ccr);
+ // Preserve the last bus time and separately sample the CPU at IRQ acceptance.
+ void observe_irq_taken(unsigned vector,uint32_t handler,uint8_t ccr,uint64_t cpu_cycle){
+  sink.irq_observer.record(vector,bus.cycle(),handler&0xffffff,ccr,cpu_cycle);
  }
 };
 uint64_t number(const char*s,uint64_t maximum){

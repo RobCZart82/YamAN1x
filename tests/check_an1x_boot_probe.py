@@ -148,7 +148,8 @@ def main(binary):
             accepted = events[1]
             require(accepted["kind"] == "accepted" and accepted["vector"] == 24 and
                     accepted["handler_pc"] == 0x180 and accepted["raw_ccr"] == 0x80 and
-                    accepted["bus_cycle"] > events[0]["bus_cycle"],
+                    accepted["bus_cycle"] > events[0]["bus_cycle"] and
+                    accepted["cpu_cycle"] == accepted["bus_cycle"] + 2,
                     f"Hardware IRQ entered handler with post-entry CCR: {irq}")
             if irq_reference is None:
                 irq_reference = irq

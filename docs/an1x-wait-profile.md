@@ -63,3 +63,12 @@ For the bounded timer comparison, pass the same flag to
 comparator rejects mixed or unlabelled fixed-control inputs. Earlier unlabelled
 reports are treated as the selected wait profile. See the
 [measured control](DEVELOPMENT_LOG.md#rom-free-dispatch-timing-and-fixed-bus-control--2026-12-18-candidate).
+
+The IRQ report retains `bus_cycle` and adds `cpu_cycle` for acceptance.
+With `--cpu-acceptance-cycle`, the comparator requires a complete bounded
+native dispatch window and compares the first handler dispatch using CPU
+time. Supply the same explicit fixed-control flag when appropriate. For a
+longer bounded window also provide `--mame-window`, `--native-window` and
+`--anchor-pc`; the reference window must be a verified MAME run trace. The
+[entry measurement](DEVELOPMENT_LOG.md#interrupt-entry-cpu-sampling-and-continuation--2026-12-18-candidate)
+records the exact inputs, hashes and limits.

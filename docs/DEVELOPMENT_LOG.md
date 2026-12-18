@@ -1,3 +1,48 @@
+## Interrupt-entry CPU sampling and continuation — 2026-12-18 (candidate)
+
+[PR #486](https://github.com/RobCZart82/YamAN1x/pull/486) merged at
+`b069ee032fe2324e2f8b9d071626e609de211825` from
+`b14c6bf53c5b72ce5bb70e625460fbfeaf7ac555`. The three platform checks,
+initial-decode MSan and MAME research build passed on the head and exact merge
+commit. The Codex summary failed on the head and a separate comment explicitly
+reported the code-review usage limit. GitHub recorded zero submitted reviews
+and review threads. Ruleset 25910947 required zero approvals and resolved
+threads. No bypass was used.
+
+The native observer now records both the last bus access and the CPU time at
+IRQ acceptance, after the entry's internal cycles and before handler prefetch.
+The original H8H reference executes a synthetic vector-52 entry and RTE across
+1, 7, 64 and 160-cycle slices. It checks the vector read, handler address, raw
+CCR, bus operations, CPU state, acceptance time and resumed dispatch. The
+last vector read precedes acceptance by two cycles in this fixture. The
+existing bus timestamp is retained for older comparisons.
+
+In two local 66-million-cycle fixed-control runs (4,096 and 1,000,000-cycle
+slices), TSTR `0xFFFF60 = FF` matched at 8,262,708 cycles. Vector 40 was
+requested at 65,442,104. The project last-bus marker is 65,442,116; its CPU
+acceptance and the MAME acceptance both occur at 65,442,118 with handler
+`0x0015B8` and raw CCR `E5`. The first handler dispatch matches at 65,442,120.
+The bounded 65,442,100–65,442,160 window also matches PC, opcode, raw CCR and
+relative timing through `0x0015CE`; both native slice sizes retained identical
+observations and no observer dropped events. The MAME window trace SHA-256 is
+`8e37f032abd7e23abdaba40731fb64a1de25ad450756ad0ae97aae37ccd2fc4d`.
+The pinned MAME executable and shared experimental bridge SHA-256 values are
+`c32ca1db16d8f0b35697021b18ea78d5256b2f645ebc9f89c59e759829269176` and
+`d783c6940a5db5e45007a8d7555a0cb054ba63605b1fc3307650856b25fdc0a4`.
+Native report hashes for 4,096 and 1,000,000 slices were
+`f0ce4b7903645ec8b69b977bddf99e84d997626e85dd16cfd304fc45f27d6aab` and
+`3045a34286be8050e9554ea15c51e63c0eb8945b4b378496488564fff878f067`.
+The local 1.04 ROM retained SHA-256
+`4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe`.
+
+Use `--cpu-acceptance-cycle` and `--fixed-two-cycle-bus-control` with the
+bounded native prefix and MAME window to reproduce this comparison. The
+selected wait profile remains unchanged. This establishes only the observed
+entry and short continuation under the diagnostic control. Next compare the
+first ADC and SCI initialization accesses with matched inputs. The DSP is
+shared and experimental. Physical timing, full boot, MIDI acceptance and
+REAPER sound remain unverified. Raw captures and ROM remain local.
+
 ## Matched idle-panel timer comparison — 2026-12-18 (candidate)
 
 ## ROM-free dispatch timing and fixed bus control — 2026-12-18 (candidate)

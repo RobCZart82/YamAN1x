@@ -9027,16 +9027,29 @@
       "pr_head_checks": "Three platforms, initial-decode MSan and MAME research build passed.",
       "main_checks": "Three platforms, initial-decode MSan and MAME research build passed on the exact merge commit.",
       "review": "Codex summary failed on the exact head; a separate comment explicitly reported the code-review usage limit. GitHub submitted reviews and review threads: 0. Ruleset 25910947 required zero approvals and resolved threads; no bypass used."
-    }
-  ],
-  "pending_changes": [
+    },
     {
-      "title": "Isolate H8 dispatch timing with an explicit fixed two-cycle control",
-      "branch": "research/rom-free-dispatch-timing-20261218",
-      "status": "candidate",
-      "base_commit": "088ec62b3149eff3cca6b175288e70464535c4b8",
-      "scope": "ROM-free original MAME dispatch timing tests, opt-in labelled fixed two-cycle bus control and profile-checked comparison.",
-      "reference": "Pinned MAME 706dbb73281320c54d7c2f16262c1c3786f2be01; archive acffc3d3c4d8ffab148d07de5ab0416e54841a1ac99375cfdf641eec5eca7a6e.",
+      "pr": 486,
+      "title": "research: isolate H8 dispatch timing with fixed bus control",
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/486",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "b14c6bf53c5b72ce5bb70e625460fbfeaf7ac555",
+      "merge_commit": "b069ee032fe2324e2f8b9d071626e609de211825",
+      "merged_at_utc": "2026-12-18T12:47:16Z",
+      "pr_head_check_runs": [
+        50293833282,
+        50293833087,
+        50293833297
+      ],
+      "main_check_runs": [
+        50298348559,
+        50298348644,
+        50298348676
+      ],
+      "pr_head_checks": "Three platforms, initial-decode MSan and MAME research build passed.",
+      "main_checks": "Three platforms, initial-decode MSan and MAME research build passed on the exact merge commit.",
+      "review": "Codex summary failed on the exact head; a separate comment explicitly reported the code-review usage limit. GitHub submitted reviews and review threads: 0. Ruleset 25910947 required zero approvals and resolved threads; no bypass used.",
       "local_observations": {
         "selected_fetch_cost": 3,
         "mame_fetch_cost": 2,
@@ -9065,10 +9078,50 @@
           "fixed_control": 65442116
         },
         "observer_drops": 0
+      }
+    }
+  ],
+  "pending_changes": [
+    {
+      "title": "Compare interrupt entry at the CPU acceptance boundary",
+      "branch": "research/interrupt-entry-sampling-20261218",
+      "status": "candidate",
+      "base_commit": "b069ee032fe2324e2f8b9d071626e609de211825",
+      "scope": "Record CPU and last-bus IRQ timestamps, compare bounded handler continuation and test original H8H interrupt entry and RTE.",
+      "reference": "Pinned MAME 706dbb73281320c54d7c2f16262c1c3786f2be01; archive acffc3d3c4d8ffab148d07de5ab0416e54841a1ac99375cfdf641eec5eca7a6e.",
+      "local_observations": {
+        "mame_trace_sha256": "8e37f032abd7e23abdaba40731fb64a1de25ad450756ad0ae97aae37ccd2fc4d",
+        "mame_executable_sha256": "c32ca1db16d8f0b35697021b18ea78d5256b2f645ebc9f89c59e759829269176",
+        "shared_bridge_sha256": "d783c6940a5db5e45007a8d7555a0cb054ba63605b1fc3307650856b25fdc0a4",
+        "rom_sha256": "4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe",
+        "native_report_sha256": [
+          "f0ce4b7903645ec8b69b977bddf99e84d997626e85dd16cfd304fc45f27d6aab",
+          "3045a34286be8050e9554ea15c51e63c0eb8945b4b378496488564fff878f067"
+        ],
+        "slices": [
+          4096,
+          1000000
+        ],
+        "cycle_budget": 66000000,
+        "tstr_address": "0xFFFF60",
+        "tstr_value": "0xFF",
+        "tstr_cycle": 8262708,
+        "vector": 40,
+        "request_cycle": 65442104,
+        "last_bus_cycle": 65442116,
+        "cpu_and_mame_acceptance_cycle": 65442118,
+        "handler_pc": "0x0015B8",
+        "raw_ccr": "0xE5",
+        "first_dispatch_cycle": 65442120,
+        "window": [
+          65442100,
+          65442160
+        ],
+        "observer_drops": 0
       },
-      "limitations": "Fixed control is diagnostic only; the selected wait model is unchanged. Shared experimental DSP; no full boot, MIDI, audio or hardware acceptance.",
-      "next_step": "Compare bounded interrupt entry and continuation sampling at the first remaining fixed-control difference, then ADC/SCI initialization.",
-      "local_validation": "Full local CTest 140/140 passed. Pinned original MAME reference passed the synthetic dispatch check and 200000 execution slices. Two labelled fixed-control captures completed with zero drops.",
+      "limitations": "Fixed two-cycle control only. Selected wait profile unchanged; shared experimental DSP. No full boot, physical hardware, MIDI or audio acceptance.",
+      "next_step": "Compare the first ADC and SCI initialization accesses after this boundary with matched inputs.",
+      "local_validation": "Full CTest 140/140 passed; original H8H synthetic entry and RTE plus 200000 slices passed; two native captures and pinned MAME bounded window matched.",
       "automated_review": "Pending exact-head review diagnostics; no outcome claimed."
     }
   ],

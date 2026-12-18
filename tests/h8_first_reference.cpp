@@ -1,5 +1,6 @@
 // Synthetic research host; locked original methods are inserted locally only.
 #include "h8_first_instructions.h"
+#include <algorithm>
 #include <cstdio>
 #include <vector>
 #include <stdexcept>
@@ -12,6 +13,17 @@ struct Host {
  bool capture_dispatch=false;int bus_cost=2;
  using Dispatch=std::tuple<u32,u32,u8,u64>;
  std::vector<Dispatch> dispatches;
+ bool capture_irq=false;u64 last_bus_cycle=0;
+ using Taken=std::tuple<u32,u32,u8,u64>;
+ std::vector<Taken> taken;
+ std::vector<u64> taken_bus_cycles;
+ std::vector<std::tuple<char,u32,u16>> taken_bus_tail;
+ void bus_cycle(u64 cycle){if(capture_irq)last_bus_cycle=cycle;}
+ void observe_irq_taken(u32 vector,u32 pc,u8 ccr,u64 cycle){
+  if(capture_irq){taken.emplace_back(vector,pc&0xffffff,ccr,cycle);
+   taken_bus_cycles.push_back(last_bus_cycle);
+   taken_bus_tail.push_back(bus.empty()?std::tuple<char,u32,u16>{}:bus.back());}
+ }
  int access_cycles(u32,unsigned)const{return bus_cost;}
  void observe_cpu_dispatch(u32,u32 ppc,u32 state,u32 sub,u8 ccr,u64 cycle){
   if(capture_dispatch && state<0x10000 && !sub)dispatches.emplace_back(ppc,state,ccr,cycle);
@@ -151,7 +163,8 @@ struct Original {
  void publish(){if(host.enable_irq){auto selected=host.irq.current();m_irq_vector=selected.vector;m_irq_level=selected.level;m_irq_nmi=selected.nmi;}}
  void update_irq_filter(){if(host.enable_irq){host.irq.set_filter((m_CCR&F_I)?2:0,-1);publish();}}
  void irq_setup(){m_CCR|=F_I;}
- void interrupt_taken(){host.irq.taken(m_taken_irq_vector);publish();}
+ void interrupt_taken(){host.irq.taken(m_taken_irq_vector);publish();
+  if(host.capture_irq)host.taken.emplace_back(m_taken_irq_vector,m_PC&0xffffff,m_CCR,total_cycles());}
  u64 total_cycles(){return end-u64(m_icount);}
  void internal_update(u64 cycle){const auto next=host.update(cycle);publish();recompute_bcount(next);}
  Cpu::Snapshot snapshot()const{return {m_R,m_PC,m_PPC,m_NPC,u32(m_inst_state),u32(m_inst_substate),m_TMP1,m_TMP2,m_IR,m_PIR,m_CCR,m_EXR,m_icount,m_count_before_instruction_step,m_taken_irq_vector,m_taken_irq_level};}
@@ -186,8 +199,50 @@ static bool check_dispatch_timing(){
  // The added cycle belongs to the selected bus profile, not MAME's H8H helper.
  return true;
 }
+// Compare the original interrupt entry with the native CPU at the acceptance
+// callback and at the first handler dispatch. The final vector read precedes
+// acceptance by two internal cycles; RTE must resume the interrupted loop.
+static void irq_program(Host& h){
+ h.words.fill(0);h.words[1]=0x100;
+ const std::array<u16,6> code{0x7a07,0,0x300,0x0700,0x0000,0x40fc};
+ for(unsigned i=0;i<code.size();++i)h.words[0x80+i]=code[i];
+ h.words[104]=0;h.words[105]=0x180;h.words[0xc0]=0x5670;
+ h.event=11;h.capture_irq=true;h.capture_dispatch=true;h.bus.clear();
+}
+static bool check_irq_entry_timing(){
+ for(int slice:{1,7,64,160}){
+  Host native(14),original(14);irq_program(native);irq_program(original);
+  Cpu cpu(native,0,&native.irq);Original ref(original,0);
+  for(u64 start=0;start<160;){
+   int size=int(std::min<u64>(slice,160-start));
+   ref.end=start+size;ref.m_icount=size;ref.execute_run();cpu.run(start,size,1000);
+   if(cpu.snapshot()!=ref.snapshot()||native.bus!=original.bus||
+      native.taken!=original.taken||native.dispatches!=original.dispatches)return false;
+   start+=size;
+  }
+  if(native.taken.size()!=1||native.taken_bus_cycles.size()!=1||native.taken_bus_tail.size()!=1)return false;
+  auto [vector,pc,ccr,cycle]=native.taken.front();
+  if(vector!=52||pc!=0x180||ccr!=0x80||cycle-native.taken_bus_cycles.front()!=2||
+     native.taken_bus_tail.front()!=std::tuple<char,u32,u16>{'I',210,0x180})return false;
+  const auto stack_pc=std::find_if(native.bus.begin(),native.bus.end(),[](auto e){
+   return std::get<0>(e)=='S'&&std::get<1>(e)==0x2fe&&
+          (std::get<2>(e)==0x108||std::get<2>(e)==0x10a);});
+  const auto stack_ccr=std::find(native.bus.begin(),native.bus.end(),std::tuple<char,u32,u16>{'S',0x2fc,0});
+  const auto vector_hi=std::find(native.bus.begin(),native.bus.end(),std::tuple<char,u32,u16>{'I',208,0});
+  const auto vector_lo=std::find(native.bus.begin(),native.bus.end(),std::tuple<char,u32,u16>{'I',210,0x180});
+  if(!(stack_pc<stack_ccr&&stack_ccr<vector_hi&&vector_hi<vector_lo&&vector_lo!=native.bus.end()))return false;
+  bool entered=false,resumed=false;
+  for(auto [dispatch_pc,opcode,flags,t]:native.dispatches){
+   if(dispatch_pc==0x180&&opcode==0x5670&&flags==0x80&&t==cycle+2)entered=true;
+   else if(entered&&(dispatch_pc==0x108||dispatch_pc==0x10a)&&flags==0)resumed=true;
+  }
+  if(!entered||!resumed)return false;
+ }
+ return true;
+}
 int main(){
  if(!check_dispatch_timing()){std::fprintf(stderr,"Synthetic MAME dispatch timing differs\n");return 29;}
+ if(!check_irq_entry_timing()){std::fprintf(stderr,"Synthetic MAME IRQ entry timing differs\n");return 30;}
  bool seen_sleep=false;unsigned seen_eepmov=0;unsigned seen_peripheral=0;unsigned seen_ccr_disp32=0;unsigned seen_ccr_disp16=0;unsigned seen_ccr_autoindex=0;unsigned seen_ccr_absolute=0;unsigned seen_longdisp=0;unsigned seen_ccr_memory=0;unsigned seen_disp32=0;unsigned seen_signed_word_divide=0;unsigned seen_signed_divide=0;unsigned seen_decimal=0;unsigned seen_word_divide=0;unsigned seen_byte_divide=0;unsigned seen_signed_multiply=0;bool seen_word_multiply=false;bool seen_multiply=false;unsigned seen_disp16=0;unsigned seen_longabs=0;unsigned seen_absolute32=0;unsigned seen_absolute=0;unsigned seen_trap=0;unsigned seen_unary=0;unsigned seen_small=0;unsigned seen_mov=0;unsigned seen_ccr=0;unsigned random=123;unsigned long long instruction_reads=0,data_reads=0,data_writes=0,word_reads=0,word_writes=0;
  for(unsigned seed=0;seed<100;++seed){
   Host a(seed+1),b(seed+1);Cpu cpu(a,u8(seed),a.enable_irq?&a.irq:nullptr);Original ref(b,u8(seed));u64 start=0;

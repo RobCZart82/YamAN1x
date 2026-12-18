@@ -1,22 +1,18 @@
 # First REAPER Sound Plan
 
-## Active next step — compare interrupt entry sampling
+## Active next step — compare ADC and SCI initialization
 
-The ROM-free H8 reference test now reproduces the 2-cycle MAME fetch and
-the selected 3-cycle project fetch at the same dispatch boundary. The local
-matched idle-panel run confirms ASTCR 0F, WCR F0 and WCER FF at the observed
-ROM fetches. The fixed two-cycle diagnostic control matches the first TSTR
-write and vector-40 request. Its first remaining difference is the accepted
-handler timestamp, 65,442,116 versus MAME 65,442,118 cycles, with the same
-handler and raw CCR. See the [measured control](DEVELOPMENT_LOG.md#rom-free-dispatch-timing-and-fixed-bus-control--2026-12-18-candidate).
+The fixed two-cycle diagnostic control now matches the first TSTR write,
+vector-40 request, CPU acceptance time, handler and first dispatch in pinned
+MAME. A bounded handler window also matches PC, opcode, flags and relative
+cycles. The earlier two-cycle difference was the last bus read versus CPU
+acceptance sampling point. See the [measured entry](DEVELOPMENT_LOG.md#interrupt-entry-cpu-sampling-and-continuation--2026-12-18-candidate).
 
-Next capture the bounded interrupt entry and continuation in both instruments,
-checking the vector read, handler prefetch and the exact sampling points.
-Resolve the first reproducible difference before moving to ADC and SCI
-initialization. Retain the selected wait profile for normal research runs.
-MAME's fixed H8 helper timing and the diagnostic control do not establish
-physical bus timing. The shared experimental DSP and bounded captures do not
-establish full hardware or REAPER audio acceptance.
+Next compare the first ADC and SCI initialization transactions after this
+boundary with matched inputs. Stop at the first differing address, value,
+flags, time or continuation. Keep the selected wait profile for normal
+research runs. The fixed control and shared experimental DSP do not validate
+physical timing, full boot, hardware or REAPER audio.
 
 ## Active comparison note — 2026-12-18
 
