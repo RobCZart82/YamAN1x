@@ -1,10 +1,10 @@
-## Candidate — ordered multi-byte MIDI input for the native probe
+## Ordered multi-byte MIDI input merged — 2026-12-18 (#482)
 
-Candidate on branch `research/clocked-midi-sequence`, based on main
-`9a6fdcc83d39f76327854d1884e34ddafd9577d0`. The local probe now accepts
-multiple `--midi-byte=CYCLE:BYTE` options and reports the ordered schedule.
-Frames must be ordered, non-overlapping ten-bit serial frames and fit within
-the requested cycle budget.
+PR #482 merged from head `464c60d4ef581d2b05209ae4112b21c9595019d0` at main
+commit `b9f4b213f76434bd2f15011502e2ca8e5251f2bc` on 2026-12-18T04:01:44Z.
+The local probe accepts multiple `--midi-byte=CYCLE:BYTE` options and reports
+the ordered schedule. Frames must be ordered, non-overlapping ten-bit serial
+frames and fit within the requested cycle budget.
 
 ROM-free synthetic coverage schedules Note On bytes `90 3C 64` at cycles
 1024, 6144 and 11264. It checks the schedule manifest, all 30 serial line
@@ -13,10 +13,32 @@ completed and CTest passed 140/140. These checks validate only the bounded
 input interface; they do not establish firmware readback, accepted MIDI,
 hardware behavior or sound.
 
-After this candidate is merged and its required main checks pass, use the
-same explicit three-byte stimulus in the bounded local and pinned-MAME
-comparison. Record the first SCI/MMIO or CPU-continuation difference and keep
-the ROM unchanged. No REAPER or hardware acceptance is claimed.
+Exact PR-head checks: ROM-free CI run `50217423884`, initial-decode MSan run
+`50217423647`, and ROM-free MAME research build run `50217423900`; all passed
+on `464c60d4ef581d2b05209ae4112b21c9595019d0`. Exact-main checks: ROM-free CI
+run `50221541498`, initial-decode MSan run `50221541515`, and ROM-free MAME
+research build run `50221541504`; all passed on
+`b9f4b213f76434bd2f15011502e2ca8e5251f2bc`. The local build completed and
+CTest passed 140/140. Synthetic coverage schedules Note On bytes `90 3C 64` at
+cycles 1024, 6144 and 11264; it checks the schedule manifest, all 30 serial
+line levels, overlap/order rejection and end-of-budget rejection. This only
+validates stimulus scheduling, not firmware readback, accepted MIDI, hardware
+behavior or sound.
+
+The Codex PR review failed to complete. Its PR comment explicitly reports the
+account's code-review usage limit; the GitHub review API has no submitted
+reviews and no review threads. The active ruleset requires the three platform
+checks, zero approvals and resolved review threads. The PR was merged without
+a ruleset bypass. This review limitation is evidence, not a clean review.
+
+Next: compare the identical bounded three-byte schedule on the local probe
+and pinned MAME, stopping at the first reproducible SCI/MMIO or CPU
+continuation difference. At `0xFFFF60`, record the timer IRQ request, accepted
+CPU vector, handler and continuation; then align ADC and SCI initialization.
+Use the unchanged firmware image, record executable hashes and clock/reset
+assumptions, and require a repeatable result with two slice sizes and zero
+observation drops. If the MAME build cannot express the same stimulus, stop at
+that harness limitation. No REAPER or hardware acceptance is claimed.
 
 ## Opt-in native VOP3 sample clock — merged PR #480
 
