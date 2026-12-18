@@ -1,5 +1,54 @@
 ## Matched idle-panel timer comparison — 2026-12-18 (candidate)
 
+## ROM-free dispatch timing and fixed bus control — 2026-12-18 (candidate)
+
+[PR #485](https://github.com/RobCZart82/YamAN1x/pull/485) merged at
+`088ec62b3149eff3cca6b175288e70464535c4b8` from
+`aa01aeaa2161c09354d3990a7ef24b53d386e056`. The three platform checks,
+initial-decode MSan and MAME research build passed on the head and exact merge
+commit. The Codex summary failed on the head; a separate comment explicitly
+reported the code-review usage limit. GitHub recorded zero submitted reviews
+and review threads. Ruleset 25910947 required zero approvals and resolved
+threads; no bypass was used.
+
+The pinned original MAME H8H helper charges two cycles per instruction fetch
+when `m_has_exr` is false. A synthetic MOV/NOP/AND/branch sequence is now
+checked at the original `execute_run` debugger dispatch boundary against the
+project observer. The reference checks PC, opcode, raw CCR, absolute cycle,
+bus operations and CPU state. Native checks additionally exercise the
+three-cycle case and 64 split histories for each cost. The original source
+archive SHA-256 is `acffc3d3c4d8ffab148d07de5ab0416e54841a1ac99375cfdf641eec5eca7a6e`.
+The original reference run passed 200,000 additional slices.
+
+A local read-only diagnostic at the observed ROM fetches around PC
+`0x000B54` recorded cost 3 with ASTCR `0F`, WCR `F0`, WCER `FF`.
+The temporary instrumented source and fetch log SHA-256 values were
+`24b1342892d3aadeb1e8cfb0818bc6f32a897d85165e72d7cfc0c3ecb1953334`
+and `c68942819de422bd79d4aadb5c90eeb69d4012627cd599a8de54cae15527db`.
+The selected wait model explains the local 2-versus-3 interval. It remains
+the default research profile. The MAME helper has a fixed cost and does not
+validate the physical board's waits.
+
+The probe now exposes `--fixed-two-cycle-bus-control`, labelled in its
+report. The comparator requires the same explicit flag for these reports.
+Two 66-million-cycle runs at slice sizes 4,096 and 1,000,000 had identical
+bounded TSTR, IRQ and SCI observations with zero drops. The first TSTR write
+matched MAME at 8,262,708 cycles, and vector 40 was requested at 65,442,104
+cycles on both. Handler `0x0015B8` and raw CCR `E5` matched. The first
+remaining difference was the acceptance marker at 65,442,116 project versus
+65,442,118 MAME cycles. The reports' SHA-256 values were
+`7cbac4a7bf92ab2a36f7f778222818fc76fdf7cd042fdc16ac0babb9c47c1a12`
+and `bdfebcd0fcab40b0bd45077dd31610b426c990be9c9b893b62583fc106b1d6af`.
+The unchanged local 1.04 input retained SHA-256
+`4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe`.
+Raw captures and the ROM remain local.
+
+Next compare interrupt-entry sampling and continuation at the first remaining
+difference. Follow ADC and SCI only after that boundary is understood.
+This is a bounded diagnostic control with a shared experimental DSP, and
+does not establish physical timing, full boot, MIDI or audio acceptance.
+
+
 PR #484 merged at `c01dc6c3d1ba2613326ee35240d5257f7638b7e8` from
 `193c83fd9702f6e04284a3200ca11a614e630e2f`. Its three platform checks
 and initial-decode MSan passed on the PR head. Exact-main run `50265486114`

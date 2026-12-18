@@ -30,6 +30,28 @@ def main(binary):
             return result.returncode, report
         image([0x40fe])
         for slice_size in (1, 8, 64):
+            code, normal = run([64, slice_size, 10000])
+            fixed_code, fixed = run([64, slice_size, 10000], extra=("--fixed-two-cycle-bus-control",))
+            require(code == fixed_code == 0 and normal["bus_cost_profile"] == "an1x-wait-profile" and
+                    fixed["bus_cost_profile"] == "fixed-two-cycle-control",
+                    "Bus control is opt-in and explicitly labelled")
+        code, report = run([64, 8, 10000], extra=("--fixed-two-cycle-bus-control",)*2)
+        require(code == 1 and report["status"] == "input_error", "Reject duplicate fixed bus control")
+        # Set ASTCR bit 0, then execute consecutive ROM NOPs. The selected
+        # profile charges three cycles per fetch; the control charges two.
+        image([0xf001, 0x30ed, 0x0000, 0x0000, 0x40f6])
+        for fixed, interval in ((False, 3), (True, 2)):
+            for slice_size in (8, 64):
+                options = ("--observe-startup-prefix=0:50",) + (
+                    ("--fixed-two-cycle-bus-control",) if fixed else ())
+                code, report = run([64, slice_size, 10000], extra=options)
+                events = {e["pc"]: e for e in report["startup_prefix"]}
+                require(code == 0 and all(pc in events for pc in (0x104, 0x106, 0x108)) and
+                        events[0x106]["cpu_cycle"] - events[0x104]["cpu_cycle"] == interval and
+                        events[0x108]["cpu_cycle"] - events[0x106]["cpu_cycle"] == interval,
+                        "Selected and fixed bus costs have distinct verified fetch intervals")
+        image([0x40fe])
+        for slice_size in (1, 8, 64):
             code, report = run([64, slice_size, 10000])
             require(code == 0 and report["status"] == "cycle_limit" and report["completed_slice_cycles"] == 64, "Bounded synthetic loop")
             require(report["fault_access"] is None and not report["cpu_failed"], "No fabricated fault")

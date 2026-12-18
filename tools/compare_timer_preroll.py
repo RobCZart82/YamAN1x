@@ -54,7 +54,7 @@ def mame_events(lines):
     return first
 
 
-def validate_native_profile(report):
+def validate_native_profile(report, fixed_two_cycle=False):
     if (report.get("status") != "cycle_limit" or report.get("cpu_failed") or
             report.get("completed_slice_cycles") != report.get("cycles_requested")):
         raise ValueError("Native capture did not complete its cycle budget")
@@ -66,10 +66,14 @@ def validate_native_profile(report):
             report.get("vop3_sample_clock_hz") != 0 or report.get("midi_byte_schedule") is not None or
             report.get("rom_view") != "swap16"):
         raise ValueError("Native DSP, MIDI or ROM view does not match the comparison profile")
+    expected = "fixed-two-cycle-control" if fixed_two_cycle else "an1x-wait-profile"
+    # Older captures predate the explicit label and used the selected wait profile.
+    if report.get("bus_cost_profile", "an1x-wait-profile") != expected:
+        raise ValueError("Native bus cost does not match the explicitly selected comparison")
 
 
-def native_events(report):
-    validate_native_profile(report)
+def native_events(report, fixed_two_cycle=False):
+    validate_native_profile(report, fixed_two_cycle)
     tstr, irq = report["tstr_observations"], report["irq_observations"]
     if tstr["dropped"] or irq["dropped"]:
         raise ValueError("Native capture dropped TSTR or IRQ observations")
@@ -153,6 +157,8 @@ def main():
     parser.add_argument("--mame-window", type=Path, help="Local bounded dispatch trace.log")
     parser.add_argument("--native-window", type=Path, help="Local bounded native JSON report")
     parser.add_argument("--anchor-pc", type=lambda x: int(x, 0))
+    parser.add_argument("--fixed-two-cycle-bus-control", action="store_true",
+                        help="Require explicitly labelled fixed two-cycle native captures")
     args = parser.parse_args()
     if len(args.native_report) != 2 or len(set(args.native_report)) != 2:
         parser.error("Provide two distinct --native-report paths")
@@ -164,7 +170,7 @@ def main():
         with trace.open(errors="replace") as stream:
             reference = mame_events(stream)
         reports = [json.loads(path.read_text()) for path in args.native_report]
-        actual = [native_events(report) for report in reports]
+        actual = [native_events(report, args.fixed_two_cycle_bus_control) for report in reports]
         for field in ("tstr_observations", "irq_observations", "sci_write_observations",
                       "sci0_rx_read_observations", "sci1_rx_read_observations"):
             if reports[0][field] != reports[1][field]:
@@ -181,7 +187,7 @@ def main():
                    for key in ("mame_sha256", "bridge_sha256", "rom_identity")):
                 raise ValueError("MAME window uses a different executable, bridge or firmware")
             window = json.loads(args.native_window.read_text())
-            validate_native_profile(window)
+            validate_native_profile(window, args.fixed_two_cycle_bus_control)
             if window["startup_prefix_window"]["dropped"]:
                 raise ValueError("Native dispatch window is incomplete")
             native = [dict(pc=e["pc"], opcode=e["opcode"], raw_ccr=e["raw_ccr"],
@@ -191,7 +197,9 @@ def main():
             if not any("BOOT_WINDOW_END" in line and "dropped=0" in line for line in lines):
                 raise ValueError("MAME dispatch window has no zero-drop end marker")
             result["dispatch_window"] = compare_window(mame_window(lines), native, args.anchor_pc)
-        print(json.dumps({"scope": "bounded experimental profiles only", "first_differences": result},
+        print(json.dumps({"scope": "bounded experimental profiles only",
+                          "native_bus_cost": "fixed-two-cycle-control" if args.fixed_two_cycle_bus_control else "an1x-wait-profile",
+                          "first_differences": result},
                          indent=2))
     except (OSError, KeyError, ValueError, TypeError) as exc:
         parser.exit(2, f"Comparison unavailable: {exc}\n")

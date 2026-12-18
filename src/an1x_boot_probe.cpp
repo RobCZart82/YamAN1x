@@ -265,6 +265,7 @@ struct Sink {
 struct Host {
  Sink& sink;
  yamanix::An1xSciBus<Sink> bus;
+ bool fixed_two_cycle_bus_control=false;
  bool fault=false;const char*kind="none";uint32_t address=0;unsigned width=0;
  bool fault_has_value=false;uint16_t fault_value=0;
  bool observe_sci_writes=false;An1xSciAccessObserver sci_writes;
@@ -338,7 +339,7 @@ struct Host {
  void write_word(uint32_t a,uint16_t v){access("data_write",a,2,[&]{bus.write_word(a,v);},v);}
  void bus_cycle(uint64_t t){bus.bus_cycle(t);}
  uint64_t update(uint64_t t){return bus.update(t);}
- int access_cycles(uint32_t a,unsigned w)const{return bus.access_cycles(a,w);}
+ int access_cycles(uint32_t a,unsigned w)const{return fixed_two_cycle_bus_control?2:bus.access_cycles(a,w);}
  uint64_t next_bus_event()const{return bus.next_bus_event();}
  uint8_t syscr_value()const{return bus.syscr_value();}
  void sync_cpu_ccr(uint8_t v){bus.sync_cpu_ccr(v);}
@@ -390,7 +391,7 @@ std::vector<uint8_t>load(const char*path){
 #ifndef YAMANIX_AN1X_BOOT_PROBE_OBSERVER_TEST
 int main(int argc,char**argv){
  try{
-  if(argc<6||argc>19)throw std::invalid_argument("Usage: yamanix_an1x_boot_probe ROM cycles slice callbacks raw|swap16 [LCD_PROFILE] [--vop3-clock-48k] [--adc-an3=0..1023|--adc-scan=AN0,AN1,AN2,AN3,AN4,AN5,AN6,AN7] [--observe-tstr] [--observe-sci-tx] [--observe-sci-writes[=FIRST:LAST]] [--midi-byte=CYCLE:BYTE ...] [--observe-sci0-rx-reads] [--observe-sci1-rx-reads] [--observe-irq] [--observe-startup-prefix[=FIRST:LAST]] [--observe-panel=FIRST:LAST]");
+  if(argc<6||argc>20)throw std::invalid_argument("Usage: yamanix_an1x_boot_probe ROM cycles slice callbacks raw|swap16 [LCD_PROFILE] [--fixed-two-cycle-bus-control] [--vop3-clock-48k] [--adc-an3=0..1023|--adc-scan=AN0,AN1,AN2,AN3,AN4,AN5,AN6,AN7] [--observe-tstr] [--observe-sci-tx] [--observe-sci-writes[=FIRST:LAST]] [--midi-byte=CYCLE:BYTE ...] [--observe-sci0-rx-reads] [--observe-sci1-rx-reads] [--observe-irq] [--observe-startup-prefix[=FIRST:LAST]] [--observe-panel=FIRST:LAST]");
   const auto cycles=number(argv[2],max_probe_cycles),slice=number(argv[3],max_probe_slice_cycles),limit=number(argv[4],max_probe_callbacks);
   const std::string view=argv[5];if(view!="raw"&&view!="swap16")throw std::invalid_argument("Expected raw or swap16 ROM view");
   std::string_view profile="disabled";bool profile_seen=false,observe_startup_prefix=false,observe_irq=false,observe_tstr=false,observe_sci_tx=false,observe_sci_writes=false,vop3_clocked=false;std::optional<uint16_t> adc_sample;std::optional<std::array<uint16_t,8>> adc_scan_samples;
@@ -403,11 +404,15 @@ int main(int argc,char**argv){
   std::optional<std::array<yamanix::SciCycleTimeline::RxEvent,30>> sci1_reply;
   std::optional<uint64_t> panel_chord_end,panel_menu_delay;uint8_t panel_rows5=8,panel_rows6=136;
   std::optional<CycleWindow> panel_window;
-  bool panel_rows_seen=false;
+  bool panel_rows_seen=false,fixed_two_cycle_bus_control=false;
   bool observe_sci0_rx_reads=false,observe_sci1_rx_reads=false;
   for(int i=6;i<argc;++i){
    const std::string_view option(argv[i]);
-   if(option=="--vop3-clock-48k"){if(vop3_clocked)throw std::invalid_argument("Duplicate VOP3 clock option");vop3_clocked=true;}
+   if(option=="--fixed-two-cycle-bus-control"){
+    if(fixed_two_cycle_bus_control)throw std::invalid_argument("Duplicate fixed bus control option");
+    fixed_two_cycle_bus_control=true;
+   }
+   else if(option=="--vop3-clock-48k"){if(vop3_clocked)throw std::invalid_argument("Duplicate VOP3 clock option");vop3_clocked=true;}
    else if(option.starts_with("--adc-an3=")){if(adc_sample)throw std::invalid_argument("Duplicate AN3 sample");adc_sample=parse_adc_an3(option);}
    else if(option.starts_with("--adc-scan=")){if(adc_scan_samples)throw std::invalid_argument("Duplicate ADC scan samples");adc_scan_samples=parse_adc_scan(option);}
    else if(option.starts_with("--panel-window=")){
@@ -523,6 +528,7 @@ int main(int argc,char**argv){
   const auto reset_target=((uint32_t(rom[1])<<16)|(uint32_t(rom[2])<<8)|rom[3]);
   if(reset_target&1)throw std::invalid_argument("Odd reset target;verify explicit ROM byte order");
   Sink sink(lcd_enabled,meg_enabled,source_status,native,level,panel,vop3_clocked);sink.service_panel=service_panel;if(panel_chord_end)sink.panel_chord_end=*panel_chord_end;sink.panel_menu_delay=panel_menu_delay.value_or(0);sink.panel_rows5=uint8_t(panel_rows5);sink.panel_rows6=uint8_t(panel_rows6);sink.panel_window=panel_window;sink.panel_observer.enabled=panel_observation_window.has_value();sink.panel_observer.window=panel_observation_window;sink.irq_observer.enabled=observe_irq;sink.an3_sample=adc_sample;sink.adc_scan_samples=adc_scan_samples;sink.observe_sci_tx=observe_sci_tx;Host host(rom,sink,observe_tstr,sci1_reply ? std::span<const yamanix::SciCycleTimeline::RxEvent>(*sci1_reply) : std::span<const yamanix::SciCycleTimeline::RxEvent>(midi));host.observe_startup_prefix=observe_startup_prefix;host.startup_prefix.window=prefix_window;host.observe_panel_reads=panel_observation_window.has_value();host.observe_sci0_rx_reads=observe_sci0_rx_reads;host.observe_sci1_rx_reads=observe_sci1_rx_reads;host.observe_sci_writes=observe_sci_writes;host.sci_first_cycle=sci_first_cycle;host.sci_last_cycle=sci_last_cycle;yamanix::H8FirstInstructions<Host>cpu(host,0,&host.bus.irq());
+  host.fixed_two_cycle_bus_control=fixed_two_cycle_bus_control;
   uint64_t completed=0,calls=0;std::string error;
   try{while(completed<cycles){const auto count=std::min(slice,cycles-completed);
    calls+=cpu.run(completed,int(count),std::size_t(limit-calls));completed+=count;
@@ -536,6 +542,7 @@ int main(int argc,char**argv){
   std::cout<<"{\"schema_version\":1,\"status\":"<<std::quoted(error.empty()?"cycle_limit":"stopped")
    <<",\"stop_reason\":"<<std::quoted(stop_reason)<<",\"callback_limit_requested\":"<<limit
    <<",\"lcd_profile\":"<<std::quoted(profile)
+   <<",\"bus_cost_profile\":"<<std::quoted(fixed_two_cycle_bus_control?"fixed-two-cycle-control":"an1x-wait-profile")
    <<",\"adc_an3_input_profile\":"<<std::quoted(adc_sample?"explicit-constant":adc_scan_samples?"explicit-constant-from-eight-channel-scan":"disabled")
    <<",\"adc_an3_value\":";
   if(adc_sample)std::cout<<*adc_sample;else if(adc_scan_samples)std::cout<<adc_scan_samples->at(3);else std::cout<<"null";

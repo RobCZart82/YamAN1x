@@ -1,5 +1,15 @@
 # Development status
 
+The matched fixed two-cycle diagnostic control now reproduces the first TSTR
+write and vector-40 request in pinned MAME. The accepted handler, vector and
+raw CCR also match, but its timestamp differs by two cycles. Independent
+ROM-free tests compare the original H8 dispatch boundary and the selected
+wait cost. The next step is a bounded interrupt-entry and continuation
+comparison. The normal wait profile remains unchanged. See the
+[development log](DEVELOPMENT_LOG.md#rom-free-dispatch-timing-and-fixed-bus-control--2026-12-18-candidate).
+No full boot, hardware or audio acceptance is claimed.
+
+
 The exact main checks for #484 passed, including a targeted macOS retry after
 confirmed hosted-runner capacity failure. The matched idle-panel experiment
 now observes the same first TSTR address, value and flags, but different
