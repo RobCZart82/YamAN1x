@@ -24,7 +24,7 @@ The unchanged local 1.04 ROM SHA-256 is
 `4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe`.
 The pinned MAME revision is `706dbb73281320c54d7c2f16262c1c3786f2be01`.
 The instrumented MAME binary and trace SHA-256 values are
-`1e157c31e41d39f540fef6300e4e00b8058835f0166721b707a3b1abd0793da3` and
+`2af4622804231e00cc47a15d14e4e6d0a11ef2a42c3a74944773493f684142ec` and
 `fddb0eb43b5e114cef5e6629aceb7fada481f90efe7c8c7658a9b23bc412f6a0`.
 The shared bridge SHA-256 is
 `d783c6940a5db5e45007a8d7555a0cb054ba63605b1fc3307650856b25fdc0a4`.
@@ -39,6 +39,13 @@ The source patch and comparison are reproducible using the locked MAME
 source and the instructions in [research](../research/README_HUN.md).
 Synthetic tests independently check address, lanes, values, flags, timing,
 following dispatch and incomplete captures. Local CTest passed 141/141.
+The first PR-head MAME build failed because Clang treated a range-loop copy
+as an error. The observer patch now binds the pair by const reference. The
+local MAME rebuild, source preflight and repeated 32-write comparison passed.
+The original head's Codex summary failed and its separate comment explicitly
+reported the code-review usage limit; GitHub recorded no submitted reviews or
+threads. The updated head needs its own checks and review diagnostics.
+
 This is a write-only bounded comparison. ADC/SCI reads, full boot, hardware,
 MIDI and REAPER audio remain unverified. Next compare the bounded reads and
 continuation after the candidate merges and main checks pass. Own CI and review
