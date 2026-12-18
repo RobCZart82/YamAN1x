@@ -1,3 +1,43 @@
+## ADC and SCI initialization reads — 2026-12-18 (candidate)
+
+[PR #488](https://github.com/RobCZart82/YamAN1x/pull/488) merged at
+`7a888cbb7d97f4364fe7698456aa7aaeb3cdc829` from
+`a7499a361be62cea69b7fb2e531b250aee7d5175`. All five head checks and the
+three exact-main workflows passed. Confirmed hosted macOS capacity failures
+were retried only after the containing workflows completed. The Codex
+summary failed on an earlier head and a separate comment explicitly reported
+the code-review usage limit. No updated-head automated review, submitted
+review or thread was recorded. Ruleset 25910947 required zero approvals and
+resolved threads. No bypass was used.
+
+The optional read observer retains the first 16 reads per device after cycle
+65,442,118. The quotas prevent repeated ADC polling from hiding SCI reads.
+Both 4,096 and 1,000,000-cycle native slices match pinned MAME on address,
+lane, data, exposed PC, raw CCR, CPU cycle and following dispatch. The first
+ADC read is `0xFFFFE8 = 0x23` at 65,634,900, PC `0x001B62`, CCR `0x21`.
+The first SCI read is `0xFFFFBA = 0x70` at 86,804,210, PC `0x00F134`, CCR
+`0x24`. ADC observations contain only control reads; SCI observations cover
+`0xFFFFBA` and `0xFFFFBC`. Later reads are outside the comparison.
+
+The local ROM remains unchanged with SHA-256
+`4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe`.
+The pinned MAME revision is `706dbb73281320c54d7c2f16262c1c3786f2be01`.
+The MAME executable SHA-256 is
+`587dbe5582ab61f4b936966d6f63e0e7b0375c9517df6ef1e1860c650ba7faa2`;
+the shared bridge is `d783c6940a5db5e45007a8d7555a0cb054ba63605b1fc3307650856b25fdc0a4`.
+The MAME trace SHA-256 is
+`0ff78202944b331ab17841cdeb739fff632ff3a84d19650b117b537aab767d05`;
+the native reports are
+`34933afb4e9732958b00795632dc0516b7a0fc430264ed567e9a8e9fbaf89e25`
+and `5ab4250f0734a7d783c34b060d6139b9790dc9a13788764e1c94dc3315bb8da1`.
+
+The unchanged local 1.04 ROM, idle panel, zero ADC, shared experimental VOP3
+without a sample clock or MIDI, and native fixed two-cycle control form this
+bounded comparison. Full CTest passed 142/142 and the locked patch preflight
+passed. Synthetic tests independently vary address, value, flags, timing and
+continuation. No complete boot, physical hardware, MIDI or REAPER audio
+acceptance is established. Candidate CI and review remain pending.
+
 ## ADC and SCI initialization writes — 2026-12-18 (candidate)
 
 [PR #487](https://github.com/RobCZart82/YamAN1x/pull/487) merged at

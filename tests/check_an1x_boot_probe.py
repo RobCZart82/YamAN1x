@@ -36,6 +36,14 @@ def main(binary):
                 "Initialization observation is opt-in and excludes the earlier boot")
         for field in ("status", "completed_slice_cycles", "peripheral_cycle", "cpu_failed", "fault_access"):
             require(normal[field] == observed[field], "Observer does not change execution")
+        read_code, read = run([64, 8, 10000], extra=("--observe-init-reads",))
+        require(read_code == code == 0 and normal["init_read_observations"] is None and
+                read["init_read_observations"] == dict(capacity_per_device=16, first_cycle=65442118, events=[]),
+                "Read observer is opt-in and excludes the earlier boot")
+        for field in ("status", "completed_slice_cycles", "peripheral_cycle", "cpu_failed", "fault_access"):
+            require(normal[field] == read[field], "Read observer does not change execution")
+        read_code, read = run([64, 8, 10000], extra=("--observe-init-reads",)*2)
+        require(read_code == 1 and read["status"] == "input_error", "Duplicate read observer rejected")
         code, report = run([64, 8, 10000], extra=("--observe-init-writes",)*2)
         require(code == 1 and report["status"] == "input_error", "Duplicate observer rejected")
         for slice_size in (1, 8, 64):

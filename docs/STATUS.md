@@ -1,23 +1,14 @@
 # Development status
 
-PR #487 merged at `33b349a2a2c452445e61b558cd77aaa75a8c3b6c`. All three
-main workflows passed on that commit. The current candidate compares 32
-selected ADC/SCI initialization writes after the first timer IRQ. Both
-native slice sizes match pinned MAME on address, lane, data, PC, raw CCR,
-cycle and following dispatch. See the [development log](DEVELOPMENT_LOG.md#adc-and-sci-initialization-writes--2026-12-18-candidate).
+PR #488 merged at `7a888cbb7d97f4364fe7698456aa7aaeb3cdc829`; all three
+main workflows passed. The candidate compares the first 16 ADC and 16 SCI
+reads after the first timer IRQ. Both native slice sizes match pinned MAME on
+address, lane, value, exposed PC, raw CCR, CPU cycle and following dispatch.
+See the [development log](DEVELOPMENT_LOG.md#adc-and-sci-initialization-reads--2026-12-18-candidate).
 
-Readback remains the next bounded comparison after this candidate merges and
-main checks pass. The fixed two-cycle control and shared experimental DSP
-provide no full boot, hardware or REAPER audio acceptance.
-
-
-The exact main checks for #484 passed, including a targeted macOS retry after
-confirmed hosted-runner capacity failure. The matched idle-panel experiment
-now observes the same first TSTR address, value and flags, but different
-timing. The first local dispatch interval observed is 2 MAME cycles versus 3
-project cycles. This is a bounded comparison with an experimental shared DSP
-model. It does not establish hardware or audio acceptance. See the
-[development log](DEVELOPMENT_LOG.md#matched-idle-panel-timer-comparison--2026-12-18-candidate).
+The ADC window contains repeated control reads only. Result-register reads
+and later SCI behavior remain to be compared. The fixed two-cycle control
+and shared experimental DSP do not validate physical hardware or REAPER audio.
 
 PR #483 merged to main as `a358538ae009ceda963518144b3f3dcbbaf36c7f` on
 2026-12-18. Its exact-head platform checks and initial-decode MSan passed, as

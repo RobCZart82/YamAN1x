@@ -9132,19 +9132,29 @@
         ],
         "observer_drops": 0
       }
-    }
-  ],
-  "pending_changes": [
+    },
     {
+      "pr": 488,
       "title": "Compare bounded ADC and SCI initialization writes",
-      "branch": "research/adc-sci-init-comparison-20261218",
-      "status": "candidate",
-      "base_commit": "33b349a2a2c452445e61b558cd77aaa75a8c3b6c",
-      "scope": "Compare the first 32 selected ADC and SCI configuration writes after the first timer IRQ, including lane, value, exposed PC, raw CCR, CPU time and following dispatch.",
-      "reference": {
-        "mame_commit": "706dbb73281320c54d7c2f16262c1c3786f2be01",
-        "mame_archive_sha256": "acffc3d3c4d8ffab148d07de5ab0416e54841a1ac99375cfdf641eec5eca7a6e"
-      },
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/488",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "a7499a361be62cea69b7fb2e531b250aee7d5175",
+      "merge_commit": "7a888cbb7d97f4364fe7698456aa7aaeb3cdc829",
+      "merged_at_utc": "2026-12-18T15:47:00Z",
+      "pr_head_check_runs": [
+        50323170768,
+        50323170734,
+        50323170778
+      ],
+      "main_check_runs": [
+        50330401521,
+        50330401386,
+        50330401371
+      ],
+      "pr_head_checks": "Three platforms, initial-decode MSan and MAME research passed on the exact head. Confirmed macOS capacity failure was retried after workflow completion.",
+      "main_checks": "All three workflows passed on the exact merge commit. Confirmed macOS capacity failures were retried only after the containing workflows completed.",
+      "review": "Codex summary failed on the previous head; a separate comment explicitly reported the code-review usage limit. No updated-head automated review, submitted reviews or threads were recorded. Ruleset 25910947 required zero approvals and resolved threads; no bypass used.",
       "local_observations": {
         "rom_sha256": "4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe",
         "mame_binary_sha256": "2af4622804231e00cc47a15d14e4e6d0a11ef2a42c3a74944773493f684142ec",
@@ -9185,14 +9195,64 @@
       },
       "local_validation": "Full CTest 141/141 passed; source-lock patch preflight passed. Independent observer and comparison tests cover lanes, values, flags, timing and following dispatch.",
       "limitations": "Selected writes only, capped at 32; reads and later execution are not compared. No hardware, full boot, MIDI, audio or REAPER acceptance.",
-      "next_step": "After merge and exact-main checks, compare bounded ADC/SCI reads and subsequent dispatches with matched inputs; stop at the first difference.",
       "prior_head_diagnostics": {
         "head": "c46178c3926c8889514de10ed7920aa98a06531a",
         "research_run": 50318627260,
         "failure": "Clang treated a range-loop pair copy as an error. The observer patch now binds the pair by const reference; the local MAME rebuild and identical comparison passed.",
         "automated_review": "Codex summary failed with unresolved-finding flags; separate comment 7843810146 explicitly reported the code-review usage limit. GitHub submitted reviews and threads: 0."
+      }
+    }
+  ],
+  "pending_changes": [
+    {
+      "title": "Compare bounded ADC and SCI initialization reads",
+      "branch": "research/adc-sci-readback-comparison-20261218",
+      "status": "candidate",
+      "base_commit": "7a888cbb7d97f4364fe7698456aa7aaeb3cdc829",
+      "scope": "Compare the first 16 ADC and 16 SCI reads after the first timer IRQ, including lane, value, exposed PC, raw CCR, CPU time and following dispatch.",
+      "reference": {
+        "mame_commit": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+        "mame_archive_sha256": "acffc3d3c4d8ffab148d07de5ab0416e54841a1ac99375cfdf641eec5eca7a6e"
       },
-      "automated_review": "Pending diagnostics on the updated head; no successful automated review claimed."
+      "local_observations": {
+        "rom_sha256": "4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe",
+        "mame_binary_sha256": "587dbe5582ab61f4b936966d6f63e0e7b0375c9517df6ef1e1860c650ba7faa2",
+        "bridge_sha256": "d783c6940a5db5e45007a8d7555a0cb054ba63605b1fc3307650856b25fdc0a4",
+        "native_binary_sha256": "e800e8d29cf58d6b160179e8397882f91da9c2fff5d7eda1712bd5367c2a99e1",
+        "mame_trace_sha256": "0ff78202944b331ab17841cdeb739fff632ff3a84d19650b117b537aab767d05",
+        "native_report_sha256": [
+          "34933afb4e9732958b00795632dc0516b7a0fc430264ed567e9a8e9fbaf89e25",
+          "5ab4250f0734a7d783c34b060d6139b9790dc9a13788764e1c94dc3315bb8da1"
+        ],
+        "native_slices": [
+          4096,
+          1000000
+        ],
+        "cycle_budget": 112000000,
+        "first_cycle": 65442118,
+        "adc_reads": 16,
+        "sci_reads": 16,
+        "first_difference": null,
+        "first_adc": {
+          "address": "0xFFFFE8",
+          "value": "0x23",
+          "cycle": 65634900,
+          "pc": "0x001B62",
+          "ccr": "0x21"
+        },
+        "first_sci": {
+          "address": "0xFFFFBA",
+          "value": "0x70",
+          "cycle": 86804210,
+          "pc": "0x00F134",
+          "ccr": "0x24"
+        },
+        "input_profile": "Unchanged local 1.04 ROM, idle panel, zero ADC, shared experimental VOP3 without sample clock or MIDI; native fixed two-cycle control."
+      },
+      "local_validation": "Full CTest 142/142 passed; locked MAME patch preflight passed. Independent observer and comparison tests cover address, lane, value, flags, timing and following dispatch.",
+      "limitations": "The ADC quota contains only repeated control reads at 0xFFFFE8. SCI reads cover 0xFFFFBA and 0xFFFFBC. Later reads, physical hardware, full boot, MIDI and REAPER audio remain unverified.",
+      "next_step": "After merge and exact-main checks, compare the first ADC result read and subsequent SCI receive/status reads with matched inputs, stopping at the first reproducible difference.",
+      "automated_review": "Pending diagnostics on the new head; no successful automated review claimed."
     }
   ],
   "audit_correction": {

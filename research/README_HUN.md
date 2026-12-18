@@ -35,6 +35,7 @@ patch -p1 < /absolute/path/to/mame-panel-scan-observation.patch
 patch -p1 < /absolute/path/to/mame-panel-held-control.patch
 patch -p1 < /absolute/path/to/mame-idle-panel-experiment.patch
 patch -p1 < /absolute/path/to/mame-init-write-observation.patch
+patch -p1 < /absolute/path/to/mame-init-read-observation.patch
 make SUBTARGET=yamanix SOURCES=src/mame/yamaha/yman1x.cpp OSD=mac NO_USE_MIDI=1 NO_USE_PORTAUDIO=1 USE_QTDEBUG=0 USE_TAPTUN=0 USE_PCAP=0 REGENIE=1 -j4
 ```
 
@@ -248,3 +249,24 @@ Futtasd 112 000 000 ciklusig 4 096 és 1 000 000 ciklusos szeletekkel.
 A nyomot és a két jelentést a `tools/compare_init_writes.py` hasonlítja
 össze. A nyers felvételek és a ROM helyben maradnak. A rögzített MAME-verzió
 és a javítások sorrendje a `research/mame-source-lock.json` fájlban található.
+
+## ADC- és SCI-olvasások összehasonlítása
+
+A `--observe-init-reads` az első időzítő-megszakítás után eszközönként
+legfeljebb 16 olvasást rögzít. A cím, bájtmaszk, adat, PC, nyers CCR és
+CPU-ciklus mellett a következő utasításindítás is szerepel. A két külön
+határ megakadályozza, hogy az ADC ismételt lekérdezése elfedje az SCI-t.
+A megfigyelés választható, az alapértelmezett futás változatlan.
+
+A MAME futtatójának add meg a `--observe-init-reads` kapcsolót. A helyi
+próba kapcsolói `--fixed-two-cycle-bus-control`,
+`--adc-scan=0,0,0,0,0,0,0,0` és `--observe-init-reads`. Használd a
+nyugalmi panelt, a közös kísérleti DSP-t mintavételi órajel nélkül és a
+változatlan helyi 1.04 ROM-ot. Futtasd 112 000 000 ciklusig 4 096 és
+1 000 000 ciklusos szeletekkel.
+
+A `tools/compare_init_reads.py` a `--mame-trace`, `--mame-manifest`
+és ismételt `--native-report` argumentumokkal az első eltérést jelzi.
+A felvételek helyben maradnak. A próba az ADC kontrollablakot és az első
+SCI-olvasásokat vizsgálja, a későbbi eredményregisztereket és a teljes
+hardveres működést nem igazolja.
