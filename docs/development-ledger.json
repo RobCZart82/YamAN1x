@@ -8978,6 +8978,7 @@
       "base_commit": "b9f4b213f76434bd2f15011502e2ca8e5251f2bc",
       "scope": "Documentation only: record PR #482's merged state and exact-head checks, distinguish the failed quota-limited automated review from a clean review, and set the next bounded MAME comparison and receive-enable gate.",
       "local_validation": "JSON ledger parsed; git diff --check passed. No code or test behavior changed.",
+      "automated_review": "Failed to complete on opened PR head 2899d7074a2af05a5cec2ce9ad15425d99d688f9; bot comment 7830540683 explicitly reports the account code-review usage limit. GitHub formal reviews: 0; review threads: 0.",
       "limitations": "Documentation reconciliation only; firmware comparison and sound remain unverified.",
       "next_step": "After this candidate merges and its exact-main required checks pass, run the bounded identical-input comparison against pinned MAME and stop at the first reproducible difference."
     }
