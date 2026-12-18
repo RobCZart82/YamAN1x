@@ -2,11 +2,16 @@
 
 Both chips stayed silent in the clocked normal-boot probe. Next align the clocks at the first differing read, 0x440044. [Clocked comparison](DEVELOPMENT_LOG.md#clocked-velocity-comparison).
 
-Candidate change (not merged): the local native VOP3 probe can opt into an
-assumed 48 kHz sample clock, advancing it before VOP3 reads/writes and at
-completed CPU-slice boundaries. Two focused tests pass. This does not establish
-clocked MAME readback agreement or audio output; the first matched-input
-comparison remains open.
+PR #480 merged as `3a59ad2`. The local native VOP3 probe now has an opt-in,
+assumed 48 kHz sample clock. Its focused tests passed on the PR and the
+required main checks passed. This does not establish clocked MAME readback
+agreement or audio output. The matched-input comparison remains open.
+
+Codex review could not run because the account had reached its code review
+usage limit; no GitHub review or review thread was submitted. The main ruleset
+requires zero approvals and resolved review threads. The additional MAME
+research workflow on the merge commit was cancelled before any job step; its
+cause is unknown and it is not a required check.
 
 Velocity 100 produces 51 VOP3 accesses before either control. [Velocity comparison](DEVELOPMENT_LOG.md#velocity-branch-and-first-vop3-accesses).
 

@@ -1,23 +1,31 @@
-## Candidate — opt-in native VOP3 sample clock (not merged)
+## Opt-in native VOP3 sample clock — merged PR #480
 
-The candidate adds an opt-in assumed 48 kHz sample clock to the native VOP3
-probe. At 16 MHz, the CPU-cycle endpoint is converted to integer nanoseconds;
-the model advances before VOP3 accesses and at each completed slice boundary.
-Default register-only profiles remain unclocked. The JSON names the assumed
-rate and clocked profile; it continues to report `audio_accepted=false`.
+PR #480 merged at `3a59ad24d6c80a31a5f2c278db97027cd0b7ba61` from head
+`952fbfae19f376bc897af6c4a7f529cf7bab36d9`. The PR's Ubuntu, macOS and Windows
+checks, initial-decode MSan and MAME research build passed. On main, the three
+required platform checks and initial-decode MSan passed. The additional MAME
+research workflow was cancelled before any job step and reported no cause; it
+is not required by the active ruleset, and no retry was started.
 
-Focused validation on the candidate build: `yamanix_an1x_boot_probe` and
+Focused validation on the PR build: `yamanix_an1x_boot_probe` and
 `yamanix_an1x_vop3_research` passed (2/2). The CLI fixture verifies the first
-sample edge at cycle 333, 48 kHz sample totals at the bounded endpoint, slice
+48 kHz edge at cycle 333, 48 kHz sample totals at the bounded endpoint, slice
 invariance for three slice sizes, explicit profile labeling, and rejection of
 duplicate or inapplicable clock options. This is test coverage for the local
 model, not validation against hardware.
 
+Codex review could not run because the account reached its code review usage
+limit. GitHub recorded no review submission and no review thread. The active
+main ruleset requires zero approvals and resolved review threads; no ruleset
+bypass was used.
+
 No matched clocked MAME VOP3 readback comparison or nonzero audio result is
-recorded here. Next, after merge and required main checks, run the exact same
-bounded input in both models with their sample clocks enabled, then compare the
-first differing transaction and CPU continuation. The earlier unclocked MAME
-value at `0x440044` remains a reference point only.
+recorded here. Next, run the same bounded input in both models with their
+assumed sample clocks enabled from reset, then compare the first differing
+transaction and CPU continuation. The earlier unclocked MAME value at
+`0x440044` remains a reference point only. The rejected local invocation in
+`work/clocked-align/903c64-1000000.json` was an invalid option combination,
+not evidence about VOP3 behavior.
 
 ## Clocked velocity comparison
 

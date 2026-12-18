@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "recorded_date": "2026-12-04",
+  "recorded_date": "2026-12-18",
   "display_timezone": "Europe/Budapest",
   "source": "GitHub merged pull-request metadata and checks, verified against main Git history; local read-only firmware diagnostics",
-  "baseline_commit": "07d9c45912312f8d19c2d75adb65523270c0a20c",
+  "baseline_commit": "3a59ad24d6c80a31a5f2c278db97027cd0b7ba61",
   "entries": [
     {
       "pr": 6,
@@ -14347,7 +14347,17 @@
     "hardware_validated": false
   },
   "clocked_velocity_20261216": {
-    "status": "candidate",
+    "candidate_status": "merged",
+    "status": "merged",
+    "pr": 480,
+    "head": "952fbfae19f376bc897af6c4a7f529cf7bab36d9",
+    "merge_commit": "3a59ad24d6c80a31a5f2c278db97027cd0b7ba61",
+    "merged_at_utc": "2026-12-18T00:40:59Z",
+    "pr_ci_runs": [50189065872, 50189065852, 50189066009],
+    "main_ci_runs": [50194542273, 50194542342],
+    "additional_main_run": {"id": 50194542218, "status": "cancelled", "steps_started": 0, "cause": "unknown", "required": false},
+    "automated_review": "Codex review could not run: usage-limit comment; no GitHub review or review thread was submitted",
+    "ruleset": {"required_approving_review_count": 0, "required_review_thread_resolution": true, "bypass_used": false},
     "base_commit": "ec786c55a33eb8163dd28d55c2f93f7db51ba2af",
     "profile": "velocity_ports_20261215",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
