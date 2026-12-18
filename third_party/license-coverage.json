@@ -1590,6 +1590,10 @@
           "required_notices": []
         },
         {
+          "path": "research/mame-idle-panel-experiment.patch",
+          "required_notices": []
+        },
+        {
           "path": "research/mame-midi-input.patch",
           "required_notices": []
         },

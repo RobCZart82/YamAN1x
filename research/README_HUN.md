@@ -212,3 +212,13 @@ megfigyeléseket és a folytatást. A CCR nyers adat marad, jelentését nem
 nem jelent indulási, MIDI-, DSP-, hang- vagy REAPER-elfogadást. A segédfejléc
 forrása a projekt saját `src/pks_instruction_context_trace.h` fájlja. Az angol
 kanonikus részletek külön dokumentumban vannak: [PKS payload path](../docs/pks-payload-path.md).
+
+## Egyeztetett üres panel és időzítés
+
+A `--panel-profile idle-experiment` a projekt üres paneljéhez igazított
+`FF` felső bájtot ad a `0x680000` olvasására. Az alapértelmezett
+`unmapped` változatlan. Ez feltételezett bemenet, fizikai mérés nem igazolja.
+A futtató a választott profilt a manifesztben rögzíti. A helyi, két
+szeletmérettel készült jelentések összehasonlítását és a futtatási példát az
+[angol útmutató](README.md#matched-idle-panel-timer-comparison) tartalmazza.
+A megfigyelt időeltérés nem bizonyít teljes firmware- vagy hangelfogadást.
