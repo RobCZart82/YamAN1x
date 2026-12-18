@@ -3,7 +3,7 @@
   "recorded_date": "2026-12-18",
   "display_timezone": "Europe/Budapest",
   "source": "GitHub merged pull-request metadata and checks, verified against main Git history; local read-only firmware diagnostics",
-  "baseline_commit": "b9f4b213f76434bd2f15011502e2ca8e5251f2bc",
+  "baseline_commit": "a358538ae009ceda963518144b3f3dcbbaf36c7f",
   "entries": [
     {
       "pr": 6,
@@ -8968,19 +8968,34 @@
       "pr_head_check_runs": [50217423884, 50217423647, 50217423900],
       "main_check_runs": [50221541498, 50221541515, 50221541504],
       "review": "Codex review failed to complete; explicit code-review usage-limit comment. No GitHub review or review thread submitted. Ruleset required zero approvals and resolved threads; no bypass used."
+    },
+    {
+      "pr": 483,
+      "title": "docs: reconcile ordered MIDI milestone and plan",
+      "url": "https://github.com/RobCZ82/YamAN1x/pull/483",
+      "kind": "documentation",
+      "status": "merged",
+      "reviewed_head": "8a1414b8f4c9465cc832ceda84809e695d33207a",
+      "merge_commit": "a358538ae009ceda963518144b3f3dcbbaf36c7f",
+      "merged_at_utc": "2026-12-18T06:21:12Z",
+      "pr_head_check_runs": [50234078891, 50234078981],
+      "main_check_runs": [50239286882, 50239286993],
+      "pr_head_checks": "ROM-free Ubuntu, macOS and Windows plus initial-decode MSan passed; documentation-only change did not trigger MAME research build.",
+      "main_checks": "Required ROM-free Ubuntu, macOS and Windows plus initial-decode MSan passed on exact merge commit.",
+      "review": "Codex review failed to complete; PR comments explicitly report account code-review usage limit. GitHub reviews: 0; review threads: 0. Ruleset required zero approvals and resolved threads; no bypass used."
     }
   ],
   "pending_changes": [
     {
-      "title": "Reconcile merged MIDI-probe milestone and active first-sound plan",
-      "branch": "docs/reconcile-ordered-midi-merge",
+      "title": "Record bounded timer and IRQ pre-roll captures and profile mismatch",
+      "branch": "docs/record-pre-roll-profile-limitation-20261218",
       "status": "candidate",
-      "base_commit": "b9f4b213f76434bd2f15011502e2ca8e5251f2bc",
-      "scope": "Documentation only: record PR #482's merged state and exact-head checks, distinguish the failed quota-limited automated review from a clean review, and set the next bounded MAME comparison and receive-enable gate.",
-      "local_validation": "JSON ledger parsed; git diff --check passed. No code or test behavior changed.",
-      "automated_review": "Failed to complete on opened PR head 2899d7074a2af05a5cec2ce9ad15425d99d688f9; bot comment 7830540683 explicitly reports the account code-review usage limit. GitHub formal reviews: 0; review threads: 0.",
-      "limitations": "Documentation reconciliation only; firmware comparison and sound remain unverified.",
-      "next_step": "After this candidate merges and its exact-main required checks pass, run the bounded identical-input comparison against pinned MAME and stop at the first reproducible difference."
+      "base_commit": "a358538ae009ceda963518144b3f3dcbbaf36c7f",
+      "scope": "Documentation only: log exact local MAME and project pre-roll artifacts, distinguish the profile-mismatched TSTR/IRQ readings from a firmware defect, and specify the required profile alignment before the next comparison.",
+      "local_validation": "Development-ledger JSON parsed; repository audit verified 709 files and 201 upstream identities with 0 problems; git diff --check passed. No code changed.",
+      "automated_review": "Not requested or run for this candidate; no outcome is claimed.",
+      "limitations": "The captures used different panel and DSP profiles, so they are not equivalent firmware evidence. No correction, accepted MIDI, hardware, audio, REAPER or complete-boot result is claimed.",
+      "next_step": "After merge and exact-main required checks, align the all-released panel and VOP3 profiles between MAME and the project, then repeat bounded pre-roll and scheduled MIDI observations at two slice sizes with zero drops."
     }
   ],
   "audit_correction": {

@@ -1,20 +1,25 @@
 # Development status
 
-PR #482, ordered multi-byte MIDI input for the native probe, merged to main as
-`b9f4b213f76434bd2f15011502e2ca8e5251f2bc` on 2026-12-18. Its required
-Ubuntu, macOS and Windows checks passed on both the PR head and that exact
-main commit; initial-decode MSan and the ROM-free MAME research build also
-passed. The local 140/140 CTest result and synthetic three-byte fixture verify
-the bounded stimulus scheduler only. They do not show firmware acceptance,
-hardware behavior or sound. Next compare the same three-byte schedule on the
-project probe and pinned MAME, stopping at the first SCI/MMIO or CPU-continuation
-difference.
+PR #483 merged to main as `a358538ae009ceda963518144b3f3dcbbaf36c7f` on
+2026-12-18. Its exact-head platform checks and initial-decode MSan passed, as
+did the required platform checks and MSan on the merge commit. The previous
+#482 milestone added an ordered three-byte input schedule to the native probe;
+its synthetic 140/140 CTest result verifies only that scheduler.
 
-Codex's review did not complete: its PR comment explicitly reports the account
-code-review usage limit. GitHub has no submitted review or review thread for
-#482. The active ruleset requires three platform checks, zero approvals and
-resolved review threads; no ruleset bypass was used. This is recorded as a
-review limitation, not as a clean review.
+The first bounded timer/IRQ pre-roll captures are recorded in the development
+log. They are not an equivalent firmware comparison: the project profile uses
+an all-released panel and the experimental VOP3 contract, while the pinned
+MAME run used its unmapped panel value and passive DSP profile. Do not interpret
+their different TSTR/IRQ timelines as a firmware defect. The next step is to
+align those profiles and bound IRQ observations so both captures can finish
+with zero drops. No firmware acceptance, hardware behavior, accepted MIDI or
+sound is established.
+
+Codex review did not complete for #482 or #483. The PR #483 comment explicitly
+reports the account code-review usage limit; GitHub recorded no submitted
+reviews or review threads. The active ruleset requires three platform checks,
+zero approvals and resolved review threads; no ruleset bypass was used. This is
+a review limitation, not a clean review.
 
 The earlier clocked normal-boot probe left both chips silent and first differed
 at read `0x440044`. This is recorded evidence, not the current milestone;

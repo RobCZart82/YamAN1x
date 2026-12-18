@@ -1,3 +1,80 @@
+## PR #483 merged; bounded timer/IRQ pre-roll is not profile-matched — 2026-12-18
+
+PR [#483](https://github.com/RobCZ82/YamAN1x/pull/483) merged to main at
+`a358538ae009ceda963518144b3f3dcbbaf36c7f` from head
+`8a1414b8f4c9465cc832ceda84809e695d33207a`. The PR-head ROM-free platform
+checks passed in run `50234078891`, initial-decode MSan in `50234078981`; on
+the exact merge commit, required platform checks passed in `50239286882` and
+MSan in `50239286993`. The documentation-only PR did not trigger the MAME
+research workflow. Codex review failed to complete: comments explicitly
+reported the account code-review usage limit; GitHub recorded zero submitted
+reviews and zero threads. Ruleset `25910947` required the three platform
+checks, zero approvals and resolved threads; no bypass was used.
+
+Two fresh project pre-roll runs on the local 1.04 image used the probe binary
+SHA-256 `e33aab0ca57ebfb40eeaaec5a20f7c8d585d3f68f92f3196908e604d51d9e586`,
+the `lcd-meg-vop3-idle-panel-experiment-16mhz` profile, eight explicit zero ADC
+values, and no MIDI before cycle 100,000,000. Runs at 4,096- and 1,000,000-cycle
+slices both completed 100,000,000 cycles, stopped without CPU failure or a
+fault, and retained identical TSTR and IRQ observations with zero drops. The
+first TSTR write was byte `FF` at cycle 11,925,102 (`CCR=29`). The first timer
+request was vector 40 at 95,318,896; it was accepted at 95,318,910, entering
+`0x0015B8` with raw CCR `C0`. There were 260 request/acceptance events, no
+observer drops, and no SCI0 receive reads. Report SHA-256 values:
+`93eb462c5ea9d06edce86e7c2cded716cabbd0ff5f44a977f60d4c32f9bfab87`
+(4,096-cycle slices) and
+`a4e9f6a9c389027718202c8d4a20bb559f44f3f5623ddde749ae96f0f18cc3bb`
+(1,000,000-cycle slices).
+
+A fresh six-second run of the pinned MAME research build used executable
+SHA-256 `2b0eeeaa5d7bddae1d510146c068913c03eef78358176a2cdbc14290c81b7f8e`
+and the local timing-observer driver SHA-256
+`342e47a47705b7369cfbcf8dd137cf6fa6eae067fa5a65dcc900ee70b2dcf3e4`. The
+unchanged ROM was SHA-256
+`4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe`; MAME
+ran with NVRAM saving disabled and no MIDI event occurs before the documented
+10-second file-playback start. The MAME trace hash is
+`04a06f9f8f96f4fb846950b66290f7898fafd42fe600bd2c48ba2c17fed8be28`; it had
+zero IRQ-observer drops. It recorded TSTR `FF` at 494,269,750 ns (7,908,316
+cycles at 16 MHz, `PC=0x000B5E`, `CCR=29`), then its first request, vector 28,
+at 4,067,982,000 ns (65,087,712 cycles). The CPU accepted vector 28 at
+4,067,983,000 ns (65,087,728 cycles), entering `0x0015B8` with CCR `C4`.
+MAME's SCI0 SCR remained zero and it recorded no SCI0 RDR reads.
+
+These are not a matched firmware comparison. The project used an explicit
+experimental VOP3 contract and modeled an all-released panel as `FF`; this MAME
+capture used the passive DSP profile, and the pinned driver's empty input-port
+map leaves the observed `0x680000` read at its unmapped default `00`. The
+different TSTR/IRQ values and times therefore do not establish a firmware
+defect. The 100-million-cycle project runs also do not include the scheduled
+MIDI bytes because those begin at cycle 160,000,000. A separate 176-million
+project run that tried to include the full note exceeded the 512-entry IRQ
+observer by 7,726 records and is excluded from IRQ comparison. These runs did
+not modify the repository copy of the ROM, MAME source or firmware.
+
+Two additional native runs reached the complete ordered MIDI schedule at
+176,000,000 cycles, using the same two slice sizes but without the IRQ
+observer. Both consumed all 30 scheduled line events, reported the same panel
+counts, TSTR writes and SCI0 transmit-register writes, had zero drops in the
+bounded TSTR/SCI observers, and recorded no SCI0 receive-register reads. The
+input schedule was `90 3C 64` at cycles 160,000,256, 160,005,376 and
+160,010,496. Their report SHA-256 values are
+`8a581f9c04455cb10f8008d404a42e62a822496c5177d2397bcba9381d6f2162`
+(4,096-cycle slices) and
+`45b46bf8bfc8bba14c0710f761103fbb64db8cb8ae80315c2e72b1cd088d227d`
+(1,000,000-cycle slices). This confirms deterministic scheduled input and
+the observed native continuation across slice sizes; because no IRQ observer
+was enabled and the MAME board profiles still differ, it does not establish a
+matched interrupt comparison or firmware receive acceptance.
+
+Next: configure equivalent all-released panel readback and the same VOP3
+readback policy on both instruments, then compare the matched pre-roll and
+10-second ordered MIDI input. If needed, add an opt-in bounded IRQ observer so
+the capture can retain zero drops at both slice sizes. Stop at the first
+reproducible difference; do not infer acceptance or correct behavior from
+these profile-mismatched captures. No hardware, audio, REAPER or full-boot
+acceptance is claimed.
+
 ## Ordered multi-byte MIDI input merged — 2026-12-18 (#482)
 
 PR #482 merged from head `464c60d4ef581d2b05209ae4112b21c9595019d0` at main
