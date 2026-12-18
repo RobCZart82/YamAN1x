@@ -1,4 +1,39 @@
+## SCI1 setup dispatch control — 2026-12-18 (candidate)
+
+The bounded MAME capture records SCI1 SCR=70 at 0xFFFFBA, cycle 86,732,524.
+The writing instruction is 0x00F7C6 (opcode 38BA, CCR 00); the exposed PC
+and following dispatch are 0x00F7C8 (opcode 5E00, CCR 00). Both native
+slice sizes match all 45 CPU dispatches and the selected write in cycles
+86,732,400–86,732,700, with no dropped records. The path calls 0x00F7B4
+from 0x00F124. The first native capture was bounded by bus time, while MAME
+uses CPU time; the final comparison uses a wider native bus window and
+filters by CPU time. The apparent initial boundary mismatch is not a
+firmware divergence.
+
+Pinned MAME source `706dbb73281320c54d7c2f16262c1c3786f2be01`, binary
+SHA-256 `2a75c6cb25ea5c8ea700f67e7b7b538d781d8b630fcf41963a92979796668b9a`,
+trace `d7db9412ce8321eb2a5004624c1df32cc3accbbfe16c14def50fd3b19e284b17`.
+Native report hashes for 4,096 and 1,000,000 slices are
+`9b9540aeb365e1539cf9c1cb8e61f99ce88e2b0337c54fdf8dccffb2cae0042a` and
+`3466d2cc7e62dbcfeb4d8406d5a6d4ca0830a39aeb4f437de3ab4c1ec57543cc`.
+The unchanged local ROM and experimental bridge hashes are recorded in the
+structured ledger. Both engines used idle panel, zero ADC, no MIDI and the
+shared experimental VOP3; native uses the fixed two-cycle control.
+
+This is a reachable SCI1 setup control. It does not show SCI0 receive
+enablement or a branch selecting SCI0. Next trace the immediate caller and
+its input before 0x00F124, then test any observed route to SCI0 separately.
+No physical timing, full boot, MIDI acceptance or REAPER audio is established.
+
 ## SCI0 reset write and dispatch context — 2026-12-18 (candidate)
+
+PR #492 merged as `03955df787b87759e7cb42cdf440302325a07cf3` from
+`ccedbbdc67113825cd6aae685498ba989c86d48c`. All five head checks and
+three exact-main workflows passed. Codex summary failed on the exact head;
+a separate comment explicitly reported the code-review usage limit. Zero
+submitted reviews, inline comments and threads were present. Ruleset 25910947
+required zero approvals and resolved threads. No bypass was used.
+
 
 [PR #491](https://github.com/RobCZart82/YamAN1x/pull/491) merged as
 `198745c08d0d0a66cb03512c0c98435b92c2e4fe` from
