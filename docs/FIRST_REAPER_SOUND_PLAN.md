@@ -1,5 +1,27 @@
 # First REAPER Sound Plan
 
+## Active comparison note — 2026-12-18
+
+PR #483 merged at `a358538ae009ceda963518144b3f3dcbbaf36c7f`. Initial bounded
+TSTR/IRQ captures are now recorded in the development log. They do not form a
+like-for-like firmware comparison: the project used its explicit idle-panel
+and experimental VOP3 profiles, while the pinned MAME run used an unmapped
+panel read and passive DSP. Therefore the differing TSTR and timer-vector
+times are not treated as a firmware defect.
+
+Before interpreting another difference, configure the same all-released panel
+readback and VOP3 readback policy in both instruments. Limit IRQ capture to a
+short, pre-MIDI window or add a cycle-bounded observer; the longer native
+ordered-input runs overflowed the fixed IRQ observer. Keep the 90 3C 64 input
+schedule at the documented 10-second receive window and retain two slice-size
+repeats with zero drops. If the MAME harness cannot express the same board
+inputs, stop and record that limitation. Native runs without IRQ observation
+consumed all 30 scheduled line events and produced identical TSTR and SCI0
+write observations at both slice sizes, with zero bounded-observer drops and
+no SCI0 receive reads. This validates deterministic stimulus and continuation
+only; it is not an IRQ comparison or proof of firmware MIDI acceptance. Do not
+modify the ROM or claim sound.
+
 ## Merged — ordered multi-byte MIDI input for the native probe (#482)
 
 PR #482 merged at `b9f4b213f76434bd2f15011502e2ca8e5251f2bc` from head
