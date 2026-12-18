@@ -1,3 +1,23 @@
+## Candidate — ordered multi-byte MIDI input for the native probe
+
+Candidate on branch `research/clocked-midi-sequence`, based on main
+`9a6fdcc83d39f76327854d1884e34ddafd9577d0`. The local probe now accepts
+multiple `--midi-byte=CYCLE:BYTE` options and reports the ordered schedule.
+Frames must be ordered, non-overlapping ten-bit serial frames and fit within
+the requested cycle budget.
+
+ROM-free synthetic coverage schedules Note On bytes `90 3C 64` at cycles
+1024, 6144 and 11264. It checks the schedule manifest, all 30 serial line
+levels, overlap/order rejection and end-of-budget rejection. The local build
+completed and CTest passed 140/140. These checks validate only the bounded
+input interface; they do not establish firmware readback, accepted MIDI,
+hardware behavior or sound.
+
+After this candidate is merged and its required main checks pass, use the
+same explicit three-byte stimulus in the bounded local and pinned-MAME
+comparison. Record the first SCI/MMIO or CPU-continuation difference and keep
+the ROM unchanged. No REAPER or hardware acceptance is claimed.
+
 ## Opt-in native VOP3 sample clock — merged PR #480
 
 PR #480 merged at `3a59ad24d6c80a31a5f2c278db97027cd0b7ba61` from head

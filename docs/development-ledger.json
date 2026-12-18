@@ -3,7 +3,7 @@
   "recorded_date": "2026-12-18",
   "display_timezone": "Europe/Budapest",
   "source": "GitHub merged pull-request metadata and checks, verified against main Git history; local read-only firmware diagnostics",
-  "baseline_commit": "3a59ad24d6c80a31a5f2c278db97027cd0b7ba61",
+  "baseline_commit": "9a6fdcc83d39f76327854d1884e34ddafd9577d0",
   "entries": [
     {
       "pr": 6,
@@ -8959,14 +8959,14 @@
   ],
   "pending_changes": [
     {
-      "title": "Add opt-in sample clock to native VOP3 firmware probe",
-      "branch": "research/clocked-vop3-alignment",
+      "title": "Support ordered cycle-scheduled multi-byte MIDI input in the native probe",
+      "branch": "research/clocked-midi-sequence",
       "status": "candidate",
-      "base_commit": "5d1c293414c3d78c1e009fd608025c23ddc968ef",
-      "scope": "Local diagnostic only: advance the native VOP3 model at an explicitly assumed 48 kHz rate on the 16 MHz CPU timeline; preserve unclocked defaults.",
-      "local_validation": "yamanix_an1x_boot_probe and yamanix_an1x_vop3_research passed (2/2); test covers cycle-333 edge, 48 kHz counts, three slice sizes, labeling and invalid-option rejection.",
-      "limitations": "No matched clocked MAME readback comparison, hardware validation, nonzero output or REAPER sound acceptance.",
-      "next_step": "After candidate merge and required main checks, compare the same bounded input with sample clocks enabled in both models through the first differing VOP3 transaction and CPU continuation."
+      "base_commit": "9a6fdcc83d39f76327854d1884e34ddafd9577d0",
+      "scope": "Local bounded probe input only: accept multiple non-overlapping ordered --midi-byte=CYCLE:BYTE frames and report their schedule.",
+      "local_validation": "Full local build completed; CTest 140/140 passed. Synthetic fixture checks three Note On bytes, 30 serial line levels, exact schedule manifest, overlap/order rejection and cycle-budget rejection.",
+      "limitations": "No evidence yet that the firmware reads or accepts this MIDI input; no hardware validation, nonzero audio, REAPER playback or full acceptance.",
+      "next_step": "After candidate merge and required exact-main checks, compare identical bounded three-byte input on the local probe and pinned MAME, recording the first SCI/MMIO or CPU-continuation difference."
     }
   ],
   "audit_correction": {
