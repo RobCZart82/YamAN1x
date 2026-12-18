@@ -52,6 +52,20 @@ int main(){std::vector<uint8_t>rom(0x100000);S s(16);B bus(rom,{},s);unsigned ca
   sink.cold_reset();check(!sink.failed()&&sink.vop3_metrics().reads[0]==0);
   check(sink.vop3_read_word(0x440044,0)==0); // policy survives reconstruction
  }
+ {
+  S sink(16,S::Adapter::ControlPolicy::reject,yamanix::MegSourceStatus::Policy::reject,
+         yamanix::Vop3LevelReadPolicy::experimental_an1x_level,true);
+  sink.vop3_write_word(0x440000,0,0);
+  sink.advance_vop3_clock(333);
+  check(sink.vop3_metrics().sample_passes[0]==0&&sink.vop3_metrics().sample_passes[1]==0);
+  sink.vop3_write_word(0x440058,333,0xff00);
+  (void)sink.vop3_read_word(0x440044,334);
+  check(sink.vop3_metrics().sample_passes[0]==1&&sink.vop3_metrics().sample_passes[1]==1);
+  sink.advance_vop3_clock(112000000);
+  check(sink.vop3_metrics().sample_passes[0]==336000&&sink.vop3_metrics().sample_passes[1]==336000);
+  sink.cold_reset();
+  check(sink.vop3_metrics().sample_passes[0]==0&&sink.vop3_metrics().sample_passes[1]==0);
+ }
  // The public sink hierarchy must retain complete cold-epoch semantics through
  // either base view;otherwise only LCD time resets while MEG/VOP3 state survives.
  for(unsigned view=0;view<2;++view){S sink(16);const auto fresh=sink.vop3_snapshot();

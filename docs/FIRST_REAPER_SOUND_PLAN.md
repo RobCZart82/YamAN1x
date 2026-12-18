@@ -1,5 +1,22 @@
 # First REAPER Sound Plan
 
+## Candidate — opt-in clock for the local VOP3 probe (not merged)
+
+The candidate adds a local-only, explicitly selected 48 kHz sample clock to
+the native VOP3 firmware probe. It converts the 16 MHz CPU-cycle timeline to
+integer nanoseconds and advances the model before VOP3 reads/writes and at
+completed slice boundaries. The JSON report labels the clock as an assumption.
+It does not change the default profile, claim a correct hardware clock, or
+accept audio. Two focused tests pass, including the first 48 kHz edge at cycle
+333 and matching sample counts across three CPU slice sizes.
+
+After this candidate merges and required main checks pass, compare the same
+bounded firmware input on the local probe and pinned MAME with sample clocks
+enabled in both. Stop at the first differing VOP3 transaction and compare its
+selected index, returned value, flags, timing and following CPU dispatch. Keep
+the earlier unclocked MAME values labeled as historical references; they do not
+decide whether the clocked readback is correct.
+
 Both chips stayed silent in the clocked normal-boot probe. Next align the clocks at the first differing read, 0x440044. [Clocked comparison](DEVELOPMENT_LOG.md#clocked-velocity-comparison).
 
 Velocity 100 produces 51 VOP3 accesses before either control. [Velocity comparison](DEVELOPMENT_LOG.md#velocity-branch-and-first-vop3-accesses).

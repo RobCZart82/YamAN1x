@@ -28,6 +28,10 @@ public:
   if(!handle_)return -3;
   return result(yamanix_vop3_read(handle_.get(),chip,reg,mask,&value));
  }
+ void advance(uint64_t absolute_ns){
+  require_live();
+  require_success(yamanix_vop3_advance(handle_.get(),absolute_ns));
+ }
  bool experimental_level_read_enabled()const{return policy_==Vop3LevelReadPolicy::experimental_an1x_level;}
  bool failed()const{return !handle_;}
  Snapshot snapshot(){Snapshot value{};require_live();
