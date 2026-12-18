@@ -1,5 +1,12 @@
 # Fejlesztési állapot — magyar összefoglaló
 
+## SCI1 hívóút — jelölt, 2026-12-18
+
+A #493 beolvadt, a főági ellenőrzések sikeresek. A jelöltben 85
+utasításindítás és egy SCI1 SCR=70 írás egyezett mindkét natív futtatásban.
+Az SCI0 engedélyezése, a teljes indítás és a hang még nincs igazolva.
+[Mérési napló](DEVELOPMENT_LOG.md#sci1-caller-path-before-setup--2026-12-18-candidate).
+
 A #492 beolvadt, a főági ellenőrzések sikeresek. A jelöltben 45
 utasításindítás és az SCI1 SCR=70 írás egyezett a MAME-referenciával
 mindkét natív futtatásban. A 0x00F7C6 írás ciklusa 86 732 524.

@@ -1,16 +1,18 @@
 # Development status
 
-## Reachable SCI1 setup — candidate, 2026-12-18
+## SCI1 caller path — candidate, 2026-12-18
 
-PR #492 merged as `03955df787b87759e7cb42cdf440302325a07cf3`; all
-exact-main workflows passed. Both native slice sizes match 45 dispatches and
-the SCI1 SCR=70 write at cycle 86,732,524 with pinned MAME. The write
-at 0x00F7C6 follows the call at 0x00F124. SCI0 enablement remains unproven.
-[Measured comparison](DEVELOPMENT_LOG.md#sci1-setup-dispatch-control--2026-12-18-candidate).
+PR #493 merged as `2a30ca03874399632786ea67f92b8768d0a99f6d`; all three
+exact-main workflows passed. The candidate matches 85 CPU dispatches and one
+SCI1 SCR=70 write at cycle 86,732,524 in both native slice sizes against
+pinned MAME. The observed path reaches 0x00F124 and 0x00F7B4 through
+0x061B12, 0x09AC54 and 0x061B16. No drops or selected differences occurred.
+[Measured comparison](DEVELOPMENT_LOG.md#sci1-caller-path-before-setup--2026-12-18-candidate).
 
-The candidate's CI and review remain to be checked. The comparison uses
-experimental panel/DSP assumptions and a fixed two-cycle native control.
-Full boot, MIDI acceptance, physical timing and REAPER audio remain unverified.
+Candidate checks and review remain to be verified. The fixed two-cycle
+control, idle panel and shared experimental DSP are research assumptions.
+SCI0 enablement, full boot, MIDI acceptance, physical timing and REAPER audio
+remain unverified.
 
 ## SCI0 reset comparison — candidate, 2026-12-18
 

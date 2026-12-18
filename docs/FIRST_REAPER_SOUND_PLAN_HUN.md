@@ -1,5 +1,16 @@
 # Az első REAPER-hang terve — magyar összefoglaló
 
+## Aktív következő lépés — az SCI1 beállítás előtti feltétel
+
+A #493 beolvadt, a főági ellenőrzések sikeresek. A jelöltben 85
+utasításindítás és egy SCI1 SCR=70 írás egyezett mindkét natív futtatásban a
+rögzített MAME-referenciával. Az írás ciklusa 86 732 524.
+[Mérési napló](DEVELOPMENT_LOG.md#sci1-caller-path-before-setup--2026-12-18-candidate).
+
+A jelölt beolvadása után a 0x00CE40 feltétel bemenetét és folytatását kell
+összevetni. Az SCI0-hoz vezető út, a MIDI feldolgozása és a hang még nincs
+igazolva.
+
 ## Aktív következő lépés — az SCI1 beállítás előtti hívó vizsgálata
 
 A #492 beolvadt, a főági ellenőrzések sikeresek. A jelöltben 45

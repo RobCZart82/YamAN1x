@@ -1,5 +1,16 @@
 # MAME Research Instructions
 
+## SCI1 caller comparison
+
+Use `--boot-cpu-window 86732000:86732524` and
+`--observe-init-writes --init-write-window 86732000:86732524` for the
+matched MAME run. In the native probe use
+`--observe-startup-prefix=86731940:86732584` and
+`--observe-init-writes=86732000:86732524`. Compare the trace, manifest and
+both native reports with `tools/compare_sci1_setup.py --caller-window`.
+The ordered caller path is checked along with the SCI1 write and dispatches.
+It does not establish SCI0 enablement.
+
 ## Reachable SCI1 setup control
 
 For the bounded SCI1 setup comparison, add
