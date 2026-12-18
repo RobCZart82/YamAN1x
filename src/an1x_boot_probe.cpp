@@ -2,6 +2,7 @@
 #include "an1x_init_write_observer.h"
 #include "an1x_init_read_observer.h"
 #include "an1x_result_read_observer.h"
+#include "an1x_midi_boundary_observer.h"
 #include <functional>
 #include "an1x_lcd_research_sink.h"
 #include "an1x_meg_research_sink.h"
@@ -226,6 +227,15 @@ struct Sink {
  std::array<uint64_t,8> adc_scan_sample_counts{};
  std::array<std::optional<uint64_t>,8> adc_scan_first_sample_cycles{};
  bool observe_sci_tx=false;
+ bool midi_observation_enabled=false;
+ struct MidiInputSample {uint64_t cycle; bool level; uint8_t scr,ssr;};
+ std::array<MidiInputSample,30> midi_input_samples{};
+ std::size_t midi_input_count=0;
+ void midi_input_observe(unsigned channel,uint64_t cycle,bool level,uint8_t scr,uint8_t ssr) {
+  if(channel!=0||midi_input_count>=midi_input_samples.size())
+   throw std::logic_error("MIDI boundary input observation exceeded its bound");
+  midi_input_samples[midi_input_count++]={cycle,level,scr,ssr};
+ }
  An1xSciTxObserver sci_tx_observer;
  explicit Sink(bool enabled,bool meg_enabled,bool source_status,bool native,bool level,bool panel,bool vop3_clocked):idle_panel(panel){
   if(native)vop3=std::make_unique<yamanix::An1xVop3ResearchSink>(16,
@@ -274,6 +284,8 @@ struct Host {
  bool fault=false;const char*kind="none";uint32_t address=0;unsigned width=0;
  bool fault_has_value=false;uint16_t fault_value=0;
  bool observe_result_reads=false;
+ bool observe_midi_boundary=false;
+ yamanix::An1xMidiBoundaryObserver midi_boundary;
  yamanix::An1xResultReadObserver result_reads;
  bool observe_init_reads=false;
  yamanix::An1xInitReadObserver init_reads;
@@ -290,6 +302,8 @@ struct Host {
  std::size_t tstr_observation_count=0,tstr_observation_dropped=0;
  Host(std::span<const uint8_t>rom,Sink&s,bool observe=false,std::span<const yamanix::SciCycleTimeline::RxEvent> input={}):sink(s),bus(rom,input,s),observe_tstr(observe){}
  void observe_cpu_dispatch(uint32_t pc,uint32_t ppc,uint32_t state,uint32_t substate,uint8_t ccr,uint64_t cpu_cycle){
+  if(observe_midi_boundary&&midi_boundary.pending()&&state<0x10000&&substate==0)
+   midi_boundary.dispatch(ppc,init_cpu_sample().opcode,ccr,cpu_cycle);
   if(observe_result_reads&&result_reads.pending()&&state<0x10000&&substate==0)
    result_reads.dispatch(ppc,init_cpu_sample().opcode,ccr,cpu_cycle);
   if(observe_init_reads&&init_reads.pending()&&state<0x10000&&substate==0)
@@ -355,16 +369,22 @@ struct Host {
    return value;
   });
  }
+ void observe_boundary(bool write,uint32_t a,unsigned width,uint16_t value){
+  if(observe_midi_boundary&&midi_boundary.wants(write,a,width,bus.cycle()))
+   midi_boundary.observe(write,a,width,value,bus.cycle(),init_cpu_sample());
+ }
  void observe_result_read(uint32_t a,unsigned width,uint16_t value){
   if(observe_result_reads&&result_reads.wants(a,width,bus.cycle()))
    result_reads.read(a,width,value,bus.cycle(),init_cpu_sample());
  }
  void observe_init_read(uint32_t a,unsigned width,uint16_t value){
+  observe_boundary(false,a,width,value);
   observe_result_read(a,width,value);
   if(observe_init_reads&&init_reads.wants(a,width,bus.cycle()))
    init_reads.read(a,width,value,bus.cycle(),init_cpu_sample());
  }
  void observe_init_write(uint32_t a,unsigned width,uint16_t value){
+  observe_boundary(true,a,width,value);
   if(observe_init_writes&&init_writes.wants(a,width,bus.cycle()))
    init_writes.write(a,width,value,bus.cycle(),init_cpu_sample());
  }
@@ -427,7 +447,7 @@ int main(int argc,char**argv){
   if(argc<6||argc>20)throw std::invalid_argument("Usage: yamanix_an1x_boot_probe ROM cycles slice callbacks raw|swap16 [LCD_PROFILE] [--fixed-two-cycle-bus-control] [--vop3-clock-48k] [--adc-an3=0..1023|--adc-scan=AN0,AN1,AN2,AN3,AN4,AN5,AN6,AN7] [--observe-tstr] [--observe-sci-tx] [--observe-sci-writes[=FIRST:LAST]] [--observe-init-writes] [--observe-init-reads] [--observe-result-reads] [--midi-byte=CYCLE:BYTE ...] [--observe-sci0-rx-reads] [--observe-sci1-rx-reads] [--observe-irq] [--observe-startup-prefix[=FIRST:LAST]] [--observe-panel=FIRST:LAST]");
   const auto cycles=number(argv[2],max_probe_cycles),slice=number(argv[3],max_probe_slice_cycles),limit=number(argv[4],max_probe_callbacks);
   const std::string view=argv[5];if(view!="raw"&&view!="swap16")throw std::invalid_argument("Expected raw or swap16 ROM view");
-  std::string_view profile="disabled";bool profile_seen=false,observe_result_reads=false,observe_init_reads=false,observe_init_writes=false,observe_startup_prefix=false,observe_irq=false,observe_tstr=false,observe_sci_tx=false,observe_sci_writes=false,vop3_clocked=false;std::optional<uint16_t> adc_sample;std::optional<std::array<uint16_t,8>> adc_scan_samples;
+  std::string_view profile="disabled";bool profile_seen=false,observe_midi_boundary=false,observe_result_reads=false,observe_init_reads=false,observe_init_writes=false,observe_startup_prefix=false,observe_irq=false,observe_tstr=false,observe_sci_tx=false,observe_sci_writes=false,vop3_clocked=false;std::optional<uint16_t> adc_sample;std::optional<std::array<uint16_t,8>> adc_scan_samples;
   uint64_t sci_first_cycle=0,sci_last_cycle=UINT64_MAX;
   std::optional<CycleWindow> prefix_window;
   std::optional<CycleWindow> panel_observation_window;
@@ -510,6 +530,10 @@ int main(int argc,char**argv){
     midi.insert(midi.end(),frame.begin(),frame.end());
     midi_bytes.push_back({start,uint8_t(byte)});
    }
+   else if(option=="--observe-midi-boundary"){
+    if(observe_midi_boundary)throw std::invalid_argument("Duplicate MIDI boundary observer");
+    observe_midi_boundary=true;
+   }
    else if(option=="--observe-sci0-rx-reads"){
     if(observe_sci0_rx_reads)throw std::invalid_argument("Duplicate SCI0 receive read observer option");
     observe_sci0_rx_reads=true;
@@ -576,7 +600,9 @@ int main(int argc,char**argv){
   host.observe_init_writes=observe_init_writes;
   host.observe_init_reads=observe_init_reads;
   host.observe_result_reads=observe_result_reads;
-  if(observe_init_writes||observe_init_reads||observe_result_reads)host.init_cpu_sample=[&]{
+  host.observe_midi_boundary=observe_midi_boundary;
+  sink.midi_observation_enabled=observe_midi_boundary;
+  if(observe_init_writes||observe_init_reads||observe_result_reads||observe_midi_boundary)host.init_cpu_sample=[&]{
    const auto state=cpu.snapshot();
    return yamanix::An1xInitWriteObserver::Cpu{state.npc,state.pir,state.ccr};
   };
@@ -677,6 +703,38 @@ int main(int argc,char**argv){
      <<",\"pc\":"<<e.pc<<",\"ccr\":"<<unsigned(e.ccr)<<",\"cycle\":"<<e.cycle<<",\"continuation\":";
     if(!e.continuation)std::cout<<"null";
     else {const auto&c=*e.continuation;
+     std::cout<<"{\"pc\":"<<c.pc<<",\"opcode\":"<<c.opcode<<",\"ccr\":"<<unsigned(c.ccr)<<",\"cycle\":"<<c.cycle<<'}';}
+    std::cout<<'}';
+   }
+   std::cout<<"]}";
+  }
+  std::cout<<",\"midi_input_snapshots\":";
+  if(!observe_midi_boundary)std::cout<<"null";
+  else {
+   std::cout<<'[';
+   for(std::size_t i=0;i<sink.midi_input_count;++i){
+    if(i)std::cout<<',';
+    const auto& e=sink.midi_input_samples[i];
+    std::cout<<"{\"cycle\":"<<e.cycle<<",\"level\":"<<unsigned(e.level)
+     <<",\"scr\":"<<unsigned(e.scr)<<",\"ssr\":"<<unsigned(e.ssr)<<'}';
+   }
+   std::cout<<']';
+  }
+  std::cout<<",\"midi_boundary_observations\":";
+  if(!observe_midi_boundary)std::cout<<"null";
+  else {
+   std::cout<<"{\"first\":"<<yamanix::An1xMidiBoundaryObserver::first
+    <<",\"last\":"<<yamanix::An1xMidiBoundaryObserver::last<<",\"per_group\":8,\"events\":[";
+   bool first=true;
+   const auto events=host.midi_boundary.events();
+   for(std::size_t i=0;i<events.size();++i){
+    if(!first)std::cout<<',';first=false;
+    const auto& e=events[i];
+    std::cout<<"{\"group\":"<<host.midi_boundary.event_group(i)<<",\"address\":"<<e.address
+     <<",\"data\":"<<e.data<<",\"mask\":"<<e.mask<<",\"pc\":"<<e.pc
+     <<",\"ccr\":"<<unsigned(e.ccr)<<",\"cycle\":"<<e.cycle<<",\"continuation\":";
+    if(!e.continuation)std::cout<<"null";
+    else {const auto& c=*e.continuation;
      std::cout<<"{\"pc\":"<<c.pc<<",\"opcode\":"<<c.opcode<<",\"ccr\":"<<unsigned(c.ccr)<<",\"cycle\":"<<c.cycle<<'}';}
     std::cout<<'}';
    }

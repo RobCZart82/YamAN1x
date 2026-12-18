@@ -62,6 +62,8 @@ private:
             auto& t=timeline;
             if(t.index_<t.input_.size() && t.input_[t.index_].cycle==cycle) {
                 const auto e=t.input_[t.index_];
+                if constexpr (requires { sink.observe_midi_input(e.channel, cycle, e.level); })
+                    sink.observe_midi_input(e.channel, cycle, e.level);
                 t.sci_.write_rx(e.channel,e.level,cycle);
                 ++t.index_;
                 return;

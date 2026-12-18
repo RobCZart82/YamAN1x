@@ -1,5 +1,23 @@
 # MAME Research Instructions
 
+## Matched MIDI boundary control
+
+The opt-in `--midi-control note-on-90-3c-64 --observe-midi-boundary`
+schedules 30 RXD0 line levels at 16 MHz, starting at cycle 160,000,256.
+The MAME timer records exact emulated event times and reads SCR/SSR with side
+effects disabled. It cannot be combined with `--midi-file`. The native probe
+uses three decimal `--midi-byte=CYCLE:BYTE` arguments at cycles 160000256,
+160005376 and 160010496 with byte values 144, 60 and 100. Add
+`--observe-midi-boundary` to capture up to eight SCI0 SCR writes, status reads
+and receive reads each within cycles 160000000–176000000.
+
+Compare fresh local captures with `tools/compare_midi_boundary.py`, supplying
+`--mame-trace`, `--mame-manifest` and both `--native-report` paths. The
+comparator verifies input schedule and profile, compares input-state samples
+and independently checks access address, lane, value, PC, CCR, time and next
+dispatch. An empty access window is reported as such. All files and ROMs stay
+local. This synthetic control does not validate physical MIDI or audio.
+
 This directory contains the reproducible, pinned-source MAME investigation used
 by the YamAN1x project. The research target is separate from the plugin core. It
 uses local Yamaha firmware as a read-only input; ROM images, captures and

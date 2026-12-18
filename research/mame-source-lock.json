@@ -36,7 +36,8 @@
     "mame-idle-panel-experiment.patch",
     "mame-init-write-observation.patch",
     "mame-init-read-observation.patch",
-    "mame-result-read-observation.patch"
+    "mame-result-read-observation.patch",
+    "mame-midi-boundary-control.patch"
   ],
   "generated_headers": {
     "src/mame/yamaha/yamanix_lcd_bus.h": "src/lcd_bus.h",
