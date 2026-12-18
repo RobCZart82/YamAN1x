@@ -1,5 +1,13 @@
 # Development status
 
+Current candidate: ordered multi-byte MIDI input for the native probe on
+`research/clocked-midi-sequence`, based on main `9a6fdcc`. Its synthetic
+three-byte Note On schedule and invalid-order checks pass; local build and
+CTest are green (140/140). This only verifies stimulus scheduling. Firmware
+acceptance, hardware behavior and audio remain unverified. Next compare the
+same bounded input against pinned MAME after the candidate merges and main
+checks pass.
+
 Both chips stayed silent in the clocked normal-boot probe. Next align the clocks at the first differing read, 0x440044. [Clocked comparison](DEVELOPMENT_LOG.md#clocked-velocity-comparison).
 
 PR #480 merged as `3a59ad2`. The local native VOP3 probe now has an opt-in,

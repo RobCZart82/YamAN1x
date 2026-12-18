@@ -195,13 +195,27 @@ def main(binary):
                         ("--observe-sci-writes", option), ("--observe-sci-writes=0:600000001",)):
             code, report = run([1000, 8, 10000], extra=options)
             require(code == 1 and report["status"] == "input_error", "Reject invalid SCI cycle windows")
+        midi_schedule = ("--midi-byte=1024:144", "--midi-byte=6144:60",
+                         "--midi-byte=11264:100")
+        image([0x40fe])
         for size in (8, 64):
-            code, report = run([10000, size, 10000], extra=("--midi-byte=1024:165",))
-            require(code == 0 and report["midi_input_events_consumed"] == 10,
-                    "Consume all ten scheduled MIDI line levels")
+            code, report = run([20000, size, 10000], extra=midi_schedule)
+            require(code == 0 and report["midi_input_events_consumed"] == 30
+                    and report["midi_byte_schedule"] == [
+                        {"cycle":1024,"byte":144},
+                        {"cycle":6144,"byte":60},
+                        {"cycle":11264,"byte":100}],
+                    "Consume and report ordered Note On bytes as ten line levels each")
+        for options in (("--midi-byte=1024:144", "--midi-byte=6143:60"),
+                        ("--midi-byte=6144:60", "--midi-byte=1024:144")):
+            code, report = run([20000, 8, 10000], extra=options)
+            require(code == 1 and report["status"] == "input_error",
+                    "Reject overlapping or out-of-order MIDI frames")
         code, report = run([10000, 8, 10000], extra=("--midi-byte=9000:165",))
         require(code == 1 and report["status"] == "input_error",
                 "Reject a MIDI frame that extends beyond the cycle limit")
+        image([0x7a00,0xff,0xffb1,0xfa00,0x688a,0x0b00,0xfa20,0x688a,
+               0x0b00,0xfaa5,0x688a,0x0b00,0x680b,0xeb7f,0x688b,0x40fe])
         require(report_off["sci0_rx_read_observations"] is None, "RX read observer is opt-in")
         rx_reference = None
         for size in (1, 8, 64):

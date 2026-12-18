@@ -1,5 +1,20 @@
 # First REAPER Sound Plan
 
+## Candidate — ordered multi-byte MIDI input for the native probe
+
+Candidate on branch `research/clocked-midi-sequence` from main
+`9a6fdcc83d39f76327854d1884e34ddafd9577d0`. The native probe accepts a
+bounded ordered sequence of cycle-scheduled MIDI bytes and reports the
+schedule. Synthetic tests cover a three-byte Note On, ten line levels per
+byte, ordering, overlap and cycle-limit validation; the full local CTest
+suite passes 140/140. This is input-harness validation only. It does not show
+that the firmware reads or accepts the note, and it does not produce audio.
+
+After merge and required main checks, compare the same unchanged local ROM and
+the pinned MAME build with identical three-byte input. Stop at the first
+SCI/MMIO or CPU-continuation difference; do not infer hardware acceptance or
+REAPER sound from this candidate.
+
 ## Merged — opt-in clock for the local VOP3 probe (#480)
 
 PR #480 adds a local-only, explicitly selected 48 kHz sample clock to the
