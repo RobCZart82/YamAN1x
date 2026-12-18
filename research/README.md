@@ -1,5 +1,18 @@
 # MAME Research Instructions
 
+## Reachable SCI1 setup control
+
+For the bounded SCI1 setup comparison, add
+`--boot-cpu-window 86732400:86732700` and
+`--observe-init-writes --init-write-window 86732400:86732700` to the
+matched MAME run. In the native probe use
+`--observe-startup-prefix=86732340:86732760` and
+`--observe-init-writes=86732400:86732700`. The wider native bus window
+allows selection by CPU cycle, as used by MAME. Compare with
+`tools/compare_sci1_setup.py` using the trace, manifest and both native
+reports. The control confirms an SCI1 write and its surrounding dispatches.
+It does not establish a path to SCI0 receive enablement.
+
 ## Bounded SCI0 reset comparison
 
 The optional `--observe-init-writes --init-write-window 300:550` on

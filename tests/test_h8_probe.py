@@ -2,10 +2,17 @@ import sys
 from pathlib import Path
 import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from run_h8_probe import configure_panel_profile, summarize_trace
+from run_h8_probe import configure_panel_profile, cycle_window, summarize_trace
 
 
 class ProbeTests(unittest.TestCase):
+    def test_explicit_cycle_window_bounds(self):
+        self.assertEqual(cycle_window("0:600000000"), (0, 600000000))
+        self.assertEqual(cycle_window("42:42"), (42, 42))
+        for value in ("", "1", "3:2", "-1:2", "0:600000001", "0:1:2"):
+            with self.subTest(value=value), self.assertRaises(Exception):
+                cycle_window(value)
+
     def test_panel_profile_is_explicit_and_does_not_inherit_a_previous_run(self):
         environment = {"YAMANIX_PANEL_PROFILE": "service", "OTHER": "kept"}
         configure_panel_profile(environment, "unmapped")

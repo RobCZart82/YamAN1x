@@ -99,6 +99,8 @@ def main():
                         help="Capture up to 16 reads per ADC/SCI device after the first timer IRQ")
     parser.add_argument("--observe-init-writes", action="store_true",
                         help="Capture up to 32 ADC/SCI configuration writes after the first timer IRQ")
+    parser.add_argument("--boot-cpu-window", type=cycle_window,
+                        help="Capture up to 128 CPU dispatches in inclusive FIRST:LAST cycles")
     parser.add_argument("--init-write-window", type=cycle_window,
                         help="Restrict initialization writes to inclusive FIRST:LAST CPU cycles")
     parser.add_argument("--midi-control", choices=("note-on-90-3c-64",),
@@ -161,9 +163,12 @@ def main():
         if midi_file:
             command.extend(["-midiin", str(midi_file)])
         environment = os.environ.copy()
-        if args.observe_init_writes or args.observe_init_reads or args.observe_result_reads or args.midi_control or args.observe_midi_boundary:
+        if args.boot_cpu_window or args.observe_init_writes or args.observe_init_reads or args.observe_result_reads or args.midi_control or args.observe_midi_boundary:
             # The matched-input comparison must not inherit unrelated experiments.
             environment = {k: v for k, v in environment.items() if not k.startswith("YAMANIX_")}
+        environment.pop("YAMANIX_BOOT_CPU_WINDOW", None)
+        if args.boot_cpu_window:
+            environment["YAMANIX_BOOT_CPU_WINDOW"] = ":".join(map(str, args.boot_cpu_window))
         environment.pop("YAMANIX_MIDI_CONTROL", None)
         environment.pop("YAMANIX_MIDI_BOUNDARY_TRACE", None)
         if args.midi_control:
@@ -212,6 +217,7 @@ def main():
                     "init_read_observation_enabled": args.observe_init_reads,
                     "init_write_observation_enabled": args.observe_init_writes,
                     "init_write_window": list(args.init_write_window) if args.init_write_window else None,
+                    "boot_cpu_window": list(args.boot_cpu_window) if args.boot_cpu_window else None,
                     "dsp_profile": args.dsp_profile, "dsp_hardware_validated": False,
                     "dms_board": args.dms_board, "panel_profile": args.panel_profile,
                     "vop3_bridge": str(bridge) if bridge else None,

@@ -1,5 +1,11 @@
 # Fejlesztési állapot — magyar összefoglaló
 
+A #492 beolvadt, a főági ellenőrzések sikeresek. A jelöltben 45
+utasításindítás és az SCI1 SCR=70 írás egyezett a MAME-referenciával
+mindkét natív futtatásban. A 0x00F7C6 írás ciklusa 86 732 524.
+Az SCI0 vételének engedélyezése és az első hang még nincs igazolva.
+[Mérési napló](DEVELOPMENT_LOG.md#sci1-setup-dispatch-control--2026-12-18-candidate).
+
 A #491 beolvadt, a főági ellenőrzések sikeresek. A jelöltben a 300–550.
 ciklus hat kiválasztott írása mindkét natív futtatásban egyezett a
 MAME-referenciával. Az SCI0 vezérlő nullázása a 366. ciklusban történt.

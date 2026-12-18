@@ -1,22 +1,18 @@
 # First REAPER Sound Plan
 
-## Active next step — identify a reachable SCI0 receive-enable decision
+## Active next step — trace the caller before SCI1 setup
 
-PR #491 merged at `198745c08d0d0a66cb03512c0c98435b92c2e4fe`; all
-three exact-main workflows passed. Its matched MIDI control produced no SCI0
-access in the bounded 160,000,000–176,000,000-cycle window.
+PR #492 merged as `03955df787b87759e7cb42cdf440302325a07cf3`; all three
+exact-main workflows passed. The SCI0 reset write matches pinned MAME at
+cycle 366. The candidate adds a reachable SCI1 control: 45 dispatches and
+the SCI1 SCR=70 write at cycle 86,732,524 match in both native slice sizes.
+[Measured comparison](DEVELOPMENT_LOG.md#sci1-setup-dispatch-control--2026-12-18-candidate).
 
-The candidate matches all six selected reset configuration writes in cycles
-300–550 against pinned MAME at both native slice sizes. The SCI0 SCR reset
-write supplies 00 at cycle 366, with exposed PC 0x000AD4 and CCR C4.
-[Measured comparison](DEVELOPMENT_LOG.md#sci0-reset-write-and-dispatch-context--2026-12-18-candidate).
-
-After the candidate merges and exact-main checks pass, identify a reachable
-SCI0 setup path and compare an observable branch or board input on both
-engines. Follow it to an actual SCR write with receive enabled only if the
-evidence supports that path. The reset comparison does not establish the
-enable decision, MIDI acceptance, hardware timing or REAPER audio. Keep the
-ROM unchanged and local.
+After the candidate merges and exact-main checks pass, trace the immediate
+caller before 0x00F124 and compare the input and branch leading to setup.
+Establish a separate observed path before claiming SCI0 receive enablement.
+The bounded control does not validate MIDI acceptance, physical timing,
+complete boot or REAPER audio. Keep the ROM unchanged and local.
 
 ## Active comparison note — 2026-12-18
 

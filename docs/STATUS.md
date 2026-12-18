@@ -1,5 +1,17 @@
 # Development status
 
+## Reachable SCI1 setup — candidate, 2026-12-18
+
+PR #492 merged as `03955df787b87759e7cb42cdf440302325a07cf3`; all
+exact-main workflows passed. Both native slice sizes match 45 dispatches and
+the SCI1 SCR=70 write at cycle 86,732,524 with pinned MAME. The write
+at 0x00F7C6 follows the call at 0x00F124. SCI0 enablement remains unproven.
+[Measured comparison](DEVELOPMENT_LOG.md#sci1-setup-dispatch-control--2026-12-18-candidate).
+
+The candidate's CI and review remain to be checked. The comparison uses
+experimental panel/DSP assumptions and a fixed two-cycle native control.
+Full boot, MIDI acceptance, physical timing and REAPER audio remain unverified.
+
 ## SCI0 reset comparison — candidate, 2026-12-18
 
 PR #491 merged at `198745c08d0d0a66cb03512c0c98435b92c2e4fe`; all
