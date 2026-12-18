@@ -1578,6 +1578,10 @@
           "required_notices": []
         },
         {
+          "path": "research/mame-init-write-observation.patch",
+          "required_notices": []
+        },
+        {
           "path": "research/mame-headless-trace.patch",
           "required_notices": []
         },

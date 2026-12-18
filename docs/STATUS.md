@@ -1,13 +1,14 @@
 # Development status
 
-The bounded fixed-control comparison now matches the first TSTR write,
-vector-40 request, CPU acceptance and short handler continuation in pinned
-MAME. The previous two-cycle difference was a sampling-point difference.
-Synthetic original-reference tests also cover vector reads, flags and RTE
-continuation. Next compare ADC and SCI initialization with matched inputs.
-The selected wait profile is unchanged. See the
-[development log](DEVELOPMENT_LOG.md#interrupt-entry-cpu-sampling-and-continuation--2026-12-18-candidate).
-No full boot, hardware or audio acceptance is claimed.
+PR #487 merged at `33b349a2a2c452445e61b558cd77aaa75a8c3b6c`. All three
+main workflows passed on that commit. The current candidate compares 32
+selected ADC/SCI initialization writes after the first timer IRQ. Both
+native slice sizes match pinned MAME on address, lane, data, PC, raw CCR,
+cycle and following dispatch. See the [development log](DEVELOPMENT_LOG.md#adc-and-sci-initialization-writes--2026-12-18-candidate).
+
+Readback remains the next bounded comparison after this candidate merges and
+main checks pass. The fixed two-cycle control and shared experimental DSP
+provide no full boot, hardware or REAPER audio acceptance.
 
 
 The exact main checks for #484 passed, including a targeted macOS retry after

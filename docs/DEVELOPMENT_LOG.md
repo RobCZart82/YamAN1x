@@ -1,3 +1,56 @@
+## ADC and SCI initialization writes — 2026-12-18 (candidate)
+
+[PR #487](https://github.com/RobCZart82/YamAN1x/pull/487) merged at
+`33b349a2a2c452445e61b558cd77aaa75a8c3b6c` from
+`e8ae048cccbdfe1589bc64928cb80f93b05b140b`. All five head checks and the
+three main workflows passed on the exact merge commit. The initial macOS jobs
+were not acquired due to documented hosted-runner capacity; only those jobs
+were retried after their workflows ended. Codex's summary failed and a separate
+comment explicitly reported the code-review usage limit. GitHub had no submitted
+reviews or threads. Ruleset 25910947 required zero approvals and resolved
+threads. No bypass was used.
+
+The optional observer compares the first 32 selected configuration writes
+after the first timer IRQ acceptance at 65,442,118. The 20 ADC and 12 SCI writes
+match in both native slice sizes and the pinned MAME reference. Each record
+includes aligned address, lane mask, data, exposed PC, raw CCR and CPU cycle,
+plus the following dispatch hook. The first ADC write is `0xFFFFE8 = 0x23`
+at cycle 65,634,896, PC `0x001B62`, CCR `0x21`. The first SCI write is
+`0xFFFFBA = 0x70` at 86,732,524, PC `0x00F7C8`, CCR `0x00`.
+The capture ends intentionally at cycle 87,221,620. No difference was found
+within this window.
+
+The unchanged local 1.04 ROM SHA-256 is
+`4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe`.
+The pinned MAME revision is `706dbb73281320c54d7c2f16262c1c3786f2be01`.
+The instrumented MAME binary and trace SHA-256 values are
+`2af4622804231e00cc47a15d14e4e6d0a11ef2a42c3a74944773493f684142ec` and
+`fddb0eb43b5e114cef5e6629aceb7fada481f90efe7c8c7658a9b23bc412f6a0`.
+The shared bridge SHA-256 is
+`d783c6940a5db5e45007a8d7555a0cb054ba63605b1fc3307650856b25fdc0a4`.
+Native report hashes for 4,096 and 1,000,000-cycle slices are
+`968d6dafe988f08f2d294e762c82741c067ab4bf47d64983071514602e399b7e`
+and `f8b4a19c0c968202a8673a0bd72e87dd01fcd951bfc547c8d5d5d35d490c7798`.
+Both runs reached 112 million cycles with zero ADC, idle panel, no MIDI and
+a shared experimental DSP with its sample clock disabled. The native run
+used the fixed two-cycle control; normal wait selection is unchanged.
+
+The source patch and comparison are reproducible using the locked MAME
+source and the instructions in [research](../research/README_HUN.md).
+Synthetic tests independently check address, lanes, values, flags, timing,
+following dispatch and incomplete captures. Local CTest passed 141/141.
+The first PR-head MAME build failed because Clang treated a range-loop copy
+as an error. The observer patch now binds the pair by const reference. The
+local MAME rebuild, source preflight and repeated 32-write comparison passed.
+The original head's Codex summary failed and its separate comment explicitly
+reported the code-review usage limit; GitHub recorded no submitted reviews or
+threads. The updated head needs its own checks and review diagnostics.
+
+This is a write-only bounded comparison. ADC/SCI reads, full boot, hardware,
+MIDI and REAPER audio remain unverified. Next compare the bounded reads and
+continuation after the candidate merges and main checks pass. Own CI and review
+remain pending.
+
 ## Interrupt-entry CPU sampling and continuation — 2026-12-18 (candidate)
 
 [PR #486](https://github.com/RobCZart82/YamAN1x/pull/486) merged at

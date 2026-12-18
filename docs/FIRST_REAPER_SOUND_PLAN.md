@@ -1,18 +1,22 @@
 # First REAPER Sound Plan
 
-## Active next step — compare ADC and SCI initialization
+## Active next step — compare ADC and SCI reads
 
-The fixed two-cycle diagnostic control now matches the first TSTR write,
-vector-40 request, CPU acceptance time, handler and first dispatch in pinned
-MAME. A bounded handler window also matches PC, opcode, flags and relative
-cycles. The earlier two-cycle difference was the last bus read versus CPU
-acceptance sampling point. See the [measured entry](DEVELOPMENT_LOG.md#interrupt-entry-cpu-sampling-and-continuation--2026-12-18-candidate).
+PR #487 merged at `33b349a2a2c452445e61b558cd77aaa75a8c3b6c`; all required
+checks passed on that exact main commit. The fixed two-cycle control matches
+the first timer IRQ and the bounded handler continuation in pinned MAME.
 
-Next compare the first ADC and SCI initialization transactions after this
-boundary with matched inputs. Stop at the first differing address, value,
-flags, time or continuation. Keep the selected wait profile for normal
-research runs. The fixed control and shared experimental DSP do not validate
-physical timing, full boot, hardware or REAPER audio.
+The next candidate compares the first 32 selected ADC/SCI configuration
+writes after cycle 65,442,118. Both native slice sizes match the reference on
+address, lane, data, exposed PC, raw CCR, CPU time and following dispatch.
+The first ADC write is at 65,634,896; the first SCI write is at 86,732,524.
+See the [measured comparison](DEVELOPMENT_LOG.md#adc-and-sci-initialization-writes--2026-12-18-candidate).
+
+After the candidate merges and main checks pass, compare bounded ADC/SCI
+reads and their continuation. Stop at the first reproducible difference.
+Normal runs keep the selected wait profile. The fixed control, zero ADC and
+shared experimental DSP do not validate physical timing, full boot, hardware
+or REAPER audio.
 
 ## Active comparison note — 2026-12-18
 

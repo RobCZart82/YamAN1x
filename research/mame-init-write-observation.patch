@@ -1,0 +1,74 @@
+--- a/src/mame/yamaha/yman1x.cpp
++++ b/src/mame/yamaha/yman1x.cpp
+@@ -102,6 +102,9 @@
+     yamanix::UploadControlContract m_upload_control[2];
+     void dsp_event(char op, offs_t address, u16 data, u16 mask);
+     void dsp_trace_end();
++    bool m_init_write_trace = false;
++    unsigned m_init_write_count = 0, m_init_pending = 0;
++    void init_write_observe(offs_t address, u16 data, u16 mask);
+     bool m_boot_irq_trace = false;
+     bool m_boot_prefix_trace = false;
+     bool m_boot_window_trace = false;
+@@ -181,6 +184,18 @@
+         fatalerror("Panel scan trace requires a bounded cycle window");
+     }
+     auto &space = m_maincpu->space(AS_PROGRAM);
++    const char *init_trace = std::getenv("YAMANIX_INIT_WRITE_TRACE");
++    m_init_write_trace = init_trace && !std::strcmp(init_trace, "1");
++    if (m_init_write_trace) {
++        for (const auto &range : { std::pair<offs_t, offs_t>{0xffffb0, 0xffffb3},
++                                  {0xffffb8, 0xffffbb}, {0xffffe8, 0xffffe9} })
++            space.install_write_tap(range.first, range.second, "yamanix_init_write",
++                [this](offs_t address, u16 &data, u16 mask) {
++                    if (!machine().side_effects_disabled())
++                        init_write_observe(address, data, mask);
++                });
++        logerror("YAMANIX INIT_WRITE_BEGIN version=1 capacity=32 first_cycle=65442118\n");
++    }
+     const bool hold_panel = std::getenv("YAMANIX_PANEL_HELD_CONTROL") != nullptr;
+     if (m_service_panel_profile || m_idle_panel_profile || m_panel_scan_trace)
+         m_panel_control_tap = space.install_read_tap(0x680000, 0x680001, "panel_control",
+@@ -256,6 +271,12 @@
+         unsigned(m_pks_instruction_context_trace.pre_roll_length()));
+     m_maincpu->set_yamanix_instruction_observer([this](u32 pc, u16 opcode, u8 ccr, const u16 *registers, u64 time_ns) {
+         m_pks_instruction_context_trace.observe(pc, opcode, ccr, registers, time_ns);
++        if (m_init_write_trace && m_init_pending) {
++            for (unsigned seq = m_init_write_count - m_init_pending; seq < m_init_write_count; ++seq)
++                logerror("YAMANIX INIT_WRITE_CONT seq=%u pc=%06x opcode=%04x ccr=%02x cycle=%llu\n",
++                    seq, pc, unsigned(opcode), unsigned(ccr), (unsigned long long)m_maincpu->total_cycles());
++            m_init_pending = 0;
++        }
+         if (m_boot_prefix_trace && m_boot_prefix_count < 128)
+             logerror("YAMANIX BOOT_PREFIX seq=%u pc=%06x opcode=%04x ccr=%02x cpu_cycle=%llu time_ns=%llu\n",
+                 m_boot_prefix_count++, pc, unsigned(opcode), unsigned(ccr),
+@@ -440,6 +461,19 @@
+             m_ticks, m_contract_enabled ? "firmware-contract" : "passive", m_upload_control[0].status(),
+             m_upload_control[1].status(), m_maincpu->space(AS_PROGRAM).read_byte(0x23cbc3));
+     ++m_ticks;
++}
++
++void an1x_state::init_write_observe(offs_t address, u16 data, u16 mask)
++{
++    const u64 cycle = m_maincpu->total_cycles();
++    const bool config = address == 0xffffb0 || address == 0xffffb8 ||
++        ((address == 0xffffb2 || address == 0xffffba || address == 0xffffe8) && (mask & 0xff00));
++    if (!config || !mask || cycle < 65442118 || m_init_write_count == 32)
++        return;
++    logerror("YAMANIX INIT_WRITE seq=%u address=%06x data=%04x mask=%04x pc=%06x ccr=%02x cycle=%llu\n",
++        m_init_write_count++, address, data & mask, mask, m_maincpu->pc(),
++        unsigned(m_maincpu->state_int(h83002_device::H8_CCR)), (unsigned long long)cycle);
++    ++m_init_pending;
+ }
+ 
+ void an1x_state::sci_access(unsigned channel, char op, offs_t address, u16 data, u16 mask)
+@@ -498,6 +532,9 @@
+ 
+ void an1x_state::dsp_trace_end()
+ {
++    if (m_init_write_trace)
++        logerror("YAMANIX INIT_WRITE_END count=%u pending=%u limit_reached=%u\n",
++            m_init_write_count, m_init_pending, unsigned(m_init_write_count == 32));
+     if (m_boot_window_trace)
+         logerror("YAMANIX BOOT_WINDOW_END first=%llu last=%llu count=%u dropped=%llu\n",
+             (unsigned long long)m_boot_window_first, (unsigned long long)m_boot_window_last,
