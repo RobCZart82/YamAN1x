@@ -28,6 +28,13 @@ patch -p1 < /absolute/path/to/mame-sci-access-observation.patch
 patch -p1 < /absolute/path/to/mame-pks-operand-context.patch
 patch -p1 < /absolute/path/to/mame-pks-source-context.patch
 patch -p1 < /absolute/path/to/mame-pks-instruction-context.patch
+patch -p1 < /absolute/path/to/mame-boot-irq-observation.patch
+patch -p1 < /absolute/path/to/mame-boot-prefix-observation.patch
+patch -p1 < /absolute/path/to/mame-boot-dispatch-window.patch
+patch -p1 < /absolute/path/to/mame-panel-scan-observation.patch
+patch -p1 < /absolute/path/to/mame-panel-held-control.patch
+patch -p1 < /absolute/path/to/mame-idle-panel-experiment.patch
+patch -p1 < /absolute/path/to/mame-init-write-observation.patch
 make SUBTARGET=yamanix SOURCES=src/mame/yamaha/yman1x.cpp OSD=mac NO_USE_MIDI=1 NO_USE_PORTAUDIO=1 USE_QTDEBUG=0 USE_TAPTUN=0 USE_PCAP=0 REGENIE=1 -j4
 ```
 
@@ -222,3 +229,22 @@ A futtató a választott profilt a manifesztben rögzíti. A helyi, két
 szeletmérettel készült jelentések összehasonlítását és a futtatási példát az
 [angol útmutató](README.md#matched-idle-panel-timer-comparison) tartalmazza.
 A megfigyelt időeltérés nem bizonyít teljes firmware- vagy hangelfogadást.
+
+## ADC- és SCI-inicializálási írások megfigyelése
+
+A választható `--observe-init-writes` legfeljebb 32 konfigurációs írást
+rögzít a 65 442 118. ciklustól. Az igazított cím, a bájtmaszk, az adat,
+a MAME által mutatott PC, a nyers CCR és a CPU-ciklus mellett a következő
+utasításindítás megfigyelése is megmarad. A 32 eseményes határ szándékos.
+Az alapértelmezett futtatás változatlan. Az olvasásokat ez a próba nem méri,
+és nem igazol hardveres egyezést.
+
+Használd a változatlan helyi 1.04 ROM-ot, a nyugalmi panelt és a közös,
+kísérleti DSP-t kikapcsolt mintavételi órajellel. A
+`tools/run_h8_probe.py` kapja meg a `--observe-init-writes` kapcsolót.
+A helyi próba kapcsolói
+`--fixed-two-cycle-bus-control --adc-scan=0,0,0,0,0,0,0,0 --observe-init-writes`.
+Futtasd 112 000 000 ciklusig 4 096 és 1 000 000 ciklusos szeletekkel.
+A nyomot és a két jelentést a `tools/compare_init_writes.py` hasonlítja
+össze. A nyers felvételek és a ROM helyben maradnak. A rögzített MAME-verzió
+és a javítások sorrendje a `research/mame-source-lock.json` fájlban található.

@@ -29,6 +29,15 @@ def main(binary):
             require(report["firmware_boot_accepted"] is False, "Bounded progress is never boot acceptance")
             return result.returncode, report
         image([0x40fe])
+        code, normal = run([64, 8, 10000])
+        observed_code, observed = run([64, 8, 10000], extra=("--observe-init-writes",))
+        require(code == observed_code == 0 and normal["init_write_observations"] is None and
+                observed["init_write_observations"] == dict(capacity=32, first_cycle=65442118, events=[]),
+                "Initialization observation is opt-in and excludes the earlier boot")
+        for field in ("status", "completed_slice_cycles", "peripheral_cycle", "cpu_failed", "fault_access"):
+            require(normal[field] == observed[field], "Observer does not change execution")
+        code, report = run([64, 8, 10000], extra=("--observe-init-writes",)*2)
+        require(code == 1 and report["status"] == "input_error", "Duplicate observer rejected")
         for slice_size in (1, 8, 64):
             code, normal = run([64, slice_size, 10000])
             fixed_code, fixed = run([64, slice_size, 10000], extra=("--fixed-two-cycle-bus-control",))

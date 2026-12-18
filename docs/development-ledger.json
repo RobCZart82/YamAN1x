@@ -9079,16 +9079,29 @@
         },
         "observer_drops": 0
       }
-    }
-  ],
-  "pending_changes": [
+    },
     {
+      "pr": 487,
       "title": "Compare interrupt entry at the CPU acceptance boundary",
-      "branch": "research/interrupt-entry-sampling-20261218",
-      "status": "candidate",
-      "base_commit": "b069ee032fe2324e2f8b9d071626e609de211825",
-      "scope": "Record CPU and last-bus IRQ timestamps, compare bounded handler continuation and test original H8H interrupt entry and RTE.",
-      "reference": "Pinned MAME 706dbb73281320c54d7c2f16262c1c3786f2be01; archive acffc3d3c4d8ffab148d07de5ab0416e54841a1ac99375cfdf641eec5eca7a6e.",
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/487",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "e8ae048cccbdfe1589bc64928cb80f93b05b140b",
+      "merge_commit": "33b349a2a2c452445e61b558cd77aaa75a8c3b6c",
+      "merged_at_utc": "2026-12-18T13:57:22Z",
+      "pr_head_check_runs": [
+        50304181976,
+        50304182172,
+        50304182183
+      ],
+      "main_check_runs": [
+        50310007486,
+        50310007533,
+        50310007566
+      ],
+      "pr_head_checks": "Three platforms, initial-decode MSan and MAME research build passed. Confirmed hosted macOS acquisition failures were retried only after the containing workflows completed.",
+      "main_checks": "Three platforms, initial-decode MSan and MAME research build passed on the exact merge commit.",
+      "review": "Codex summary failed; a separate PR comment explicitly reported the code-review usage limit. GitHub submitted reviews and threads: 0. Ruleset 25910947 required zero approvals and resolved threads; no bypass used.",
       "local_observations": {
         "mame_trace_sha256": "8e37f032abd7e23abdaba40731fb64a1de25ad450756ad0ae97aae37ccd2fc4d",
         "mame_executable_sha256": "c32ca1db16d8f0b35697021b18ea78d5256b2f645ebc9f89c59e759829269176",
@@ -9118,11 +9131,62 @@
           65442160
         ],
         "observer_drops": 0
+      }
+    }
+  ],
+  "pending_changes": [
+    {
+      "title": "Compare bounded ADC and SCI initialization writes",
+      "branch": "research/adc-sci-init-comparison-20261218",
+      "status": "candidate",
+      "base_commit": "33b349a2a2c452445e61b558cd77aaa75a8c3b6c",
+      "scope": "Compare the first 32 selected ADC and SCI configuration writes after the first timer IRQ, including lane, value, exposed PC, raw CCR, CPU time and following dispatch.",
+      "reference": {
+        "mame_commit": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+        "mame_archive_sha256": "acffc3d3c4d8ffab148d07de5ab0416e54841a1ac99375cfdf641eec5eca7a6e"
       },
-      "limitations": "Fixed two-cycle control only. Selected wait profile unchanged; shared experimental DSP. No full boot, physical hardware, MIDI or audio acceptance.",
-      "next_step": "Compare the first ADC and SCI initialization accesses after this boundary with matched inputs.",
-      "local_validation": "Full CTest 140/140 passed; original H8H synthetic entry and RTE plus 200000 slices passed; two native captures and pinned MAME bounded window matched.",
-      "automated_review": "Pending exact-head review diagnostics; no outcome claimed."
+      "local_observations": {
+        "rom_sha256": "4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe",
+        "mame_binary_sha256": "1e157c31e41d39f540fef6300e4e00b8058835f0166721b707a3b1abd0793da3",
+        "bridge_sha256": "d783c6940a5db5e45007a8d7555a0cb054ba63605b1fc3307650856b25fdc0a4",
+        "native_binary_sha256": "fde459294dcae6de111bc5c4070d3861972e98996eea72ee55d4f96bb043e064",
+        "mame_trace_sha256": "fddb0eb43b5e114cef5e6629aceb7fada481f90efe7c8c7658a9b23bc412f6a0",
+        "native_report_sha256": [
+          "968d6dafe988f08f2d294e762c82741c067ab4bf47d64983071514602e399b7e",
+          "f8b4a19c0c968202a8673a0bd72e87dd01fcd951bfc547c8d5d5d35d490c7798"
+        ],
+        "native_slices": [
+          4096,
+          1000000
+        ],
+        "cycle_budget": 112000000,
+        "first_cycle": 65442118,
+        "events": 32,
+        "adc_writes": 20,
+        "sci_writes": 12,
+        "first_difference": null,
+        "first_adc": {
+          "address": "0xFFFFE8",
+          "value": "0x23",
+          "cycle": 65634896,
+          "pc": "0x001B62",
+          "ccr": "0x21"
+        },
+        "first_sci": {
+          "address": "0xFFFFBA",
+          "value": "0x70",
+          "cycle": 86732524,
+          "pc": "0x00F7C8",
+          "ccr": "0x00"
+        },
+        "last_write_cycle": 87221620,
+        "observer_pending": 0,
+        "input_profile": "Local unchanged 1.04 ROM, idle panel, zero ADC, shared experimental VOP3 bridge without sample clock or MIDI; native fixed two-cycle control."
+      },
+      "local_validation": "Full CTest 141/141 passed; source-lock patch preflight passed. Independent observer and comparison tests cover lanes, values, flags, timing and following dispatch.",
+      "limitations": "Selected writes only, capped at 32; reads and later execution are not compared. No hardware, full boot, MIDI, audio or REAPER acceptance.",
+      "next_step": "After merge and exact-main checks, compare bounded ADC/SCI reads and subsequent dispatches with matched inputs; stop at the first difference.",
+      "automated_review": "Pending exact-head diagnostics; no outcome claimed."
     }
   ],
   "audit_correction": {
