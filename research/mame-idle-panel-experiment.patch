@@ -1,0 +1,48 @@
+--- a/src/mame/yamaha/yman1x.cpp
++++ b/src/mame/yamaha/yman1x.cpp
+@@ -65,7 +65,7 @@
+     void panel_scan_trace_end();
+     u8 m_test_panel_port6 = 0xff;
+     memory_passthrough_handler m_panel_control_tap;
+-    bool m_service_panel_profile = false, m_panel_scan_trace = false;
++    bool m_service_panel_profile = false, m_idle_panel_profile = false, m_panel_scan_trace = false;
+     u64 m_panel_scan_first = 0, m_panel_scan_last = 0, m_panel_scan_count = 0, m_panel_scan_dropped = 0;
+     TIMER_CALLBACK_MEMBER(trace_tick);
+     void sci_state(unsigned tick);
+@@ -153,9 +153,13 @@
+         m_dms_installed ? "installed" : "absent", m_dms_installed ? 0xfb : 0xff);
+     start_bridge();
+     if (const char *panel = std::getenv("YAMANIX_PANEL_PROFILE")) {
+-        if (std::strcmp(panel, "service"))
++        if (!std::strcmp(panel, "service"))
++            m_service_panel_profile = true;
++        else if (!std::strcmp(panel, "idle-experiment")) {
++            m_idle_panel_profile = true;
++            logerror("YAMANIX PANEL_PROFILE profile=idle-experiment hardware_validated=0\n");
++        } else
+             fatalerror("Unknown YAMANIX_PANEL_PROFILE");
+-        m_service_panel_profile = true;
+     }
+     const char *panel_trace = std::getenv("YAMANIX_PANEL_SCAN_TRACE");
+     if (panel_trace && std::strcmp(panel_trace, "1"))
+@@ -178,7 +182,7 @@
+     }
+     auto &space = m_maincpu->space(AS_PROGRAM);
+     const bool hold_panel = std::getenv("YAMANIX_PANEL_HELD_CONTROL") != nullptr;
+-    if (m_service_panel_profile || m_panel_scan_trace)
++    if (m_service_panel_profile || m_idle_panel_profile || m_panel_scan_trace)
+         m_panel_control_tap = space.install_read_tap(0x680000, 0x680001, "panel_control",
+         [this, hold_panel](offs_t, u16 &value, u16 mask) {
+             if (!(mask & 0xff00) || machine().side_effects_disabled()) return;
+@@ -186,7 +190,10 @@
+             const unsigned selector = ((pins >> 2) & 1) | (pins & 2) | ((pins & 1) << 2);
+             unsigned rows = (value >> 8) & 0xff;
+             const u64 ns = machine().time().as_ticks(1000000000);
+-            if (m_service_panel_profile) {
++            if (m_idle_panel_profile) {
++                rows = 0xff;
++                value = (value & 0x00ff) | (rows << 8);
++            } else if (m_service_panel_profile) {
+                 rows = 0xff;
+                 if (hold_panel || ns < 4200000000ULL) {
+                     if (selector == 5) rows &= ~0x08u;

@@ -2,10 +2,21 @@ import sys
 from pathlib import Path
 import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from run_h8_probe import summarize_trace
+from run_h8_probe import configure_panel_profile, summarize_trace
 
 
 class ProbeTests(unittest.TestCase):
+    def test_panel_profile_is_explicit_and_does_not_inherit_a_previous_run(self):
+        environment = {"YAMANIX_PANEL_PROFILE": "service", "OTHER": "kept"}
+        configure_panel_profile(environment, "unmapped")
+        self.assertEqual(environment, {"OTHER": "kept"})
+        configure_panel_profile(environment, "idle-experiment")
+        self.assertEqual(environment["YAMANIX_PANEL_PROFILE"], "idle-experiment")
+        configure_panel_profile(environment, "service")
+        self.assertEqual(environment["YAMANIX_PANEL_PROFILE"], "service")
+        with self.assertRaises(ValueError):
+            configure_panel_profile(environment, "unknown")
+
     def test_startup_message_is_not_cpu_execution(self):
         result = summarize_trace(["YAMANIX research harness: H8 active", "YAMANIX PC tick=0 pc=000000"])
         self.assertFalse(result["h8_cpu_progress_observed"])

@@ -32,7 +32,8 @@
     "mame-boot-prefix-observation.patch",
     "mame-boot-dispatch-window.patch",
     "mame-panel-scan-observation.patch",
-    "mame-panel-held-control.patch"
+    "mame-panel-held-control.patch",
+    "mame-idle-panel-experiment.patch"
   ],
   "generated_headers": {
     "src/mame/yamaha/yamanix_lcd_bus.h": "src/lcd_bus.h",

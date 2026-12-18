@@ -1,5 +1,13 @@
 # Development status
 
+The exact main checks for #484 passed, including a targeted macOS retry after
+confirmed hosted-runner capacity failure. The matched idle-panel experiment
+now observes the same first TSTR address, value and flags, but different
+timing. The first local dispatch interval observed is 2 MAME cycles versus 3
+project cycles. This is a bounded comparison with an experimental shared DSP
+model. It does not establish hardware or audio acceptance. See the
+[development log](DEVELOPMENT_LOG.md#matched-idle-panel-timer-comparison--2026-12-18-candidate).
+
 PR #483 merged to main as `a358538ae009ceda963518144b3f3dcbbaf36c7f` on
 2026-12-18. Its exact-head platform checks and initial-decode MSan passed, as
 did the required platform checks and MSan on the merge commit. The previous

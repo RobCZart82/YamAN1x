@@ -69,6 +69,15 @@ def summarize_trace(lines):
     return result
 
 
+def configure_panel_profile(environment, profile):
+    """Select an explicit research input profile for this run."""
+    if profile not in ("unmapped", "idle-experiment", "service"):
+        raise ValueError("Unknown panel profile")
+    environment.pop("YAMANIX_PANEL_PROFILE", None)
+    if profile != "unmapped":
+        environment["YAMANIX_PANEL_PROFILE"] = profile
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mame", type=Path, required=True)
@@ -82,6 +91,8 @@ def main():
                         help="firmware-contract is experimental, not hardware-validated")
     parser.add_argument("--dms-board", choices=("absent", "installed"), default="absent",
                         help="installed grounds P92 per service schematic; absent preserves the earlier input")
+    parser.add_argument("--panel-profile", choices=("unmapped", "idle-experiment", "service"),
+                        default="unmapped", help="Explicit research panel input; idle-experiment returns FF")
     parser.add_argument("--bridge", type=Path,
                         help="Explicit local VOP3 register bridge library; requires firmware-contract")
     parser.add_argument("--eg-readback", choices=("zero", "an1x-level-experiment"), default="zero",
@@ -125,6 +136,7 @@ def main():
         environment["YAMANIX_DSP_PROFILE"] = args.dsp_profile
         environment["YAMANIX_DMS_BOARD"] = args.dms_board
         environment["YAMANIX_EG_READBACK"] = args.eg_readback
+        configure_panel_profile(environment, args.panel_profile)
         environment.pop("YAMANIX_VOP3_BRIDGE", None)
         environment.pop("YAMANIX_DSP_SAMPLE_CLOCK", None)
         if bridge:
@@ -146,7 +158,8 @@ def main():
                                     "sha256": hashlib.sha256(midi_file.read_bytes()).hexdigest()}
                                    if midi_file else None),
                     "dsp_profile": args.dsp_profile, "dsp_hardware_validated": False,
-                    "dms_board": args.dms_board, "vop3_bridge": str(bridge) if bridge else None,
+                    "dms_board": args.dms_board, "panel_profile": args.panel_profile,
+                    "vop3_bridge": str(bridge) if bridge else None,
                     "dsp_sample_execution": args.dsp_sample_clock != "disabled",
                     "dsp_sample_clock": args.dsp_sample_clock,
                     "dsp_sample_rate_hz": 48000 if args.dsp_sample_clock == "assumed-48k" else None,

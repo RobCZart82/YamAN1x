@@ -1,5 +1,19 @@
 # First REAPER Sound Plan
 
+## Active next step — isolate the observed dispatch interval
+
+The matched idle-panel captures now reach the same first TSTR write with
+different cycle counts. A bounded window has matching PC, opcode and flags at
+its start, followed by a 2-cycle MAME interval and a 3-cycle project interval.
+See the [measured comparison](DEVELOPMENT_LOG.md#matched-idle-panel-timer-comparison--2026-12-18-candidate).
+First reproduce the interval with independent ROM-free instruction timing
+tests against the pinned MAME H8 implementation. Establish the sampling
+boundaries before correcting any demonstrated timing behavior. Repeat the
+matched TSTR/request/acceptance comparison, then follow ADC and SCI
+initialization. Stop at each reproducible difference. The shared experimental
+DSP model and bounded captures do not establish full hardware or REAPER audio
+acceptance.
+
 ## Active comparison note — 2026-12-18
 
 PR #483 merged at `a358538ae009ceda963518144b3f3dcbbaf36c7f`. Initial bounded

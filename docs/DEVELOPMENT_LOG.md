@@ -1,3 +1,69 @@
+## Matched idle-panel timer comparison — 2026-12-18 (candidate)
+
+PR #484 merged at `c01dc6c3d1ba2613326ee35240d5257f7638b7e8` from
+`193c83fd9702f6e04284a3200ca11a614e630e2f`. Its three platform checks
+and initial-decode MSan passed on the PR head. Exact-main run `50265486114`
+completed successfully on attempt 2 after only the cancelled macOS job was
+retried. The first attempt's annotation reported that a hosted macOS arm64
+runner was not acquired after multiple attempts because of capacity. MSan run
+`50265486242` also passed on the merge commit. The Codex summary failed on
+`dd7aa76509e8dd3c06343d93c10217df1df2f7a3`; its separate comment explicitly
+reported the code-review usage limit. GitHub recorded zero submitted reviews
+and zero inline comments. The active ruleset required zero approvals and
+resolved threads; no bypass was used. This is not a clean automated review.
+
+The candidate adds an opt-in MAME idle-panel readback experiment and an
+explicit runner setting. The default remains unmapped. Both instruments use
+all-released `FF` panel input, zero ADC inputs, no MIDI and the experimental
+unclocked VOP3 register/level model. The MAME H8 core is the pinned upstream
+reference with observation hooks. Both instruments share the project VOP3
+bridge/model, so this is not independent DSP or hardware validation. The local
+1.04 ROM remained unchanged (SHA-256
+`4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe`).
+
+Two seven-second MAME runs produced identical trace SHA-256
+`13ed8bc59a02ac597163ffbe57ca753a18dd934632f109dc5a5f64e9585a0d4c`.
+The IRQ observer retained 6,945 events with zero drops or pending events.
+The executable SHA-256 was
+`c32ca1db16d8f0b35697021b18ea78d5256b2f645ebc9f89c59e759829269176`;
+the local bridge SHA-256 was
+`d783c6940a5db5e45007a8d7555a0cb054ba63605b1fc3307650856b25fdc0a4`.
+Two native 100-million-cycle runs at 4,096- and 1,000,000-cycle slices
+retained identical TSTR, IRQ and SCI observations with zero drops. Their
+report hashes were
+`f3a5f079f245ef6ee6e1257ac5c89ba11c3c0189833c43c1e539bc5db985c4e5`
+and `993dae560cb4bfd2cf27ec60412bc5e2bb1287ded1ee79faf724a09c093dd0e1`.
+
+At the first TSTR write, address `0xFFFF60`, byte `FF`, PC `0x000B5E`
+and CCR `29` agree. The observed time differs: MAME 8,262,708 cycles
+(516,419,250 ns), project 11,925,102 cycles. The first timer request is vector
+40 in both, at 65,442,104 and 95,318,896 cycles respectively. Acceptance
+enters `0x0015B8` in both at 65,442,118 and 95,318,910 cycles, with raw
+observer CCR `E5` and `C0`. These raw values are retained without
+assuming identical sampling semantics. Neither capture establishes SCI0
+receive acceptance.
+
+A separate bounded dispatch window begins at PC `0x000B54`. The next observed
+PC, opcode and CCR agree, while the first relative interval is 2 MAME cycles
+and 3 project cycles. MAME window trace SHA-256
+`42ba83dbb99490c75f8aded73ab9b07ac76ec69ea0eca20bfc2d78cc974fd497`;
+native window report hashes
+`064c6327ee70472fcd23206f2c396f9ed0c9de8870c3e05d5d2caa72944db1bb`
+and `cb43d3fd608c9b51c2fe4179e844dbd198b55af0d7417bcb8df151cba0c41f95`.
+This establishes a local timing difference in the observed window, not the
+first difference in the entire boot trace. Raw captures and ROM remain local.
+
+The new comparison tool verifies the MAME trace manifest, checks the selected
+profiles and two native observation sets, and reports the first differing field
+for each boundary. Independent synthetic tests cover address, value, flags,
+timing and continuation. The 20-patch MAME preflight and local MAME build
+passed. Local CTest passed 140/140 after adding the new patch to the existing
+source-notice coverage list. Next, isolate the observed instruction-interval
+difference with ROM-free instruction tests against the pinned H8 reference
+before changing timing. Then repeat the matched comparison and continue to
+ADC and SCI initialization. No audio, REAPER, hardware or full-boot acceptance
+is claimed.
+
 ## PR #483 merged; bounded timer/IRQ pre-roll is not profile-matched — 2026-12-18
 
 PR [#483](https://github.com/RobCZ82/YamAN1x/pull/483) merged to main at
