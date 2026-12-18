@@ -1578,6 +1578,10 @@
           "required_notices": []
         },
         {
+          "path": "research/mame-result-read-observation.patch",
+          "required_notices": []
+        },
+        {
           "path": "research/mame-init-read-observation.patch",
           "required_notices": []
         },

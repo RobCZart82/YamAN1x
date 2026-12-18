@@ -1,0 +1,76 @@
+--- a/src/mame/yamaha/yman1x.cpp
++++ b/src/mame/yamaha/yman1x.cpp
+@@ -102,6 +102,9 @@
+     yamanix::UploadControlContract m_upload_control[2];
+     void dsp_event(char op, offs_t address, u16 data, u16 mask);
+     void dsp_trace_end();
++    bool m_result_read_trace = false;
++    unsigned m_result_read_count = 0, m_result_read_pending = 0, m_result_reads[3] = {};
++    void result_read_observe(offs_t address, u16 data, u16 mask);
+     bool m_init_read_trace = false;
+     unsigned m_init_read_count = 0, m_init_read_pending = 0, m_init_adc_reads = 0, m_init_sci_reads = 0;
+     void init_read_observe(offs_t address, u16 data, u16 mask);
+@@ -187,6 +190,18 @@
+         fatalerror("Panel scan trace requires a bounded cycle window");
+     }
+     auto &space = m_maincpu->space(AS_PROGRAM);
++    const char *result_trace = std::getenv("YAMANIX_RESULT_READ_TRACE");
++    m_result_read_trace = result_trace && !std::strcmp(result_trace, "1");
++    if (m_result_read_trace) {
++        for (const auto &range : { std::pair<offs_t, offs_t>{0xffffb2, 0xffffb5},
++                                  {0xffffba, 0xffffbd}, {0xffffe0, 0xffffe7} })
++            space.install_read_tap(range.first, range.second, "yamanix_result_read",
++                [this](offs_t address, u16 &data, u16 mask) {
++                    if (!machine().side_effects_disabled())
++                        result_read_observe(address, data, mask);
++                });
++        logerror("YAMANIX RESULT_READ_BEGIN version=1 capacity_per_group=8 first_cycle=65442118\n");
++    }
+     const char *read_trace = std::getenv("YAMANIX_INIT_READ_TRACE");
+     m_init_read_trace = read_trace && !std::strcmp(read_trace, "1");
+     if (m_init_read_trace) {
+@@ -286,6 +301,12 @@
+         unsigned(m_pks_instruction_context_trace.pre_roll_length()));
+     m_maincpu->set_yamanix_instruction_observer([this](u32 pc, u16 opcode, u8 ccr, const u16 *registers, u64 time_ns) {
+         m_pks_instruction_context_trace.observe(pc, opcode, ccr, registers, time_ns);
++        if (m_result_read_trace && m_result_read_pending) {
++            for (unsigned seq = m_result_read_count - m_result_read_pending; seq < m_result_read_count; ++seq)
++                logerror("YAMANIX RESULT_READ_CONT seq=%u pc=%06x opcode=%04x ccr=%02x cycle=%llu\n",
++                    seq, pc, unsigned(opcode), unsigned(ccr), (unsigned long long)m_maincpu->total_cycles());
++            m_result_read_pending = 0;
++        }
+         if (m_init_read_trace && m_init_read_pending) {
+             for (unsigned seq = m_init_read_count - m_init_read_pending; seq < m_init_read_count; ++seq)
+                 logerror("YAMANIX INIT_READ_CONT seq=%u pc=%06x opcode=%04x ccr=%02x cycle=%llu\n",
+@@ -484,6 +505,21 @@
+     ++m_ticks;
+ }
+ 
++void an1x_state::result_read_observe(offs_t address, u16 data, u16 mask)
++{
++    const u64 cycle = m_maincpu->total_cycles();
++    const int group = address >= 0xffffe0 && address <= 0xffffe6 ? 0 :
++        (address == 0xffffb2 || address == 0xffffba) ? 1 :
++        (address == 0xffffb4 || address == 0xffffbc) ? 2 : -1;
++    if (!mask || group < 0 || cycle < 65442118 || m_result_reads[group] == 8)
++        return;
++    ++m_result_reads[group];
++    logerror("YAMANIX RESULT_READ seq=%u address=%06x data=%04x mask=%04x pc=%06x ccr=%02x cycle=%llu\n",
++        m_result_read_count++, address, data & mask, mask, m_maincpu->pc(),
++        unsigned(m_maincpu->state_int(h83002_device::H8_CCR)), (unsigned long long)cycle);
++    ++m_result_read_pending;
++}
++
+ void an1x_state::init_read_observe(offs_t address, u16 data, u16 mask)
+ {
+     const u64 cycle = m_maincpu->total_cycles();
+@@ -569,6 +605,9 @@
+ 
+ void an1x_state::dsp_trace_end()
+ {
++    if (m_result_read_trace)
++        logerror("YAMANIX RESULT_READ_END count=%u adc=%u status=%u receive=%u pending=%u\n",
++            m_result_read_count, m_result_reads[0], m_result_reads[1], m_result_reads[2], m_result_read_pending);
+     if (m_init_read_trace)
+         logerror("YAMANIX INIT_READ_END count=%u adc=%u sci=%u pending=%u\n",
+             m_init_read_count, m_init_adc_reads, m_init_sci_reads, m_init_read_pending);

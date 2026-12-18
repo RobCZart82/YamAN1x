@@ -36,6 +36,7 @@ patch -p1 < /absolute/path/to/mame-panel-held-control.patch
 patch -p1 < /absolute/path/to/mame-idle-panel-experiment.patch
 patch -p1 < /absolute/path/to/mame-init-write-observation.patch
 patch -p1 < /absolute/path/to/mame-init-read-observation.patch
+patch -p1 < /absolute/path/to/mame-result-read-observation.patch
 make SUBTARGET=yamanix SOURCES=src/mame/yamaha/yman1x.cpp OSD=mac NO_USE_MIDI=1 NO_USE_PORTAUDIO=1 USE_QTDEBUG=0 USE_TAPTUN=0 USE_PCAP=0 REGENIE=1 -j4
 ```
 
@@ -270,3 +271,22 @@ A `tools/compare_init_reads.py` a `--mame-trace`, `--mame-manifest`
 A felvételek helyben maradnak. A próba az ADC kontrollablakot és az első
 SCI-olvasásokat vizsgálja, a későbbi eredményregisztereket és a teljes
 hardveres működést nem igazolja.
+
+## ADC-eredmény és SCI-állapot, illetve -vétel
+
+A `--observe-result-reads` az első időzítő-megszakítás után csoportonként
+legfeljebb 8 ADC-eredmény-, SCI-állapot- és SCI-vételi olvasást rögzít.
+A cím, bájtmaszk, adat, PC, nyers CCR és CPU-ciklus mellett a következő
+utasításindítás is szerepel. A három külön határ megőrzi a későbbi olvasásokat
+az ismételt lekérdezések mellett.
+
+A MAME futtatójának és a helyi próbának is add meg a
+`--observe-result-reads` kapcsolót. A helyi próba további kapcsolói
+`--fixed-two-cycle-bus-control` és `--adc-scan=0,0,0,0,0,0,0,0`.
+A nyugalmi panellel, közös kísérleti DSP-vel és kikapcsolt mintavételi
+órajel mellett futtasd 112 000 000 ciklusig, 4 096 és 1 000 000 ciklusos
+szeletekkel. A `tools/compare_result_reads.py` a `--mame-trace`,
+`--mame-manifest` és ismételt `--native-report` argumentumokkal jelzi
+az első eltérést. A ROM és a nyers felvételek helyben maradnak.
+
+A MIDI nélküli vételi olvasás önmagában nem igazolja egy hangjegy fogadását.

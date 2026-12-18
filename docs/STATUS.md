@@ -1,14 +1,15 @@
 # Development status
 
-PR #488 merged at `7a888cbb7d97f4364fe7698456aa7aaeb3cdc829`; all three
-main workflows passed. The candidate compares the first 16 ADC and 16 SCI
-reads after the first timer IRQ. Both native slice sizes match pinned MAME on
-address, lane, value, exposed PC, raw CCR, CPU cycle and following dispatch.
-See the [development log](DEVELOPMENT_LOG.md#adc-and-sci-initialization-reads--2026-12-18-candidate).
+PR #489 merged at `e235eebab004687bcd2adef6d3f438b79d7fd1df`; all three
+main workflows passed. The candidate compares eight ADC result reads, eight
+SCI status reads and eight SCI receive reads after the first timer IRQ.
+Both native slice sizes match pinned MAME on address, lane, data, exposed PC,
+raw CCR, CPU time and following dispatch.
+See the [development log](DEVELOPMENT_LOG.md#adc-results-and-sci-statusreceive-reads--2026-12-18-candidate).
 
-The ADC window contains repeated control reads only. Result-register reads
-and later SCI behavior remain to be compared. The fixed two-cycle control
-and shared experimental DSP do not validate physical hardware or REAPER audio.
+The receive observations used no MIDI stimulus. The fixed two-cycle control
+and shared experimental DSP do not validate physical hardware, full boot or
+REAPER audio. The next comparison needs matched ordered MIDI inputs.
 
 PR #483 merged to main as `a358538ae009ceda963518144b3f3dcbbaf36c7f` on
 2026-12-18. Its exact-head platform checks and initial-decode MSan passed, as

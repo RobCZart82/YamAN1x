@@ -1,3 +1,45 @@
+## ADC results and SCI status/receive reads — 2026-12-18 (candidate)
+
+[PR #489](https://github.com/RobCZart82/YamAN1x/pull/489) merged at
+`e235eebab004687bcd2adef6d3f438b79d7fd1df` from
+`f869b27608cda04dfa17c3e78a4606bcaef45ed8`. All five head checks and the
+three exact-main workflows passed. Hosted macOS jobs were not acquired on
+two head attempts and on the main platform and MAME workflows. Explicit
+capacity annotations and zero steps supported targeted retries after each
+containing workflow completed. The Codex summary failed on the exact head;
+a separate comment explicitly reported the code-review usage limit. GitHub
+recorded no submitted reviews, inline comments or threads. Ruleset 25910947
+required zero approvals and resolved threads. No bypass was used.
+
+The optional observer retains eight reads per group: ADC results, SCI status
+and SCI receive. Both 4,096 and 1,000,000-cycle native slices match pinned
+MAME on address, lane, data, exposed PC, raw CCR, CPU cycle and following
+dispatch. The first ADC result is `0xFFFFE6 = 0x0000` at 65,635,182,
+PC `0x001B6C`, CCR `0x21`. The first SCI status is `0xFFFFBA = 0x70`
+at 86,804,210, PC `0x00F134`, CCR `0x24`. The first SCI receive read is
+`0xFFFFBC = 0x84` at 87,035,736, PC `0x0018BE`, CCR `0xC0`.
+No MIDI input was supplied, so the receive read does not demonstrate MIDI
+acceptance. The selected groups end at different times.
+
+The unchanged local 1.04 ROM SHA-256 is
+`4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe`.
+The pinned MAME revision is `706dbb73281320c54d7c2f16262c1c3786f2be01`.
+The instrumented MAME executable and trace SHA-256 values are
+`7115d81e63b6ff81095bbd976b850cd4da99f94c0751d59466e27b48b96bb9c5` and
+`37c7234ea22b7c89f63d2e30a3d074e5557f43512f69fcc2e7005364a1013549`.
+The shared bridge SHA-256 is
+`d783c6940a5db5e45007a8d7555a0cb054ba63605b1fc3307650856b25fdc0a4`.
+Native report hashes are
+`6f7b846145b33d0e18b541ec5abebaade9c9251fa5ad7cce0871617859c05980`
+and `89ceda3ae96ce026841a034817939dc05a3040430c22560fdbfb8f7ff1348dda`.
+
+Both runs used the idle panel, zero ADC, shared experimental VOP3 without
+sample clock or MIDI; the native run used the fixed two-cycle control.
+Full CTest passed 143/143, the locked patch preflight passed, and the local
+MAME build completed. Synthetic tests independently vary address, lane, value,
+flags, timing and continuation. No physical hardware, full boot, MIDI or
+REAPER audio acceptance is established. Candidate CI and review remain pending.
+
 ## ADC and SCI initialization reads — 2026-12-18 (candidate)
 
 [PR #488](https://github.com/RobCZart82/YamAN1x/pull/488) merged at
