@@ -1,5 +1,15 @@
 # Development status
 
+## Matched MIDI input — candidate, 2026-12-18
+
+PR #490 merged at `3825b428f8bec99627f4b9b31353d2d0b73ec6d2`; all three
+exact-main workflows passed. The candidate matches all 30 scheduled MIDI line
+levels and SCI0 SCR/SSR snapshots with pinned MAME at both native slice sizes.
+SCR remained 00 and SSR 84. No SCI0 control writes, status reads or receive
+reads occurred in the bounded window. This does not establish MIDI acceptance
+or audio. See the [measured comparison](DEVELOPMENT_LOG.md#matched-midi-input-and-sci0-boundary--2026-12-18-candidate).
+Candidate checks and review remain pending.
+
 PR #489 merged at `e235eebab004687bcd2adef6d3f438b79d7fd1df`; all three
 main workflows passed. The candidate compares eight ADC result reads, eight
 SCI status reads and eight SCI receive reads after the first timer IRQ.

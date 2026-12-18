@@ -1,20 +1,21 @@
 # First REAPER Sound Plan
 
-## Active next step — compare the SCI receive and MIDI boundary
+## Active next step — trace the SCI0 receive-enable decision
 
-PR #489 merged at `e235eebab004687bcd2adef6d3f438b79d7fd1df`; all required
-checks passed on that exact main commit. The candidate matches eight ADC
-result reads, eight SCI status reads and eight SCI receive reads against
-pinned MAME in both native slice sizes, including address, lane, value,
-exposed PC, raw CCR, CPU time and following dispatch.
-See the [measured comparison](DEVELOPMENT_LOG.md#adc-results-and-sci-statusreceive-reads--2026-12-18-candidate).
+PR #490 merged at `3825b428f8bec99627f4b9b31353d2d0b73ec6d2`; all exact-main
+checks passed. The candidate matches the 30 synthetic MIDI line events and
+SCI0 SCR/SSR snapshots to pinned MAME in both native slice sizes. SCR=00 and
+SSR=84 throughout; no SCI0 control writes or status/receive reads occurred in
+the bounded 160,000,000–176,000,000-cycle window. See the
+[measured comparison](DEVELOPMENT_LOG.md#matched-midi-input-and-sci0-boundary--2026-12-18-candidate).
 
-After the candidate merges and main checks pass, compare the next bounded
-SCI receive-enable and ordered MIDI input boundary with matched stimuli.
-Stop at the first reproducible difference. If the two instruments cannot
-express equivalent inputs, record the missing condition. Normal runs retain
-the selected wait profile. The fixed control, zero ADC and shared experimental
-DSP do not validate physical timing, full boot, hardware or REAPER audio.
+After the candidate merges and main checks pass, trace the earlier last SCI0
+control write and the firmware decision that leaves receive disabled. Compare
+the first differing address, value, flags, time and following dispatch against
+the pinned MAME with matched inputs. Stop at the first reproducible difference.
+If a required input cannot be matched, record it explicitly. The bounded
+profile does not validate physical timing, complete boot, MIDI acceptance or
+REAPER audio. The ROM remains unchanged and local.
 
 ## Active comparison note — 2026-12-18
 

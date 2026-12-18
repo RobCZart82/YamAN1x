@@ -37,6 +37,7 @@ patch -p1 < /absolute/path/to/mame-idle-panel-experiment.patch
 patch -p1 < /absolute/path/to/mame-init-write-observation.patch
 patch -p1 < /absolute/path/to/mame-init-read-observation.patch
 patch -p1 < /absolute/path/to/mame-result-read-observation.patch
+patch -p1 < /absolute/path/to/mame-midi-boundary-control.patch
 make SUBTARGET=yamanix SOURCES=src/mame/yamaha/yman1x.cpp OSD=mac NO_USE_MIDI=1 NO_USE_PORTAUDIO=1 USE_QTDEBUG=0 USE_TAPTUN=0 USE_PCAP=0 REGENIE=1 -j4
 ```
 

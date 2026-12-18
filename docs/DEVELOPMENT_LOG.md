@@ -1,5 +1,43 @@
 ## ADC results and SCI status/receive reads — 2026-12-18 (candidate)
 
+## Matched MIDI input and SCI0 boundary — 2026-12-18 (candidate)
+
+[PR #490](https://github.com/RobCZart82/YamAN1x/pull/490) merged as
+`3825b428f8bec99627f4b9b31353d2d0b73ec6d2` from
+`6bcc227572c71a79d58bb0a823bb4f12118e8b52`. All five head checks and the
+three exact-main workflows passed. Codex's summary failed on the exact head;
+a separate comment explicitly reported the code-review usage limit. GitHub
+recorded zero submitted reviews, inline comments and threads. Ruleset
+25910947 required zero approvals and resolved threads; no bypass was used.
+
+The candidate adds an opt-in, synthetic MAME MIDI line control matching the
+native 90 3C 64 schedule. It verifies all 30 line levels and cycle times and
+samples SCI0 SCR/SSR without side effects before each line event. Both native
+slice sizes (4,096 and 1,000,000) and pinned MAME agree at all 30 samples:
+SCR=00, SSR=84. The bounded 160,000,000–176,000,000-cycle window contains no
+SCI0 SCR writes, status reads or receive reads in either instrument. There is
+no differing event in this capture; an empty access window does not show
+firmware acceptance or an IRQ. The previous last observed SCI0 SCR write in
+MAME was 00 at PC 000AD4. A separate earlier control-flow comparison is needed.
+
+The local ROM remains SHA-256
+`4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe`.
+Pinned MAME revision `706dbb73281320c54d7c2f16262c1c3786f2be01`;
+instrumented executable SHA-256
+`21806e0c9b9d00993bd6acaf146ddfc2d8fc559c31c21bcd1401e7b192f985c8`,
+trace SHA-256 `95dc27ccbfe6b3a4edf55d96aca65d4bb9a68398f59c1142e4e628860c490dfa`.
+The shared bridge SHA-256 is
+`d783c6940a5db5e45007a8d7555a0cb054ba63605b1fc3307650856b25fdc0a4`.
+Native report hashes are
+`3a82fb7c502106e868dc5cc3ac374a0a3679305636eb7465a0bb740e35ed4a1f`
+and `f67d02c9a9cfd38212cf00d263820351f505434e10ab961cee1fbcfd1489942e`
+(4,096 and 1,000,000 respectively). Full CTest passed 144/144, the locked
+patch preflight and local MAME build passed. Synthetic tests vary address,
+lane, value, flags, time, following dispatch and input state independently.
+The fixed two-cycle control, idle panel, zero ADC and shared experimental
+VOP3 are research assumptions. No physical timing, full boot, MIDI acceptance
+or REAPER audio is established. Candidate CI and review remain to be checked.
+
 [PR #489](https://github.com/RobCZart82/YamAN1x/pull/489) merged at
 `e235eebab004687bcd2adef6d3f438b79d7fd1df` from
 `f869b27608cda04dfa17c3e78a4606bcaef45ed8`. All five head checks and the

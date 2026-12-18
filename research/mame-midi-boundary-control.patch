@@ -1,0 +1,118 @@
+--- a/src/mame/yamaha/yman1x.cpp
++++ b/src/mame/yamaha/yman1x.cpp
+@@ -68,6 +68,13 @@
+     bool m_service_panel_profile = false, m_idle_panel_profile = false, m_panel_scan_trace = false;
+     u64 m_panel_scan_first = 0, m_panel_scan_last = 0, m_panel_scan_count = 0, m_panel_scan_dropped = 0;
+     TIMER_CALLBACK_MEMBER(trace_tick);
++    TIMER_CALLBACK_MEMBER(midi_control_tick);
++    emu_timer *m_midi_control_timer = nullptr;
++    bool m_midi_control = false;
++    unsigned m_midi_control_count = 0;
++    bool m_midi_boundary = false;
++    unsigned m_midi_boundary_count = 0, m_midi_boundary_pending = 0, m_midi_boundary_groups[3] = {};
++    void midi_boundary_observe(bool write, offs_t address, u16 data, u16 mask);
+     void sci_state(unsigned tick);
+     void sci_access(unsigned channel, char op, offs_t address, u16 data, u16 mask);
+     void pks_operand_context(char op, offs_t address, u16 data, u16 mask);
+@@ -190,6 +197,30 @@
+         fatalerror("Panel scan trace requires a bounded cycle window");
+     }
+     auto &space = m_maincpu->space(AS_PROGRAM);
++    const char *midi_control = std::getenv("YAMANIX_MIDI_CONTROL");
++    if (midi_control && std::strcmp(midi_control, "note-on-90-3c-64"))
++        fatalerror("Unknown YamAN1x MIDI control");
++    m_midi_control = midi_control != nullptr;
++    if (m_midi_control) {
++        m_midi_control_timer = timer_alloc(FUNC(an1x_state::midi_control_tick), this);
++        m_midi_control_timer->adjust(attotime::from_ticks(160000256, 16000000), 0);
++        logerror("YAMANIX MIDI_CONTROL_BEGIN profile=note-on-90-3c-64 count=30\n");
++    }
++    const char *midi_boundary = std::getenv("YAMANIX_MIDI_BOUNDARY_TRACE");
++    if (midi_boundary && std::strcmp(midi_boundary, "1"))
++        fatalerror("YAMANIX_MIDI_BOUNDARY_TRACE must be 1");
++    m_midi_boundary = midi_boundary != nullptr;
++    if (m_midi_boundary) {
++        space.install_read_tap(0xffffb4, 0xffffb5, "yamanix_midi_boundary_read",
++            [this](offs_t address, u16 &data, u16 mask) {
++                if (!machine().side_effects_disabled()) midi_boundary_observe(false, address, data, mask);
++            });
++        space.install_write_tap(0xffffb2, 0xffffb3, "yamanix_midi_boundary_write",
++            [this](offs_t address, u16 &data, u16 mask) {
++                if (!machine().side_effects_disabled()) midi_boundary_observe(true, address, data, mask);
++            });
++        logerror("YAMANIX MIDI_BOUNDARY_BEGIN version=1 first=160000000 last=176000000 per_group=8\n");
++    }
+     const char *result_trace = std::getenv("YAMANIX_RESULT_READ_TRACE");
+     m_result_read_trace = result_trace && !std::strcmp(result_trace, "1");
+     if (m_result_read_trace) {
+@@ -301,6 +332,12 @@
+         unsigned(m_pks_instruction_context_trace.pre_roll_length()));
+     m_maincpu->set_yamanix_instruction_observer([this](u32 pc, u16 opcode, u8 ccr, const u16 *registers, u64 time_ns) {
+         m_pks_instruction_context_trace.observe(pc, opcode, ccr, registers, time_ns);
++        if (m_midi_boundary && m_midi_boundary_pending) {
++            for (unsigned seq = m_midi_boundary_count - m_midi_boundary_pending; seq < m_midi_boundary_count; ++seq)
++                logerror("YAMANIX MIDI_BOUNDARY_CONT seq=%u pc=%06x opcode=%04x ccr=%02x cycle=%llu\n",
++                    seq, pc, unsigned(opcode), unsigned(ccr), (unsigned long long)m_maincpu->total_cycles());
++            m_midi_boundary_pending = 0;
++        }
+         if (m_result_read_trace && m_result_read_pending) {
+             for (unsigned seq = m_result_read_count - m_result_read_pending; seq < m_result_read_count; ++seq)
+                 logerror("YAMANIX RESULT_READ_CONT seq=%u pc=%06x opcode=%04x ccr=%02x cycle=%llu\n",
+@@ -505,6 +542,44 @@
+     ++m_ticks;
+ }
+ 
++void an1x_state::midi_boundary_observe(bool write, offs_t address, u16 data, u16 mask)
++{
++    const u64 cycle = m_maincpu->total_cycles();
++    if (cycle < 160000000 || cycle > 176000000) return;
++    for (const u16 lane : { u16(0xff00), u16(0x00ff) }) {
++        const u16 selected = mask & lane;
++        const int group = write && address == 0xffffb2 && selected == 0xff00 ? 0 :
++            !write && address == 0xffffb4 && selected == 0xff00 ? 1 :
++            !write && address == 0xffffb4 && selected == 0x00ff ? 2 : -1;
++        if (group < 0 || m_midi_boundary_groups[group] == 8) continue;
++        ++m_midi_boundary_groups[group];
++        logerror("YAMANIX MIDI_BOUNDARY seq=%u group=%d address=%06x data=%04x mask=%04x pc=%06x ccr=%02x cycle=%llu\n",
++            m_midi_boundary_count++, group, address, data & selected, selected, m_maincpu->pc(),
++            unsigned(m_maincpu->state_int(h83002_device::H8_CCR)), (unsigned long long)cycle);
++        ++m_midi_boundary_pending;
++    }
++}
++
++TIMER_CALLBACK_MEMBER(an1x_state::midi_control_tick)
++{
++    static constexpr u8 bytes[] = { 0x90, 0x3c, 0x64 };
++    if (param < 0 || param >= 30) fatalerror("Invalid MIDI control index");
++    const unsigned bit = unsigned(param) % 10;
++    const int level = bit == 0 ? 0 : bit == 9 ? 1 : (bytes[unsigned(param) / 10] >> (bit - 1)) & 1;
++    const u64 cycle = machine().time().as_ticks(16000000);
++    {
++        auto const suppressor = machine().disable_side_effects();
++        auto *sci = m_maincpu->subdevice<h8_sci_device>("sci0");
++        if (!sci) fatalerror("Missing SCI0 for MIDI control");
++        logerror("YAMANIX MIDI_CONTROL_LINE seq=%d cycle=%llu level=%d scr=%02x ssr=%02x\n",
++            param, (unsigned long long)cycle, level, unsigned(sci->scr_r()), unsigned(sci->ssr_r()));
++    }
++    midi_rx_w(level);
++    ++m_midi_control_count;
++    if (param < 29)
++        m_midi_control_timer->adjust(attotime::from_ticks(512, 16000000), param + 1);
++}
++
+ void an1x_state::result_read_observe(offs_t address, u16 data, u16 mask)
+ {
+     const u64 cycle = m_maincpu->total_cycles();
+@@ -605,6 +680,12 @@
+ 
+ void an1x_state::dsp_trace_end()
+ {
++    if (m_midi_control)
++        logerror("YAMANIX MIDI_CONTROL_END count=%u\n", m_midi_control_count);
++    if (m_midi_boundary)
++        logerror("YAMANIX MIDI_BOUNDARY_END count=%u scr=%u status=%u receive=%u pending=%u\n",
++            m_midi_boundary_count, m_midi_boundary_groups[0], m_midi_boundary_groups[1],
++            m_midi_boundary_groups[2], m_midi_boundary_pending);
+     if (m_result_read_trace)
+         logerror("YAMANIX RESULT_READ_END count=%u adc=%u status=%u receive=%u pending=%u\n",
+             m_result_read_count, m_result_reads[0], m_result_reads[1], m_result_reads[2], m_result_read_pending);

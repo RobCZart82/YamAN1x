@@ -49,6 +49,12 @@ public:
     void poison_from_owner(){failed_=true;}
     uint64_t cycle()const{return timeline_.cycle();}
     std::size_t consumed_input()const{return timeline_.consumed_input();}
+    void observe_midi_input(unsigned channel,uint64_t cycle,bool level) {
+        if constexpr (requires { sink_.midi_observation_enabled; sink_.midi_input_observe(channel,cycle,level,uint8_t{},uint8_t{}); }) {
+            if (sink_.midi_observation_enabled && channel == 0)
+                sink_.midi_input_observe(channel,cycle,level,sci_.read8(0xffffb2,false),sci_.read8(0xffffb4,false));
+        }
+    }
     std::vector<uint8_t> nvram_image()const{return memory_.nvram_image();}
     void load_nvram(std::span<const uint8_t> image){access([&]{memory_.load_nvram(image);});}
     // Stopped-owner policy for the supported subset only. No CPU reset or time advance.

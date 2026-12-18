@@ -89,6 +89,10 @@ def main():
                         help="Capture up to 16 reads per ADC/SCI device after the first timer IRQ")
     parser.add_argument("--observe-init-writes", action="store_true",
                         help="Capture up to 32 ADC/SCI configuration writes after the first timer IRQ")
+    parser.add_argument("--midi-control", choices=("note-on-90-3c-64",),
+                        help="Opt-in synthetic cycle-scheduled MIDI line control")
+    parser.add_argument("--observe-midi-boundary", action="store_true",
+                        help="Capture bounded SCI0 control/status/receive around the MIDI control")
     parser.add_argument("--midi-file", type=Path,
                         help="Optional local .mid or .syx image for the emulated MIDI IN port")
     parser.add_argument("--work", type=Path, required=True)
@@ -110,6 +114,10 @@ def main():
         binary = args.mame.resolve(strict=True)
         bridge = args.bridge.resolve(strict=True) if args.bridge else None
         midi_file = args.midi_file.resolve(strict=True) if args.midi_file else None
+        if args.midi_control and (midi_file or args.seconds < 11):
+            raise ValueError("MIDI control requires at least 11 seconds and no MIDI file")
+        if args.observe_midi_boundary and not args.midi_control:
+            raise ValueError("MIDI boundary observation requires the explicit MIDI control")
         if midi_file and midi_file.suffix.lower() not in (".mid", ".syx"):
             raise ValueError("--midi-file must use the .mid or .syx extension")
         if midi_file and args.seconds <= 10:
@@ -139,9 +147,15 @@ def main():
         if midi_file:
             command.extend(["-midiin", str(midi_file)])
         environment = os.environ.copy()
-        if args.observe_init_writes or args.observe_init_reads or args.observe_result_reads:
+        if args.observe_init_writes or args.observe_init_reads or args.observe_result_reads or args.midi_control or args.observe_midi_boundary:
             # The matched-input comparison must not inherit unrelated experiments.
             environment = {k: v for k, v in environment.items() if not k.startswith("YAMANIX_")}
+        environment.pop("YAMANIX_MIDI_CONTROL", None)
+        environment.pop("YAMANIX_MIDI_BOUNDARY_TRACE", None)
+        if args.midi_control:
+            environment["YAMANIX_MIDI_CONTROL"] = args.midi_control
+        if args.observe_midi_boundary:
+            environment["YAMANIX_MIDI_BOUNDARY_TRACE"] = "1"
         environment.pop("YAMANIX_RESULT_READ_TRACE", None)
         if args.observe_result_reads:
             environment["YAMANIX_RESULT_READ_TRACE"] = "1"
@@ -172,6 +186,8 @@ def main():
         bridge_completed = (bool(bridge) and (work / "live-vop3-state.bin").is_file()
                             and sum("YAMANIX BRIDGE_END" in line for line in trace) == 2)
         manifest = {"rom_identity": identity, "command": command, "returncode": result.returncode,
+                    "midi_control": args.midi_control,
+                    "midi_boundary_observation_enabled": args.observe_midi_boundary,
                     "midi_input": ({"filename": midi_file.name, "bytes": midi_file.stat().st_size,
                                     "sha256": hashlib.sha256(midi_file.read_bytes()).hexdigest()}
                                    if midi_file else None),
