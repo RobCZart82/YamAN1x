@@ -78,6 +78,16 @@ def configure_panel_profile(environment, profile):
         environment["YAMANIX_PANEL_PROFILE"] = profile
 
 
+def cycle_window(value):
+    try:
+        first, last = map(int, value.split(":"))
+        if not 0 <= first <= last <= 600_000_000:
+            raise ValueError
+        return first, last
+    except ValueError as error:
+        raise argparse.ArgumentTypeError("Expected ordered FIRST:LAST cycle bounds") from error
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mame", type=Path, required=True)
@@ -89,6 +99,8 @@ def main():
                         help="Capture up to 16 reads per ADC/SCI device after the first timer IRQ")
     parser.add_argument("--observe-init-writes", action="store_true",
                         help="Capture up to 32 ADC/SCI configuration writes after the first timer IRQ")
+    parser.add_argument("--init-write-window", type=cycle_window,
+                        help="Restrict initialization writes to inclusive FIRST:LAST CPU cycles")
     parser.add_argument("--midi-control", choices=("note-on-90-3c-64",),
                         help="Opt-in synthetic cycle-scheduled MIDI line control")
     parser.add_argument("--observe-midi-boundary", action="store_true",
@@ -114,6 +126,8 @@ def main():
         binary = args.mame.resolve(strict=True)
         bridge = args.bridge.resolve(strict=True) if args.bridge else None
         midi_file = args.midi_file.resolve(strict=True) if args.midi_file else None
+        if args.init_write_window and not args.observe_init_writes:
+            raise ValueError("An initialization write window requires --observe-init-writes")
         if args.midi_control and (midi_file or args.seconds < 11):
             raise ValueError("MIDI control requires at least 11 seconds and no MIDI file")
         if args.observe_midi_boundary and not args.midi_control:
@@ -162,6 +176,9 @@ def main():
         environment.pop("YAMANIX_INIT_READ_TRACE", None)
         if args.observe_init_reads:
             environment["YAMANIX_INIT_READ_TRACE"] = "1"
+        environment.pop("YAMANIX_INIT_WRITE_WINDOW", None)
+        if args.init_write_window:
+            environment["YAMANIX_INIT_WRITE_WINDOW"] = ":".join(map(str, args.init_write_window))
         environment.pop("YAMANIX_INIT_WRITE_TRACE", None)
         if args.observe_init_writes:
             environment["YAMANIX_INIT_WRITE_TRACE"] = "1"
@@ -194,6 +211,7 @@ def main():
                     "result_read_observation_enabled": args.observe_result_reads,
                     "init_read_observation_enabled": args.observe_init_reads,
                     "init_write_observation_enabled": args.observe_init_writes,
+                    "init_write_window": list(args.init_write_window) if args.init_write_window else None,
                     "dsp_profile": args.dsp_profile, "dsp_hardware_validated": False,
                     "dms_board": args.dms_board, "panel_profile": args.panel_profile,
                     "vop3_bridge": str(bridge) if bridge else None,

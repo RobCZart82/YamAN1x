@@ -1,0 +1,47 @@
+--- a/src/mame/yamaha/yman1x.cpp
++++ b/src/mame/yamaha/yman1x.cpp
+@@ -117,6 +117,7 @@
+     void init_read_observe(offs_t address, u16 data, u16 mask);
+     bool m_init_write_trace = false;
+     unsigned m_init_write_count = 0, m_init_pending = 0;
++    u64 m_init_write_first = 65442118, m_init_write_last = u64(-1);
+     void init_write_observe(offs_t address, u16 data, u16 mask);
+     bool m_boot_irq_trace = false;
+     bool m_boot_prefix_trace = false;
+@@ -248,6 +249,17 @@
+     const char *init_trace = std::getenv("YAMANIX_INIT_WRITE_TRACE");
+     m_init_write_trace = init_trace && !std::strcmp(init_trace, "1");
+     if (m_init_write_trace) {
++        if (const char *window = std::getenv("YAMANIX_INIT_WRITE_WINDOW")) {
++            const char *split = std::strchr(window, ':');
++            const char *end = window + std::strlen(window);
++            if (!split)
++                fatalerror("Expected YAMANIX_INIT_WRITE_WINDOW=FIRST:LAST");
++            const auto first = std::from_chars(window, split, m_init_write_first);
++            const auto last = std::from_chars(split + 1, end, m_init_write_last);
++            if (first.ec != std::errc{} || first.ptr != split || last.ec != std::errc{} ||
++                    last.ptr != end || m_init_write_first > m_init_write_last)
++                fatalerror("Invalid YAMANIX_INIT_WRITE_WINDOW endpoints");
++        }
+         for (const auto &range : { std::pair<offs_t, offs_t>{0xffffb0, 0xffffb3},
+                                   {0xffffb8, 0xffffbb}, {0xffffe8, 0xffffe9} })
+             space.install_write_tap(range.first, range.second, "yamanix_init_write",
+@@ -255,7 +267,8 @@
+                     if (!machine().side_effects_disabled())
+                         init_write_observe(address, data, mask);
+                 });
+-        logerror("YAMANIX INIT_WRITE_BEGIN version=1 capacity=32 first_cycle=65442118\n");
++        logerror("YAMANIX INIT_WRITE_BEGIN version=1 capacity=32 first_cycle=%llu\n",
++            (unsigned long long)m_init_write_first);
+     }
+     const bool hold_panel = std::getenv("YAMANIX_PANEL_HELD_CONTROL") != nullptr;
+     if (m_service_panel_profile || m_idle_panel_profile || m_panel_scan_trace)
+@@ -616,7 +629,7 @@
+     const u64 cycle = m_maincpu->total_cycles();
+     const bool config = address == 0xffffb0 || address == 0xffffb8 ||
+         ((address == 0xffffb2 || address == 0xffffba || address == 0xffffe8) && (mask & 0xff00));
+-    if (!config || !mask || cycle < 65442118 || m_init_write_count == 32)
++    if (!config || !mask || cycle < m_init_write_first || cycle > m_init_write_last || m_init_write_count == 32)
+         return;
+     logerror("YAMANIX INIT_WRITE seq=%u address=%06x data=%04x mask=%04x pc=%06x ccr=%02x cycle=%llu\n",
+         m_init_write_count++, address, data & mask, mask, m_maincpu->pc(),

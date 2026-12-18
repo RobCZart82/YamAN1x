@@ -1,5 +1,20 @@
 # MAME Research Instructions
 
+## Bounded SCI0 reset comparison
+
+The optional `--observe-init-writes --init-write-window 300:550` on
+`tools/run_h8_probe.py` captures selected initialization writes in the
+inclusive cycle window. The native probe accepts
+`--observe-init-writes=300:550`. Keep the local ROM unchanged and use the
+same idle panel, zero ADC, no MIDI and experimental VOP3 bridge in both
+runs. Native comparisons use `--fixed-two-cycle-bus-control`,
+`--adc-scan=0,0,0,0,0,0,0,0` and the idle-panel profile.
+
+Use `tools/compare_sci0_reset.py` with `--mame-trace`, `--mame-manifest`
+and repeated `--native-report` arguments. The comparator checks the
+manifest, reset positive control, selected writes and dispatch context.
+It does not establish the later receive-enable decision or hardware audio.
+
 ## Matched MIDI boundary control
 
 The opt-in `--midi-control note-on-90-3c-64 --observe-midi-boundary`

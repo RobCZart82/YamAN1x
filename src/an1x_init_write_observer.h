@@ -12,6 +12,10 @@ class An1xInitWriteObserver {
 public:
     static constexpr uint64_t first_cycle = 65442118;
     static constexpr std::size_t capacity = 32;
+    explicit An1xInitWriteObserver(uint64_t first = first_cycle, uint64_t last = UINT64_MAX)
+        : first_(first), last_(last) {}
+    uint64_t first() const { return first_; }
+    uint64_t last() const { return last_; }
     struct Cpu { uint32_t pc; uint16_t opcode; uint8_t ccr; };
     struct Continuation { uint32_t pc; uint16_t opcode; uint8_t ccr; uint64_t cycle; };
     struct Event {
@@ -30,7 +34,7 @@ public:
     bool wants(uint32_t raw, unsigned width, uint64_t cycle) const {
         const auto address = (raw & 0xffffff) & ~uint32_t(1);
         const uint16_t mask = width == 2 ? 0xffff : (raw & 1 ? 0x00ff : 0xff00);
-        return (width == 1 || width == 2) && cycle >= first_cycle &&
+        return (width == 1 || width == 2) && cycle >= first_ && cycle <= last_ &&
             count_ < capacity && selected(address, mask);
     }
     void write(uint32_t raw, unsigned width, uint16_t value, uint64_t cycle, Cpu cpu) {
@@ -49,6 +53,7 @@ public:
     bool pending() const { return pending_ != 0; }
     std::span<const Event> events() const { return {events_.data(), count_}; }
 private:
+    uint64_t first_, last_;
     std::array<Event, capacity> events_{};
     std::size_t count_ = 0, pending_ = 0;
 };

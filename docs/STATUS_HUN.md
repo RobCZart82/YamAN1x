@@ -1,5 +1,13 @@
 # Fejlesztési állapot — magyar összefoglaló
 
+A #491 beolvadt, a főági ellenőrzések sikeresek. A jelöltben a 300–550.
+ciklus hat kiválasztott írása mindkét natív futtatásban egyezett a
+MAME-referenciával. Az SCI0 vezérlő nullázása a 366. ciklusban történt.
+A vétel engedélyezésének feltétele még ismeretlen, hang és teljes
+hardverelfogadás nincs igazolva.
+[Mérési napló](DEVELOPMENT_LOG.md#sci0-reset-write-and-dispatch-context--2026-12-18-candidate).
+A jelölt ellenőrzése folyamatban lesz.
+
 A kétciklusos kontroll és a MAME mintavételezett nyoma 6,5 millió ciklusnál még egyezett, 6,6 milliónál már eltért. [Development log](DEVELOPMENT_LOG.md#startup-timing-gap-bracket--2026-12-03).
 
 A kétciklusos kontroll és a rögzített MAME ugyanabban a ciklusban lépett ki a korai indítási ciklusból. Az időzítőindításig mért eltérés később keletkezik. [2026-12-02](DEVELOPMENT_LOG.md#early-startup-loop-exit--2026-12-02).

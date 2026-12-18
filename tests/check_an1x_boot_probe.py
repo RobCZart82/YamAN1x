@@ -36,6 +36,34 @@ def main(binary):
                 "Initialization observation is opt-in and excludes the earlier boot")
         for field in ("status", "completed_slice_cycles", "peripheral_cycle", "cpu_failed", "fault_access"):
             require(normal[field] == observed[field], "Observer does not change execution")
+        window_code, window = run([64, 8, 10000], extra=("--observe-init-writes=8:24",))
+        require(window_code == 0 and window["init_write_observations"] ==
+                dict(capacity=32, first_cycle=8, last_cycle=24, events=[]),
+                "Explicit initialization window is reported")
+        for options in (("--observe-init-writes=24:8",), ("--observe-init-writes=:8",),
+                        ("--observe-init-writes", "--observe-init-writes=8:24")):
+            invalid_code, report = run([64, 8, 10000], extra=options)
+            require(invalid_code == 1 and report["status"] == "input_error", "Invalid initialization window rejected")
+        # A synthetic direct SCR write checks both inclusive window edges and
+        # observation without altering the CPU or peripheral continuation.
+        image([0xf800, 0x38b2, 0x40fe])
+        for slice_size in (1, 8, 64):
+            base_code, base = run([64, slice_size, 10000], extra=("--fixed-two-cycle-bus-control",))
+            for window, count in (("0:11", 0), ("12:12", 1), ("13:64", 0)):
+                code, observed = run([64, slice_size, 10000], extra=(
+                    "--fixed-two-cycle-bus-control", "--observe-init-writes=" + window))
+                capture = observed.pop("init_write_observations")
+                base_copy = dict(base)
+                base_copy.pop("init_write_observations")
+                require(code == base_code == 0 and observed == base_copy and len(capture["events"]) == count,
+                        "Bounded write observer preserves execution and includes exact endpoints")
+                if count:
+                    event = capture["events"][0]
+                    require(event == dict(address=0xffffb2, data=0, mask=0xff00, pc=0x104,
+                                          ccr=0x84, cycle=12, continuation=dict(
+                                              pc=0x104, opcode=0x40fe, ccr=0x84, cycle=12)),
+                            "Synthetic SCI0 address, value, flags, time and dispatch")
+        image([0x40fe])
         result_code, result = run([64, 8, 10000], extra=("--observe-result-reads",))
         require(result_code == code == 0 and normal["result_read_observations"] is None and
                 result["result_read_observations"] == dict(capacity_per_group=8, first_cycle=65442118, events=[]),

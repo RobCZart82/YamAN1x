@@ -52,6 +52,30 @@ class InitWriteTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate([fixture()] * (CAPACITY+1))
 
+    def test_explicit_window_is_inclusive_and_required(self):
+        early = fixture()
+        early["cycle"] = 300
+        early["continuation"]["cycle"] = 301
+        self.assertEqual(validate([early], 300, 550), [early])
+        late = copy.deepcopy(early)
+        late["cycle"] = 550
+        late["continuation"]["cycle"] = 551
+        self.assertEqual(validate([late], 300, 550), [late])
+        for cycle in (299, 551):
+            changed = copy.deepcopy(early)
+            changed["cycle"] = cycle
+            changed["continuation"]["cycle"] = 600
+            with self.subTest(cycle=cycle), self.assertRaises(ValueError):
+                validate([changed], 300, 550)
+        early_lines = [line.replace(str(FIRST), "300") for line in lines()]
+        early_lines[1] = early_lines[1].replace(str(FIRST+10), "300")
+        early_lines[2] = early_lines[2].replace(str(FIRST+12), "301")
+        self.assertEqual(mame_events(early_lines, 300, 550), [early])
+        with self.assertRaises(ValueError):
+            mame_events(early_lines)
+        with self.assertRaises(ValueError):
+            mame_events(early_lines, 301, 550)
+
     def test_selection_preserves_lanes(self):
         self.assertTrue(selected(0xffffb0, 0x00ff))
         self.assertTrue(selected(0xffffba, 0xff00))
