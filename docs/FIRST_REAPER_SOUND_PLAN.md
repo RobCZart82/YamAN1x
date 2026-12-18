@@ -1,18 +1,22 @@
 # First REAPER Sound Plan
 
-## Active next step — isolate the observed dispatch interval
+## Active next step — compare interrupt entry sampling
 
-The matched idle-panel captures now reach the same first TSTR write with
-different cycle counts. A bounded window has matching PC, opcode and flags at
-its start, followed by a 2-cycle MAME interval and a 3-cycle project interval.
-See the [measured comparison](DEVELOPMENT_LOG.md#matched-idle-panel-timer-comparison--2026-12-18-candidate).
-First reproduce the interval with independent ROM-free instruction timing
-tests against the pinned MAME H8 implementation. Establish the sampling
-boundaries before correcting any demonstrated timing behavior. Repeat the
-matched TSTR/request/acceptance comparison, then follow ADC and SCI
-initialization. Stop at each reproducible difference. The shared experimental
-DSP model and bounded captures do not establish full hardware or REAPER audio
-acceptance.
+The ROM-free H8 reference test now reproduces the 2-cycle MAME fetch and
+the selected 3-cycle project fetch at the same dispatch boundary. The local
+matched idle-panel run confirms ASTCR 0F, WCR F0 and WCER FF at the observed
+ROM fetches. The fixed two-cycle diagnostic control matches the first TSTR
+write and vector-40 request. Its first remaining difference is the accepted
+handler timestamp, 65,442,116 versus MAME 65,442,118 cycles, with the same
+handler and raw CCR. See the [measured control](DEVELOPMENT_LOG.md#rom-free-dispatch-timing-and-fixed-bus-control--2026-12-18-candidate).
+
+Next capture the bounded interrupt entry and continuation in both instruments,
+checking the vector read, handler prefetch and the exact sampling points.
+Resolve the first reproducible difference before moving to ADC and SCI
+initialization. Retain the selected wait profile for normal research runs.
+MAME's fixed H8 helper timing and the diagnostic control do not establish
+physical bus timing. The shared experimental DSP and bounded captures do not
+establish full hardware or REAPER audio acceptance.
 
 ## Active comparison note — 2026-12-18
 

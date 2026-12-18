@@ -5,7 +5,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from compare_timer_preroll import (
     TSTR_FIELDS, compare_window, cycles_at_16mhz, first_difference, mame_events,
-    mame_window, native_events,
+    mame_window, native_events, validate_native_profile,
 )
 
 
@@ -57,6 +57,22 @@ class TimerComparisonTests(unittest.TestCase):
     def test_native_incomplete_capture_is_rejected(self):
         with self.assertRaises(ValueError):
             native_events(dict(status="fault", cpu_failed=True))
+
+    def test_bus_cost_requires_explicit_matching_control(self):
+        report = dict(status="cycle_limit", cpu_failed=False, completed_slice_cycles=64,
+                      cycles_requested=64, lcd_profile="lcd-meg-vop3-idle-panel-experiment-16mhz",
+                      adc_scan_values=[0]*8, vop3_profile="native-registers-experimental-upload-and-level",
+                      vop3_sample_clock_hz=0, midi_byte_schedule=None, rom_view="swap16")
+        validate_native_profile(report)
+        with self.assertRaises(ValueError):
+            validate_native_profile(report, True)
+        report["bus_cost_profile"] = "fixed-two-cycle-control"
+        with self.assertRaises(ValueError):
+            validate_native_profile(report)
+        validate_native_profile(report, True)
+        report["bus_cost_profile"] = "unknown"
+        with self.assertRaises(ValueError):
+            validate_native_profile(report, True)
 
 
 if __name__ == "__main__":

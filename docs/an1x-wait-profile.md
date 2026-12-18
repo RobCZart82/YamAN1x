@@ -49,3 +49,17 @@ Next inspect a bounded BRCR profile without pretending to release a physical bus
 
 The unchanged FE-profile candidate passes BRCR and next stops at0xFFFFAC/PC0xA18/
 cycle116 after one complete64-cycle slice. See [BRCR scope](an1x-bus-release.md).
+
+## Fixed two-cycle diagnostic control
+
+The local boot probe accepts `--fixed-two-cycle-bus-control` to charge two
+cycles for every bus access. The default continues to use the selected AN1x
+wait profile. The report identifies the choice in `bus_cost_profile`.
+This control helps compare the pinned MAME H8H helper, which charges two cycles
+when `m_has_exr` is false. It does not validate physical wait states.
+
+For the bounded timer comparison, pass the same flag to
+`tools/compare_timer_preroll.py` when comparing fixed-control reports. The
+comparator rejects mixed or unlabelled fixed-control inputs. Earlier unlabelled
+reports are treated as the selected wait profile. See the
+[measured control](DEVELOPMENT_LOG.md#rom-free-dispatch-timing-and-fixed-bus-control--2026-12-18-candidate).

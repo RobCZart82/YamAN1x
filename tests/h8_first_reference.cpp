@@ -9,6 +9,13 @@
 using u8=uint8_t;using s8=int8_t;using s16=int16_t;using s32=int32_t;using u16=uint16_t;using u32=uint32_t;using u64=uint64_t;
 struct Host {
  yamanix::H8hIrqController irq;bool enable_irq=false,nmi=false,raised=false;std::vector<int> exceptions;
+ bool capture_dispatch=false;int bus_cost=2;
+ using Dispatch=std::tuple<u32,u32,u8,u64>;
+ std::vector<Dispatch> dispatches;
+ int access_cycles(u32,unsigned)const{return bus_cost;}
+ void observe_cpu_dispatch(u32,u32 ppc,u32 state,u32 sub,u8 ccr,u64 cycle){
+  if(capture_dispatch && state<0x10000 && !sub)dispatches.emplace_back(ppc,state,ccr,cycle);
+ }
  std::array<u16,512> words{};
  std::map<u32,u8> data;
  std::vector<std::tuple<char,u32,u16>> bus;u64 event=11;
@@ -137,8 +144,8 @@ struct Original {
  bool access_to_be_redone(){return false;}
  bool exr_in_stack(){return false;}
  bool m_irq_nmi=false;
- bool debugger_enabled(){return false;}
- void debugger_instruction_hook(u32){}
+ bool debugger_enabled(){return host.capture_dispatch;}
+ void debugger_instruction_hook(u32 pc){host.dispatches.emplace_back(pc,m_inst_state,m_CCR,total_cycles());}
  void debugger_exception_hook(int v){host.exception_hook(v);}
  void illegal(){throw std::runtime_error("Unsupported opcode");}
  void publish(){if(host.enable_irq){auto selected=host.irq.current();m_irq_vector=selected.vector;m_irq_level=selected.level;m_irq_nmi=selected.nmi;}}
@@ -153,7 +160,34 @@ struct Original {
  /* DISPATCH */
  /* STUBS */
 };
+// Synthetic instructions only. The original execute_run debugger hook samples
+// immediately before do_exec_full, at the same boundary as the native observer.
+static void timing_program(Host& h){
+ h.words.fill(0);h.words[1]=0x100;
+ h.words[0x80]=0xf012;h.words[0x81]=0x0000;h.words[0x82]=0xe00f;
+ h.words[0x83]=0xf880;h.words[0x84]=0x40f6;
+ h.event=u64(1)<<40;h.capture_dispatch=true;h.bus.clear();
+}
+static bool check_dispatch_timing(){
+ Host native(1),original(1),waits(1);timing_program(native);timing_program(original);timing_program(waits);
+ waits.bus_cost=3;
+ Cpu cpu(native,3),wait_cpu(waits,3);Original ref(original,3);
+ ref.end=24;ref.m_icount=24;ref.execute_run();cpu.run(0,24,1000);wait_cpu.run(0,36,1000);
+ const std::vector<Host::Dispatch> expected={
+  {0x100,0xf012,0x83,6},{0x102,0x0000,0x81,8},{0x104,0xe00f,0x81,10},
+  {0x106,0xf880,0x81,12},{0x108,0x40f6,0x89,14}};
+ if(native.dispatches!=original.dispatches || cpu.snapshot()!=ref.snapshot() ||
+    native.bus!=original.bus || native.dispatches.size()<expected.size())return false;
+ for(std::size_t n=0;n<expected.size();++n){
+  if(native.dispatches[n]!=expected[n] || waits.dispatches.size()<=n)return false;
+  auto [pc,op,ccr,cycle]=expected[n];
+  if(waits.dispatches[n]!=Host::Dispatch{pc,op,ccr,9+3*n})return false;
+ }
+ // The added cycle belongs to the selected bus profile, not MAME's H8H helper.
+ return true;
+}
 int main(){
+ if(!check_dispatch_timing()){std::fprintf(stderr,"Synthetic MAME dispatch timing differs\n");return 29;}
  bool seen_sleep=false;unsigned seen_eepmov=0;unsigned seen_peripheral=0;unsigned seen_ccr_disp32=0;unsigned seen_ccr_disp16=0;unsigned seen_ccr_autoindex=0;unsigned seen_ccr_absolute=0;unsigned seen_longdisp=0;unsigned seen_ccr_memory=0;unsigned seen_disp32=0;unsigned seen_signed_word_divide=0;unsigned seen_signed_divide=0;unsigned seen_decimal=0;unsigned seen_word_divide=0;unsigned seen_byte_divide=0;unsigned seen_signed_multiply=0;bool seen_word_multiply=false;bool seen_multiply=false;unsigned seen_disp16=0;unsigned seen_longabs=0;unsigned seen_absolute32=0;unsigned seen_absolute=0;unsigned seen_trap=0;unsigned seen_unary=0;unsigned seen_small=0;unsigned seen_mov=0;unsigned seen_ccr=0;unsigned random=123;unsigned long long instruction_reads=0,data_reads=0,data_writes=0,word_reads=0,word_writes=0;
  for(unsigned seed=0;seed<100;++seed){
   Host a(seed+1),b(seed+1);Cpu cpu(a,u8(seed),a.enable_irq?&a.irq:nullptr);Original ref(b,u8(seed));u64 start=0;

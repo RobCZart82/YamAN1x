@@ -9004,20 +9004,72 @@
       "pr_head_checks": "Three platforms and initial-decode MSan passed.",
       "main_checks": "Three platforms and MSan passed on exact merge commit. macOS job was retried after hosted-runner capacity prevented acquisition; platform run succeeded on attempt 2.",
       "review": "Codex review failed on dd7aa76509e8dd3c06343d93c10217df1df2f7a3; separate comment explicitly reported code-review usage limit. No submitted reviews or inline comments. Ruleset required zero approvals and resolved threads; no bypass used."
+    },
+    {
+      "pr": 485,
+      "title": "research: compare matched idle-panel timer captures",
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/485",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "aa01aeaa2161c09354d3990a7ef24b53d386e056",
+      "merge_commit": "088ec62b3149eff3cca6b175288e70464535c4b8",
+      "merged_at_utc": "2026-12-18T11:24:07Z",
+      "pr_head_check_runs": [
+        50278333599,
+        50278333541,
+        50278333494
+      ],
+      "main_check_runs": [
+        50285195184,
+        50285195263,
+        50285195474
+      ],
+      "pr_head_checks": "Three platforms, initial-decode MSan and MAME research build passed.",
+      "main_checks": "Three platforms, initial-decode MSan and MAME research build passed on the exact merge commit.",
+      "review": "Codex summary failed on the exact head; a separate comment explicitly reported the code-review usage limit. GitHub submitted reviews and review threads: 0. Ruleset 25910947 required zero approvals and resolved threads; no bypass used."
     }
   ],
   "pending_changes": [
     {
-      "title": "Match idle-panel timer captures and isolate the first observed timing difference",
-      "branch": "research/matched-idle-panel-profile-20261218",
+      "title": "Isolate H8 dispatch timing with an explicit fixed two-cycle control",
+      "branch": "research/rom-free-dispatch-timing-20261218",
       "status": "candidate",
-      "base_commit": "c01dc6c3d1ba2613326ee35240d5257f7638b7e8",
-      "scope": "Opt-in MAME idle-panel profile, explicit runner selection and bounded comparison tool with synthetic independent field tests.",
-      "local_validation": "Full local CTest 140/140 passed after adding the new patch to the existing source-notice coverage list. MAME research build and patch preflight passed. Two identical MAME traces and two slice-size native captures; zero observer drops. First TSTR timestamp 8262708 vs 11925102 cycles. Bounded dispatch interval 2 vs 3 cycles.",
-      "reference": "Pinned MAME 706dbb73281320c54d7c2f16262c1c3786f2be01 with research observers. Shared experimental VOP3 model; no physical validation.",
-      "automated_review": "Awaiting exact-head GitHub review; record the observed result before merge.",
-      "limitations": "No full boot, hardware, MIDI acceptance, audio or REAPER acceptance. ROM unchanged and local.",
-      "next_step": "After merge and exact-main checks, isolate the observed instruction interval with ROM-free tests against pinned MAME, then repeat the bounded comparison."
+      "base_commit": "088ec62b3149eff3cca6b175288e70464535c4b8",
+      "scope": "ROM-free original MAME dispatch timing tests, opt-in labelled fixed two-cycle bus control and profile-checked comparison.",
+      "reference": "Pinned MAME 706dbb73281320c54d7c2f16262c1c3786f2be01; archive acffc3d3c4d8ffab148d07de5ab0416e54841a1ac99375cfdf641eec5eca7a6e.",
+      "local_observations": {
+        "selected_fetch_cost": 3,
+        "mame_fetch_cost": 2,
+        "selected_astcr": "0x0F",
+        "selected_wcr": "0xF0",
+        "selected_wcer": "0xFF",
+        "selected_probe_source_sha256": "24b1342892d3aadeb1e8cfb0818bc6f32a897d85165e72d7cfc0c3ecb1953334",
+        "selected_fetch_log_sha256": "c68942819de422bd79d4aadb5c90eeb69d4012627cd599a8de54cae15527db",
+        "fixed_probe_sha256": "0c7f97c3e7e5e10e82e627ea405b824b4249f030d6444380e0ee1318466ce039",
+        "fixed_report_sha256": [
+          "7cbac4a7bf92ab2a36f7f778222818fc76fdf7cd042fdc16ac0babb9c47c1a12",
+          "bdfebcd0fcab40b0bd45077dd31610b426c990be9c9b893b62583fc106b1d6af"
+        ],
+        "fixed_slices": [
+          4096,
+          1000000
+        ],
+        "cycle_budget": 66000000,
+        "tstr_cycle": 8262708,
+        "request_vector": 40,
+        "request_cycle": 65442104,
+        "accepted_pc": "0x0015B8",
+        "accepted_ccr": "0xE5",
+        "accepted_cycles": {
+          "mame": 65442118,
+          "fixed_control": 65442116
+        },
+        "observer_drops": 0
+      },
+      "limitations": "Fixed control is diagnostic only; the selected wait model is unchanged. Shared experimental DSP; no full boot, MIDI, audio or hardware acceptance.",
+      "next_step": "Compare bounded interrupt entry and continuation sampling at the first remaining fixed-control difference, then ADC/SCI initialization.",
+      "local_validation": "Full local CTest 140/140 passed. Pinned original MAME reference passed the synthetic dispatch check and 200000 execution slices. Two labelled fixed-control captures completed with zero drops.",
+      "automated_review": "Pending exact-head review diagnostics; no outcome claimed."
     }
   ],
   "audit_correction": {
