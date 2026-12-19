@@ -1,4 +1,35 @@
+## SCI1 caller operand origin — 2026-12-19 (candidate)
+
+The pinned MAME and both native slice sizes record 3,813 writes to
+0x2301D1 before its selected read. The last write supplies 00 on the low
+byte lane at cycle 86,732,212, exposed PC 0x00CE34 and CCR 04. The read
+returns 00 at cycle 86,732,226. The preceding caller comparison still
+sets Z and continues at 0x00CE56. The exposed PC is distinct from the
+writing instruction address. The count and last writer agree; this does
+not compare every earlier write individually.
+
+Pinned MAME source `706dbb73281320c54d7c2f16262c1c3786f2be01`, binary
+SHA-256 `6121d9b70c16be224f282ef662ea35fa6dce4c7174e0921cfe071f148cde90b7`,
+trace `a9ba9c11a6ddf01ea3ec1a1c2b02126367b76208904f882e36f3766fd0b39601`.
+Native binary `267a5a28085cfdb02f975ed9776299a4fcca35d34e646231f523857ec3aad7ef`;
+reports `6082610fb399dc63fadd0bc48a12d321cab5cdc838369fa74952c5895ffffab9`
+and `5680a7cd7e94da9e7d535a1bed717ee8416ded4d21ca3e8579ef6f2ea14013a0`.
+Local ROM and bridge identities are in the structured ledger.
+
+The matched fresh-NVRAM, idle-panel, zero-ADC and no-MIDI profile uses the
+shared experimental VOP3 and fixed two-cycle native control. Next trace the
+input to the last writer. SCI0 enablement, full boot, MIDI acceptance,
+physical timing and REAPER audio remain unverified.
+
 ## SCI1 caller condition and operand — 2026-12-19 (candidate)
+
+[PR #495](https://github.com/RobCZart82/YamAN1x/pull/495) merged as
+`c4fe94ffc25af3a64ed60a086208d2cc3d50fc5c` from
+`d4fa02eca7e23373e5f5f05a0d4376b9c1d59288`. All five exact-head checks
+and three exact-main workflows passed. Codex summary failed; a separate
+comment explicitly reported the code-review usage limit. There were zero
+submitted reviews, inline comments and threads. Ruleset 25910947 required
+zero approvals and resolved threads. No bypass was used.
 
 The bounded MAME and native captures match five dispatches, all 16 register
 words, and one actual byte read at both native slice sizes (4,096 and

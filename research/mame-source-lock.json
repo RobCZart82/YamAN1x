@@ -39,9 +39,11 @@
     "mame-result-read-observation.patch",
     "mame-midi-boundary-control.patch",
     "mame-init-write-window.patch",
-    "mame-sci1-caller-condition.patch"
+    "mame-sci1-caller-condition.patch",
+    "mame-sci1-operand-origin.patch"
   ],
   "generated_headers": {
+    "src/mame/yamaha/yamanix_sci1_operand_origin_trace.h": "src/sci1_operand_origin_trace.h",
     "src/mame/yamaha/yamanix_sci1_caller_condition_trace.h": "src/sci1_caller_condition_trace.h",
     "src/mame/yamaha/yamanix_lcd_bus.h": "src/lcd_bus.h",
     "src/mame/yamaha/yamanix_upload_control_contract.h": "src/upload_control_contract.h",

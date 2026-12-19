@@ -1,3 +1,13 @@
+## SCI1 bemenet eredete — jelölt, 2026-12-19
+
+A #495 beolvadt, a főági ellenőrzések sikeresek. Mindkét natív futtatásban
+egyezett a 3 813 írás száma, az utolsó 00 értékű írás és az ezt követő
+olvasás. Az exponált PC 0x00CE34.
+[Mérési napló](DEVELOPMENT_LOG.md#sci1-caller-operand-origin--2026-12-19-candidate).
+
+A jelölt ellenőrzése és felülvizsgálata hátravan. Az SCI0 engedélyezése,
+a teljes indítás, a MIDI feldolgozása és a hang még nincs igazolva.
+
 ## SCI1 feltétel — jelölt, 2026-12-19
 
 A #494 beolvadt, a főági ellenőrzések sikeresek. Öt utasításindítás,

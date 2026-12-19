@@ -1,3 +1,14 @@
+## Aktív következő lépés — az SCI1 bemenet írójának követése
+
+A #495 beolvadt, a főági ellenőrzések sikeresek. A jelölt mindkét natív
+futtatásban 3 813 írást és az utolsó 00 értékű írást rögzítette. Az
+exponált PC 0x00CE34, az írás ciklusa 86 732 212, az olvasásé 86 732 226.
+[Mérési napló](DEVELOPMENT_LOG.md#sci1-caller-operand-origin--2026-12-19-candidate).
+
+A beolvadás után az utolsó írás bemenetét és a tényleges író utasítás
+címét kell követni. Az SCI0 engedélyezése, a teljes indítás és az első hang
+még nincs igazolva.
+
 ## Aktív következő lépés — az SCI1 feltétel bemenete
 
 A #494 beolvadt, a főági ellenőrzések sikeresek. A jelöltben öt
