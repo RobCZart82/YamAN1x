@@ -1,4 +1,18 @@
-## Az SCI1 elágazását vezérlő bájt — jelölt, 2026-12-19
+## A választófüggvény hívásai — jelölt, 2026-12-19
+
+A #504 beolvadt (233899a). Az öt PR-ellenőrzés és a főág három munkafolyamata
+sikeres volt. A Codex nem talált hibát. A 90 millió ciklus alatt a 0x03C734
+címen mind a 65 549 belépés egyezett a rögzített MAME és mindkét helyi futás
+között. Négy hívási helyről 65 543 belépés történt, hat esetben a megszakításból
+visszatérés miatt a hívó még ismeretlen. Az 1 értéket 52 129 esetben a 0x03C79E
+cím követte, kétszer a 0x0015B8. A további 13 418 esetben a végrehajtás
+a 0x03C74A címen folytatódott (5, 8, 10, 18, 27 vagy 28).
+
+Beolvadás és sikeres főági ellenőrzés után mind a hat értéknél követni kell az
+SCI-írásokat vagy a visszatérést, elsőként az egyetlen 8-as esetet a 76 520 816.
+ciklustól. A megszakításokat külön kell vizsgálni. Az SCI0-vétel és a hang még nyitott.
+
+## Az SCI1 elágazását vezérlő bájt — beolvadt (#504), 2026-12-19
 
 A #503 beolvadt (40e05a9). Mind az öt PR-ellenőrzés és a főág három munkafolyamata
 sikeres volt. A Codex nem talált hibát. Mindkét helyi futás 276 utasításkezdete

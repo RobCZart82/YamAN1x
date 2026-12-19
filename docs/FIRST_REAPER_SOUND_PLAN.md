@@ -1,4 +1,18 @@
-## SCI1 selector source — candidate, 2026-12-19
+## Selector calls — candidate, 2026-12-19
+
+PR #504 merged at 233899a. All five PR checks and three main workflows
+passed. Codex found no issues. Both native slices match pinned MAME for
+65,549 entries at 0x03C734 in 90 million cycles. Four direct call sites
+account for 65,543 entries. Six follow RTE, obscuring the original caller.
+Selector 1 led directly to 0x03C79E 52,129 times. Two further next PCs
+were 0x0015B8 with interrupt masks set. The other 13,418 entries reached
+0x03C74A with decimal selectors 5, 8, 10, 18, 27 or 28.
+
+After merge and green main, follow each fall-through selector to SCI writes
+or return, starting with the sole 8 at entry cycle 76,520,816. Check the
+interrupted edges separately. SCI0 reception and audio remain unverified.
+
+## SCI1 selector source — merged (#504), 2026-12-19
 
 PR #503 merged at 40e05a9. Five head checks and three main workflows passed.
 Codex reported no findings. Both native slices match pinned MAME across 276
