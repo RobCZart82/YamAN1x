@@ -1,3 +1,13 @@
+## SCI1 feltétel — jelölt, 2026-12-19
+
+A #494 beolvadt, a főági ellenőrzések sikeresek. Öt utasításindítás,
+a regiszterek és a 0x2301D1 bájt olvasása mindkét futtatásban egyezett a
+MAME-referenciával. A nulla jelző beállt, a folytatás 0x00CE56.
+[Mérési napló](DEVELOPMENT_LOG.md#sci1-caller-condition-and-operand--2026-12-19-candidate).
+
+A jelölt ellenőrzése és felülvizsgálata hátravan. Az SCI0 engedélyezése,
+a teljes indítás, a MIDI feldolgozása és a hang még nincs igazolva.
+
 # Fejlesztési állapot — magyar összefoglaló
 
 ## SCI1 hívóút — jelölt, 2026-12-18

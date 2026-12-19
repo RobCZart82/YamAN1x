@@ -1,3 +1,16 @@
+## Active next step — trace the SCI1 condition input
+
+PR #494 merged as `8c47989b05e5f021e24bce2d711f63d5292dd946`; all three
+exact-main workflows passed. The new candidate matches five dispatches and
+one read at 0x2301D1 (00, cycle 86,732,226) in both native slice sizes.
+The equal bytes set Z at 0x00CE40 and execution reaches 0x00CE56.
+[Measurement](DEVELOPMENT_LOG.md#sci1-caller-condition-and-operand--2026-12-19-candidate).
+
+After the candidate merges and main checks pass, determine whether the byte
+comes from initial NVRAM or a prior write. Follow any observed route to SCI0
+separately. Full boot, MIDI acceptance, physical timing and REAPER audio
+remain unverified. Keep the ROM unchanged and local.
+
 # First REAPER Sound Plan
 
 ## Active next step — compare the condition before SCI1 setup

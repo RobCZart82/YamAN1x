@@ -1594,6 +1594,10 @@
           "required_notices": []
         },
         {
+          "path": "research/mame-sci1-caller-condition.patch",
+          "required_notices": []
+        },
+        {
           "path": "research/mame-init-write-observation.patch",
           "required_notices": []
         },

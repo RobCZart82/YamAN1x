@@ -1,3 +1,13 @@
+## Aktív következő lépés — az SCI1 feltétel bemenete
+
+A #494 beolvadt, a főági ellenőrzések sikeresek. A jelöltben öt
+utasításindítás, a regiszterek és a 0x2301D1 címről olvasott 00 bájt mindkét
+natív futtatásban egyezett a MAME-referenciával. A nulla jelző beállt, a
+folytatás 0x00CE56. [Mérési napló](DEVELOPMENT_LOG.md#sci1-caller-condition-and-operand--2026-12-19-candidate).
+
+A beolvadás után a bájt eredetét kell vizsgálni a megfelelő NVRAM-profilban.
+Az SCI0 engedélyezése, a teljes indítás és az első hang még nincs igazolva.
+
 # Az első REAPER-hang terve — magyar összefoglaló
 
 ## Aktív következő lépés — az SCI1 beállítás előtti feltétel

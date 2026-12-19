@@ -80,6 +80,14 @@ def main(binary):
             require(normal[field] == read[field], "Read observer does not change execution")
         read_code, read = run([64, 8, 10000], extra=("--observe-init-reads",)*2)
         require(read_code == 1 and read["status"] == "input_error", "Duplicate read observer rejected")
+        condition_code, condition = run([64, 8, 10000], extra=("--observe-sci1-caller-condition",))
+        require(condition_code == code == 0 and normal["sci1_caller_condition"] is None and
+                condition["sci1_caller_condition"] == dict(capacity=16, dropped=0, events=[], reads=[]),
+                "SCI1 caller observer is opt-in and excludes the earlier boot")
+        for field in ("status", "completed_slice_cycles", "peripheral_cycle", "cpu_failed", "fault_access"):
+            require(normal[field] == condition[field], "SCI1 caller observer preserves execution")
+        condition_code, condition = run([64, 8, 10000], extra=("--observe-sci1-caller-condition",)*2)
+        require(condition_code == 1 and condition["status"] == "input_error", "Duplicate SCI1 caller observer rejected")
         code, report = run([64, 8, 10000], extra=("--observe-init-writes",)*2)
         require(code == 1 and report["status"] == "input_error", "Duplicate observer rejected")
         for slice_size in (1, 8, 64):
