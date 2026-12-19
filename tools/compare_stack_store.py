@@ -29,7 +29,7 @@ def check(events, lanes, words):
     return value
 
 
-def capture(directory, paths, count):
+def capture(directory, paths, count, capacity=8):
     raw = (directory / 'trace.log').read_bytes()
     manifest = json.loads((directory / 'run.json').read_text())
     inputs = reference_capture(raw, manifest)
@@ -52,7 +52,7 @@ def capture(directory, paths, count):
     verify_stack(lanes, e5)
     for path in paths:
         report = json.loads(path.read_text())
-        if (report['sci1_source_writer'] != dict(capacity=8, dropped=0, dispatches=events)
+        if (report['sci1_source_writer'] != dict(capacity=capacity, dropped=0, dispatches=events)
                 or report['sci1_stack'] != lanes or report['sci1_e5_origin'] != e5
                 or compare(inputs, report)):
             raise ValueError(f'Capture differs in {path.name}')
