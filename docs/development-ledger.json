@@ -15793,6 +15793,10 @@
     "next_step": "Compare observed calls to 03C734 and their selectors before claiming a route to SCI0"
   },
   "selector_calls_20261219": {
+    "pr": 505,
+    "previous_head": "775dfd983ac9833b8038a66afa8e053562f68cdd",
+    "previous_review": "Codex completed without findings. Zero threads.",
+    "previous_ci": "50512719895 failed notice coverage on all three platforms. Standalone project observer verified locally.",
     "status": "candidate",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "input_profile": "Fresh NVRAM, idle panel, zero ADC, no MIDI, shared experimental VOP3 without sample clock; fixed two-cycle native control.",

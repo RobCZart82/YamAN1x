@@ -8,6 +8,13 @@ Selector 1 led directly to 0x03C79E 52,129 times. Two further next PCs
 were 0x0015B8 with interrupt masks set. The other 13,418 entries reached
 0x03C74A with decimal selectors 5, 8, 10, 18, 27 or 28.
 
+PR #505 revision. Codex found no issues on 775dfd9. All three platforms
+failed only the notice coverage test in run 50512719895. The project-only
+observer was packaged as a research patch. The standalone header now builds
+directly in a disposable probe and matches the applied patch except for its
+introductory comment. Local coverage, observer and repository checks passed.
+No third-party terms or checks changed. The revised head needs fresh review.
+
 After merge and green main, follow each fall-through selector to SCI writes
 or return, starting with the sole 8 at entry cycle 76,520,816. Check the
 interrupted edges separately. SCI0 reception and audio remain unverified.

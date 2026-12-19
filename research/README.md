@@ -200,8 +200,10 @@ the final selector load, the path preserving ER0 and the caller branch.
 
 ### Selector call replay
 
-In a disposable project checkout apply `git apply research/selector-calls.patch`.
-Copy the resulting header over the injected yamanix_sci1_source_writer_trace.h
+In a disposable checkout copy the standalone project observer
+`research/selector_calls/sci1_source_writer_trace.h` over
+`src/sci1_source_writer_trace.h`. Copy the same header over the injected
+`yamanix_sci1_source_writer_trace.h`
 in a disposable prepared MAME tree. Rebuild both probes. Use the stack store
 replay settings with MAME boot window 76549136:76549268. The separate selector
 observer covers cycles 0 through 89999999. The initial 1024-record trial lost
