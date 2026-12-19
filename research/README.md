@@ -166,3 +166,17 @@ with the native `--observe-startup-prefix=FIRST:LAST` report, and
 absolute cycle ranges. The comparison reports differences, not acceptance.
 The shared VOP3 model and experimental inputs do not validate physical
 hardware, audio or a complete boot.
+
+### SCI1 stack store replay
+
+Use disposable copies of the #501 matched setup. After applying the locked
+MAME patches change only first and last in src/sci1_source_writer_trace.h
+and the injected src/mame/yamaha/yamanix_sci1_source_writer_trace.h from
+76549268 and 76549282 to 76547472 and 76547482. Rebuild both probes.
+Keep the #501 inputs and enable the source writer, source origin, writer
+input and E5 origin observers together. Use MAME --boot-cpu-window
+76547472:76547482 for six seconds and native swap16 fixed two-cycle runs
+for 90000000 cycles with slices 4096 and 1000000. Run
+`python3 tools/compare_stack_store.py MAME_DIR LOCAL_ROM REPORT4096 REPORT1000000`.
+Record slice sizes externally because the reports omit them. Keep all raw
+inputs and captures local. This comparison covers only the selected store.

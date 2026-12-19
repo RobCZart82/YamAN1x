@@ -1,4 +1,17 @@
-## Az SCI1 veremszavainak írása — jelölt, 2026-12-19
+## Az SCI1 veremírása — jelölt, 2026-12-19
+
+Az #501 beolvadt (489e631). Mind az öt PR-ellenőrzés és a főág három
+munkafolyamata sikeres volt. A Codex nem talált hibát. A rögzített MAME
+és mindkét helyi futás szerint a 0x09A6C8 címen a 76 547 472. ciklusban
+induló MOV.L az ER5 értékét (1) mentette az ER7 (0x23019A) + 16 címre.
+A két szó 8 és 10 ciklus múlva került a 0x2301AA és 0x2301AC címre.
+A végrehajtás a 0x09A6CE címen folytatódott változatlan regiszterekkel és 00 CCR-rel.
+
+Beolvadás és sikeres főági ellenőrzés után az E0 eredetét kell követni
+a 0x03C740 címen, ahol az E5 azonos értéket kap, majd ellenőrizni kell
+a 0x03C748 elágazást. Az SCI0-vétel, a hardveregyezés és a REAPER-hang még nyitott.
+
+## Az SCI1 veremszavainak írása — beolvadt (#501), 2026-12-19
 
 Az #500 beolvadt (5ea3ab4), minden ellenőrzés sikeres, a Codex nem talált hibát.
 A MAME és mindkét natív mérés szerint a 0x2301AA és 0x2301AC címre írt

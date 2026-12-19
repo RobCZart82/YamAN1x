@@ -9788,6 +9788,29 @@
       "pr_head_checks": "All five passed on the exact head.",
       "main_checks": "All three exact-main workflows passed.",
       "review": "Codex completed without findings on the PR head. Zero review threads."
+    },
+    {
+      "pr": 501,
+      "title": "Trace SCI1 stack writes",
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/501",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "bb7c1cb2ab7a2bd588018ae1dada667f20cf4244",
+      "merge_commit": "489e631e1a15e54a4e381c07224b957a27b9aec4",
+      "merged_at_utc": "2026-12-19T10:08:19Z",
+      "pr_head_check_runs": [
+        50471008639,
+        50471008641,
+        50471008644
+      ],
+      "main_check_runs": [
+        50474467205,
+        50474467248,
+        50474467236
+      ],
+      "pr_head_checks": "All five passed on the exact head.",
+      "main_checks": "All three exact-main workflows passed.",
+      "review": "Codex completed without findings on the PR head. Zero review threads."
     }
   ],
   "pending_changes": [
@@ -15520,7 +15543,9 @@
     "merge_commit": "5ea3ab4477652ab532fd14fc3c4ff375f94f22b8"
   },
   "sci1_stack_20261219": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 501,
+    "merge_commit": "489e631e1a15e54a4e381c07224b957a27b9aec4",
     "base_commit": "5ea3ab4477652ab532fd14fc3c4ff375f94f22b8",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "input_profile": "Fresh NVRAM, idle panel, zero ADC, no MIDI, shared experimental VOP3 without sample clock; fixed two-cycle native control.",
@@ -15573,5 +15598,68 @@
     ],
     "hardware_validated": false,
     "audio_accepted": false
+  },
+  "sci1_stack_store_20261219": {
+    "status": "candidate",
+    "base_commit": "489e631e1a15e54a4e381c07224b957a27b9aec4",
+    "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "input_profile": "Fresh NVRAM, idle panel, zero ADC, no MIDI, shared experimental VOP3 without sample clock; fixed two-cycle native control.",
+    "rom_sha256": "4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe",
+    "mame_binary_sha256": "f1bea0e63b4b2c05a224d193b265e8186e9ffa975b4168de7ff5a68654891c77",
+    "mame_trace_sha256": "d79db9e56eb7283ba6ed5eb7013f5dc312805759cbf4ec222c0f2004b6de9244",
+    "native_binary_sha256": "3e5136c84ebc0da21429537d03841a5a409096ad2f64ec3dcdf11f1a129ac4b0",
+    "native_reports": {
+      "4096": "25ba3fe0609c0429a155dd505f58234a0478e6cfa9bdde44d947ec926198e732",
+      "1000000": "9abeb498cbed018aef7ccbcdbe7329af17d02e1db01cda0856cffa1650864ac3"
+    },
+    "fields": "address count cycle byte mask exposed_pc ccr",
+    "lanes": [
+      [
+        2294186,
+        18901,
+        76547480,
+        0,
+        65535,
+        632526,
+        0
+      ],
+      [
+        2294187,
+        18901,
+        76547480,
+        0,
+        65535,
+        632526,
+        0
+      ],
+      [
+        2294188,
+        18890,
+        76547482,
+        0,
+        65535,
+        632526,
+        0
+      ],
+      [
+        2294189,
+        18890,
+        76547482,
+        1,
+        65535,
+        632526,
+        0
+      ]
+    ],
+    "hardware_validated": false,
+    "audio_accepted": false,
+    "dispatch_cycles": [
+      76547472,
+      76547482
+    ],
+    "store_pc": "09A6C8",
+    "er5": 1,
+    "er7": "23019A",
+    "next_step": "Trace E0 and branch at 03C748"
   }
 }
