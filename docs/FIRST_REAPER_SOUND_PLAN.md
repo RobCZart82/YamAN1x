@@ -1,4 +1,16 @@
-## SCI1 stack writes — candidate, 2026-12-19
+## SCI1 stack store — candidate, 2026-12-19
+
+PR #501 merged at 489e631. Five head checks and three main workflows passed.
+Codex reported no findings. Pinned MAME and both native slices agree on
+MOV.L ER5,@(0x10,ER7) at 0x09A6C8 (cycle 76,547,472). ER7 was 0x23019A.
+ER5 held 1. The two words reached 0x2301AA and 0x2301AC after 8 and 10
+cycles. Execution resumed at 0x09A6CE with CCR 00 and unchanged registers.
+
+This explains a saved register. After merge and green main, trace E0 at
+the same-value write to E5 at 0x03C740 and verify the branch at 0x03C748.
+SCI0 reception, hardware equivalence and REAPER audio remain open.
+
+## SCI1 stack writes — merged (#501), 2026-12-19
 
 PR #500 merged at 5ea3ab4. All five PR checks and three main workflows
 passed. Codex completed its review without findings.
