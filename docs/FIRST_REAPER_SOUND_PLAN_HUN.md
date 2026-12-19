@@ -1,4 +1,21 @@
-## A választófüggvény hívásai — jelölt, 2026-12-19
+## A 8-as eset — jelölt, 2026-12-19
+
+Az #505 beolvadt (8632710). Az öt PR-ellenőrzés és a főág három munkafolyamata
+sikeres volt. A Codex a 775dfd9 változatban nem talált hibát. A javított
+változathoz nem érkezett új automatikus értékelés. Nem maradt nyitott észrevétel,
+és nem volt kötelező jóváhagyás.
+
+Mindkét helyi futás 356 utasításkezdete egyezett a rögzített MAME adataival.
+A 8-as eset a 76 520 816. ciklusban indult, a 0x03C826 címre ugrott, majd
+296 ciklus után a 0x03D586 címen folytatódott. A regiszterek és az utasítások
+alapján a két RAM-írás célja 0x2298DB (0x2A) és 0x2298DA (0x01).
+A mérési időszakban egyik SCI-csatornán sem láttunk írást.
+
+Beolvadás és sikeres főági ellenőrzés után az 5, 10, 18, 27 és 28 értékeket
+kell követni az SCI-írásig vagy a visszatérésig. A megszakítások, a MIDI-vétel
+és a hang vizsgálata még nyitott.
+
+## A választófüggvény hívásai — beolvadt (#505), 2026-12-19
 
 A #504 beolvadt (233899a). Az öt PR-ellenőrzés és a főág három munkafolyamata
 sikeres volt. A Codex nem talált hibát. A 90 millió ciklus alatt a 0x03C734

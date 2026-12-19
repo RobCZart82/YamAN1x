@@ -213,3 +213,13 @@ Columns give predecessor, decimal R0L, first dispatch after BEQ and count.
 RTE obscures the initiating call. A handler PC does not prove a branch target.
 Both probes share the filter, so agreement alone cannot establish completeness
 outside its selected events. All captures stay local.
+
+### Selector 8 replay
+
+Repeat the SCI1 selector replay with capacity 1024 in the original window
+observer. Set both header bounds and the MAME boot window to
+76520806:76522850. Add `--observe-sci-writes=76520806:76522850` to both
+native runs. Keep the four existing observers. Run
+`python3 tools/compare_selector_eight.py MAME_DIR LOCAL_ROM REPORT4096 REPORT1000000`.
+The native reports omit SCI window bounds, so retain the invocation locally.
+The reference uses 16 MHz timestamps and rejects dropped SCI records.

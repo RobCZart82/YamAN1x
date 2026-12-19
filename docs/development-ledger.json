@@ -9880,6 +9880,29 @@
       "pr_head_checks": "All five passed on the exact head.",
       "main_checks": "All three exact-main workflows passed.",
       "review": "Codex completed without findings on the PR head. Zero review threads."
+    },
+    {
+      "pr": 505,
+      "title": "Compare selector calls and interrupted edges across bounded startup",
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/505",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "f0e4f155644771bc651146c5df95d23610a55485",
+      "merge_commit": "8632710ae4afc312f476ea45fdeda8d20d617678",
+      "merged_at_utc": "2026-12-19T18:23:01Z",
+      "pr_head_check_runs": [
+        50514546429,
+        50514546425,
+        50514546438
+      ],
+      "main_check_runs": [
+        50523120656,
+        50523120717,
+        50523120716
+      ],
+      "pr_head_checks": "Five passed. CI attempt 2 after concurrency cancellation.",
+      "main_checks": "All three exact-main workflows passed.",
+      "review": "Codex found no issues on 775dfd9 only. No automatic review on revised head. Zero required approvals, requests or threads."
     }
   ],
   "pending_changes": [
@@ -15797,7 +15820,8 @@
     "previous_head": "775dfd983ac9833b8038a66afa8e053562f68cdd",
     "previous_review": "Codex completed without findings. Zero threads.",
     "previous_ci": "50512719895 failed notice coverage on all three platforms. Standalone project observer verified locally.",
-    "status": "candidate",
+    "status": "merged",
+    "merge_commit": "8632710ae4afc312f476ea45fdeda8d20d617678",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "input_profile": "Fresh NVRAM, idle panel, zero ADC, no MIDI, shared experimental VOP3 without sample clock; fixed two-cycle native control.",
     "rom_sha256": "4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe",
@@ -15922,5 +15946,35 @@
       }
     ],
     "next_step": "Trace fall-through selectors from 03C74A to SCI writes or return"
+  },
+  "selector_eight_20261219": {
+    "status": "candidate",
+    "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "input_profile": "Fresh NVRAM, idle panel, zero ADC, no MIDI, shared experimental VOP3 without sample clock; fixed two-cycle native control.",
+    "rom_sha256": "4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe",
+    "hardware_validated": false,
+    "audio_accepted": false,
+    "base_commit": "8632710ae4afc312f476ea45fdeda8d20d617678",
+    "mame_binary_sha256": "0ddbd91a894ab144573aa5db5b1c73812d15012fd1cb89e273d51b747feeba21",
+    "native_binary_sha256": "a88e833e6932be140129a1196297b3c6d45d1818caafe22f04ce9d8d4763bcc1",
+    "mame_trace_sha256": "3af37bce6110143b4f5cb5da3f58ef06f43059fbbe7af658b8ab01facf27ca32",
+    "native_reports": {
+      "4096": "2a1a5c564589c0cab566f58ee638f4a7150bddffae331ecd7d59fa4610f33b06",
+      "1000000": "b93c40c4da63dc504e4e721d999b52d5690ab23c86dba3e50e2534dec3f1c938"
+    },
+    "window": [
+      76520806,
+      76522850
+    ],
+    "dispatch_count": 356,
+    "selector": 8,
+    "entry_cycle": 76520816,
+    "resumed_cycle": 76521112,
+    "store_operands": {
+      "2298DB": 42,
+      "2298DA": 1
+    },
+    "sci_writes": 0,
+    "next_step": "Trace selectors 5, 10, 18, 27 and 28 through return or SCI writes"
   }
 }

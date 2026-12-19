@@ -1,4 +1,19 @@
-## Selector calls — candidate, 2026-12-19
+## Selector 8 — candidate, 2026-12-19
+
+PR #505 merged at 8632710. Five PR checks and three main workflows passed.
+Codex reviewed 775dfd9 without findings. The revised head had no recorded
+automatic review, pending threads or required approvals.
+
+Both native slices match pinned MAME across 356 dispatches. Selector 8
+entered at cycle 76,520,816 and branched to 0x03C826. The two store operands
+indicate 0x2A at 0x2298DB and 0x01 at 0x2298DA. RAM writes were inferred
+from registers and instructions. Execution resumed at 0x03D586 after 296
+cycles. Neither SCI channel recorded a write in the measured window.
+
+After merge and green main, follow selectors 5, 10, 18, 27 and 28 to SCI
+writes or return. Interrupted edges, MIDI reception and audio remain open.
+
+## Selector calls — merged (#505), 2026-12-19
 
 PR #504 merged at 233899a. All five PR checks and three main workflows
 passed. Codex found no issues. Both native slices match pinned MAME for
