@@ -1,3 +1,16 @@
+## Aktív következő lépés — az SCI1-be írt bájt forrása
+
+A #496 beolvadt `77d089eaa5ad5fd2d74b6fb3ec6a0fa7ccd62496` commitként,
+a főági ellenőrzések sikeresek. A jelöltben négy utasításindítás és két
+buszművelet egyezik a rögzített MAME-referenciával mindkét natív futtatásban.
+A 0x00CE2A utasítás 00 bájtot olvas a 0x2298FF címről, majd a 0x00CE30
+utasítás a 0x2301D1 címre írja. [Mérési napló](DEVELOPMENT_LOG.md#sci1-writer-input-and-continuation--2026-12-19-candidate).
+
+A jelölt beolvadása és a főági ellenőrzések után vizsgáljuk meg a forrásbájt
+korábbi írását vagy a kezdeti NVRAM-értéket. Az SCI0 engedélyezése, a teljes
+indítás, a MIDI feldolgozása, a fizikai időzítés és a REAPER-hang még nincs
+igazolva. A ROM maradjon változatlan és helyi.
+
 ## Aktív következő lépés — az SCI1 bemenet írójának követése
 
 A #495 beolvadt, a főági ellenőrzések sikeresek. A jelölt mindkét natív

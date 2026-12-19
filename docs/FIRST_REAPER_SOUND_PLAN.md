@@ -1,3 +1,16 @@
+## Active next step — trace the SCI1 writer's source byte
+
+PR #496 merged as `77d089eaa5ad5fd2d74b6fb3ec6a0fa7ccd62496` and all
+three exact-main workflows passed. The candidate matches four dispatches and
+two accesses in both native slices against pinned MAME. At 0x00CE2A the
+firmware reads 00 from 0x2298FF, then at 0x00CE30 writes it to 0x2301D1.
+[Measurement](DEVELOPMENT_LOG.md#sci1-writer-input-and-continuation--2026-12-19-candidate).
+
+After the candidate merges and main checks pass, determine whether the
+source byte came from a preceding write or fresh NVRAM. Follow an observed
+route to SCI0 separately. Full boot, MIDI acceptance, physical timing and
+REAPER audio remain unverified. Keep the ROM unchanged and local.
+
 ## Active next step — trace the SCI1 operand writer
 
 PR #495 merged as `c4fe94ffc25af3a64ed60a086208d2cc3d50fc5c`; all three
