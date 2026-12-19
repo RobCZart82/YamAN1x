@@ -1,4 +1,19 @@
-## Visszatérés a választófüggvényből — jelölt, 2026-12-19
+## Megszakított hívások és ugrások — jelölt, 2026-12-19
+
+A #507 beolvadt (90ee4ab). Az öt PR-ellenőrzés és a főág három munkafolyamata
+sikeres volt. A Codex nem talált hibát. Mindkét helyi futás 21 238 utasításkezdete
+egyezett a rögzített MAME adataival. A #505 hat tisztázatlan hívásából három
+a 0x03D980, három a 0x03D582 címről indult. Mindkét megszakított ugrás a
+0x03C79E címen folytatódott a 72 111 286. és a 73 628 058. ciklusban.
+Három hosszabb út érintette a 0x000E68 címet. A regiszterek, a veremmutató
+és a jelzőbitek mind a nyolc esetben a várt állapotba kerültek.
+
+Beolvadás és sikeres főági ellenőrzés után külön kell vizsgálni az SCI0
+beállítását. A következő vételi próba előtt össze kell vetni a MIDI-bemenet
+bekötését a rögzített MAME és az elérhető hardverdokumentáció alapján.
+A MIDI-vétel és a hang még nincs igazolva.
+
+## Visszatérés a választófüggvényből — beolvadt (#507), 2026-12-19
 
 A #506 beolvadt (cf44b90). Az öt PR-ellenőrzés és a főág három munkafolyamata
 sikeres volt. A Codex nem talált hibát. Mind a 13 418 alternatív hívás öt

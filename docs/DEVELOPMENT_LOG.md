@@ -1,4 +1,18 @@
-## Selector returns — candidate, 2026-12-19
+## Interrupted selector paths — candidate, 2026-12-19
+
+PR #507 merged at 90ee4ab. Five PR checks and three main workflows passed.
+Codex reported no findings. Both native slices match pinned MAME across
+21,238 dispatches. The six entries obscured by RTE in #505 came from three
+calls each at 0x03D980 and 0x03D582. Both interrupted branches resumed at
+0x03C79E (cycles 72,111,286 and 73,628,058). Three longer paths passed
+through 0x000E68 before the final RTE. All eight restored the expected
+registers, stack pointer and CCR. These are dispatch observations only.
+
+After merge and green main, check SCI0 setup independently. Verify the
+MIDI input routing against pinned MAME and available board evidence before
+choosing the next receive probe. MIDI reception and audio remain unverified.
+
+## Selector returns — merged (#507), 2026-12-19
 
 PR #506 merged at cf44b90. Five PR checks and three main workflows passed.
 Codex reported no findings. Both native slices match pinned MAME at five
