@@ -29,15 +29,15 @@ def check(events, lanes, words):
     return value
 
 
-def main(directory, rom, *paths):
+def capture(directory, paths, count):
     raw = (directory / 'trace.log').read_bytes()
     manifest = json.loads((directory / 'run.json').read_text())
     inputs = reference_capture(raw, manifest)
     e5 = reference(raw, manifest)
     records = [line.split('YAMANIX ', 1)[1] for line in raw.decode().splitlines()
                if 'YAMANIX SCI1_STORE_CONTEXT' in line]
-    if (manifest.get('sci1_source_writer_enabled') is not True or len(records) != 4 or
-            records[0] != 'SCI1_STORE_CONTEXT count=2 dropped=0' or
+    if (manifest.get('sci1_source_writer_enabled') is not True or len(records) != count + 2 or
+            records[0] != f'SCI1_STORE_CONTEXT count={count} dropped=0' or
             records[-1] != 'SCI1_STORE_CONTEXT_END hardware_validated=0'):
         raise ValueError('Incomplete store window')
     events = []
@@ -50,13 +50,18 @@ def main(directory, rom, *paths):
     lanes = [list(map(int, line.split('STACK_LANE ')[1].split())) for line in raw.decode().splitlines()
              if 'YAMANIX STACK_LANE ' in line]
     verify_stack(lanes, e5)
-    value = check(events, lanes, instruction_words(rom.read_bytes(), events[0]['pc']))
     for path in paths:
         report = json.loads(path.read_text())
         if (report['sci1_source_writer'] != dict(capacity=8, dropped=0, dispatches=events)
                 or report['sci1_stack'] != lanes or report['sci1_e5_origin'] != e5
                 or compare(inputs, report)):
             raise ValueError(f'Capture differs in {path.name}')
+    return events, lanes, e5
+
+
+def main(directory, rom, *paths):
+    events, lanes, _ = capture(directory, paths, 2)
+    value = check(events, lanes, instruction_words(rom.read_bytes(), events[0]['pc']))
     print(f'ER5={value:08x}, matched reports={len(paths)}')
 
 

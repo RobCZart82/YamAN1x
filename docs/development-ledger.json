@@ -9811,6 +9811,29 @@
       "pr_head_checks": "All five passed on the exact head.",
       "main_checks": "All three exact-main workflows passed.",
       "review": "Codex completed without findings on the PR head. Zero review threads."
+    },
+    {
+      "pr": 502,
+      "title": "Verify the SCI1 stack store against the matched MAME window",
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/502",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "dfd5ca1abea099f7d928318d6201628a1b52701a",
+      "merge_commit": "7399ead0afdfcd9fbc911ed950b7c6812e5e7d09",
+      "merged_at_utc": "2026-12-19T13:20:36Z",
+      "pr_head_check_runs": [
+        50478872663,
+        50478872674,
+        50478872765
+      ],
+      "main_check_runs": [
+        50492383737,
+        50492383729,
+        50492383827
+      ],
+      "pr_head_checks": "All five passed on the exact head.",
+      "main_checks": "All three exact-main workflows passed.",
+      "review": "Codex completed without findings on the PR head. Zero review threads."
     }
   ],
   "pending_changes": [
@@ -15600,7 +15623,9 @@
     "audio_accepted": false
   },
   "sci1_stack_store_20261219": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 502,
+    "merge_commit": "7399ead0afdfcd9fbc911ed950b7c6812e5e7d09",
     "base_commit": "489e631e1a15e54a4e381c07224b957a27b9aec4",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "input_profile": "Fresh NVRAM, idle panel, zero ADC, no MIDI, shared experimental VOP3 without sample clock; fixed two-cycle native control.",
@@ -15661,5 +15686,35 @@
     "er5": 1,
     "er7": "23019A",
     "next_step": "Trace E0 and branch at 03C748"
+  },
+  "sci1_return_20261219": {
+    "status": "candidate",
+    "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "input_profile": "Fresh NVRAM, idle panel, zero ADC, no MIDI, shared experimental VOP3 without sample clock; fixed two-cycle native control.",
+    "rom_sha256": "4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe",
+    "hardware_validated": false,
+    "audio_accepted": false,
+    "base_commit": "7399ead0afdfcd9fbc911ed950b7c6812e5e7d09",
+    "mame_binary_sha256": "b80b37eee9eaca81e9b764754daf444d81f0141ed3ee07aa39cfacae586f0bbc",
+    "native_binary_sha256": "57e02beef722bd0a7fc9fc47d009704b92aab363d14c550d1cbcff446ccc754a",
+    "mame_trace_sha256": "b4c0c0c3bc4f1acbfa75155053f97284bdf52f211da9109e6af5bd83cf49cb67",
+    "native_reports": {
+      "4096": "0ca023cbf5259db6eb06f979891f5f6cdb2d2b45a28fafe2753a55f49455c3c1",
+      "1000000": "5e0e95d4b133354775f9c53f01442c9b8722a0edc756cb1efb10058b89e270f5"
+    },
+    "dispatch_cycles": [
+      76549244,
+      76549254,
+      76549256,
+      76549258,
+      76549260,
+      76549262,
+      76549264,
+      76549268
+    ],
+    "e0": 0,
+    "r0l": 1,
+    "branch_target": "03C79E",
+    "next_step": "Trace ER0 producer before RTS at 09A6D4"
   }
 }

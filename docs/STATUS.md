@@ -1,4 +1,16 @@
-## SCI1 stack store — candidate, 2026-12-19
+## SCI1 return and branch — candidate, 2026-12-19
+
+PR #502 merged at 7399ead. Five head checks and three main workflows passed.
+Codex reported no findings. Both native slices match pinned MAME across eight
+dispatches from cycle 76,549,244 to 76,549,268. At return E0 was already zero.
+The copy at 0x03C740 leaves E5 zero. R0L passes through R5L and back.
+Comparing that byte with 1 sets Z at 0x03C746, so BEQ reaches 0x03C79E.
+
+After merge and green main, identify the instruction supplying ER0 before
+RTS at 0x09A6D4, including writes that preserve its value. The return stack
+read, SCI0 reception, hardware equivalence and REAPER audio remain unverified.
+
+## SCI1 stack store — merged (#502), 2026-12-19
 
 PR #501 merged at 489e631. Five head checks and three main workflows passed.
 Codex reported no findings. Pinned MAME and both native slices agree on
