@@ -1,4 +1,17 @@
-## Az SCI1 veremírása — jelölt, 2026-12-19
+## SCI1-visszatérés és elágazás — jelölt, 2026-12-19
+
+Az #502 beolvadt (7399ead). Az öt PR-ellenőrzés és a főág három munkafolyamata
+sikeres volt. A Codex nem talált hibát. Mindkét helyi futás egyezett a rögzített
+MAME nyolc utasításkezdetével a 76 549 244. és a 76 549 268. ciklus között.
+Visszatéréskor az E0 már nulla volt. A 0x03C740 címen az E5 értéke nulla maradt.
+Az R0L értéke az R5L-be, majd visszakerült. A 0x03C746 címen az 1-gyel való
+összehasonlítás beállította a Z jelzőbitet, így az ugrás célja 0x03C79E lett.
+
+Beolvadás és sikeres főági ellenőrzés után meg kell keresni az ER0 utolsó
+írását a 0x09A6D4 visszatérés előtt, az azonos értékű írásokat is figyelve.
+A visszatérési cím veremolvasása, az SCI0-vétel, a hardveregyezés és a REAPER-hang még nyitott.
+
+## Az SCI1 veremírása — beolvadt (#502), 2026-12-19
 
 Az #501 beolvadt (489e631). Mind az öt PR-ellenőrzés és a főág három
 munkafolyamata sikeres volt. A Codex nem talált hibát. A rögzített MAME

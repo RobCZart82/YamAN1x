@@ -180,3 +180,11 @@ for 90000000 cycles with slices 4096 and 1000000. Run
 `python3 tools/compare_stack_store.py MAME_DIR LOCAL_ROM REPORT4096 REPORT1000000`.
 Record slice sizes externally because the reports omit them. Keep all raw
 inputs and captures local. This comparison covers only the selected store.
+
+### SCI1 return replay
+
+Repeat the stack store replay above with both header bounds and the boot
+window set to 76549244:76549268 instead. Use the same four observers.
+Run `python3 tools/compare_sci1_return.py MAME_DIR LOCAL_ROM REPORT4096 REPORT1000000`.
+The eight dispatches cover RTS through the first instruction at the branch
+target. The return address is observed at dispatch, without a stack read trace.
