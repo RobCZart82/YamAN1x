@@ -1,4 +1,20 @@
-## Selector 8 — candidate, 2026-12-19
+## Selector returns — candidate, 2026-12-19
+
+PR #506 merged at cf44b90. Five PR checks and three main workflows passed.
+Codex reported no findings. Both native slices match pinned MAME at five
+points per call for all 13,418 fall-through cases from #505. Selectors
+5, 8, 10, 18, 27 and 28 resumed after 272, 296, 312, 316, 334 and 356
+cycles respectively. The last resumed at cycle 76,522,152. All 91 writes
+in cycles 5,000,000–89,999,999 went to SCI1, starting at 86,732,524.
+This excludes direct SCI writes during those calls. Later effects of RAM
+changes remain possible. The matched stack pointers include 104 odd values
+at entry. Their physical bus alignment remains unverified.
+
+After merge and green main, resolve the six RTE predecessors and two
+interrupted continuations from #505. Then check SCI0 setup independently.
+MIDI reception, hardware equivalence and REAPER audio remain open.
+
+## Selector 8 — merged (#506), 2026-12-19
 
 PR #505 merged at 8632710. Five PR checks and three main workflows passed.
 Codex reviewed 775dfd9 without findings. The revised head had no recorded
