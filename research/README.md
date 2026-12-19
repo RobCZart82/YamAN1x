@@ -223,3 +223,15 @@ native runs. Keep the four existing observers. Run
 `python3 tools/compare_selector_eight.py MAME_DIR LOCAL_ROM REPORT4096 REPORT1000000`.
 The native reports omit SCI window bounds, so retain the invocation locally.
 The reference uses 16 MHz timestamps and rejects dropped SCI records.
+
+### Selector return replay
+
+Use the selector call replay procedure with the replacement header from
+`research/selector_returns/` in both disposable builds. Keep the four
+observers, set the MAME boot window to 76520806:76522850 and add
+`--observe-sci-writes=5000000:89999999` to each native run. Retain the
+invocation locally since the report omits the SCI bounds. Run
+`python3 tools/compare_selector_returns.py MAME_DIR REPORT4096 REPORT1000000`.
+The observer assumes non-nested calls ending at 0x03C900. The comparator
+checks five events per call against the prior census and the 16 MHz SCI
+timeline. Intermediate instructions and physical stack reads are outside scope.

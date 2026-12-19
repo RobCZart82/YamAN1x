@@ -9903,6 +9903,29 @@
       "pr_head_checks": "Five passed. CI attempt 2 after concurrency cancellation.",
       "main_checks": "All three exact-main workflows passed.",
       "review": "Codex found no issues on 775dfd9 only. No automatic review on revised head. Zero required approvals, requests or threads."
+    },
+    {
+      "pr": 506,
+      "title": "Trace selector 8 to its caller and check both SCI channels",
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/506",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "f2e44d20402fe31cd7588763c64f620a54d87cdf",
+      "merge_commit": "cf44b90df61e63abc4fc804446801553e9ca6144",
+      "merged_at_utc": "2026-12-19T19:38:19Z",
+      "pr_head_check_runs": [
+        50527455527,
+        50527455479,
+        50527455489
+      ],
+      "main_check_runs": [
+        50530878150,
+        50530878214,
+        50530878381
+      ],
+      "pr_head_checks": "All five passed on the exact head.",
+      "main_checks": "All three exact-main workflows passed.",
+      "review": "Codex completed without findings on the PR head. Zero threads."
     }
   ],
   "pending_changes": [
@@ -15948,7 +15971,9 @@
     "next_step": "Trace fall-through selectors from 03C74A to SCI writes or return"
   },
   "selector_eight_20261219": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 506,
+    "merge_commit": "cf44b90df61e63abc4fc804446801553e9ca6144",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "input_profile": "Fresh NVRAM, idle panel, zero ADC, no MIDI, shared experimental VOP3 without sample clock; fixed two-cycle native control.",
     "rom_sha256": "4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe",
@@ -15976,5 +16001,39 @@
     },
     "sci_writes": 0,
     "next_step": "Trace selectors 5, 10, 18, 27 and 28 through return or SCI writes"
+  },
+  "selector_returns_20261219": {
+    "status": "candidate",
+    "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "input_profile": "Fresh NVRAM, idle panel, zero ADC, no MIDI, shared experimental VOP3 without sample clock; fixed two-cycle native control.",
+    "rom_sha256": "4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe",
+    "hardware_validated": false,
+    "audio_accepted": false,
+    "base_commit": "cf44b90df61e63abc4fc804446801553e9ca6144",
+    "mame_binary_sha256": "da22c7881369d2887bb734510bd1115e21d131b6064277952a6124e8144314e9",
+    "native_binary_sha256": "5f3b591c4e8ce04682d4ae4e14dcc2ab94276d4b92899f7101498590b18253f3",
+    "mame_trace_sha256": "29f56ec34f6f3f59cff9e73cad2ecba9bf4211b11a8feed290c30b9ce49746b9",
+    "native_reports": {
+      "4096": "7577fa1e406da839cbf8e27db5687adb17dc4ab94fc195ce47aff67fc433bb68",
+      "1000000": "1519eb050ab30211fdb23aeefd433c416a4deb7bdbf07b0646c71538078f47ad"
+    },
+    "sci_window": [
+      5000000,
+      89999999
+    ],
+    "dispatch_count": 67090,
+    "returns": {
+      "5": 903,
+      "8": 1,
+      "10": 2580,
+      "18": 4386,
+      "27": 4774,
+      "28": 774
+    },
+    "last_resume": 76522152,
+    "first_write": 86732524,
+    "sci0_writes": 0,
+    "sci1_writes": 91,
+    "next_step": "Resolve six RTE predecessors and two interrupted continuations from #505"
   }
 }

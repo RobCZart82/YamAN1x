@@ -1,4 +1,20 @@
-## A 8-as eset — jelölt, 2026-12-19
+## Visszatérés a választófüggvényből — jelölt, 2026-12-19
+
+A #506 beolvadt (cf44b90). Az öt PR-ellenőrzés és a főág három munkafolyamata
+sikeres volt. A Codex nem talált hibát. Mind a 13 418 alternatív hívás öt
+megfigyelési pontja egyezett a rögzített MAME és mindkét helyi futás között.
+Az 5, 8, 10, 18, 27 és 28 értékekhez rendre 272, 296, 312, 316, 334 és 356
+ciklus tartozott. Az utolsó visszatérés a 76 522 152. ciklusban történt.
+Az 5 000 000–89 999 999. ciklus közötti 91 írás mind az SCI1-re irányult,
+az első a 86 732 524. ciklusban. A hívások tehát közvetlenül nem írtak
+SCI-regisztert. A RAM későbbi hatása és a 104 páratlan veremmutató fizikai
+címzése még tisztázandó.
+
+Beolvadás és sikeres főági ellenőrzés után a #505 hat megszakításból való
+visszatérését és két megszakított folytatását kell tisztázni, majd külön
+vizsgálni az SCI0 beállítását. A MIDI-vétel és a REAPER-hang még nyitott.
+
+## A 8-as eset — beolvadt (#506), 2026-12-19
 
 Az #505 beolvadt (8632710). Az öt PR-ellenőrzés és a főág három munkafolyamata
 sikeres volt. A Codex a 775dfd9 változatban nem talált hibát. A javított
