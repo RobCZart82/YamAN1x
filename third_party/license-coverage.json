@@ -1606,6 +1606,10 @@
           "required_notices": []
         },
         {
+          "path": "research/mame-sci1-source-writer.patch",
+          "required_notices": []
+        },
+        {
           "path": "research/mame-sci1-operand-origin.patch",
           "required_notices": []
         },

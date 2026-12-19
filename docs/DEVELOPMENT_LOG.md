@@ -1,3 +1,34 @@
+## SCI1 source writer context — 2026-12-19 (candidate)
+
+[PR #498](https://github.com/RobCZart82/YamAN1x/pull/498) merged as
+`f2c74a6a15673007fa2107f79daedec7e1ce3794`. All five exact-head checks
+and three exact-main workflows passed. Codex summary failed and its separate
+comment explicitly reported the code-review usage limit. No submitted review,
+inline comment or thread was present. Ruleset 25910947 required zero approvals
+and resolved threads. No bypass was used.
+
+Pinned MAME and both native slices match all five dispatches and all 16 register
+words from 0x03C79E through the continuation at 0x03C8F8. MOV.W E5,R0 supplies
+0000; AND.B #7F,R0L leaves 00. MOV.B R0L,@ER4 at 0x03C7A2 writes 00 to
+0x2298FF at cycle 76,549,276. ER4 supplies the address, the exposed PC is
+0x03C7A4 and CCR is 04. The following jump continues at 0x03C8F8. The comparison
+checks the register transitions, flags, cycles, write and later SCI1 input.
+No records dropped.
+
+Pinned MAME source `706dbb73281320c54d7c2f16262c1c3786f2be01`, binary
+`45d6ed5191144b48e42b79442fa0dcda044fa4cab2877a68ddc68c4232af1f24`,
+trace `c1cb3f851e97135f8addb4a4cb2123d71c9ca704d5f00bba64d4d8073cd52d8f`.
+Native binary `7ef2128d702aad2588e5ee65b09fdb9847a8c9ba774eac09f39b1c9eb4f44751`.
+Reports `028e000b76e34a1bd41d6f91f4f56910dfcab8c628e163e0214a8f9628994c22`
+and `61912df5f339d5f34acbf688208eff76ff67d31ec6f8488d8202b5ca6b3d6554`.
+The ledger records the local ROM and bridge identities.
+
+Both engines used fresh NVRAM, idle panel, zero ADC and no MIDI, with shared
+experimental VOP3 without sample clock and fixed two-cycle native control.
+Next trace the preceding producer of E5 and the branch into the store. Full
+boot, SCI0 enablement, MIDI acceptance, physical timing and REAPER audio remain
+unverified. ROM and raw captures stay local.
+
 ## SCI1 source-byte origin — 2026-12-19 (candidate)
 
 [PR #497](https://github.com/RobCZart82/YamAN1x/pull/497) merged as

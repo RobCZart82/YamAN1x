@@ -1,5 +1,18 @@
 ## Active next step — trace the SCI1 source-byte writer
 
+## Active next step — trace the SCI1 source word
+
+PR #498 merged as `f2c74a6a15673007fa2107f79daedec7e1ce3794`; all three
+exact-main workflows passed. Both native slices match pinned MAME on five
+dispatches and 16 register words. The store at 0x03C7A2 writes 00 from R0L
+to ER4=0x2298FF; MOV.W E5,R0 and AND.B #7F,R0L precede it. The next
+dispatch after the jump is 0x03C8F8.
+[Measurement](DEVELOPMENT_LOG.md#sci1-source-writer-context--2026-12-19-candidate).
+
+After the candidate merges and main checks pass, trace the preceding E5
+producer and branch into the store. Full boot, SCI0 enablement, MIDI acceptance,
+physical timing and REAPER audio remain unverified. Keep the ROM local.
+
 PR #497 merged as `72912a5d3357cb804fd0244da18f272bf71b904e`; all three
 exact-main workflows passed. The candidate matches one preceding 00 write
 to 0x2298FF at cycle 76,549,276, exposed PC 0x03C7A4, and the selected

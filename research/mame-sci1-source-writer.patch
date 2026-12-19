@@ -1,0 +1,100 @@
+--- a/src/mame/yamaha/yman1x.cpp
++++ b/src/mame/yamaha/yman1x.cpp
+@@ -14,6 +14,7 @@
+ #include "yamanix_sci1_caller_condition_trace.h"
+ #include "yamanix_sci1_operand_origin_trace.h"
+ #include "yamanix_sci1_source_origin_trace.h"
++#include "yamanix_sci1_source_writer_trace.h"
+ #include "yamanix_sci1_writer_input_trace.h"
+ #include <charconv>
+ #include "yamanix_pks_operand_context_trace.h"
+@@ -128,6 +129,8 @@
+     bool m_sci1_writer_input = false;
+     yamanix::Sci1WriterInputTrace m_sci1_writer_trace;
+     memory_passthrough_handler m_sci1_writer_read, m_sci1_writer_write;
++    bool m_sci1_source_writer = false;
++    yamanix::Sci1SourceWriterTrace m_sci1_source_writer_trace;
+     bool m_sci1_source_origin = false;
+     yamanix::Sci1SourceOriginTrace m_sci1_source_trace;
+     memory_passthrough_handler m_sci1_source_read, m_sci1_source_write;
+@@ -341,6 +344,8 @@
+     }
+     const char *writer_input = std::getenv("YAMANIX_SCI1_WRITER_INPUT");
+     m_sci1_writer_input = writer_input && !std::strcmp(writer_input, "1");
++    const char *source_writer = std::getenv("YAMANIX_SCI1_SOURCE_WRITER");
++    m_sci1_source_writer = source_writer && !std::strcmp(source_writer, "1");
+     const char *source_origin = std::getenv("YAMANIX_SCI1_SOURCE_ORIGIN");
+     m_sci1_source_origin = source_origin && !std::strcmp(source_origin, "1");
+     const char *operand_origin = std::getenv("YAMANIX_SCI1_OPERAND_ORIGIN");
+@@ -370,6 +375,8 @@
+         unsigned(m_pks_instruction_context_trace.window_length()),
+         unsigned(m_pks_instruction_context_trace.pre_roll_length()));
+     m_maincpu->set_yamanix_instruction_observer([this](u32 pc, u16 opcode, u8 ccr, const u16 *registers, u64 time_ns) {
++        if (m_sci1_source_writer)
++            m_sci1_source_writer_trace.dispatch(pc, opcode, ccr, m_maincpu->total_cycles(), registers);
+         m_pks_instruction_context_trace.observe(pc, opcode, ccr, registers, time_ns);
+         if (m_sci1_writer_input)
+             m_sci1_writer_trace.dispatch(pc, opcode, ccr, m_maincpu->total_cycles(), registers);
+@@ -773,6 +780,22 @@
+ 
+ void an1x_state::dsp_trace_end()
+ {
++    if (m_sci1_source_writer) {
++        const auto &trace = m_sci1_source_writer_trace;
++        logerror("YAMANIX SCI1_STORE_CONTEXT count=%u dropped=%u\n",
++            unsigned(trace.count()), unsigned(trace.dropped()));
++        for (std::size_t i = 0; i < trace.count(); ++i) {
++            const auto &d = trace.event(i);
++            logerror("YAMANIX SCI1_STORE_CONTEXT_DISPATCH seq=%u pc=%06x opcode=%04x ccr=%02x cycle=%llu "
++                     "registers=%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x\n",
++                unsigned(i), unsigned(d.pc), unsigned(d.opcode), unsigned(d.ccr), (unsigned long long)d.cycle,
++                d.registers[0], d.registers[1], d.registers[2], d.registers[3],
++                d.registers[4], d.registers[5], d.registers[6], d.registers[7],
++                d.registers[8], d.registers[9], d.registers[10], d.registers[11],
++                d.registers[12], d.registers[13], d.registers[14], d.registers[15]);
++        }
++        logerror("YAMANIX SCI1_STORE_CONTEXT_END hardware_validated=0\n");
++    }
+     if (m_sci1_source_origin) {
+         const auto &trace = m_sci1_source_trace;
+         logerror("YAMANIX SCI1_SOURCE_ORIGIN writes=%llu reads=%llu\n",
+--- /dev/null
++++ b/src/mame/yamaha/yamanix_sci1_source_writer_trace.h
+@@ -0,0 +1,37 @@
++// Bounded dispatch context for the observed write to the SCI1 source byte.
++#pragma once
++#include <array>
++#include <cstddef>
++#include <cstdint>
++
++namespace yamanix {
++class Sci1SourceWriterTrace {
++public:
++    static constexpr std::size_t capacity = 8;
++    static constexpr std::uint64_t first = 76549268, last = 76549282;
++    struct Dispatch {
++        std::uint32_t pc;
++        std::uint16_t opcode;
++        std::uint8_t ccr;
++        std::uint64_t cycle;
++        std::array<std::uint16_t, 16> registers;
++    };
++    static constexpr bool selected(std::uint64_t cycle) {
++        return cycle >= first && cycle <= last;
++    }
++    void dispatch(std::uint32_t pc, std::uint16_t opcode, std::uint8_t ccr,
++                  std::uint64_t cycle, const std::uint16_t *registers) {
++        if (!selected(cycle)) return;
++        if (count_ == capacity) { ++dropped_; return; }
++        auto &event = events_[count_++];
++        event.pc = pc; event.opcode = opcode; event.ccr = ccr; event.cycle = cycle;
++        for (std::size_t i = 0; i < event.registers.size(); ++i) event.registers[i] = registers[i];
++    }
++    std::size_t count() const { return count_; }
++    std::size_t dropped() const { return dropped_; }
++    const Dispatch &event(std::size_t i) const { return events_[i]; }
++private:
++    std::array<Dispatch, capacity> events_{};
++    std::size_t count_ = 0, dropped_ = 0;
++};
++}

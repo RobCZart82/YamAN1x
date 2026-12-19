@@ -1,5 +1,14 @@
 # MAME Research Instructions
 
+## SCI1 source writer context
+
+Run the matched MAME and native controls with
+`--observe-sci1-source-writer --observe-sci1-source-origin --observe-sci1-writer-input`.
+Use `tools/compare_sci1_source_writer.py` with the trace, manifest and both
+native reports. The bounded window captures every dispatch between cycles
+76,549,268 and 76,549,282. The comparison checks the E5-to-R0 move, byte mask,
+ER4 address, flags, write cycle and continuation. ROM and raw captures stay local.
+
 ## SCI1 source-byte origin
 
 Add `--observe-sci1-source-origin --observe-sci1-writer-input` to the matched
