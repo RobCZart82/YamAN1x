@@ -9949,6 +9949,29 @@
       "pr_head_checks": "All five passed on the exact head.",
       "main_checks": "All three exact-main workflows passed.",
       "review": "Codex completed without findings on the PR head. Zero threads."
+    },
+    {
+      "pr": 508,
+      "title": "Resolve interrupted selector calls and branch continuations",
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/508",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "b4bfe3ac82798c47e81c70ecce3f5dfe8686d266",
+      "merge_commit": "2929a4973b3b3e453af45cff70a049c9a3a40aa8",
+      "merged_at_utc": "2026-12-19T22:13:30Z",
+      "pr_head_check_runs": [
+        50543582479,
+        50543582483,
+        50543582484
+      ],
+      "main_check_runs": [
+        50546441530,
+        50546441531,
+        50546441485
+      ],
+      "pr_head_checks": "All five passed on the exact head.",
+      "main_checks": "All three exact-main workflows passed.",
+      "review": "Codex completed without findings on the PR head. Zero threads."
     }
   ],
   "pending_changes": [
@@ -16062,7 +16085,7 @@
     "next_step": "Resolve six RTE predecessors and two interrupted continuations from #505"
   },
   "selector_irq_20261219": {
-    "status": "candidate",
+    "status": "merged",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "input_profile": "Fresh NVRAM, idle panel, zero ADC, no MIDI, shared experimental VOP3 without sample clock; fixed two-cycle native control.",
     "rom_sha256": "4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe",
@@ -16087,5 +16110,17 @@
       73628058
     ],
     "next_step": "Audit MIDI input routing against pinned MAME and board evidence before further SCI0 setup experiments"
+  },
+  "midi_route_20261219": {
+    "status": "candidate",
+    "base_commit": "2929a4973b3b3e453af45cff70a049c9a3a40aa8",
+    "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "stock_midi_connected": false,
+    "pin_table": "RXD0",
+    "schematic_hypothesis": "RXD1",
+    "archived_setup_dispatches": 45,
+    "hardware_validated": false,
+    "audio_accepted": false,
+    "next_probe": "Isolated RXD1 with RXD0 and idle controls"
   }
 }

@@ -296,7 +296,7 @@ before the engine has a validated signal path.
    rate is unverified for AN1x, and this is not a complete boot. Audit evolving
    firmware readbacks and establish the hardware clock before treating timing
    as device behavior. Keep experimental profiles explicit and opt-in.
-4. **MIDI and one dry reference voice.** A separate MAME patch now connects
+4. **MIDI and one dry reference voice.** Check the [routing conflict](midi-input-milestone.md). The historical MAME patch connects
    MIDI IN through H8 RXD0 / SCI0; a local MIDI-file smoke run shows line
    transitions. Verify that firmware consumes note events and establish a
    documented dry output path, then compare with a reference instrument. Full
