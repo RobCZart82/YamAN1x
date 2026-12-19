@@ -94,6 +94,14 @@ def main(binary):
             require(normal[field] == writer[field], "SCI1 writer input observer preserves execution")
         writer_code, writer = run([64, 8, 10000], extra=("--observe-sci1-writer-input",)*2)
         require(writer_code == 1 and writer["status"] == "input_error", "Duplicate writer observer rejected")
+        source_code, source = run([64, 8, 10000], extra=("--observe-sci1-source-origin",))
+        require(source_code == code == 0 and normal["sci1_source_origin"] is None and
+                source["sci1_source_origin"] == dict(writes=0, reads=0, last_write=None, read=None),
+                "SCI1 source observer is opt-in and excludes early reads")
+        for field in ("status", "completed_slice_cycles", "peripheral_cycle", "cpu_failed", "fault_access"):
+            require(normal[field] == source[field], "SCI1 source observer preserves execution")
+        source_code, source = run([64, 8, 10000], extra=("--observe-sci1-source-origin",)*2)
+        require(source_code == 1 and source["status"] == "input_error", "Duplicate source observer rejected")
         origin_code, origin = run([64, 8, 10000], extra=("--observe-sci1-operand-origin",))
         require(origin_code == code == 0 and normal["sci1_operand_origin"] is None and
                 origin["sci1_operand_origin"] == dict(writes=0, reads=0, last_write=None, read=None),

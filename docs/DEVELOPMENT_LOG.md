@@ -1,3 +1,33 @@
+## SCI1 source-byte origin — 2026-12-19 (candidate)
+
+[PR #497](https://github.com/RobCZart82/YamAN1x/pull/497) merged as
+`72912a5d3357cb804fd0244da18f272bf71b904e`. All five exact-head checks
+and three exact-main workflows passed. Codex summary failed and its separate
+comment explicitly reported the code-review usage limit. No submitted review,
+inline comment or thread was present. Ruleset 25910947 required zero approvals
+and resolved threads. No bypass was used.
+
+Pinned MAME and both native slices match one preceding write to 0x2298FF.
+It writes 00 on the low byte lane at cycle 76,549,276, exposed PC 0x03C7A4
+and CCR 04. The selected read returns 00 at cycle 86,732,206. The writer
+comparison independently checks the subsequent load, store to 0x2301D1,
+flags and continuation at 0x00CE34. The write count and last writer agree;
+this does not identify the writing instruction or its inputs.
+
+Pinned MAME source `706dbb73281320c54d7c2f16262c1c3786f2be01`, binary
+`ce42064fce984cff7188bdd05c1215b66c4ba6d539e9a6da2bc3397c15d70cc6`,
+trace `2ff126332031f1ae9aeede2350ed829f485d78bebea36306b7f656c8a7d44292`.
+Native binary `861c1f64e71e4b5459283a321bd58e9d443e852a415506503a85ddb6519780f0`.
+Reports `ebb8e295ab7c376dac18043263e691d6fbc0a06e9c4cadcd42b8297128b48eaf`
+and `c4b8efe07ee51c59720f205a54d38c17fd21429badd2aa712ca36c71adf1993d`.
+The structured ledger records the local ROM and bridge identities.
+
+Both engines used fresh NVRAM, idle panel, zero ADC and no MIDI, with the
+shared experimental VOP3 without sample clock. Native uses fixed two-cycle
+control. Next trace the instruction and inputs of the earlier write. Full
+boot, SCI0 enablement, MIDI acceptance, physical timing and REAPER audio
+remain unverified. ROM and raw captures stay local.
+
 ## SCI1 writer input and continuation — 2026-12-19 (candidate)
 
 [PR #496](https://github.com/RobCZart82/YamAN1x/pull/496) merged as

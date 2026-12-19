@@ -1,5 +1,17 @@
 ## SCI1 writer input — candidate, 2026-12-19
 
+## SCI1 source-byte origin — candidate, 2026-12-19
+
+PR #497 merged as `72912a5d3357cb804fd0244da18f272bf71b904e`; all three
+exact-main workflows passed. Both native slices match one write of 00 to
+0x2298FF at cycle 76,549,276, exposed PC 0x03C7A4 and CCR 04, followed by
+the selected read of 00 at cycle 86,732,206.
+[Measurement](DEVELOPMENT_LOG.md#sci1-source-byte-origin--2026-12-19-candidate).
+
+Candidate checks and review remain to be verified. The writing instruction and
+its inputs, SCI0 enablement, full boot, MIDI acceptance, physical timing and
+REAPER audio remain unverified.
+
 PR #496 merged as `77d089eaa5ad5fd2d74b6fb3ec6a0fa7ccd62496`; all three
 exact-main workflows passed. Both native slices match pinned MAME on four
 dispatches, 16 register words and two bus accesses. The read from 0x2298FF

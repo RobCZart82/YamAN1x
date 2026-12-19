@@ -1,5 +1,15 @@
 ## Aktív következő lépés — az SCI1-be írt bájt forrása
 
+## Aktív következő lépés — az SCI1 forrásbájt írója
+
+A #497 beolvadt `72912a5d3357cb804fd0244da18f272bf71b904e` commitként,
+a három főági ellenőrzés sikeres. A jelöltben mindkét natív futtatás és a
+rögzített MAME egy 00 írást mutat a 0x2298FF címre a 76 549 276. ciklusban
+(0x03C7A4 exponált PC), majd a kiválasztott olvasást a 86 732 206. ciklusban.
+A beolvadás után az író utasítást és bemeneteit kell követni. A teljes
+indítás, az SCI0, a MIDI feldolgozása, a fizikai időzítés és a REAPER-hang
+még nincs igazolva. A ROM változatlan és helyi marad.
+
 A #496 beolvadt `77d089eaa5ad5fd2d74b6fb3ec6a0fa7ccd62496` commitként,
 a főági ellenőrzések sikeresek. A jelöltben négy utasításindítás és két
 buszművelet egyezik a rögzített MAME-referenciával mindkét natív futtatásban.

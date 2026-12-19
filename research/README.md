@@ -1,5 +1,14 @@
 # MAME Research Instructions
 
+## SCI1 source-byte origin
+
+Add `--observe-sci1-source-origin --observe-sci1-writer-input` to the matched
+MAME run and both fixed two-cycle native runs. Compare the trace, manifest and
+two native reports with `tools/compare_sci1_source_origin.py`. The comparison
+checks the count and last write to 0x2298FF, its lane, exposed PC, flags and
+cycle, then links the read to the bounded SCI1 writer and continuation. A zero
+write is distinct from initial zero NVRAM. Raw captures and ROM stay local.
+
 ## SCI1 writer input
 
 Run `tools/run_h8_probe.py` with `--observe-sci1-writer-input` and the
