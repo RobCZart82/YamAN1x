@@ -1,5 +1,15 @@
 # MAME Research Instructions
 
+## SCI1 writer input
+
+Run `tools/run_h8_probe.py` with `--observe-sci1-writer-input` and the
+matched firmware-contract, idle-panel, zero-ADC, no-MIDI profile. Use the same
+experimental VOP3 bridge without its sample clock. Run the native probe with
+`--observe-sci1-writer-input`, the fixed two-cycle control, and slice sizes
+4,096 and 1,000,000. `tools/compare_sci1_writer_input.py` compares the trace,
+manifest and both native reports. It checks the source read, destination write,
+registers, flags, cycles and continuation. Raw captures and the ROM stay local.
+
 ## SCI1 operand origin
 
 Add `--observe-sci1-operand-origin` to the matched

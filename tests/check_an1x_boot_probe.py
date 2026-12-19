@@ -86,6 +86,14 @@ def main(binary):
                 "SCI1 caller observer is opt-in and excludes the earlier boot")
         for field in ("status", "completed_slice_cycles", "peripheral_cycle", "cpu_failed", "fault_access"):
             require(normal[field] == condition[field], "SCI1 caller observer preserves execution")
+        writer_code, writer = run([64, 8, 10000], extra=("--observe-sci1-writer-input",))
+        require(writer_code == code == 0 and normal["sci1_writer_input"] is None and
+                writer["sci1_writer_input"] == dict(capacity=8, dropped=0, dispatches=[], accesses=[]),
+                "Writer input capture must be opt-in and empty outside the window")
+        for field in ("status", "completed_slice_cycles", "peripheral_cycle", "cpu_failed", "fault_access"):
+            require(normal[field] == writer[field], "SCI1 writer input observer preserves execution")
+        writer_code, writer = run([64, 8, 10000], extra=("--observe-sci1-writer-input",)*2)
+        require(writer_code == 1 and writer["status"] == "input_error", "Duplicate writer observer rejected")
         origin_code, origin = run([64, 8, 10000], extra=("--observe-sci1-operand-origin",))
         require(origin_code == code == 0 and normal["sci1_operand_origin"] is None and
                 origin["sci1_operand_origin"] == dict(writes=0, reads=0, last_write=None, read=None),

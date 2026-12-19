@@ -1,0 +1,143 @@
+--- a/src/mame/yamaha/yman1x.cpp
++++ b/src/mame/yamaha/yman1x.cpp
+@@ -13,6 +13,7 @@
+ #include "emu.h"
+ #include "yamanix_sci1_caller_condition_trace.h"
+ #include "yamanix_sci1_operand_origin_trace.h"
++#include "yamanix_sci1_writer_input_trace.h"
+ #include <charconv>
+ #include "yamanix_pks_operand_context_trace.h"
+ #include "yamanix_pks_source_context_trace.h"
+@@ -123,6 +124,9 @@
+     void init_write_observe(offs_t address, u16 data, u16 mask);
+     bool m_boot_irq_trace = false;
+     bool m_boot_prefix_trace = false;
++    bool m_sci1_writer_input = false;
++    yamanix::Sci1WriterInputTrace m_sci1_writer_trace;
++    memory_passthrough_handler m_sci1_writer_read, m_sci1_writer_write;
+     bool m_sci1_operand_origin = false;
+     yamanix::Sci1OperandOriginTrace m_sci1_operand_trace;
+     memory_passthrough_handler m_sci1_operand_read, m_sci1_operand_write;
+@@ -331,6 +335,8 @@
+             fatalerror("Invalid YAMANIX_BOOT_CPU_WINDOW endpoints");
+         m_boot_window_trace = true;
+     }
++    const char *writer_input = std::getenv("YAMANIX_SCI1_WRITER_INPUT");
++    m_sci1_writer_input = writer_input && !std::strcmp(writer_input, "1");
+     const char *operand_origin = std::getenv("YAMANIX_SCI1_OPERAND_ORIGIN");
+     m_sci1_operand_origin = operand_origin && !std::strcmp(operand_origin, "1");
+     const char *caller_condition = std::getenv("YAMANIX_SCI1_CALLER_CONDITION");
+@@ -359,6 +365,8 @@
+         unsigned(m_pks_instruction_context_trace.pre_roll_length()));
+     m_maincpu->set_yamanix_instruction_observer([this](u32 pc, u16 opcode, u8 ccr, const u16 *registers, u64 time_ns) {
+         m_pks_instruction_context_trace.observe(pc, opcode, ccr, registers, time_ns);
++        if (m_sci1_writer_input)
++            m_sci1_writer_trace.dispatch(pc, opcode, ccr, m_maincpu->total_cycles(), registers);
+         if (m_midi_boundary && m_midi_boundary_pending) {
+             for (unsigned seq = m_midi_boundary_count - m_midi_boundary_pending; seq < m_midi_boundary_count; ++seq)
+                 logerror("YAMANIX MIDI_BOUNDARY_CONT seq=%u pc=%06x opcode=%04x ccr=%02x cycle=%llu\n",
+@@ -456,6 +464,20 @@
+             if (m_writes.size() < 512 && m_writes.insert(address).second)
+                 logerror("YAMANIX WRITE pc=%06x address=%06x data=%04x mask=%04x\n", m_maincpu->pc(), address, data, mask);
+         });
++    if (m_sci1_writer_input) {
++        m_sci1_writer_read = space.install_read_tap(0x2298fe, 0x2298ff, "yamanix_sci1_writer_read",
++            [this](offs_t address, u16 &data, u16 mask) {
++                if (!machine().side_effects_disabled())
++                    m_sci1_writer_trace.access(false, address, data, mask, m_maincpu->pc(),
++                        u8(m_maincpu->state_int(h83002_device::H8_CCR)), m_maincpu->total_cycles());
++            });
++        m_sci1_writer_write = space.install_write_tap(0x2301d0, 0x2301d1, "yamanix_sci1_writer_write",
++            [this](offs_t address, u16 &data, u16 mask) {
++                if (!machine().side_effects_disabled())
++                    m_sci1_writer_trace.access(true, address, data, mask, m_maincpu->pc(),
++                        u8(m_maincpu->state_int(h83002_device::H8_CCR)), m_maincpu->total_cycles());
++            });
++    }
+     if (m_sci1_operand_origin) {
+         m_sci1_operand_write = space.install_write_tap(0x2301d0, 0x2301d1, "yamanix_sci1_operand_write",
+             [this](offs_t address, u16 &data, u16 mask) {
+@@ -730,6 +752,26 @@
+ 
+ void an1x_state::dsp_trace_end()
+ {
++    if (m_sci1_writer_input) {
++        const auto &trace = m_sci1_writer_trace;
++        for (std::size_t i = 0; i < trace.dispatch_count(); ++i) {
++            const auto &e = trace.dispatch_at(i);
++            logerror("YAMANIX SCI1_WRITER_DISPATCH seq=%u pc=%06x opcode=%04x ccr=%02x cycle=%llu "
++                     "registers=%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x\n",
++                unsigned(i), unsigned(e.pc), unsigned(e.opcode), unsigned(e.ccr), (unsigned long long)e.cycle,
++                e.registers[0], e.registers[1], e.registers[2], e.registers[3],
++                e.registers[4], e.registers[5], e.registers[6], e.registers[7],
++                e.registers[8], e.registers[9], e.registers[10], e.registers[11],
++                e.registers[12], e.registers[13], e.registers[14], e.registers[15]);
++        }
++        for (std::size_t i = 0; i < trace.access_count(); ++i) {
++            const auto &e = trace.access_at(i);
++            logerror("YAMANIX SCI1_WRITER_ACCESS seq=%u op=%c address=%06x pc=%06x mask=%04x value=%02x ccr=%02x cycle=%llu\n",
++                unsigned(i), e.write ? 'W' : 'R', unsigned(e.address), unsigned(e.pc), unsigned(e.mask),
++                unsigned(e.value), unsigned(e.ccr), (unsigned long long)e.cycle);
++        }
++        logerror("YAMANIX SCI1_WRITER_END dropped=%u hardware_validated=0\n", unsigned(trace.dropped()));
++    }
+     if (m_sci1_operand_origin) {
+         const auto &trace = m_sci1_operand_trace;
+         logerror("YAMANIX SCI1_OPERAND_ORIGIN writes=%llu reads=%llu\n",
+--- /dev/null
++++ b/src/mame/yamaha/yamanix_sci1_writer_input_trace.h
+@@ -0,0 +1,54 @@
++// Bounded observation of the input to the selected SCI1 operand write.
++#pragma once
++#include <array>
++#include <cstddef>
++#include <cstdint>
++
++namespace yamanix {
++class Sci1WriterInputTrace {
++public:
++    static constexpr std::uint32_t source = 0x2298ff, destination = 0x2301d1;
++    static constexpr std::uint64_t first = 86732198, last = 86732220;
++    static constexpr std::size_t capacity = 8;
++    struct Dispatch {
++        std::uint32_t pc; std::uint16_t opcode; std::uint8_t ccr;
++        std::uint64_t cycle; std::array<std::uint16_t, 16> registers;
++    };
++    struct Access {
++        bool write; std::uint32_t address, pc; std::uint16_t mask;
++        std::uint8_t value, ccr; std::uint64_t cycle;
++    };
++    static constexpr bool selected(std::uint32_t pc, std::uint64_t cycle) {
++        return cycle >= first && cycle <= last &&
++            (pc == 0xce2a || pc == 0xce30 || pc == 0xce34 || pc == 0xce3a);
++    }
++    bool wants_access(bool write, std::uint32_t aligned, std::uint16_t mask, std::uint64_t cycle) const {
++        return cycle >= first && cycle <= last && (mask & 0x00ff) &&
++            aligned == ((write ? destination : source) & ~std::uint32_t(1));
++    }
++    void dispatch(std::uint32_t pc, std::uint16_t opcode, std::uint8_t ccr, std::uint64_t cycle,
++                  const std::uint16_t *registers) {
++        if (!selected(pc, cycle)) return;
++        if (dispatch_count_ == capacity) { ++dropped_; return; }
++        auto &event = dispatches_[dispatch_count_++];
++        event.pc = pc; event.opcode = opcode; event.ccr = ccr; event.cycle = cycle;
++        for (std::size_t i = 0; i < event.registers.size(); ++i) event.registers[i] = registers[i];
++    }
++    void access(bool write, std::uint32_t aligned, std::uint16_t data, std::uint16_t mask,
++                std::uint32_t pc, std::uint8_t ccr, std::uint64_t cycle) {
++        if (!wants_access(write, aligned, mask, cycle)) return;
++        if (access_count_ == capacity) { ++dropped_; return; }
++        accesses_[access_count_++] = {write, aligned + 1, pc & 0xffffff, mask,
++                                     std::uint8_t(data), ccr, cycle};
++    }
++    std::size_t dispatch_count() const { return dispatch_count_; }
++    std::size_t access_count() const { return access_count_; }
++    std::size_t dropped() const { return dropped_; }
++    const Dispatch &dispatch_at(std::size_t i) const { return dispatches_[i]; }
++    const Access &access_at(std::size_t i) const { return accesses_[i]; }
++private:
++    std::array<Dispatch, capacity> dispatches_{};
++    std::array<Access, capacity> accesses_{};
++    std::size_t dispatch_count_ = 0, access_count_ = 0, dropped_ = 0;
++};
++}

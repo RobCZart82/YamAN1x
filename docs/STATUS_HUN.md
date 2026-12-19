@@ -1,3 +1,16 @@
+## Az SCI1-be írt bájt forrása — jelölt, 2026-12-19
+
+A #496 beolvadt `77d089eaa5ad5fd2d74b6fb3ec6a0fa7ccd62496` commitként,
+a három főági ellenőrzés sikeres. Mindkét natív futtatásban négy
+utasításindítás, 16 regiszterérték és két buszművelet egyezik a MAME-referenciával.
+A 0x2298FF címről olvasott 00 bájt ciklusa 86 732 206, a 0x2301D1 címre
+írásé 86 732 212. A folytatás 0x00CE34.
+[Mérési napló](DEVELOPMENT_LOG.md#sci1-writer-input-and-continuation--2026-12-19-candidate).
+
+A jelölt ellenőrzése és review-ja még hátravan. A forrásbájt korábbi eredete,
+az SCI0 engedélyezése, a teljes indítás, a MIDI feldolgozása, a fizikai
+időzítés és a REAPER-hang még nincs igazolva.
+
 ## SCI1 bemenet eredete — jelölt, 2026-12-19
 
 A #495 beolvadt, a főági ellenőrzések sikeresek. Mindkét natív futtatásban
