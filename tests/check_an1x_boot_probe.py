@@ -102,6 +102,15 @@ def main(binary):
             require(normal[field] == source[field], "SCI1 source observer preserves execution")
         source_code, source = run([64, 8, 10000], extra=("--observe-sci1-source-origin",)*2)
         require(source_code == 1 and source["status"] == "input_error", "Duplicate source observer rejected")
+        e5_code, e5 = run([64, 8, 10000], extra=("--observe-sci1-e5-origin",))
+        require(e5_code == code == 0 and normal["sci1_e5_origin"] is None and
+                e5["sci1_e5_origin"] == dict(reached=False, before=None, after=None, predecessor=None,
+                                              target=None, dropped=0, reads=[]),
+                "SCI1 E5 observer is opt-in and does not reach the selected window")
+        for field in ("status", "completed_slice_cycles", "peripheral_cycle", "cpu_failed", "fault_access"):
+            require(normal[field] == e5[field], "SCI1 E5 observer preserves execution")
+        e5_code, e5 = run([64, 8, 10000], extra=("--observe-sci1-e5-origin",)*2)
+        require(e5_code == 1 and e5["status"] == "input_error", "Duplicate E5 observer rejected")
         context_code, context = run([64, 8, 10000], extra=("--observe-sci1-source-writer",))
         require(context_code == code == 0 and normal["sci1_source_writer"] is None and
                 context["sci1_source_writer"] == dict(capacity=8, dropped=0, dispatches=[]),

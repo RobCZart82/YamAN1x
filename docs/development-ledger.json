@@ -9742,6 +9742,29 @@
       "pr_head_checks": "All five passed on the exact head.",
       "main_checks": "All three exact-main workflows passed.",
       "review": "Codex summary failed; a separate comment explicitly reported the code-review usage limit. Zero submitted reviews, inline comments and threads. Ruleset 25910947 required zero approvals and resolved threads. No bypass."
+    },
+    {
+      "pr": 499,
+      "title": "Trace the SCI1 source-byte writer instruction and inputs",
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/499",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "777ba188ac01fd558db923fba135a41bb5249003",
+      "merge_commit": "ccf181dafe18883f53b0fd302480d4cc801a4d4f",
+      "merged_at_utc": "2026-12-19T07:32:02Z",
+      "pr_head_check_runs": [
+        50457449449,
+        50457448715,
+        50457448778
+      ],
+      "main_check_runs": [
+        50460268944,
+        50460268930,
+        50460268985
+      ],
+      "pr_head_checks": "All five passed on the exact head.",
+      "main_checks": "All three exact-main workflows passed.",
+      "review": "Codex summary failed; a separate comment explicitly reported the code-review usage limit. Zero submitted reviews, inline comments and threads. Ruleset 25910947 required zero approvals and resolved threads. No bypass."
     }
   ],
   "pending_changes": [
@@ -15347,7 +15370,7 @@
     "review": "Codex summary failed; a separate comment explicitly reported the code-review usage limit. Zero submitted reviews, inline comments and threads. Ruleset 25910947 required zero approvals and resolved threads. No bypass."
   },
   "sci1_source_writer_20261219": {
-    "status": "candidate",
+    "status": "merged",
     "base_commit": "f2c74a6a15673007fa2107f79daedec7e1ce3794",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "rom_sha256": "4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe",
@@ -15397,6 +15420,78 @@
     "audio_accepted": false,
     "input_profile": "Fresh NVRAM, idle panel, zero ADC, no MIDI, shared experimental VOP3 without sample clock; fixed two-cycle native control.",
     "limitations": "The origin of E5 and the earlier branch remain unverified. Full boot, SCI0 enablement, MIDI acceptance, physical timing and REAPER audio are not established.",
-    "next_step": "Trace the preceding producer of E5 and the branch into the observed store, then follow any observed route to SCI0 separately."
+    "next_step": "Trace the preceding producer of E5 and the branch into the observed store, then follow any observed route to SCI0 separately.",
+    "pr": 499,
+    "head": "777ba188ac01fd558db923fba135a41bb5249003",
+    "merge_commit": "ccf181dafe18883f53b0fd302480d4cc801a4d4f",
+    "merged_at_utc": "2026-12-19T07:32:02Z",
+    "pr_head_check_runs": [
+      50457449449,
+      50457448715,
+      50457448778
+    ],
+    "main_check_runs": [
+      50460268944,
+      50460268930,
+      50460268985
+    ],
+    "review": "Codex summary failed; a separate comment explicitly reported the code-review usage limit. Zero submitted reviews, inline comments and threads. Ruleset 25910947 required zero approvals and resolved threads. No bypass."
+  },
+  "sci1_e5_origin_20261219": {
+    "status": "candidate",
+    "base_commit": "ccf181dafe18883f53b0fd302480d4cc801a4d4f",
+    "candidate_branch": "research/sci1-e5-origin-20261219",
+    "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "rom_sha256": "4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe",
+    "mame_binary_sha256": "3de15bd5a0df0180c33a8bc8300de4e4a12bf89290564f912e884c81e147f29d",
+    "bridge_sha256": "d783c6940a5db5e45007a8d7555a0cb054ba63605b1fc3307650856b25fdc0a4",
+    "native_binary_sha256": "9e5101c922db644ba04223bafd02611f04a21039447f876ed471bf1790a8b8b6",
+    "mame_trace_sha256": "3e06a57fb39b756324609dc959d517f162c24b13186ef379e9758f1d9287a7a3",
+    "native_report_sha256": [
+      "5d98e5d507aa093ccb20985b46444b61c394e064866080550f6586c376b4a38f",
+      "928af3e378e0f1293a861bbee99ab05d3627dcdfcf7e3bb3e788395961708d77"
+    ],
+    "native_slices": [
+      4096,
+      1000000
+    ],
+    "cycle_budget": 90000000,
+    "last_value_change": {
+      "instruction_pc": "0x09A694",
+      "instruction": "MOV.L @(0x10,ER7),ER5",
+      "before_cycle": 76547540,
+      "after_cycle": 76547550,
+      "old_e5": "0001",
+      "new_e5": "0000",
+      "ccr": "00",
+      "reads": [
+        {
+          "address": "0x2301AA",
+          "value": "0000",
+          "mask": "FFFF",
+          "cycle": 76547548
+        },
+        {
+          "address": "0x2301AC",
+          "value": "0001",
+          "mask": "FFFF",
+          "cycle": 76547550
+        }
+      ]
+    },
+    "branch": {
+      "pc": "0x03C748",
+      "instruction": "BEQ",
+      "ccr": "04",
+      "cycle": 76549264,
+      "target": "0x03C79E",
+      "target_cycle": 76549268
+    },
+    "first_difference": null,
+    "hardware_validated": false,
+    "audio_accepted": false,
+    "input_profile": "Fresh NVRAM, idle panel, zero ADC, no MIDI, shared experimental VOP3 without sample clock; fixed two-cycle native control.",
+    "limitations": "The last E5 value change is not necessarily the last same-value write. The earlier origin of the stack word, SCI0 enablement, full boot, MIDI acceptance, physical timing and REAPER audio remain unverified.",
+    "next_step": "Trace the earlier writes or initial state of the two words at 0x2301AA and 0x2301AC before the selected load; follow the first relevant difference."
   }
 }

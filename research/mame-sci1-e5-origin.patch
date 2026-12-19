@@ -1,0 +1,148 @@
+--- a/src/mame/yamaha/yman1x.cpp
++++ b/src/mame/yamaha/yman1x.cpp
+@@ -15,6 +15,7 @@
+ #include "yamanix_sci1_operand_origin_trace.h"
+ #include "yamanix_sci1_source_origin_trace.h"
+ #include "yamanix_sci1_source_writer_trace.h"
++#include "yamanix_sci1_e5_origin_trace.h"
+ #include "yamanix_sci1_writer_input_trace.h"
+ #include <charconv>
+ #include "yamanix_pks_operand_context_trace.h"
+@@ -129,6 +130,8 @@
+     bool m_sci1_writer_input = false;
+     yamanix::Sci1WriterInputTrace m_sci1_writer_trace;
+     memory_passthrough_handler m_sci1_writer_read, m_sci1_writer_write;
++    bool m_sci1_e5_origin = false;
++    yamanix::Sci1E5OriginTrace m_sci1_e5_origin_trace;
+     bool m_sci1_source_writer = false;
+     yamanix::Sci1SourceWriterTrace m_sci1_source_writer_trace;
+     bool m_sci1_source_origin = false;
+@@ -344,6 +347,8 @@
+     }
+     const char *writer_input = std::getenv("YAMANIX_SCI1_WRITER_INPUT");
+     m_sci1_writer_input = writer_input && !std::strcmp(writer_input, "1");
++    const char *e5_origin = std::getenv("YAMANIX_SCI1_E5_ORIGIN");
++    m_sci1_e5_origin = e5_origin && !std::strcmp(e5_origin, "1");
+     const char *source_writer = std::getenv("YAMANIX_SCI1_SOURCE_WRITER");
+     m_sci1_source_writer = source_writer && !std::strcmp(source_writer, "1");
+     const char *source_origin = std::getenv("YAMANIX_SCI1_SOURCE_ORIGIN");
+@@ -375,6 +380,8 @@
+         unsigned(m_pks_instruction_context_trace.window_length()),
+         unsigned(m_pks_instruction_context_trace.pre_roll_length()));
+     m_maincpu->set_yamanix_instruction_observer([this](u32 pc, u16 opcode, u8 ccr, const u16 *registers, u64 time_ns) {
++        if (m_sci1_e5_origin && !m_sci1_e5_origin_trace.reached())
++            m_sci1_e5_origin_trace.dispatch(pc, opcode, ccr, m_maincpu->total_cycles(), registers);
+         if (m_sci1_source_writer)
+             m_sci1_source_writer_trace.dispatch(pc, opcode, ccr, m_maincpu->total_cycles(), registers);
+         m_pks_instruction_context_trace.observe(pc, opcode, ccr, registers, time_ns);
+@@ -491,6 +498,13 @@
+                         u8(m_maincpu->state_int(h83002_device::H8_CCR)), m_maincpu->total_cycles());
+             });
+     }
++    if (m_sci1_e5_origin) {
++        space.install_read_tap(0x2301aa, 0x2301ad, "yamanix_sci1_e5_read",
++            [this](offs_t address, u16 &data, u16 mask) {
++                if (!machine().side_effects_disabled())
++                    m_sci1_e5_origin_trace.read(address, data, mask, m_maincpu->total_cycles());
++            });
++    }
+     if (m_sci1_source_origin) {
+         m_sci1_source_write = space.install_write_tap(0x2298fe, 0x2298ff, "yamanix_sci1_source_write",
+             [this](offs_t address, u16 &data, u16 mask) {
+@@ -780,6 +794,32 @@
+ 
+ void an1x_state::dsp_trace_end()
+ {
++    if (m_sci1_e5_origin) {
++        const auto &trace = m_sci1_e5_origin_trace;
++        logerror("YAMANIX SCI1_E5_CONTEXT reached=%u\n", unsigned(trace.reached()));
++        const char *roles[] = {"before", "after", "predecessor", "target"};
++        const yamanix::Sci1E5OriginTrace::Dispatch *events[] = {
++            trace.before(), trace.after(), trace.predecessor(), trace.target()};
++        for (unsigned i = 0; i < 4; ++i) {
++            if (!events[i]) continue;
++            const auto &d = *events[i];
++            logerror("YAMANIX SCI1_E5_CONTEXT_DISPATCH role=%s pc=%06x opcode=%04x ccr=%02x cycle=%llu "
++                     "registers=%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x\n",
++                roles[i], unsigned(d.pc), unsigned(d.opcode), unsigned(d.ccr), (unsigned long long)d.cycle,
++                d.registers[0], d.registers[1], d.registers[2], d.registers[3],
++                d.registers[4], d.registers[5], d.registers[6], d.registers[7],
++                d.registers[8], d.registers[9], d.registers[10], d.registers[11],
++                d.registers[12], d.registers[13], d.registers[14], d.registers[15]);
++        }
++        logerror("YAMANIX SCI1_E5_CONTEXT_READS count=%u dropped=%u\n",
++            unsigned(trace.read_count()), unsigned(trace.dropped()));
++        for (std::size_t i = 0; i < trace.read_count(); ++i) {
++            const auto &r = trace.read_at(i);
++            logerror("YAMANIX SCI1_E5_CONTEXT_READ seq=%u address=%06x value=%04x mask=%04x cycle=%llu\n",
++                unsigned(i), unsigned(r.address), unsigned(r.value), unsigned(r.mask), (unsigned long long)r.cycle);
++        }
++        logerror("YAMANIX SCI1_E5_CONTEXT_END hardware_validated=0\n");
++    }
+     if (m_sci1_source_writer) {
+         const auto &trace = m_sci1_source_writer_trace;
+         logerror("YAMANIX SCI1_STORE_CONTEXT count=%u dropped=%u\n",
+--- /dev/null
++++ b/src/mame/yamaha/yamanix_sci1_e5_origin_trace.h
+@@ -0,0 +1,61 @@
++// Last observed E5 value change before the selected SCI1 source load.
++#pragma once
++#include <array>
++#include <cstddef>
++#include <cstdint>
++
++namespace yamanix {
++class Sci1E5OriginTrace {
++public:
++    static constexpr std::uint64_t target_cycle = 76549268;
++    struct Dispatch {
++        std::uint32_t pc = 0;
++        std::uint16_t opcode = 0;
++        std::uint8_t ccr = 0;
++        std::uint64_t cycle = 0;
++        std::array<std::uint16_t, 16> registers{};
++    };
++    struct Read {
++        std::uint32_t address;
++        std::uint16_t value, mask;
++        std::uint64_t cycle;
++        bool operator==(const Read &) const = default;
++    };
++    void read(std::uint32_t address, std::uint16_t value, std::uint16_t mask, std::uint64_t cycle) {
++        if (address < 0x2301aa || address > 0x2301ac || cycle < 76547540 || cycle > 76547550) return;
++        if (read_count_ == reads_.size()) { ++dropped_; return; }
++        reads_[read_count_++] = {address, value, mask, cycle};
++    }
++    std::size_t read_count() const { return read_count_; }
++    std::size_t dropped() const { return dropped_; }
++    const Read &read_at(std::size_t i) const { return reads_[i]; }
++    void dispatch(std::uint32_t pc, std::uint16_t opcode, std::uint8_t ccr,
++                  std::uint64_t cycle, const std::uint16_t *registers) {
++        if (reached_) return;
++        Dispatch current;
++        current.pc = pc; current.opcode = opcode; current.ccr = ccr; current.cycle = cycle;
++        for (std::size_t i = 0; i < current.registers.size(); ++i) current.registers[i] = registers[i];
++        if (has_previous_ && previous_.registers[13] != current.registers[13]) {
++            before_ = previous_; after_ = current; has_change_ = true;
++        }
++        if (cycle >= target_cycle) {
++            target_ = current;
++            has_predecessor_ = has_previous_;
++            predecessor_ = previous_;
++            reached_ = true;
++            return;
++        }
++        previous_ = current; has_previous_ = true;
++    }
++    bool reached() const { return reached_; }
++    const Dispatch *before() const { return has_change_ ? &before_ : nullptr; }
++    const Dispatch *after() const { return has_change_ ? &after_ : nullptr; }
++    const Dispatch *predecessor() const { return has_predecessor_ ? &predecessor_ : nullptr; }
++    const Dispatch *target() const { return reached_ ? &target_ : nullptr; }
++private:
++    std::array<Read, 2> reads_{};
++    std::size_t read_count_ = 0, dropped_ = 0;
++    Dispatch previous_{}, before_{}, after_{}, predecessor_{}, target_{};
++    bool has_previous_ = false, has_change_ = false, has_predecessor_ = false, reached_ = false;
++};
++}
