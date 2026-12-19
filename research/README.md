@@ -188,3 +188,12 @@ window set to 76549244:76549268 instead. Use the same four observers.
 Run `python3 tools/compare_sci1_return.py MAME_DIR LOCAL_ROM REPORT4096 REPORT1000000`.
 The eight dispatches cover RTS through the first instruction at the branch
 target. The return address is observed at dispatch, without a stack read trace.
+
+### SCI1 selector replay
+
+Repeat the SCI1 return replay with the two disposable headers set to
+capacity 1024 and bounds 76547540 through 76549268. Set the MAME boot
+window to 76547540:76549268. Keep the four observers and input profiles.
+Run `python3 tools/compare_sci1_er0.py MAME_DIR LOCAL_ROM REPORT4096 REPORT1000000`.
+All 276 dispatches are compared. Independent instruction checks focus on
+the final selector load, the path preserving ER0 and the caller branch.

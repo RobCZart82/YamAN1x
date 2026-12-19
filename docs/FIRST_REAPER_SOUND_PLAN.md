@@ -1,4 +1,17 @@
-## SCI1 return and branch — candidate, 2026-12-19
+## SCI1 selector source — candidate, 2026-12-19
+
+PR #503 merged at 40e05a9. Five head checks and three main workflows passed.
+Codex reported no findings. Both native slices match pinned MAME across 276
+dispatches. At cycle 76,549,136 MOV.B at 0x03D57E loads R0L from ER2 + 4
+(0x0C7EF4). The local swap16 byte is 1. Six cycles later ER0 is 0x00007E01.
+The decoded path through RTS preserves it. This identifies the branch input
+from the instruction and registers. The bus read was not independently logged.
+
+After merge and green main, compare all observed calls to 0x03C734 in a
+bounded startup run. Record caller, selector and branch destination to test
+whether any path reaches SCI0. MIDI reception and REAPER audio remain open.
+
+## SCI1 return and branch — merged (#503), 2026-12-19
 
 PR #502 merged at 7399ead. Five head checks and three main workflows passed.
 Codex reported no findings. Both native slices match pinned MAME across eight

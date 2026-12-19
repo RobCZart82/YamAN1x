@@ -9834,6 +9834,29 @@
       "pr_head_checks": "All five passed on the exact head.",
       "main_checks": "All three exact-main workflows passed.",
       "review": "Codex completed without findings on the PR head. Zero review threads."
+    },
+    {
+      "pr": 503,
+      "title": "Verify SCI1 return byte and branch against pinned MAME",
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/503",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "fd79351ee5d08752adf4aa1450a006b568f10781",
+      "merge_commit": "40e05a97ac6ba29c723bddf46aca744fce6a3f0f",
+      "merged_at_utc": "2026-12-19T14:40:34Z",
+      "pr_head_check_runs": [
+        50496406943,
+        50496406953,
+        50496406956
+      ],
+      "main_check_runs": [
+        50500182704,
+        50500182668,
+        50500182724
+      ],
+      "pr_head_checks": "All five passed on the exact head.",
+      "main_checks": "All three exact-main workflows passed.",
+      "review": "Codex completed without findings on the PR head. Zero review threads."
     }
   ],
   "pending_changes": [
@@ -15688,7 +15711,9 @@
     "next_step": "Trace E0 and branch at 03C748"
   },
   "sci1_return_20261219": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 503,
+    "merge_commit": "40e05a97ac6ba29c723bddf46aca744fce6a3f0f",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "input_profile": "Fresh NVRAM, idle panel, zero ADC, no MIDI, shared experimental VOP3 without sample clock; fixed two-cycle native control.",
     "rom_sha256": "4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe",
@@ -15716,5 +15741,30 @@
     "r0l": 1,
     "branch_target": "03C79E",
     "next_step": "Trace ER0 producer before RTS at 09A6D4"
+  },
+  "sci1_er0_20261219": {
+    "status": "candidate",
+    "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "input_profile": "Fresh NVRAM, idle panel, zero ADC, no MIDI, shared experimental VOP3 without sample clock; fixed two-cycle native control.",
+    "rom_sha256": "4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe",
+    "hardware_validated": false,
+    "audio_accepted": false,
+    "base_commit": "40e05a97ac6ba29c723bddf46aca744fce6a3f0f",
+    "mame_binary_sha256": "4b20379b7dcdd1515fdf92e6ba3089e5d18513de4cb3589ad19b6f4c32f69fef",
+    "native_binary_sha256": "a78f094550c1462ac8b43739f6830564f6ecc5b697c893bf79371c91153c6856",
+    "mame_trace_sha256": "0651b51a9f24fdae54f053e20578014b770a7e1580ff260a8b58f542fc9fab41",
+    "native_reports": {
+      "4096": "831b4f22fa6fbc7a18ac95035b32c8eb28b6338583d22c7e82d93219fd4a02b1",
+      "1000000": "74fa5bed297579a432aa1e0ae559ff85d85a0e1c255136b9834e7b0fe3034fb3"
+    },
+    "window": [
+      76547540,
+      76549268
+    ],
+    "dispatch_count": 276,
+    "load_pc": "03D57E",
+    "effective_address": "0C7EF4",
+    "r0l": 1,
+    "next_step": "Compare observed calls to 03C734 and their selectors before claiming a route to SCI0"
   }
 }

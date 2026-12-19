@@ -1,4 +1,17 @@
-## SCI1-visszatérés és elágazás — jelölt, 2026-12-19
+## Az SCI1 elágazását vezérlő bájt — jelölt, 2026-12-19
+
+A #503 beolvadt (40e05a9). Mind az öt PR-ellenőrzés és a főág három munkafolyamata
+sikeres volt. A Codex nem talált hibát. Mindkét helyi futás 276 utasításkezdete
+egyezett a rögzített MAME adataival. A 76 549 136. ciklusban a 0x03D57E címen
+az R0L az ER2 + 4 címről (0x0C7EF4) kapja az 1 értéket. Hat ciklussal később
+az ER0 értéke 0x00007E01, és a visszatérésig változatlan. A címet az utasításból
+és a regiszterekből számoltuk ki. Külön buszolvasási napló nem készült.
+
+Beolvadás és sikeres főági ellenőrzés után a korlátos indítás során a 0x03C734
+összes megfigyelt hívását kell összevetni a hívó, a bemeneti bájt és az ugrási cél
+szerint. Az SCI0 elérése, a MIDI-vétel és a REAPER-hang még nyitott.
+
+## SCI1-visszatérés és elágazás — beolvadt (#503), 2026-12-19
 
 Az #502 beolvadt (7399ead). Az öt PR-ellenőrzés és a főág három munkafolyamata
 sikeres volt. A Codex nem talált hibát. Mindkét helyi futás egyezett a rögzített
