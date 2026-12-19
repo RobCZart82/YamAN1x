@@ -1,0 +1,128 @@
+--- a/src/mame/yamaha/yman1x.cpp
++++ b/src/mame/yamaha/yman1x.cpp
+@@ -11,6 +11,7 @@
+ *******************************************************************************/
+ 
+ #include "emu.h"
++#include "yamanix_sci1_caller_condition_trace.h"
+ #include <charconv>
+ #include "yamanix_pks_operand_context_trace.h"
+ #include "yamanix_pks_source_context_trace.h"
+@@ -121,6 +122,9 @@
+     void init_write_observe(offs_t address, u16 data, u16 mask);
+     bool m_boot_irq_trace = false;
+     bool m_boot_prefix_trace = false;
++    bool m_sci1_caller_condition = false;
++    yamanix::Sci1CallerConditionTrace m_sci1_caller_trace;
++    memory_passthrough_handler m_sci1_caller_read;
+     bool m_boot_window_trace = false;
+     u64 m_boot_window_first = 0, m_boot_window_last = 0;
+     unsigned m_boot_window_count = 0;
+@@ -323,6 +327,10 @@
+             fatalerror("Invalid YAMANIX_BOOT_CPU_WINDOW endpoints");
+         m_boot_window_trace = true;
+     }
++    const char *caller_condition = std::getenv("YAMANIX_SCI1_CALLER_CONDITION");
++    m_sci1_caller_condition = caller_condition && !std::strcmp(caller_condition, "1");
++    if (m_sci1_caller_condition && !m_boot_window_trace)
++        fatalerror("SCI1 caller condition requires a boot CPU window");
+     if (m_boot_irq_trace) {
+         m_maincpu->set_yamanix_irq_observer([this](bool accepted, int vector, u32 pc, u8 ccr) {
+             boot_observe(accepted ? "accepted" : "request", unsigned(vector), pc, ccr);
+@@ -373,6 +381,8 @@
+             logerror("YAMANIX BOOT_PREFIX seq=%u pc=%06x opcode=%04x ccr=%02x cpu_cycle=%llu time_ns=%llu\n",
+                 m_boot_prefix_count++, pc, unsigned(opcode), unsigned(ccr),
+                 (unsigned long long)m_maincpu->total_cycles(), (unsigned long long)time_ns);
++        if (m_sci1_caller_condition && yamanix::Sci1CallerConditionTrace::selected(pc))
++            m_sci1_caller_trace.observe(pc, opcode, ccr, m_maincpu->total_cycles(), registers);
+         if (m_boot_window_trace) {
+             const u64 cycle = m_maincpu->total_cycles();
+             if (cycle >= m_boot_window_first && cycle <= m_boot_window_last) {
+@@ -440,6 +450,12 @@
+             if (m_writes.size() < 512 && m_writes.insert(address).second)
+                 logerror("YAMANIX WRITE pc=%06x address=%06x data=%04x mask=%04x\n", m_maincpu->pc(), address, data, mask);
+         });
++    if (m_sci1_caller_condition)
++        m_sci1_caller_read = space.install_read_tap(0x2301d0, 0x2301d1, "yamanix_sci1_caller_read",
++            [this](offs_t address, u16 &data, u16 mask) {
++                if (!machine().side_effects_disabled() && address == 0x2301d0 && mask == 0x00ff)
++                    m_sci1_caller_trace.read(address + 1, u8(data), m_maincpu->total_cycles());
++            });
+     m_pks_context_read_trace = space.install_read_tap(0x2349e8, 0x237205, "yamanix_pks_context_read",
+         [this](offs_t address, u16 &data, u16 mask) {
+             if (!machine().side_effects_disabled()) pks_operand_context('R', address, data, mask);
+@@ -693,6 +709,25 @@
+ 
+ void an1x_state::dsp_trace_end()
+ {
++    if (m_sci1_caller_condition) {
++        for (std::size_t i = 0; i < m_sci1_caller_trace.count(); ++i) {
++            const auto &e = m_sci1_caller_trace.event(i);
++            logerror("YAMANIX SCI1_CALLER_CONDITION seq=%u pc=%06x opcode=%04x ccr=%02x cycle=%llu "
++                     "registers=%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x\n",
++                unsigned(i), unsigned(e.pc), unsigned(e.opcode), unsigned(e.ccr), (unsigned long long)e.cycle,
++                e.registers[0], e.registers[1], e.registers[2], e.registers[3],
++                e.registers[4], e.registers[5], e.registers[6], e.registers[7],
++                e.registers[8], e.registers[9], e.registers[10], e.registers[11],
++                e.registers[12], e.registers[13], e.registers[14], e.registers[15]);
++        }
++        for (std::size_t i = 0; i < m_sci1_caller_trace.read_count(); ++i) {
++            const auto &r = m_sci1_caller_trace.read_event(i);
++            logerror("YAMANIX SCI1_CALLER_READ seq=%u address=%06x value=%02x cycle=%llu\n",
++                unsigned(i), unsigned(r.address), unsigned(r.value), (unsigned long long)r.cycle);
++        }
++        logerror("YAMANIX SCI1_CALLER_CONDITION_END count=%u dropped=%u capacity=16 hardware_validated=0\n",
++            unsigned(m_sci1_caller_trace.count()), unsigned(m_sci1_caller_trace.dropped()));
++    }
+     if (m_midi_control)
+         logerror("YAMANIX MIDI_CONTROL_END count=%u\n", m_midi_control_count);
+     if (m_midi_boundary)
+--- /dev/null
++++ b/src/mame/yamaha/yamanix_sci1_caller_condition_trace.h
+@@ -0,0 +1,46 @@
++// Bounded research snapshots of the observed SCI1 caller condition.
++#pragma once
++#include <array>
++#include <cstddef>
++#include <cstdint>
++
++namespace yamanix {
++class Sci1CallerConditionTrace {
++public:
++    static constexpr std::size_t capacity = 16;
++    struct Read { std::uint32_t address; std::uint8_t value; std::uint64_t cycle; };
++    struct Event {
++        std::uint32_t pc;
++        std::uint16_t opcode;
++        std::uint8_t ccr;
++        std::uint64_t cycle;
++        std::array<std::uint16_t, 16> registers;
++    };
++    static constexpr bool selected(std::uint32_t pc) {
++        return pc == 0x00ce3a || pc == 0x00ce3e || pc == 0x00ce40 ||
++               pc == 0x00ce42 || pc == 0x00ce56 || pc == 0x00ce90;
++    }
++    void observe(std::uint32_t pc, std::uint16_t opcode, std::uint8_t ccr,
++                 std::uint64_t cycle, const std::uint16_t *registers) {
++        if (!selected(pc) || cycle < 86732220 || cycle > 86732240) return;
++        if (count_ == capacity) { ++dropped_; return; }
++        auto &event = events_[count_++];
++        event.pc = pc; event.opcode = opcode; event.ccr = ccr; event.cycle = cycle;
++        for (std::size_t i = 0; i < event.registers.size(); ++i) event.registers[i] = registers[i];
++    }
++    void read(std::uint32_t address, std::uint8_t value, std::uint64_t cycle) {
++        if (address != 0x2301d1 || cycle < 86732220 || cycle > 86732226) return;
++        if (read_count_ == reads_.size()) { ++dropped_; return; }
++        reads_[read_count_++] = {address, value, cycle};
++    }
++    std::size_t read_count() const { return read_count_; }
++    const Read &read_event(std::size_t index) const { return reads_[index]; }
++    std::size_t count() const { return count_; }
++    std::size_t dropped() const { return dropped_; }
++    const Event &event(std::size_t index) const { return events_[index]; }
++private:
++    std::array<Event, capacity> events_{};
++    std::array<Read, capacity> reads_{};
++    std::size_t count_ = 0, read_count_ = 0, dropped_ = 0;
++};
++}

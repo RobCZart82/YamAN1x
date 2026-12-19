@@ -1,4 +1,36 @@
+## SCI1 caller condition and operand — 2026-12-19 (candidate)
+
+The bounded MAME and native captures match five dispatches, all 16 register
+words, and one actual byte read at both native slice sizes (4,096 and
+1,000,000). The read at 0x2301D1 returned 00 at cycle 86,732,226.
+The 0x00CE3A load uses ER6=0x002301D4 with displacement −3. At 0x00CE3E
+both compared bytes are 00; the zero flag is set at 0x00CE40 and execution
+continues at 0x00CE56. The selected PC, opcode, CCR, cycle and register
+values agree through 0x00CE90. No records dropped.
+
+Pinned MAME source `706dbb73281320c54d7c2f16262c1c3786f2be01`, binary
+SHA-256 `c580220eae866b1889fb7d329940b9d69e0f16c5df0f801c48804ed8775cfb9c`,
+trace `6d678aede88be08eb4b9951b4b0438b4b4ae4131079397a6951b000b8ed583a7`.
+Native binary `84c7b5c2272cddd7b3781b9dcd3b3940cdafe4b441b0ff2f3015161409cfb9bf`;
+reports `04e2864eee06abce70f17ddccbd369b367d326706a67430cd69fe5e9584923ad`
+and `a4dca3b844745bfaef22be91c2b14c89299923d2c60f3327fca4768e5597aa7a`.
+The structured ledger records the local ROM and bridge identities.
+
+Both engines used the unchanged local ROM, idle panel, zero ADC, no MIDI
+and the shared experimental VOP3. The native run used the fixed two-cycle
+control. This comparison does not establish the byte's provenance, an
+SCI0 enable path, full boot, physical timing, MIDI acceptance or audio.
+Next determine the origin of the byte in the matched NVRAM profile.
+
 ## SCI1 caller path before setup — 2026-12-18 (candidate)
+
+[PR #494](https://github.com/RobCZart82/YamAN1x/pull/494) merged as
+`8c47989b05e5f021e24bce2d711f63d5292dd946` from
+`57e0310d93a5eca57a7e533cd0574fb30da6e00e`. All five exact-head checks
+and three exact-main workflows passed. Codex summary failed; a separate
+comment explicitly reported the code-review usage limit. There were zero
+submitted reviews, inline comments and threads. Ruleset 25910947 required
+zero approvals and resolved threads. No bypass was used.
 
 Both native slice sizes, 4,096 and 1,000,000, match 85 CPU dispatches
 and one SCI1 SCR=70 write in cycles 86,732,000–86,732,524. The comparison

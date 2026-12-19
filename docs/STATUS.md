@@ -1,3 +1,14 @@
+## SCI1 caller condition — candidate, 2026-12-19
+
+PR #494 merged as `8c47989b05e5f021e24bce2d711f63d5292dd946`; all
+three exact-main workflows passed. Both native slice sizes match pinned MAME
+on five dispatches, all register words and the 0x2301D1 byte read. The
+read returns 00; the comparison sets Z and continues at 0x00CE56.
+[Measurement](DEVELOPMENT_LOG.md#sci1-caller-condition-and-operand--2026-12-19-candidate).
+
+The candidate's checks and review remain to be verified. No SCI0 enablement,
+full boot, MIDI acceptance, physical timing or REAPER audio is established.
+
 # Development status
 
 ## SCI1 caller path — candidate, 2026-12-18

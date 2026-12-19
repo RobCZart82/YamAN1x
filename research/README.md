@@ -1,5 +1,16 @@
 # MAME Research Instructions
 
+## Bounded SCI1 caller condition
+
+For matched idle-panel, zero-ADC, no-MIDI runs, add
+`--boot-cpu-window 86732000:86732524 --observe-sci1-caller-condition`
+to `tools/run_h8_probe.py`. Use the shared experimental VOP3 bridge and
+the fixed two-cycle native control with `--observe-sci1-caller-condition`.
+Compare the trace, manifest and both native reports with
+`tools/compare_sci1_caller_condition.py`. It checks the selected byte read,
+registers, flags, CPU cycles and continuation. The local ROM and captures stay
+outside the repository. The matched branch does not validate SCI0 or audio.
+
 ## SCI1 caller comparison
 
 Use `--boot-cpu-window 86732000:86732524` and
