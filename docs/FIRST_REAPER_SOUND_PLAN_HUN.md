@@ -1,4 +1,16 @@
-## Megszakított hívások és ugrások — jelölt, 2026-12-19
+## MIDI-bemenet — jelölt, 2026-12-19
+
+A #508 beolvadt (2929a49). Mind az öt PR-ellenőrzés és a főág három
+munkafolyamata sikerült. A Codex nem jelzett hibát. A [kapcsolási rajz](midi-input-milestone.md)
+az RXD1-re utal, a lábkiosztási táblázat az RXD0-t jelöli. Az eredeti
+MAME-ban nincs bekötve a MIDI. Mindkét mentett futásban 45 utasításindítás
+és az SCI1 engedélyező írása egyezett a műszerezett MAME eredményével.
+
+Következik a külön választható RXD1-próba más SCI1-forgalom nélkül.
+Az üresjáratot és a két bemenetet azonos Note On időzítéssel az első
+vételi eltérésig hasonlítjuk össze. Az alapbeállítás változatlan, hang még nincs igazolva.
+
+## Megszakított hívások és ugrások — beolvadt (#508), 2026-12-19
 
 A #507 beolvadt (90ee4ab). Az öt PR-ellenőrzés és a főág három munkafolyamata
 sikeres volt. A Codex nem talált hibát. Mindkét helyi futás 21 238 utasításkezdete

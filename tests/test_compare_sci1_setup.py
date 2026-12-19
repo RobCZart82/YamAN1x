@@ -86,6 +86,21 @@ class Sci1SetupTests(unittest.TestCase):
         report["init_write_observations"]["events"][0]["data"] = 0x3000
         self.assertEqual(compare(reference, report)["write_difference"]["field"], "data")
 
+    def test_reference_requires_sci1_enable_and_resume(self):
+        raw, manifest = fixture()
+        for old, new in ((b"address=ffffba", b"address=ffffb2"),
+                         (b"data=7000", b"data=5000"),
+                         (b"mask=ff00", b"mask=00ff"),
+                         (b"ccr=00 cycle=", b"ccr=04 cycle="),
+                         (b" cycle=86732524", b" cycle=86732525"),
+                         (b"CONT seq=0 pc=00f7c8", b"CONT seq=0 pc=00f7ca")):
+            with self.subTest(field=old):
+                changed = raw.replace(old, new, 1)
+                self.assertNotEqual(raw, changed)
+                digest = hashlib.sha256(changed).hexdigest()
+                with self.assertRaises(ValueError):
+                    reference_capture(changed, dict(manifest, trace_sha256=digest))
+
     def test_reject_incomplete_or_unmatched_profiles(self):
         raw, manifest = fixture()
         reference = reference_capture(raw, manifest)

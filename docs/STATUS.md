@@ -1,4 +1,16 @@
-## Interrupted selector paths — candidate, 2026-12-19
+## MIDI input route — candidate, 2026-12-19
+
+#508 merged at 2929a49. Five PR checks and three main workflows passed.
+Codex reported no findings. The [board drawing](midi-input-milestone.md)
+points to RXD1 despite the RXD0 pin table. Stock MAME leaves MIDI disconnected.
+Rechecking both archived native slices against instrumented MAME matched
+45 dispatches and one SCI1 enable write. No routing change or audio claim.
+
+Next, isolate an opt-in RXD1 input from synthetic SCI1 traffic. Compare
+idle, RXD0 control and RXD1 with identical Note On timing through the
+first differing receive event. Keep the existing default pending evidence.
+
+## Interrupted selector paths — merged (#508), 2026-12-19
 
 PR #507 merged at 90ee4ab. Five PR checks and three main workflows passed.
 Codex reported no findings. Both native slices match pinned MAME across

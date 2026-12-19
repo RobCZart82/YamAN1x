@@ -3,7 +3,33 @@
 Date: 2026-10-26. This records the first MIDI input connection in the separate
 MAME research target. It is not part of the plugin engine.
 
-## Hardware route
+## Routing evidence, 2026-12-19
+
+The local AN1x Service Manual.pdf (SHA-256
+`484558998c35ca9e1040c4548362077cce10428be90b5973b4d10960d842022e`)
+disagrees with itself. PDF page 11 (printed 14) assigns MIDI IN to
+pin 16 and keyboard input to 17. On PDF page 51 follow JK9 through
+IC14 output 5 and the junction feeding the THRU inverter. Follow
+the lower line up across the OUT path without a junction, around the
+upper bend and down past pin 15 to IC1 pin 17 (P93/RXD1). Pin 16
+turns down separately. This visual reading needs a physical continuity
+check for hardware acceptance.
+
+[Original driver](https://github.com/mamedev/mame/blob/706dbb73281320c54d7c2f16262c1c3786f2be01/src/mame/yamaha/yman1x.cpp)
+uses a 16 MHz H83002 and comments out the MIDI include. RXD0 is a
+project patch choice. Neither the unmodified driver nor a successful
+synthetic SCI1 injection establishes board wiring.
+
+Replayed the archived no-input setup comparison for cycles 86,732,400
+through 86,732,700 with 4096 and 1000000 cycle slices. At 86,732,524
+the high byte of 0xFFFFBA receives 0x70 (RE set), resuming at 0x00F7C8
+with opcode 0x5E00 and CCR 0. SCI0 SCR would be 0xFFFFB2.
+For the next line test use 90 3C 64 from cycle 95,000,000 at 512 cycles
+per bit. Compare engines within each route for line level, SSR flags,
+IRQ vector, RDR value and return PC before comparing routes. Use the
+previous SCI1 buffer copy at 0x23FB0A as a downstream check only.
+
+## Historical patch route
 
 The AN1x service manual's H8 pin table identifies CPU RXD0 as MIDI IN and
 RXD1 as keyboard receive. The MAME H83002 model exposes these receive inputs as
