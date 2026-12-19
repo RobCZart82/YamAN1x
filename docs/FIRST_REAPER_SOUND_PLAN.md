@@ -1,18 +1,16 @@
 # First REAPER Sound Plan
 
-## Active next step — trace the caller before SCI1 setup
+## Active next step — compare the condition before SCI1 setup
 
-PR #492 merged as `03955df787b87759e7cb42cdf440302325a07cf3`; all three
-exact-main workflows passed. The SCI0 reset write matches pinned MAME at
-cycle 366. The candidate adds a reachable SCI1 control: 45 dispatches and
-the SCI1 SCR=70 write at cycle 86,732,524 match in both native slice sizes.
-[Measured comparison](DEVELOPMENT_LOG.md#sci1-setup-dispatch-control--2026-12-18-candidate).
+PR #493 merged as `2a30ca03874399632786ea67f92b8768d0a99f6d`; all three
+exact-main workflows passed. Both native slice sizes match 85 dispatches
+and one SCI1 SCR=70 write in the candidate's bounded caller window.
+[Measured comparison](DEVELOPMENT_LOG.md#sci1-caller-path-before-setup--2026-12-18-candidate).
 
-After the candidate merges and exact-main checks pass, trace the immediate
-caller before 0x00F124 and compare the input and branch leading to setup.
-Establish a separate observed path before claiming SCI0 receive enablement.
-The bounded control does not validate MIDI acceptance, physical timing,
-complete boot or REAPER audio. Keep the ROM unchanged and local.
+After the candidate merges and exact-main checks pass, compare the input and
+continuation at 0x00CE40, then follow any observed route to SCI0 separately.
+The SCI1 control does not establish SCI0 enablement, MIDI acceptance, full
+boot, physical timing or REAPER audio. Keep the ROM unchanged and local.
 
 ## Active comparison note — 2026-12-18
 

@@ -5,7 +5,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from compare_sci1_setup import (FIRST, LAST, NATIVE_WINDOW, compare, mame_dispatches,
+from compare_sci1_setup import (CALLER_WINDOW, FIRST, LAST, NATIVE_WINDOW, compare, mame_dispatches,
                                 reference_capture)
 from compare_sci0_reset import ROM_SHA256
 
@@ -43,6 +43,34 @@ def native(reference):
 
 
 class Sci1SetupTests(unittest.TestCase):
+    def test_caller_window_requires_observed_path(self):
+        raw, manifest = fixture()
+        first, last = CALLER_WINDOW
+        chain = (0x061b12, 0x09ac54, 0x061b16, 0x00f124, 0x00f7b4)
+        lines = raw.decode().splitlines()
+        lines[0] = lines[0].replace('seq=0', 'seq=5')
+        lines[1] = lines[1].replace('seq=1', 'seq=6')
+        prefix = [f"YAMANIX BOOT_WINDOW seq={i} pc={pc:06x} opcode=0000 ccr=00 "
+                  f"cpu_cycle={first+i} time_ns={i}" for i, pc in enumerate(chain)]
+        lines[:0] = prefix
+        raw = ("\n".join(lines).replace(f"first={FIRST} last={LAST}",
+               f"first={first} last={last}").replace("count=2 dropped=0", "count=7 dropped=0")
+               .replace(f"first_cycle={FIRST}", f"first_cycle={first}") + "\n").encode()
+        manifest.update(trace_sha256=hashlib.sha256(raw).hexdigest(),
+                        init_write_window=[first, last], boot_cpu_window=[first, last])
+        reference = reference_capture(raw, manifest, first, last, True)
+        report = native(reference)
+        window = (first-60, last+60)
+        report['startup_prefix_window'].update(first_cycle=window[0], last_cycle=window[1])
+        report['init_write_observations'].update(first_cycle=first, last_cycle=last)
+        self.assertEqual(compare(reference, report, first, last, window)['dispatches'], 7)
+        report['startup_prefix'][1]['pc'] = 0
+        self.assertEqual(compare(reference, report, first, last, window)['dispatch_difference']['field'], 'pc')
+        bad = raw.replace(b'pc=09ac54', b'pc=000000')
+        with self.assertRaisesRegex(ValueError, 'caller path'):
+            reference_capture(bad, dict(manifest, trace_sha256=hashlib.sha256(bad).hexdigest()),
+                              first, last, True)
+
     def test_cpu_clock_and_positive_control(self):
         raw, manifest = fixture()
         reference = reference_capture(raw, manifest)

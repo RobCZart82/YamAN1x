@@ -1,4 +1,35 @@
+## SCI1 caller path before setup — 2026-12-18 (candidate)
+
+Both native slice sizes, 4,096 and 1,000,000, match 85 CPU dispatches
+and one SCI1 SCR=70 write in cycles 86,732,000–86,732,524. The comparison
+checks PC, opcode, CCR and CPU time, plus write address, lane, data and
+continuation. No records dropped. The observed ordered path includes
+0x061B12 → 0x09AC54 → 0x061B16 → 0x00F124 → 0x00F7B4 → 0x00F7C6 →
+0x00F7C8. The write to 0xFFFFBA occurs at cycle 86,732,524. The instruction
+at 0x00F7C6 and exposed PC 0x00F7C8 are distinct observations.
+
+Pinned MAME source `706dbb73281320c54d7c2f16262c1c3786f2be01`, binary
+SHA-256 `2a75c6cb25ea5c8ea700f67e7b7b538d781d8b630fcf41963a92979796668b9a`,
+trace `14304fc34bc9051c6fd0faf4de224510bfb3f084702c86d1548a277df42937d1`.
+Native report hashes are `3af25af904cda0f69caa90a07496e5a7db3a47feeb7cb5efb48cd0e826717ab6`
+and `64467bb07c7d7be73d684369ebab06f8f18db69b25e56a7305f149dc9f830789`.
+The local ROM and bridge identities are in the structured ledger. Both
+engines used the unchanged local ROM, idle panel, zero ADC, no MIDI and
+shared experimental VOP3; native used the fixed two-cycle control. Native
+capture uses a 60-cycle bus margin and is filtered by CPU time.
+
+The observed condition at 0x00CE40 has opcode 4714 and CCR 04. Compare its
+operand and continuation next, and follow any observed route to SCI0
+separately. This path establishes SCI1 setup only. Full boot, MIDI acceptance,
+physical timing and REAPER audio remain unverified.
 ## SCI1 setup dispatch control — 2026-12-18 (candidate)
+
+PR #493 merged as `2a30ca03874399632786ea67f92b8768d0a99f6d` from
+`527479223d042a5fd340e752783b51ec29848b72`. All five exact-head checks
+and three exact-main workflows passed. Codex summary failed; a separate
+comment explicitly reported the code-review usage limit. There were zero
+submitted reviews, inline comments and threads. Ruleset 25910947 required
+zero approvals and resolved threads. No bypass was used.
 
 The bounded MAME capture records SCI1 SCR=70 at 0xFFFFBA, cycle 86,732,524.
 The writing instruction is 0x00F7C6 (opcode 38BA, CCR 00); the exposed PC
