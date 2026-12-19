@@ -102,6 +102,14 @@ def main(binary):
             require(normal[field] == source[field], "SCI1 source observer preserves execution")
         source_code, source = run([64, 8, 10000], extra=("--observe-sci1-source-origin",)*2)
         require(source_code == 1 and source["status"] == "input_error", "Duplicate source observer rejected")
+        context_code, context = run([64, 8, 10000], extra=("--observe-sci1-source-writer",))
+        require(context_code == code == 0 and normal["sci1_source_writer"] is None and
+                context["sci1_source_writer"] == dict(capacity=8, dropped=0, dispatches=[]),
+                "SCI1 source writer context is opt-in and excludes the earlier boot")
+        for field in ("status", "completed_slice_cycles", "peripheral_cycle", "cpu_failed", "fault_access"):
+            require(normal[field] == context[field], "Source writer context preserves execution")
+        context_code, context = run([64, 8, 10000], extra=("--observe-sci1-source-writer",)*2)
+        require(context_code == 1 and context["status"] == "input_error", "Duplicate source writer observer rejected")
         origin_code, origin = run([64, 8, 10000], extra=("--observe-sci1-operand-origin",))
         require(origin_code == code == 0 and normal["sci1_operand_origin"] is None and
                 origin["sci1_operand_origin"] == dict(writes=0, reads=0, last_write=None, read=None),

@@ -1,5 +1,17 @@
 ## SCI1 writer input — candidate, 2026-12-19
 
+## SCI1 source writer context — candidate, 2026-12-19
+
+PR #498 merged as `f2c74a6a15673007fa2107f79daedec7e1ce3794`; all three
+exact-main workflows passed. Both native slices match five MAME dispatches,
+registers and flags. MOV.W E5,R0 and AND.B #7F,R0L precede the store of
+00 to 0x2298FF at 0x03C7A2, cycle 76,549,276. The jump continues at
+0x03C8F8. [Measurement](DEVELOPMENT_LOG.md#sci1-source-writer-context--2026-12-19-candidate).
+
+Candidate checks and review remain to be verified. The preceding E5 producer,
+SCI0 enablement, full boot, MIDI acceptance, physical timing and REAPER audio
+remain unverified.
+
 ## SCI1 source-byte origin — candidate, 2026-12-19
 
 PR #497 merged as `72912a5d3357cb804fd0244da18f272bf71b904e`; all three

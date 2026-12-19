@@ -42,7 +42,8 @@
     "mame-sci1-caller-condition.patch",
     "mame-sci1-operand-origin.patch",
     "mame-sci1-writer-input.patch",
-    "mame-sci1-source-origin.patch"
+    "mame-sci1-source-origin.patch",
+    "mame-sci1-source-writer.patch"
   ],
   "generated_headers": {
     "src/mame/yamaha/yamanix_sci1_operand_origin_trace.h": "src/sci1_operand_origin_trace.h",
@@ -55,6 +56,7 @@
     "src/mame/yamaha/yamanix_pks_source_context_trace.h": "src/pks_source_context_trace.h",
     "src/mame/yamaha/yamanix_pks_instruction_context_trace.h": "src/pks_instruction_context_trace.h",
     "src/mame/yamaha/yamanix_sci1_writer_input_trace.h": "src/sci1_writer_input_trace.h",
-    "src/mame/yamaha/yamanix_sci1_source_origin_trace.h": "src/sci1_source_origin_trace.h"
+    "src/mame/yamaha/yamanix_sci1_source_origin_trace.h": "src/sci1_source_origin_trace.h",
+    "src/mame/yamaha/yamanix_sci1_source_writer_trace.h": "src/sci1_source_writer_trace.h"
   }
 }

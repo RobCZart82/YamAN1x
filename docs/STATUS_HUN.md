@@ -1,5 +1,18 @@
 ## Az SCI1-be írt bájt forrása — jelölt, 2026-12-19
 
+## Az SCI1 forrásbájt író utasítása — jelölt, 2026-12-19
+
+A #498 beolvadt `f2c74a6a15673007fa2107f79daedec7e1ce3794` commitként,
+mindhárom főági ellenőrzés sikeres. Mindkét natív futtatásban öt
+utasításindítás, a regiszterek és a jelzőbitek egyeznek a MAME-mel. A
+0x03C7A2 utasítás R0L-ből 00 értéket ír az ER4=0x2298FF címre a
+76 549 276. ciklusban. A folytatás 0x03C8F8.
+[Mérési napló](DEVELOPMENT_LOG.md#sci1-source-writer-context--2026-12-19-candidate).
+
+A jelölt ellenőrzése és felülvizsgálata hátravan. Az E5 korábbi eredete,
+az SCI0, a teljes indítás, a MIDI feldolgozása, a fizikai időzítés és a
+REAPER-hang még nincs igazolva.
+
 ## Az SCI1 forrásbájt eredete — jelölt, 2026-12-19
 
 A #497 beolvadt `72912a5d3357cb804fd0244da18f272bf71b904e` commitként,

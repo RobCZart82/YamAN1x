@@ -1,5 +1,16 @@
 ## Aktív következő lépés — az SCI1-be írt bájt forrása
 
+## Aktív következő lépés — az SCI1 forrásszó követése
+
+A #498 beolvadt `f2c74a6a15673007fa2107f79daedec7e1ce3794` commitként,
+a három főági ellenőrzés sikeres. A jelöltben öt utasításindítás és a
+regiszterek mindkét natív futtatásban egyeznek a MAME-mel. Az E5 értéke
+R0-ba kerül, az alsó bájtra 7F maszkolás következik, majd R0L-ből az ER4
+címre történik az írás. A folytatás 0x03C8F8. A beolvadás után az E5
+korábbi eredetét és az íráshoz vezető ágat kell követni. A teljes indítás,
+az SCI0, a MIDI feldolgozása, a fizikai időzítés és a REAPER-hang még
+nincs igazolva. A ROM változatlan és helyi marad.
+
 ## Aktív következő lépés — az SCI1 forrásbájt írója
 
 A #497 beolvadt `72912a5d3357cb804fd0244da18f272bf71b904e` commitként,
