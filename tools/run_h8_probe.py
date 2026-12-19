@@ -101,6 +101,8 @@ def main():
                         help="Capture up to 32 ADC/SCI configuration writes after the first timer IRQ")
     parser.add_argument("--boot-cpu-window", type=cycle_window,
                         help="Capture up to 128 CPU dispatches in inclusive FIRST:LAST cycles")
+    parser.add_argument("--observe-sci1-source-origin", action="store_true",
+                        help="Track writes to the selected SCI1 writer's source byte")
     parser.add_argument("--observe-sci1-writer-input", action="store_true",
                         help="Capture the bounded input to the selected SCI1 operand write")
     parser.add_argument("--observe-sci1-operand-origin", action="store_true",
@@ -173,7 +175,7 @@ def main():
         if midi_file:
             command.extend(["-midiin", str(midi_file)])
         environment = os.environ.copy()
-        if args.boot_cpu_window or args.observe_init_writes or args.observe_init_reads or args.observe_result_reads or args.midi_control or args.observe_midi_boundary or args.observe_sci1_writer_input:
+        if args.boot_cpu_window or args.observe_init_writes or args.observe_init_reads or args.observe_result_reads or args.midi_control or args.observe_midi_boundary or args.observe_sci1_writer_input or args.observe_sci1_source_origin:
             # The matched-input comparison must not inherit unrelated experiments.
             environment = {k: v for k, v in environment.items() if not k.startswith("YAMANIX_")}
         environment.pop("YAMANIX_BOOT_CPU_WINDOW", None)
@@ -194,6 +196,9 @@ def main():
         environment.pop("YAMANIX_INIT_WRITE_WINDOW", None)
         if args.init_write_window:
             environment["YAMANIX_INIT_WRITE_WINDOW"] = ":".join(map(str, args.init_write_window))
+        environment.pop("YAMANIX_SCI1_SOURCE_ORIGIN", None)
+        if args.observe_sci1_source_origin:
+            environment["YAMANIX_SCI1_SOURCE_ORIGIN"] = "1"
         environment.pop("YAMANIX_SCI1_WRITER_INPUT", None)
         if args.observe_sci1_writer_input:
             environment["YAMANIX_SCI1_WRITER_INPUT"] = "1"
@@ -240,6 +245,7 @@ def main():
                     "sci1_caller_condition_enabled": args.observe_sci1_caller_condition,
                     "sci1_operand_origin_enabled": args.observe_sci1_operand_origin,
                     "sci1_writer_input_enabled": args.observe_sci1_writer_input,
+                    "sci1_source_origin_enabled": args.observe_sci1_source_origin,
                     "dsp_profile": args.dsp_profile, "dsp_hardware_validated": False,
                     "dms_board": args.dms_board, "panel_profile": args.panel_profile,
                     "vop3_bridge": str(bridge) if bridge else None,

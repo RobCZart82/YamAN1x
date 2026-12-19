@@ -9696,6 +9696,29 @@
       },
       "local_validation": "Full local CTest 146/146 passed; MAME patch preflight passed.",
       "limitations": "Only count and last write compared, not every preceding write. SCI0 enablement, full boot, MIDI acceptance, physical timing and REAPER audio remain unverified."
+    },
+    {
+      "pr": 497,
+      "title": "Trace the source byte of the SCI1 operand write",
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/497",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "093fa29366ec06534bb976078e002542984062bc",
+      "merge_commit": "72912a5d3357cb804fd0244da18f272bf71b904e",
+      "merged_at_utc": "2026-12-19T04:55:58Z",
+      "pr_head_check_runs": [
+        50442154598,
+        50442154601,
+        50442154690
+      ],
+      "main_check_runs": [
+        50445973610,
+        50445973635,
+        50445973586
+      ],
+      "pr_head_checks": "All five passed on the exact head.",
+      "main_checks": "All three exact-main workflows passed.",
+      "review": "Codex summary failed; a separate comment explicitly reported the code-review usage limit. Zero submitted reviews, inline comments and threads. Ruleset 25910947 required zero approvals and resolved threads. No bypass."
     }
   ],
   "pending_changes": [
@@ -15180,7 +15203,7 @@
     "next_step": "Run a bounded identical-input comparison against pinned MAME; stop at the first reproducible SCI/MMIO or CPU-continuation difference. Capture FFFF60 timer request, accepted vector, handler and continuation, then align ADC and SCI initialization. Record binaries, firmware identity, clock/reset assumptions, require repeats at two slice sizes and zero drops; stop if identical MAME stimulus cannot be expressed."
   },
   "sci1_writer_input_20261219": {
-    "status": "candidate",
+    "status": "merged",
     "base_commit": "77d089eaa5ad5fd2d74b6fb3ec6a0fa7ccd62496",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "rom_sha256": "4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe",
@@ -15224,6 +15247,65 @@
     "continuation": "0x00CE34",
     "input_profile": "Fresh NVRAM, idle panel, zero ADC, no MIDI, shared experimental VOP3 without sample clock; fixed two-cycle native control.",
     "limitations": "The source byte’s earlier origin remains unverified. No SCI0 enablement, full boot, MIDI acceptance, physical timing or REAPER audio is established.",
-    "next_step": "Trace the last write to 0x2298FF before the selected read, or establish the fresh-NVRAM value if no write occurred."
+    "next_step": "Trace the last write to 0x2298FF before the selected read, or establish the fresh-NVRAM value if no write occurred.",
+    "pr": 497,
+    "head": "093fa29366ec06534bb976078e002542984062bc",
+    "merge_commit": "72912a5d3357cb804fd0244da18f272bf71b904e",
+    "merged_at_utc": "2026-12-19T04:55:58Z",
+    "pr_head_check_runs": [
+      50442154598,
+      50442154601,
+      50442154690
+    ],
+    "main_check_runs": [
+      50445973610,
+      50445973635,
+      50445973586
+    ],
+    "review": "Codex summary failed; a separate comment explicitly reported the code-review usage limit. Zero submitted reviews, inline comments and threads. Ruleset 25910947 required zero approvals and resolved threads. No bypass."
+  },
+  "sci1_source_origin_20261219": {
+    "status": "candidate",
+    "base_commit": "72912a5d3357cb804fd0244da18f272bf71b904e",
+    "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "rom_sha256": "4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe",
+    "mame_binary_sha256": "ce42064fce984cff7188bdd05c1215b66c4ba6d539e9a6da2bc3397c15d70cc6",
+    "bridge_sha256": "d783c6940a5db5e45007a8d7555a0cb054ba63605b1fc3307650856b25fdc0a4",
+    "native_binary_sha256": "861c1f64e71e4b5459283a321bd58e9d443e852a415506503a85ddb6519780f0",
+    "mame_trace_sha256": "2ff126332031f1ae9aeede2350ed829f485d78bebea36306b7f656c8a7d44292",
+    "native_report_sha256": [
+      "ebb8e295ab7c376dac18043263e691d6fbc0a06e9c4cadcd42b8297128b48eaf",
+      "c4b8efe07ee51c59720f205a54d38c17fd21429badd2aa712ca36c71adf1993d"
+    ],
+    "native_slices": [
+      4096,
+      1000000
+    ],
+    "cycle_budget": 90000000,
+    "source_address": "0x2298FF",
+    "write_count": 1,
+    "last_write": {
+      "value": "00",
+      "mask": "00FF",
+      "exposed_pc": "0x03C7A4",
+      "ccr": "04",
+      "cycle": 76549276
+    },
+    "read": {
+      "value": "00",
+      "cycle": 86732206
+    },
+    "writer_continuation": {
+      "load_instruction": "0x00CE2A",
+      "store_instruction": "0x00CE30",
+      "destination": "0x2301D1",
+      "next_pc": "0x00CE34"
+    },
+    "first_difference": null,
+    "hardware_validated": false,
+    "audio_accepted": false,
+    "input_profile": "Fresh NVRAM, idle panel, zero ADC, no MIDI, shared experimental VOP3 without sample clock; fixed two-cycle native control.",
+    "limitations": "One preceding write and the selected read match; the actual writing instruction and its inputs remain unverified. No full boot, SCI0 enablement, MIDI acceptance, physical timing or REAPER audio is established.",
+    "next_step": "Trace the instruction and inputs responsible for the write to 0x2298FF at exposed PC 0x03C7A4, cycle 76,549,276."
   }
 }

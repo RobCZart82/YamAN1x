@@ -1,4 +1,16 @@
-## Active next step — trace the SCI1 writer's source byte
+## Active next step — trace the SCI1 source-byte writer
+
+PR #497 merged as `72912a5d3357cb804fd0244da18f272bf71b904e`; all three
+exact-main workflows passed. The candidate matches one preceding 00 write
+to 0x2298FF at cycle 76,549,276, exposed PC 0x03C7A4, and the selected
+read at cycle 86,732,206. Both native slices match pinned MAME.
+[Measurement](DEVELOPMENT_LOG.md#sci1-source-byte-origin--2026-12-19-candidate).
+
+After the candidate merges and main checks pass, trace the writing instruction
+and its inputs. Full boot, SCI0 enablement, MIDI acceptance, physical timing
+and REAPER audio remain unverified. Keep the ROM unchanged and local.
+
+## Previous comparison — SCI1 writer input
 
 PR #496 merged as `77d089eaa5ad5fd2d74b6fb3ec6a0fa7ccd62496` and all
 three exact-main workflows passed. The candidate matches four dispatches and
