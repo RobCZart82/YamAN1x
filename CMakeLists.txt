@@ -543,3 +543,7 @@ add_test(NAME yamanix_sci1_source_writer_trace COMMAND yamanix_sci1_source_write
 add_executable(yamanix_sci1_e5_origin_trace_check tests/sci1_e5_origin_trace_check.cpp)
 target_include_directories(yamanix_sci1_e5_origin_trace_check PRIVATE src)
 add_test(NAME yamanix_sci1_e5_origin_trace COMMAND yamanix_sci1_e5_origin_trace_check)
+
+add_executable(yamanix_sci1_stack_check tests/sci1_stack_check.cpp)
+target_include_directories(yamanix_sci1_stack_check PRIVATE src)
+add_test(NAME yamanix_sci1_stack COMMAND yamanix_sci1_stack_check)

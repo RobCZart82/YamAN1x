@@ -1,4 +1,10 @@
-## Aktív következő lépés — az SCI1-be írt bájt forrása
+## Az SCI1 veremszavainak írása — jelölt, 2026-12-19
+
+Az #500 beolvadt (5ea3ab4), minden ellenőrzés sikeres, a Codex nem talált hibát.
+A MAME és mindkét natív mérés szerint a 0x2301AA és 0x2301AC címre írt
+0000 és 0001 szót 68 ciklussal később olvasta a processzor. A megfigyelt
+PC 0x09A6CE. Beolvadás és sikeres főági tesztek után az író utasítás és
+a bemeneti regiszterek azonosítása következik. Az SCI0 és a hang még nincs igazolva.
 
 ## Aktív következő lépés — az SCI1 veremszavak követése
 

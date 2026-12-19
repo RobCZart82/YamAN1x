@@ -1610,6 +1610,10 @@
           "required_notices": []
         },
         {
+          "path": "research/mame-stack.patch",
+          "required_notices": []
+        },
+        {
           "path": "research/mame-sci1-e5-origin.patch",
           "required_notices": []
         },
