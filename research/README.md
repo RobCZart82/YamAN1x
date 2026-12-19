@@ -235,3 +235,13 @@ invocation locally since the report omits the SCI bounds. Run
 The observer assumes non-nested calls ending at 0x03C900. The comparator
 checks five events per call against the prior census and the 16 MHz SCI
 timeline. Intermediate instructions and physical stack reads are outside scope.
+
+### Interrupted selector replay
+
+Repeat the selector call replay with the standalone observer from
+`research/selector_irq/` in both disposable builds and the MAME boot
+window 72110386:72110500. The observer separately samples eight intervals
+anchored to the exceptional cycles from #505. Retain the four observers.
+Run `python3 tools/compare_selector_irq.py MAME_DIR LOCAL_ROM REPORT4096 REPORT1000000`.
+Use the final RTE restoring the original context. Intermediate returns can
+resume a different context. No physical stack bus timing is inferred.

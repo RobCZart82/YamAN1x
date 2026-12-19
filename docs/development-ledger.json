@@ -9926,6 +9926,29 @@
       "pr_head_checks": "All five passed on the exact head.",
       "main_checks": "All three exact-main workflows passed.",
       "review": "Codex completed without findings on the PR head. Zero threads."
+    },
+    {
+      "pr": 507,
+      "title": "Compare all observed fall-through returns against SCI write timing",
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/507",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "063684b44a5469344d7fd2926fc4d3ca87b1f871",
+      "merge_commit": "90ee4abef14beaef271a85470e64422e42b4ccd0",
+      "merged_at_utc": "2026-12-19T21:02:54Z",
+      "pr_head_check_runs": [
+        50535625971,
+        50535626035,
+        50535626041
+      ],
+      "main_check_runs": [
+        50539369266,
+        50539369271,
+        50539369337
+      ],
+      "pr_head_checks": "All five passed on the exact head.",
+      "main_checks": "All three exact-main workflows passed.",
+      "review": "Codex completed without findings on the PR head. Zero threads."
     }
   ],
   "pending_changes": [
@@ -16003,7 +16026,9 @@
     "next_step": "Trace selectors 5, 10, 18, 27 and 28 through return or SCI writes"
   },
   "selector_returns_20261219": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 507,
+    "merge_commit": "90ee4abef14beaef271a85470e64422e42b4ccd0",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "input_profile": "Fresh NVRAM, idle panel, zero ADC, no MIDI, shared experimental VOP3 without sample clock; fixed two-cycle native control.",
     "rom_sha256": "4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe",
@@ -16035,5 +16060,32 @@
     "sci0_writes": 0,
     "sci1_writes": 91,
     "next_step": "Resolve six RTE predecessors and two interrupted continuations from #505"
+  },
+  "selector_irq_20261219": {
+    "status": "candidate",
+    "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "input_profile": "Fresh NVRAM, idle panel, zero ADC, no MIDI, shared experimental VOP3 without sample clock; fixed two-cycle native control.",
+    "rom_sha256": "4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe",
+    "hardware_validated": false,
+    "audio_accepted": false,
+    "base_commit": "90ee4abef14beaef271a85470e64422e42b4ccd0",
+    "mame_binary_sha256": "be704ade55273d46729fe1df1b5d16819b912e7d2ad191e896ab6e7e836587dd",
+    "native_binary_sha256": "b726f9db32e9227948d217605102afc002cb4f4b54437f7c5c07a7bb3a591db0",
+    "mame_trace_sha256": "3e0ca3f76173bc0be9c9a9c00c394e94c9040dbaa0f5fc97c8fd4858dc0d1483",
+    "native_reports": {
+      "4096": "438eb745f1d14834e90f3b1bb7203271caf49e6380e41caf4a3b107922209440",
+      "1000000": "0b044b2d4f250c4ba5374e2aefeec79c722049cd48d9cb9b053aec7043145155"
+    },
+    "dispatch_count": 21238,
+    "handler": "0015B8",
+    "interrupted_calls": {
+      "03D980": 3,
+      "03D582": 3
+    },
+    "branch_resumes": [
+      72111286,
+      73628058
+    ],
+    "next_step": "Audit MIDI input routing against pinned MAME and board evidence before further SCI0 setup experiments"
   }
 }
