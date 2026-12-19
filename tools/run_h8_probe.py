@@ -101,6 +101,8 @@ def main():
                         help="Capture up to 32 ADC/SCI configuration writes after the first timer IRQ")
     parser.add_argument("--boot-cpu-window", type=cycle_window,
                         help="Capture up to 128 CPU dispatches in inclusive FIRST:LAST cycles")
+    parser.add_argument("--observe-sci1-operand-origin", action="store_true",
+                        help="Track writes to the selected SCI1 caller input byte")
     parser.add_argument("--observe-sci1-caller-condition", action="store_true",
                         help="Capture the bounded SCI1 caller condition and continuation")
     parser.add_argument("--init-write-window", type=cycle_window,
@@ -130,6 +132,8 @@ def main():
         binary = args.mame.resolve(strict=True)
         bridge = args.bridge.resolve(strict=True) if args.bridge else None
         midi_file = args.midi_file.resolve(strict=True) if args.midi_file else None
+        if args.observe_sci1_operand_origin and not args.observe_sci1_caller_condition:
+            raise ValueError("SCI1 operand origin requires the caller condition observer")
         if args.observe_sci1_caller_condition and not args.boot_cpu_window:
             raise ValueError("SCI1 caller condition requires a boot CPU window")
         if args.init_write_window and not args.observe_init_writes:
@@ -188,6 +192,9 @@ def main():
         environment.pop("YAMANIX_INIT_WRITE_WINDOW", None)
         if args.init_write_window:
             environment["YAMANIX_INIT_WRITE_WINDOW"] = ":".join(map(str, args.init_write_window))
+        environment.pop("YAMANIX_SCI1_OPERAND_ORIGIN", None)
+        if args.observe_sci1_operand_origin:
+            environment["YAMANIX_SCI1_OPERAND_ORIGIN"] = "1"
         environment.pop("YAMANIX_SCI1_CALLER_CONDITION", None)
         if args.observe_sci1_caller_condition:
             environment["YAMANIX_SCI1_CALLER_CONDITION"] = "1"
@@ -226,6 +233,7 @@ def main():
                     "init_write_window": list(args.init_write_window) if args.init_write_window else None,
                     "boot_cpu_window": list(args.boot_cpu_window) if args.boot_cpu_window else None,
                     "sci1_caller_condition_enabled": args.observe_sci1_caller_condition,
+                    "sci1_operand_origin_enabled": args.observe_sci1_operand_origin,
                     "dsp_profile": args.dsp_profile, "dsp_hardware_validated": False,
                     "dms_board": args.dms_board, "panel_profile": args.panel_profile,
                     "vop3_bridge": str(bridge) if bridge else None,

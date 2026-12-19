@@ -9575,19 +9575,29 @@
       },
       "local_validation": "Synthetic tests check the ordered caller path, missing path rejection, independent PC/opcode/flags/time/write differences and invalid input profiles. Native bus capture is wider than the CPU-time comparison window.",
       "limitations": "The matched path leads to SCI1 only. No causal link to SCI0 receive enablement, full boot, MIDI acceptance, physical timing or REAPER audio is established."
-    }
-  ],
-  "pending_changes": [
+    },
     {
+      "pr": 495,
       "title": "Compare the SCI1 caller condition and operand",
-      "branch": "research/sci1-caller-condition-20261219",
-      "status": "candidate",
-      "base_commit": "8c47989b05e5f021e24bce2d711f63d5292dd946",
-      "scope": "Compare the bounded input read, byte comparison and continuation before the reachable SCI1 setup.",
-      "reference": {
-        "mame_commit": "706dbb73281320c54d7c2f16262c1c3786f2be01",
-        "mame_archive_sha256": "acffc3d3c4d8ffab148d07de5ab0416e54841a1ac99375cfdf641eec5eca7a6e"
-      },
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/495",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "d4fa02eca7e23373e5f5f05a0d4376b9c1d59288",
+      "merge_commit": "c4fe94ffc25af3a64ed60a086208d2cc3d50fc5c",
+      "merged_at_utc": "2026-12-19T02:04:42Z",
+      "pr_head_check_runs": [
+        50425978116,
+        50425978110,
+        50425978109
+      ],
+      "main_check_runs": [
+        50429302301,
+        50429302312,
+        50429302249
+      ],
+      "pr_head_checks": "All five checks passed on the exact head.",
+      "main_checks": "All three exact-main workflows passed.",
+      "review": "Codex summary failed on the exact head; a separate comment explicitly reported the code-review usage limit. Zero submitted reviews, inline comments and threads. Ruleset 25910947 requires zero approvals and resolved threads. No bypass.",
       "local_observations": {
         "rom_sha256": "4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe",
         "mame_binary_sha256": "c580220eae866b1889fb7d329940b9d69e0f16c5df0f801c48804ed8775cfb9c",
@@ -9628,8 +9638,60 @@
         "input_profile": "Unchanged local 1.04 ROM, idle panel, zero ADC, no MIDI, shared experimental VOP3 without sample clock; fixed two-cycle native control."
       },
       "local_validation": "Synthetic tests independently vary address, value, flags, time, registers and continuation. Both slice sizes match all 16 register words at five dispatches and the selected read, with no drops.",
-      "limitations": "The observed branch leads to SCI1 setup only. The byte provenance, any SCI0 route, full boot, MIDI acceptance, physical timing and REAPER audio remain unverified.",
-      "next_step": "Determine the origin of the byte at 0x2301D1 in the matched NVRAM profile, then follow any observed route to SCI0 separately.",
+      "limitations": "The observed branch leads to SCI1 setup only. The byte provenance, any SCI0 route, full boot, MIDI acceptance, physical timing and REAPER audio remain unverified."
+    }
+  ],
+  "pending_changes": [
+    {
+      "title": "Trace the SCI1 caller operand to its last write",
+      "branch": "research/sci1-operand-origin-20261219",
+      "status": "candidate",
+      "base_commit": "c4fe94ffc25af3a64ed60a086208d2cc3d50fc5c",
+      "scope": "Compare the selected NVRAM byte write count and last writer before the SCI1 caller read.",
+      "reference": {
+        "mame_commit": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+        "mame_archive_sha256": "acffc3d3c4d8ffab148d07de5ab0416e54841a1ac99375cfdf641eec5eca7a6e"
+      },
+      "local_observations": {
+        "rom_sha256": "4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe",
+        "mame_binary_sha256": "6121d9b70c16be224f282ef662ea35fa6dce4c7174e0921cfe071f148cde90b7",
+        "bridge_sha256": "d783c6940a5db5e45007a8d7555a0cb054ba63605b1fc3307650856b25fdc0a4",
+        "native_binary_sha256": "267a5a28085cfdb02f975ed9776299a4fcca35d34e646231f523857ec3aad7ef",
+        "mame_trace_sha256": "a9ba9c11a6ddf01ea3ec1a1c2b02126367b76208904f882e36f3766fd0b39601",
+        "native_report_sha256": [
+          "6082610fb399dc63fadd0bc48a12d321cab5cdc838369fa74952c5895ffffab9",
+          "5680a7cd7e94da9e7d535a1bed717ee8416ded4d21ca3e8579ef6f2ea14013a0"
+        ],
+        "native_slices": [
+          4096,
+          1000000
+        ],
+        "cycle_budget": 90000000,
+        "window": [
+          86732000,
+          86732524
+        ],
+        "address": "0x2301D1",
+        "writes_before_read": 3813,
+        "reads": 1,
+        "last_write": {
+          "value": 0,
+          "mask": "0x00FF",
+          "exposed_pc": "0x00CE34",
+          "ccr": "0x04",
+          "cycle": 86732212
+        },
+        "read": {
+          "value": 0,
+          "cycle": 86732226
+        },
+        "matched_dispatches": 5,
+        "first_difference": null,
+        "input_profile": "Unchanged local 1.04 ROM, fresh zero NVRAM, idle panel, zero ADC, no MIDI, shared experimental VOP3 without sample clock; fixed two-cycle native control."
+      },
+      "local_validation": "Synthetic tests distinguish byte and word lanes, time bounds, last write and initial value, and independently vary address, value, mask, PC, flags, time and continuation. Both native slices match the MAME summary and caller control.",
+      "limitations": "The write count and last writer are bounded provenance evidence, not a complete write history. The source of the last written byte, SCI0 enablement, full boot, MIDI acceptance, physical timing and REAPER audio remain unverified.",
+      "next_step": "Trace the input to the last observed writer (exposed PC 0x00CE34), distinguishing the writing instruction from its exposed PC, then follow any observed route to SCI0 separately.",
       "automated_review": "Pending diagnostics on the exact candidate head; no successful automated review claimed."
     }
   ],

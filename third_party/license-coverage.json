@@ -1598,6 +1598,10 @@
           "required_notices": []
         },
         {
+          "path": "research/mame-sci1-operand-origin.patch",
+          "required_notices": []
+        },
+        {
           "path": "research/mame-init-write-observation.patch",
           "required_notices": []
         },

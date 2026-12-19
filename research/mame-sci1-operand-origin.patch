@@ -1,0 +1,115 @@
+--- a/src/mame/yamaha/yman1x.cpp
++++ b/src/mame/yamaha/yman1x.cpp
+@@ -12,6 +12,7 @@
+ 
+ #include "emu.h"
+ #include "yamanix_sci1_caller_condition_trace.h"
++#include "yamanix_sci1_operand_origin_trace.h"
+ #include <charconv>
+ #include "yamanix_pks_operand_context_trace.h"
+ #include "yamanix_pks_source_context_trace.h"
+@@ -122,6 +123,9 @@
+     void init_write_observe(offs_t address, u16 data, u16 mask);
+     bool m_boot_irq_trace = false;
+     bool m_boot_prefix_trace = false;
++    bool m_sci1_operand_origin = false;
++    yamanix::Sci1OperandOriginTrace m_sci1_operand_trace;
++    memory_passthrough_handler m_sci1_operand_read, m_sci1_operand_write;
+     bool m_sci1_caller_condition = false;
+     yamanix::Sci1CallerConditionTrace m_sci1_caller_trace;
+     memory_passthrough_handler m_sci1_caller_read;
+@@ -327,6 +331,8 @@
+             fatalerror("Invalid YAMANIX_BOOT_CPU_WINDOW endpoints");
+         m_boot_window_trace = true;
+     }
++    const char *operand_origin = std::getenv("YAMANIX_SCI1_OPERAND_ORIGIN");
++    m_sci1_operand_origin = operand_origin && !std::strcmp(operand_origin, "1");
+     const char *caller_condition = std::getenv("YAMANIX_SCI1_CALLER_CONDITION");
+     m_sci1_caller_condition = caller_condition && !std::strcmp(caller_condition, "1");
+     if (m_sci1_caller_condition && !m_boot_window_trace)
+@@ -450,6 +456,21 @@
+             if (m_writes.size() < 512 && m_writes.insert(address).second)
+                 logerror("YAMANIX WRITE pc=%06x address=%06x data=%04x mask=%04x\n", m_maincpu->pc(), address, data, mask);
+         });
++    if (m_sci1_operand_origin) {
++        m_sci1_operand_write = space.install_write_tap(0x2301d0, 0x2301d1, "yamanix_sci1_operand_write",
++            [this](offs_t address, u16 &data, u16 mask) {
++                if (machine().side_effects_disabled()) return;
++                const u64 cycle = m_maincpu->total_cycles();
++                if (m_sci1_operand_trace.wants_write(address, mask, cycle))
++                    m_sci1_operand_trace.write(address, data, mask, m_maincpu->pc(),
++                        u8(m_maincpu->state_int(h83002_device::H8_CCR)), cycle);
++            });
++        m_sci1_operand_read = space.install_read_tap(0x2301d0, 0x2301d1, "yamanix_sci1_operand_read",
++            [this](offs_t address, u16 &data, u16 mask) {
++                if (!machine().side_effects_disabled())
++                    m_sci1_operand_trace.read(address, data, mask, m_maincpu->total_cycles());
++            });
++    }
+     if (m_sci1_caller_condition)
+         m_sci1_caller_read = space.install_read_tap(0x2301d0, 0x2301d1, "yamanix_sci1_caller_read",
+             [this](offs_t address, u16 &data, u16 mask) {
+@@ -709,6 +730,19 @@
+ 
+ void an1x_state::dsp_trace_end()
+ {
++    if (m_sci1_operand_origin) {
++        const auto &trace = m_sci1_operand_trace;
++        logerror("YAMANIX SCI1_OPERAND_ORIGIN writes=%llu reads=%llu\n",
++            (unsigned long long)trace.writes(), (unsigned long long)trace.reads());
++        if (const auto &w = trace.last_write())
++            logerror("YAMANIX SCI1_OPERAND_WRITE value=%02x mask=%04x pc=%06x ccr=%02x cycle=%llu\n",
++                unsigned(w->value()), unsigned(w->mask), unsigned(w->pc), unsigned(w->ccr),
++                (unsigned long long)w->cycle);
++        if (const auto &r = trace.selected_read())
++            logerror("YAMANIX SCI1_OPERAND_READ value=%02x cycle=%llu\n",
++                unsigned(r->value()), (unsigned long long)r->cycle);
++        logerror("YAMANIX SCI1_OPERAND_END hardware_validated=0\n");
++    }
+     if (m_sci1_caller_condition) {
+         for (std::size_t i = 0; i < m_sci1_caller_trace.count(); ++i) {
+             const auto &e = m_sci1_caller_trace.event(i);
+--- /dev/null
++++ b/src/mame/yamaha/yamanix_sci1_operand_origin_trace.h
+@@ -0,0 +1,41 @@
++// Observe the selected NVRAM byte until the SCI1 caller consumes it.
++#pragma once
++#include <cstdint>
++#include <optional>
++
++namespace yamanix {
++class Sci1OperandOriginTrace {
++public:
++    static constexpr std::uint32_t address = 0x2301d1;
++    static constexpr std::uint64_t read_cycle = 86732226;
++    struct Access {
++        std::uint16_t data, mask;
++        std::uint32_t pc;
++        std::uint8_t ccr;
++        std::uint64_t cycle;
++        std::uint8_t value() const { return std::uint8_t(data); }
++    };
++    bool wants_write(std::uint32_t aligned, std::uint16_t mask, std::uint64_t cycle) const {
++        return !read_ && aligned == (address & ~std::uint32_t(1)) && (mask & 0x00ff) &&
++               cycle <= read_cycle;
++    }
++    void write(std::uint32_t aligned, std::uint16_t data, std::uint16_t mask,
++               std::uint32_t pc, std::uint8_t ccr, std::uint64_t cycle) {
++        if (!wants_write(aligned, mask, cycle)) return;
++        ++writes_;
++        last_ = Access{std::uint16_t(data & mask), mask, pc & 0xffffff, ccr, cycle};
++    }
++    void read(std::uint32_t aligned, std::uint16_t data, std::uint16_t mask, std::uint64_t cycle) {
++        if (aligned != (address & ~std::uint32_t(1)) || !(mask & 0x00ff) || cycle != read_cycle) return;
++        ++reads_;
++        if (!read_) read_ = Access{std::uint16_t(data & 0x00ff), 0x00ff, 0, 0, cycle};
++    }
++    std::uint64_t writes() const { return writes_; }
++    std::uint64_t reads() const { return reads_; }
++    const std::optional<Access>& last_write() const { return last_; }
++    const std::optional<Access>& selected_read() const { return read_; }
++private:
++    std::uint64_t writes_ = 0, reads_ = 0;
++    std::optional<Access> last_, read_;
++};
++}

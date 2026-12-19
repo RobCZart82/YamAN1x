@@ -1,3 +1,15 @@
+## SCI1 operand origin — candidate, 2026-12-19
+
+PR #495 merged as `c4fe94ffc25af3a64ed60a086208d2cc3d50fc5c`; all three
+exact-main workflows passed. Both native slices match the MAME write count
+(3,813), last write of 00 at exposed PC 0x00CE34 and cycle 86,732,212,
+and the read of 00 at cycle 86,732,226.
+[Measurement](DEVELOPMENT_LOG.md#sci1-caller-operand-origin--2026-12-19-candidate).
+
+The candidate's checks and review remain to be verified. The last writer's
+input, SCI0 enablement, full boot, MIDI acceptance and REAPER audio remain
+unverified.
+
 ## SCI1 caller condition — candidate, 2026-12-19
 
 PR #494 merged as `8c47989b05e5f021e24bce2d711f63d5292dd946`; all

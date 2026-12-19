@@ -1,5 +1,14 @@
 # MAME Research Instructions
 
+## SCI1 operand origin
+
+Add `--observe-sci1-operand-origin` to the matched
+`--observe-sci1-caller-condition` run. The observer counts writes to
+0x2301D1 before the selected read and records the last writer's value,
+lane, exposed PC, flags and cycle. It does not record every write.
+Use `tools/compare_sci1_operand_origin.py` with the trace, manifest and
+both native reports. The unchanged ROM and raw captures stay local.
+
 ## Bounded SCI1 caller condition
 
 For matched idle-panel, zero-ADC, no-MIDI runs, add

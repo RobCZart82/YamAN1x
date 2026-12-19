@@ -1,3 +1,16 @@
+## Active next step — trace the SCI1 operand writer
+
+PR #495 merged as `c4fe94ffc25af3a64ed60a086208d2cc3d50fc5c`; all three
+exact-main workflows passed. The candidate matches 3,813 writes to the
+selected NVRAM byte, the last write of 00 at cycle 86,732,212 (exposed PC
+0x00CE34), and the subsequent read at cycle 86,732,226.
+[Measurement](DEVELOPMENT_LOG.md#sci1-caller-operand-origin--2026-12-19-candidate).
+
+After the candidate merges and main checks pass, trace the input to the
+last writer and distinguish its instruction address from the exposed PC.
+Follow any observed route to SCI0 separately. Full boot, MIDI acceptance,
+physical timing and REAPER audio remain unverified. Keep the ROM local.
+
 ## Active next step — trace the SCI1 condition input
 
 PR #494 merged as `8c47989b05e5f021e24bce2d711f63d5292dd946`; all three

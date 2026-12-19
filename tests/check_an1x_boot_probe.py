@@ -86,6 +86,14 @@ def main(binary):
                 "SCI1 caller observer is opt-in and excludes the earlier boot")
         for field in ("status", "completed_slice_cycles", "peripheral_cycle", "cpu_failed", "fault_access"):
             require(normal[field] == condition[field], "SCI1 caller observer preserves execution")
+        origin_code, origin = run([64, 8, 10000], extra=("--observe-sci1-operand-origin",))
+        require(origin_code == code == 0 and normal["sci1_operand_origin"] is None and
+                origin["sci1_operand_origin"] == dict(writes=0, reads=0, last_write=None, read=None),
+                "SCI1 operand origin observer is opt-in and excludes early reads")
+        for field in ("status", "completed_slice_cycles", "peripheral_cycle", "cpu_failed", "fault_access"):
+            require(normal[field] == origin[field], "SCI1 operand origin observer preserves execution")
+        origin_code, origin = run([64, 8, 10000], extra=("--observe-sci1-operand-origin",)*2)
+        require(origin_code == 1 and origin["status"] == "input_error", "Duplicate origin observer rejected")
         condition_code, condition = run([64, 8, 10000], extra=("--observe-sci1-caller-condition",)*2)
         require(condition_code == 1 and condition["status"] == "input_error", "Duplicate SCI1 caller observer rejected")
         code, report = run([64, 8, 10000], extra=("--observe-init-writes",)*2)
