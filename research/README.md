@@ -197,3 +197,17 @@ window to 76547540:76549268. Keep the four observers and input profiles.
 Run `python3 tools/compare_sci1_er0.py MAME_DIR LOCAL_ROM REPORT4096 REPORT1000000`.
 All 276 dispatches are compared. Independent instruction checks focus on
 the final selector load, the path preserving ER0 and the caller branch.
+
+### Selector call replay
+
+In a disposable project checkout apply `git apply research/selector-calls.patch`.
+Copy the resulting header over the injected yamanix_sci1_source_writer_trace.h
+in a disposable prepared MAME tree. Rebuild both probes. Use the stack store
+replay settings with MAME boot window 76549136:76549268. The separate selector
+observer covers cycles 0 through 89999999. The initial 1024-record trial lost
+261172 records and was discarded. The 270000-record replay lost none.
+Run `python3 tools/compare_selector_calls.py MAME_DIR LOCAL_ROM REPORT4096 REPORT1000000`.
+Columns give predecessor, decimal R0L, first dispatch after BEQ and count.
+RTE obscures the initiating call. A handler PC does not prove a branch target.
+Both probes share the filter, so agreement alone cannot establish completeness
+outside its selected events. All captures stay local.

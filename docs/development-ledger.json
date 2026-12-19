@@ -9857,6 +9857,29 @@
       "pr_head_checks": "All five passed on the exact head.",
       "main_checks": "All three exact-main workflows passed.",
       "review": "Codex completed without findings on the PR head. Zero review threads."
+    },
+    {
+      "pr": 504,
+      "title": "Identify the SCI1 branch input in the matched firmware path",
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/504",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "5e59cb59c4e41e33a45cf42483eec263c24cfa47",
+      "merge_commit": "233899a16a4b796d4826f76f40c4f0e852384a54",
+      "merged_at_utc": "2026-12-19T16:00:37Z",
+      "pr_head_check_runs": [
+        50504407796,
+        50504407797,
+        50504407788
+      ],
+      "main_check_runs": [
+        50508258906,
+        50508258096,
+        50508258212
+      ],
+      "pr_head_checks": "All five passed on the exact head.",
+      "main_checks": "All three exact-main workflows passed.",
+      "review": "Codex completed without findings on the PR head. Zero review threads."
     }
   ],
   "pending_changes": [
@@ -15743,7 +15766,9 @@
     "next_step": "Trace ER0 producer before RTS at 09A6D4"
   },
   "sci1_er0_20261219": {
-    "status": "candidate",
+    "status": "merged",
+    "pr": 504,
+    "merge_commit": "233899a16a4b796d4826f76f40c4f0e852384a54",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "input_profile": "Fresh NVRAM, idle panel, zero ADC, no MIDI, shared experimental VOP3 without sample clock; fixed two-cycle native control.",
     "rom_sha256": "4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe",
@@ -15766,5 +15791,132 @@
     "effective_address": "0C7EF4",
     "r0l": 1,
     "next_step": "Compare observed calls to 03C734 and their selectors before claiming a route to SCI0"
+  },
+  "selector_calls_20261219": {
+    "status": "candidate",
+    "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "input_profile": "Fresh NVRAM, idle panel, zero ADC, no MIDI, shared experimental VOP3 without sample clock; fixed two-cycle native control.",
+    "rom_sha256": "4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe",
+    "hardware_validated": false,
+    "audio_accepted": false,
+    "base_commit": "233899a16a4b796d4826f76f40c4f0e852384a54",
+    "mame_binary_sha256": "ece148954014fc7ec37b124530a0c25f16ff5126e790e98703077a7bc23dc299",
+    "native_binary_sha256": "574c99b0222e8d63f732fc55646662f8f7210a5b53eb3e120c08cb5e02648b7d",
+    "mame_trace_sha256": "cf033faaac8737313a9b056ff05c015881b971e4f086d5fb9eaf627153ef653d",
+    "native_reports": {
+      "4096": "5a1bb2daf8942f887110633ff4742c1248cd3fb6efcf69ddd073037bb2bd2dda",
+      "1000000": "0d8e8dabfc980f0d6dacae6774fe5962b86babf7b45ed230d00ba3c0ab64a528"
+    },
+    "window": [
+      0,
+      89999999
+    ],
+    "dispatch_count": 262196,
+    "entries_observed": 65549,
+    "groups": [
+      {
+        "predecessor": "0x349fa",
+        "selector": 1,
+        "following": "0x3c79e",
+        "count": 1
+      },
+      {
+        "predecessor": "0x3d582",
+        "selector": 1,
+        "following": "0x3c79e",
+        "count": 9247
+      },
+      {
+        "predecessor": "0x3d582",
+        "selector": 5,
+        "following": "0x3c74a",
+        "count": 7
+      },
+      {
+        "predecessor": "0x3d582",
+        "selector": 8,
+        "following": "0x3c74a",
+        "count": 1
+      },
+      {
+        "predecessor": "0x3d582",
+        "selector": 10,
+        "following": "0x3c74a",
+        "count": 20
+      },
+      {
+        "predecessor": "0x3d582",
+        "selector": 18,
+        "following": "0x3c74a",
+        "count": 34
+      },
+      {
+        "predecessor": "0x3d582",
+        "selector": 27,
+        "following": "0x3c74a",
+        "count": 38
+      },
+      {
+        "predecessor": "0x3d582",
+        "selector": 28,
+        "following": "0x3c74a",
+        "count": 6
+      },
+      {
+        "predecessor": "0x3d7b6",
+        "selector": 1,
+        "following": "0x3c79e",
+        "count": 33920
+      },
+      {
+        "predecessor": "0x3d7b6",
+        "selector": 5,
+        "following": "0x3c74a",
+        "count": 896
+      },
+      {
+        "predecessor": "0x3d7b6",
+        "selector": 10,
+        "following": "0x3c74a",
+        "count": 2560
+      },
+      {
+        "predecessor": "0x3d7b6",
+        "selector": 18,
+        "following": "0x3c74a",
+        "count": 4352
+      },
+      {
+        "predecessor": "0x3d7b6",
+        "selector": 27,
+        "following": "0x3c74a",
+        "count": 4736
+      },
+      {
+        "predecessor": "0x3d7b6",
+        "selector": 28,
+        "following": "0x3c74a",
+        "count": 768
+      },
+      {
+        "predecessor": "0x3d980",
+        "selector": 1,
+        "following": "0x15b8",
+        "count": 2
+      },
+      {
+        "predecessor": "0x3d980",
+        "selector": 1,
+        "following": "0x3c79e",
+        "count": 8955
+      },
+      {
+        "predecessor": "RTE",
+        "selector": 1,
+        "following": "0x3c79e",
+        "count": 6
+      }
+    ],
+    "next_step": "Trace fall-through selectors from 03C74A to SCI writes or return"
   }
 }
