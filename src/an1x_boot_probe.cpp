@@ -1,3 +1,4 @@
+#include "sci1_stack_trace.h"
 #include "an1x_sci_bus.h"
 #include "an1x_init_write_observer.h"
 #include "an1x_init_read_observer.h"
@@ -307,6 +308,7 @@ struct Host {
  yamanix::Sci1OperandOriginTrace sci1_operand_origin;
  bool observe_sci1_source_origin=false;
  yamanix::Sci1SourceOriginTrace sci1_source_origin;
+ yamanix::Sci1StackTrace stack_trace;
  bool observe_sci1_e5_origin=false;
  yamanix::Sci1E5OriginTrace sci1_e5_origin;
  bool observe_sci1_source_writer=false;
@@ -446,11 +448,15 @@ struct Host {
   sci1_writer_input.access(write,aligned,data,mask,cpu.pc,cpu.ccr,bus.cycle());
  }
  void observe_source_write(uint32_t raw,unsigned width,uint16_t value){
-  if(!observe_sci1_source_origin)return;
+  if(!observe_sci1_source_origin&&!observe_sci1_e5_origin)return;
   const auto a=raw&0xffffff, aligned=a&~1u;
   const uint16_t mask=width==2?0xffff:(a&1?0x00ff:0xff00);
   const uint16_t data=width==2?value:uint16_t(value<<(a&1?0:8));
-  if(!sci1_source_origin.wants_write(aligned,mask,bus.cycle()))return;
+  if(observe_sci1_e5_origin&&(aligned==0x2301aa||aligned==0x2301ac)){
+   const auto cpu=init_cpu_sample();
+   stack_trace.write(aligned,data,mask,cpu.pc,cpu.ccr,bus.cycle());
+  }
+  if(!observe_sci1_source_origin||!sci1_source_origin.wants_write(aligned,mask,bus.cycle()))return;
   const auto cpu=init_cpu_sample();
   sci1_source_origin.write(aligned,data,mask,cpu.pc,cpu.ccr,bus.cycle());
  }
@@ -715,7 +721,7 @@ int main(int argc,char**argv){
   host.observe_result_reads=observe_result_reads;
   host.observe_midi_boundary=observe_midi_boundary;
   sink.midi_observation_enabled=observe_midi_boundary;
-  if(observe_init_writes||observe_init_reads||observe_result_reads||observe_midi_boundary||observe_sci1_operand_origin||observe_sci1_writer_input||observe_sci1_source_origin)host.init_cpu_sample=[&]{
+  if(observe_init_writes||observe_init_reads||observe_result_reads||observe_midi_boundary||observe_sci1_operand_origin||observe_sci1_writer_input||observe_sci1_source_origin||observe_sci1_e5_origin)host.init_cpu_sample=[&]{
    const auto state=cpu.snapshot();
    return yamanix::An1xInitWriteObserver::Cpu{state.npc,state.pir,state.ccr};
   };
@@ -786,6 +792,15 @@ int main(int argc,char**argv){
      <<",\"cycle\":"<<e.cycle<<'}';
    }
    std::cout<<"]}";
+  }
+  if(observe_sci1_e5_origin){
+   std::cout<<",\"sci1_stack\":[";
+   for(unsigned i=0;i<4;++i){
+    const auto& l=host.stack_trace.lanes[i];
+    if(i)std::cout<<',';
+    std::cout<<'['<<0x2301aa+i<<','<<l.count<<','<<l.cycle<<','<<l.value<<','<<l.mask<<','<<l.pc<<','<<l.ccr<<']';
+   }
+   std::cout<<']';
   }
   std::cout<<",\"sci1_e5_origin\":";
   if(!observe_sci1_e5_origin)std::cout<<"null";

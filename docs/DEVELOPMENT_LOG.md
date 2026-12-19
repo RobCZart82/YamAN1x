@@ -1,3 +1,16 @@
+## SCI1 stack writes — candidate, 2026-12-19
+
+PR #500 merged at 5ea3ab4. All five PR checks and three main workflows
+passed. Codex completed its review without findings.
+
+Pinned MAME and both native slices agree. Each byte at 0x2301AA–AB had
+18,901 writes and each at 0x2301AC–AD had 18,890. The last full words were
+0000 and 0001 at cycles 76,547,480 and 76,547,482, with exposed PC
+0x09A6CE and CCR 00. Both reads followed 68 cycles later. The observer
+compares counts and last writes per byte. Earlier individual writes are
+outside this comparison. After merge and successful main checks, identify
+the store and its input registers. SCI0 reception and audio remain unverified.
+
 ## SCI1 E5 origin — 2026-12-19 (candidate)
 
 [PR #499](https://github.com/RobCZart82/YamAN1x/pull/499) merged as

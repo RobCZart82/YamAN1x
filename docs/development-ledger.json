@@ -9765,6 +9765,29 @@
       "pr_head_checks": "All five passed on the exact head.",
       "main_checks": "All three exact-main workflows passed.",
       "review": "Codex summary failed; a separate comment explicitly reported the code-review usage limit. Zero submitted reviews, inline comments and threads. Ruleset 25910947 required zero approvals and resolved threads. No bypass."
+    },
+    {
+      "pr": 500,
+      "title": "Trace the last SCI1 E5 value change and branch",
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/500",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "f12d07805f3a3bb7e719c76f2fab82cbe56a1765",
+      "merge_commit": "5ea3ab4477652ab532fd14fc3c4ff375f94f22b8",
+      "merged_at_utc": "2026-12-19T08:55:25Z",
+      "pr_head_check_runs": [
+        50464514860,
+        50464514863,
+        50464514887
+      ],
+      "main_check_runs": [
+        50467790807,
+        50467790839,
+        50467790875
+      ],
+      "pr_head_checks": "All five passed on the exact head.",
+      "main_checks": "All three exact-main workflows passed.",
+      "review": "Codex completed without findings on the PR head. Zero review threads."
     }
   ],
   "pending_changes": [
@@ -15438,7 +15461,7 @@
     "review": "Codex summary failed; a separate comment explicitly reported the code-review usage limit. Zero submitted reviews, inline comments and threads. Ruleset 25910947 required zero approvals and resolved threads. No bypass."
   },
   "sci1_e5_origin_20261219": {
-    "status": "candidate",
+    "status": "merged",
     "base_commit": "ccf181dafe18883f53b0fd302480d4cc801a4d4f",
     "candidate_branch": "research/sci1-e5-origin-20261219",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
@@ -15492,6 +15515,63 @@
     "audio_accepted": false,
     "input_profile": "Fresh NVRAM, idle panel, zero ADC, no MIDI, shared experimental VOP3 without sample clock; fixed two-cycle native control.",
     "limitations": "The last E5 value change is not necessarily the last same-value write. The earlier origin of the stack word, SCI0 enablement, full boot, MIDI acceptance, physical timing and REAPER audio remain unverified.",
-    "next_step": "Trace the earlier writes or initial state of the two words at 0x2301AA and 0x2301AC before the selected load; follow the first relevant difference."
+    "next_step": "Trace the earlier writes or initial state of the two words at 0x2301AA and 0x2301AC before the selected load; follow the first relevant difference.",
+    "pr": 500,
+    "merge_commit": "5ea3ab4477652ab532fd14fc3c4ff375f94f22b8"
+  },
+  "sci1_stack_20261219": {
+    "status": "candidate",
+    "base_commit": "5ea3ab4477652ab532fd14fc3c4ff375f94f22b8",
+    "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "input_profile": "Fresh NVRAM, idle panel, zero ADC, no MIDI, shared experimental VOP3 without sample clock; fixed two-cycle native control.",
+    "rom_sha256": "4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe",
+    "mame_binary_sha256": "5d58ea5d90124b24e6932b398b48449f846eacc160808039a87bf896a8064f4a",
+    "mame_trace_sha256": "fb99e57b70e7806184b91ac011e56ec6a6d1b7e29c10c5f68ecfaff690333822",
+    "native_binary_sha256": "ffc08b846e4b6eae5b512fd9ba7b482a8d024d8c724b3cd8d98e32bd6500ccf2",
+    "native_reports": {
+      "4096": "3d274065130b2bd944c4448513d1ae3328db59cb7a0d5090f0fb41e9e29eebd8",
+      "1000000": "41dad3e2299c6ec51ebf3a7be7cc52659764349dd68c290f5abcc22877946049"
+    },
+    "fields": "address count cycle byte mask exposed_pc ccr",
+    "lanes": [
+      [
+        2294186,
+        18901,
+        76547480,
+        0,
+        65535,
+        632526,
+        0
+      ],
+      [
+        2294187,
+        18901,
+        76547480,
+        0,
+        65535,
+        632526,
+        0
+      ],
+      [
+        2294188,
+        18890,
+        76547482,
+        0,
+        65535,
+        632526,
+        0
+      ],
+      [
+        2294189,
+        18890,
+        76547482,
+        1,
+        65535,
+        632526,
+        0
+      ]
+    ],
+    "hardware_validated": false,
+    "audio_accepted": false
   }
 }

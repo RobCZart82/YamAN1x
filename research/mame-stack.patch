@@ -1,0 +1,64 @@
+--- a/src/mame/yamaha/yman1x.cpp
++++ b/src/mame/yamaha/yman1x.cpp
+@@ -17,4 +17,5 @@
+ #include "yamanix_sci1_source_writer_trace.h"
+ #include "yamanix_sci1_e5_origin_trace.h"
++#include "yamanix_sci1_stack_trace.h"
+ #include "yamanix_sci1_writer_input_trace.h"
+ #include <charconv>
+@@ -131,4 +132,5 @@
+     yamanix::Sci1WriterInputTrace m_sci1_writer_trace;
+     memory_passthrough_handler m_sci1_writer_read, m_sci1_writer_write;
++    yamanix::Sci1StackTrace m_stack_trace;
+     bool m_sci1_e5_origin = false;
+     yamanix::Sci1E5OriginTrace m_sci1_e5_origin_trace;
+@@ -500,4 +502,10 @@
+     }
+     if (m_sci1_e5_origin) {
++        space.install_write_tap(0x2301aa, 0x2301ad, "yamanix_stack_write",
++            [this](offs_t address, u16 &data, u16 mask) {
++                if (!machine().side_effects_disabled())
++                    m_stack_trace.write(address, data, mask, m_maincpu->pc(),
++                        u8(m_maincpu->state_int(h83002_device::H8_CCR)), m_maincpu->total_cycles());
++            });
+         space.install_read_tap(0x2301aa, 0x2301ad, "yamanix_sci1_e5_read",
+             [this](offs_t address, u16 &data, u16 mask) {
+@@ -796,4 +804,9 @@
+ {
+     if (m_sci1_e5_origin) {
++        for (unsigned i = 0; i < 4; ++i) {
++            const auto &l = m_stack_trace.lanes[i];
++            logerror("YAMANIX STACK_LANE %u %llu %llu %u %u %u %u\n", 0x2301aa + i,
++                (unsigned long long)l.count, (unsigned long long)l.cycle, l.value, l.mask, l.pc, l.ccr);
++        }
+         const auto &trace = m_sci1_e5_origin_trace;
+         logerror("YAMANIX SCI1_E5_CONTEXT reached=%u\n", unsigned(trace.reached()));
+--- /dev/null
++++ b/src/mame/yamaha/yamanix_sci1_stack_trace.h
+@@ -0,0 +1,26 @@
++#pragma once
++#include <array>
++#include <cstdint>
++
++namespace yamanix {
++struct Sci1StackTrace {
++    struct Lane {
++        std::uint64_t count = 0, cycle = 0;
++        unsigned value = 0, mask = 0, pc = 0, ccr = 0;
++    };
++    std::array<Lane, 4> lanes{};
++    void write(unsigned address, unsigned data, unsigned mask, unsigned pc,
++               unsigned ccr, std::uint64_t cycle) {
++        if (address != 0x2301aa && address != 0x2301ac) return;
++        const unsigned offset = address - 0x2301aa;
++        if (cycle >= (offset ? 76547550u : 76547548u)) return;
++        for (unsigned i = 0; i < 2; ++i) {
++            unsigned shift = i ? 0 : 8;
++            if (mask & (255u << shift)) {
++                auto &lane = lanes[offset + i];
++                lane = {lane.count + 1, cycle, (data >> shift) & 255, mask, pc, ccr};
++            }
++        }
++    }
++};
++}

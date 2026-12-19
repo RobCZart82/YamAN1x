@@ -150,6 +150,22 @@ def compare(trace, report):
     return None
 
 
+def verify_stack(rows, trace):
+    # Address, writes, last cycle, byte, bus mask, exposed PC and CCR.
+    if not isinstance(rows, list) or len(rows) != 4:
+        raise ValueError('Missing stack lanes')
+    for i, row in enumerate(rows):
+        read = trace['reads'][i // 2]
+        if (not isinstance(row, list) or len(row) != 7 or any(type(v) is not int for v in row)):
+            raise ValueError('Malformed stack lane')
+        address, count, cycle, value, mask, pc, ccr = row
+        if (address != 0x2301aa + i or count <= 0 or not 0 <= cycle < read['cycle'] or
+                mask not in (0xffff, 0xff if i % 2 else 0xff00) or
+                not 0 <= pc <= 0xffffff or not 0 <= ccr <= 255 or
+                value != ((read['value'] >> (0 if i % 2 else 8)) & 255)):
+            raise ValueError(f'Unexplained stack byte at lane {i}')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--mame-trace', type=Path, required=True)
@@ -168,14 +184,22 @@ def main():
         trace = reference(raw, manifest)
         words = instruction_words(args.rom.read_bytes(), trace['before']['pc'])
         flow = verify_flow(trace, words, writer)
+        lanes = [list(map(int, line.split('YAMANIX STACK_LANE ', 1)[1].split()))
+                 for line in raw.decode().splitlines() if 'YAMANIX STACK_LANE ' in line]
+        if lanes:
+            verify_stack(lanes, trace)
         differences = []
         for path in args.native_report:
             report = json.loads(path.read_text())
+            if lanes or 'sci1_stack' in report:
+                verify_stack(report.get('sci1_stack'), report['sci1_e5_origin'])
+                if lanes != report['sci1_stack']:
+                    raise ValueError(f'Stack write history differs in {path.name}')
             differences.append(compare(trace, report) or compare_writer(writer, report) or
                                compare_origin(origin, report) or compare_input(inputs, report))
             if not differences[-1]:
                 verify_flow(report['sci1_e5_origin'], words, report['sci1_source_writer'])
-        print(json.dumps(dict(flow=flow, first_differences=differences, hardware_validated=False), indent=2))
+        print(json.dumps(dict(flow=flow, stack_lanes=lanes, first_differences=differences, hardware_validated=False), indent=2))
         if any(differences):
             raise SystemExit(1)
     except (OSError, ValueError, KeyError, TypeError) as error:
