@@ -1,5 +1,19 @@
 ## Az SCI1-be írt bájt forrása — jelölt, 2026-12-19
 
+## Az SCI1 E5 eredete — jelölt, 2026-12-19
+
+A #499 beolvadt `ccf181dafe18883f53b0fd302480d4cc801a4d4f` commitként,
+mindhárom főági ellenőrzés sikeres. Mindkét natív futtatás egyezik a
+rögzített MAME-mel az E5 utolsó megfigyelt értékváltozásánál. A 0x09A694
+hosszú betöltés a 0x2301AA és 0x2301AC címről 00000001 értéket olvas,
+így E5=0000 és R5=0001. A 0x03C748 BEQ a 0x03C79E címre folytatódik.
+[Mérési napló](DEVELOPMENT_LOG.md#sci1-e5-origin--2026-12-19-candidate).
+
+A jelölt ellenőrzése és felülvizsgálata hátravan. A következő lépés a két
+veremszó korábbi írásainak vagy kezdeti állapotának követése. A teljes
+indítás, az SCI0, a MIDI feldolgozása, a fizikai időzítés és a REAPER-hang
+még nincs igazolva. A ROM változatlan és helyi marad.
+
 ## Az SCI1 forrásbájt író utasítása — jelölt, 2026-12-19
 
 A #498 beolvadt `f2c74a6a15673007fa2107f79daedec7e1ce3794` commitként,

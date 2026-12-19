@@ -1,5 +1,18 @@
 ## Active next step — trace the SCI1 source-byte writer
 
+## Active next step — trace the SCI1 stack words
+
+PR #499 merged as `ccf181dafe18883f53b0fd302480d4cc801a4d4f`; all three
+exact-main workflows passed. Both native slices match pinned MAME on the last
+observed E5 change. The long load at 0x09A694 reads 00000001 from
+0x2301AA/0x2301AC, leaving E5=0000 and R5=0001. BEQ at 0x03C748
+continues to 0x03C79E. [Measurement](DEVELOPMENT_LOG.md#sci1-e5-origin--2026-12-19-candidate).
+
+Candidate checks and review remain to be verified. Next trace the earlier
+writes or initial state of the two stack words. Full boot, SCI0 enablement,
+MIDI acceptance, physical timing and REAPER audio remain unverified.
+Keep the ROM local.
+
 ## Active next step — trace the SCI1 source word
 
 PR #498 merged as `f2c74a6a15673007fa2107f79daedec7e1ce3794`; all three

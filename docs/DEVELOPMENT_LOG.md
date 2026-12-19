@@ -1,3 +1,35 @@
+## SCI1 E5 origin — 2026-12-19 (candidate)
+
+[PR #499](https://github.com/RobCZart82/YamAN1x/pull/499) merged as
+`ccf181dafe18883f53b0fd302480d4cc801a4d4f`. All five exact-head checks
+and three exact-main workflows passed. Codex summary failed and its separate
+comment explicitly reported the code-review usage limit. No submitted review,
+inline comment or thread was present. Ruleset 25910947 required zero approvals
+and resolved threads. No bypass was used.
+
+Pinned MAME and both native slices match the last observed E5 value change.
+MOV.L @(0x10,ER7),ER5 at 0x09A694 reads 0000 from 0x2301AA at cycle
+76,547,548 and 0001 from 0x2301AC at 76,547,550. E5 changes from 0001
+to 0000, while R5 remains 0001 and CCR is 00. At 0x03C748, BEQ with Z
+set continues to 0x03C79E at cycle 76,549,268, where the source-word
+comparison begins. The local image's hash-checked instruction extensions
+confirm the displacement and registers. No records dropped.
+
+Pinned MAME source `706dbb73281320c54d7c2f16262c1c3786f2be01`, binary
+`3de15bd5a0df0180c33a8bc8300de4e4a12bf89290564f912e884c81e147f29d`,
+trace `3e06a57fb39b756324609dc959d517f162c24b13186ef379e9758f1d9287a7a3`.
+Native binary `9e5101c922db644ba04223bafd02611f04a21039447f876ed471bf1790a8b8b6`.
+Reports `5d98e5d507aa093ccb20985b46444b61c394e064866080550f6586c376b4a38f`
+and `928af3e378e0f1293a861bbee99ab05d3627dcdfcf7e3bb3e788395961708d77`.
+The ledger records the local ROM and bridge identities.
+
+Both engines used fresh NVRAM, idle panel, zero ADC and no MIDI, with shared
+experimental VOP3 without sample clock and fixed two-cycle native control.
+The observer finds the last value change, not necessarily the last same-value
+write. Next trace the earlier writes or initial state of the two stack words
+at 0x2301AA and 0x2301AC. Full boot, SCI0 enablement, MIDI acceptance,
+physical timing and REAPER audio remain unverified. ROM and raw captures stay local.
+
 ## SCI1 source writer context — 2026-12-19 (candidate)
 
 [PR #498](https://github.com/RobCZart82/YamAN1x/pull/498) merged as

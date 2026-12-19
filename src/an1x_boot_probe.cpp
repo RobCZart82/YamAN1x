@@ -7,6 +7,7 @@
 #include "sci1_operand_origin_trace.h"
 #include "sci1_source_origin_trace.h"
 #include "sci1_source_writer_trace.h"
+#include "sci1_e5_origin_trace.h"
 #include "sci1_writer_input_trace.h"
 #include <functional>
 #include "an1x_lcd_research_sink.h"
@@ -306,6 +307,8 @@ struct Host {
  yamanix::Sci1OperandOriginTrace sci1_operand_origin;
  bool observe_sci1_source_origin=false;
  yamanix::Sci1SourceOriginTrace sci1_source_origin;
+ bool observe_sci1_e5_origin=false;
+ yamanix::Sci1E5OriginTrace sci1_e5_origin;
  bool observe_sci1_source_writer=false;
  yamanix::Sci1SourceWriterTrace sci1_source_writer;
  bool observe_sci1_writer_input=false;
@@ -318,6 +321,10 @@ struct Host {
  std::size_t tstr_observation_count=0,tstr_observation_dropped=0;
  Host(std::span<const uint8_t>rom,Sink&s,bool observe=false,std::span<const yamanix::SciCycleTimeline::RxEvent> input={}):sink(s),bus(rom,input,s),observe_tstr(observe){}
  void observe_cpu_dispatch(uint32_t pc,uint32_t ppc,uint32_t state,uint32_t substate,uint8_t ccr,uint64_t cpu_cycle){
+  if(observe_sci1_e5_origin&&!sci1_e5_origin.reached()&&state<0x10000&&substate==0){
+   const auto registers=condition_registers();
+   sci1_e5_origin.dispatch(ppc&0xffffff,uint16_t(state),ccr,cpu_cycle,registers.data());
+  }
   if(observe_sci1_source_writer&&state<0x10000&&substate==0&&
      yamanix::Sci1SourceWriterTrace::selected(cpu_cycle)){
    const auto registers=condition_registers();
@@ -398,6 +405,7 @@ struct Host {
  uint16_t read_word(uint32_t a){
   return access("data_read",a,2,[&]{
    const auto value=bus.read_word(a);
+   if(observe_sci1_e5_origin)sci1_e5_origin.read(a&0xffffff,value,0xffff,bus.cycle());
    if(observe_sci1_operand_origin)sci1_operand_origin.read(a&0xffffff,value,0xffff,bus.cycle());
    observe_init_read(a,2,value);
    observe_writer_input(false,a,2,value);
@@ -511,10 +519,10 @@ std::vector<uint8_t>load(const char*path){
 #ifndef YAMANIX_AN1X_BOOT_PROBE_OBSERVER_TEST
 int main(int argc,char**argv){
  try{
-  if(argc<6||argc>20)throw std::invalid_argument("Usage: yamanix_an1x_boot_probe ROM cycles slice callbacks raw|swap16 [LCD_PROFILE] [--fixed-two-cycle-bus-control] [--vop3-clock-48k] [--adc-an3=0..1023|--adc-scan=AN0,AN1,AN2,AN3,AN4,AN5,AN6,AN7] [--observe-tstr] [--observe-sci-tx] [--observe-sci-writes[=FIRST:LAST]] [--observe-init-writes[=FIRST:LAST]] [--observe-init-reads] [--observe-result-reads] [--midi-byte=CYCLE:BYTE ...] [--observe-sci0-rx-reads] [--observe-sci1-rx-reads] [--observe-sci1-caller-condition] [--observe-sci1-operand-origin] [--observe-sci1-writer-input] [--observe-sci1-source-origin] [--observe-sci1-source-writer] [--observe-irq] [--observe-startup-prefix[=FIRST:LAST]] [--observe-panel=FIRST:LAST]");
+  if(argc<6||argc>20)throw std::invalid_argument("Usage: yamanix_an1x_boot_probe ROM cycles slice callbacks raw|swap16 [LCD_PROFILE] [--fixed-two-cycle-bus-control] [--vop3-clock-48k] [--adc-an3=0..1023|--adc-scan=AN0,AN1,AN2,AN3,AN4,AN5,AN6,AN7] [--observe-tstr] [--observe-sci-tx] [--observe-sci-writes[=FIRST:LAST]] [--observe-init-writes[=FIRST:LAST]] [--observe-init-reads] [--observe-result-reads] [--midi-byte=CYCLE:BYTE ...] [--observe-sci0-rx-reads] [--observe-sci1-rx-reads] [--observe-sci1-caller-condition] [--observe-sci1-operand-origin] [--observe-sci1-writer-input] [--observe-sci1-source-origin] [--observe-sci1-source-writer] [--observe-sci1-e5-origin] [--observe-irq] [--observe-startup-prefix[=FIRST:LAST]] [--observe-panel=FIRST:LAST]");
   const auto cycles=number(argv[2],max_probe_cycles),slice=number(argv[3],max_probe_slice_cycles),limit=number(argv[4],max_probe_callbacks);
   const std::string view=argv[5];if(view!="raw"&&view!="swap16")throw std::invalid_argument("Expected raw or swap16 ROM view");
-  std::string_view profile="disabled";bool profile_seen=false,observe_sci1_source_writer=false,observe_sci1_operand_origin=false,observe_sci1_source_origin=false,observe_sci1_writer_input=false,observe_sci1_caller_condition=false,observe_midi_boundary=false,observe_result_reads=false,observe_init_reads=false,observe_init_writes=false,observe_startup_prefix=false,observe_irq=false,observe_tstr=false,observe_sci_tx=false,observe_sci_writes=false,vop3_clocked=false;std::optional<uint16_t> adc_sample;std::optional<std::array<uint16_t,8>> adc_scan_samples;
+  std::string_view profile="disabled";bool profile_seen=false,observe_sci1_e5_origin=false,observe_sci1_source_writer=false,observe_sci1_operand_origin=false,observe_sci1_source_origin=false,observe_sci1_writer_input=false,observe_sci1_caller_condition=false,observe_midi_boundary=false,observe_result_reads=false,observe_init_reads=false,observe_init_writes=false,observe_startup_prefix=false,observe_irq=false,observe_tstr=false,observe_sci_tx=false,observe_sci_writes=false,vop3_clocked=false;std::optional<uint16_t> adc_sample;std::optional<std::array<uint16_t,8>> adc_scan_samples;
   uint64_t sci_first_cycle=0,sci_last_cycle=UINT64_MAX;
   std::optional<CycleWindow> init_write_window;
   std::optional<CycleWindow> prefix_window;
@@ -610,6 +618,10 @@ int main(int argc,char**argv){
     if(observe_sci1_rx_reads)throw std::invalid_argument("Duplicate SCI1 receive read observer option");
     observe_sci1_rx_reads=true;
    }
+   else if(option=="--observe-sci1-e5-origin"){
+    if(observe_sci1_e5_origin)throw std::invalid_argument("Duplicate SCI1 E5 origin observer");
+    observe_sci1_e5_origin=true;
+   }
    else if(option=="--observe-sci1-source-writer"){
     if(observe_sci1_source_writer)throw std::invalid_argument("Duplicate SCI1 source writer observer");
     observe_sci1_source_writer=true;
@@ -691,11 +703,12 @@ int main(int argc,char**argv){
   if(reset_target&1)throw std::invalid_argument("Odd reset target;verify explicit ROM byte order");
   Sink sink(lcd_enabled,meg_enabled,source_status,native,level,panel,vop3_clocked);sink.service_panel=service_panel;if(panel_chord_end)sink.panel_chord_end=*panel_chord_end;sink.panel_menu_delay=panel_menu_delay.value_or(0);sink.panel_rows5=uint8_t(panel_rows5);sink.panel_rows6=uint8_t(panel_rows6);sink.panel_window=panel_window;sink.panel_observer.enabled=panel_observation_window.has_value();sink.panel_observer.window=panel_observation_window;sink.irq_observer.enabled=observe_irq;sink.an3_sample=adc_sample;sink.adc_scan_samples=adc_scan_samples;sink.observe_sci_tx=observe_sci_tx;Host host(rom,sink,observe_tstr,sci1_reply ? std::span<const yamanix::SciCycleTimeline::RxEvent>(*sci1_reply) : std::span<const yamanix::SciCycleTimeline::RxEvent>(midi));host.observe_startup_prefix=observe_startup_prefix;host.startup_prefix.window=prefix_window;host.observe_panel_reads=panel_observation_window.has_value();host.observe_sci0_rx_reads=observe_sci0_rx_reads;host.observe_sci1_rx_reads=observe_sci1_rx_reads;host.observe_sci_writes=observe_sci_writes;host.sci_first_cycle=sci_first_cycle;host.sci_last_cycle=sci_last_cycle;yamanix::H8FirstInstructions<Host>cpu(host,0,&host.bus.irq());
   host.observe_sci1_operand_origin=observe_sci1_operand_origin;
+  host.observe_sci1_e5_origin=observe_sci1_e5_origin;
   host.observe_sci1_source_origin=observe_sci1_source_origin;
   host.observe_sci1_source_writer=observe_sci1_source_writer;
   host.observe_sci1_writer_input=observe_sci1_writer_input;
   host.observe_sci1_caller_condition=observe_sci1_caller_condition;
-  if(observe_sci1_caller_condition||observe_sci1_writer_input||observe_sci1_source_writer)host.condition_registers=[&]{return cpu.snapshot().registers;};
+  if(observe_sci1_caller_condition||observe_sci1_writer_input||observe_sci1_source_writer||observe_sci1_e5_origin)host.condition_registers=[&]{return cpu.snapshot().registers;};
   host.observe_init_writes=observe_init_writes;
   if(init_write_window)host.init_writes=yamanix::An1xInitWriteObserver(init_write_window->first,init_write_window->last);
   host.observe_init_reads=observe_init_reads;
@@ -771,6 +784,27 @@ int main(int argc,char**argv){
     std::cout<<"{\"write\":"<<(e.write?"true":"false")<<",\"address\":"<<e.address<<",\"pc\":"<<e.pc
      <<",\"mask\":"<<e.mask<<",\"value\":"<<unsigned(e.value)<<",\"ccr\":"<<unsigned(e.ccr)
      <<",\"cycle\":"<<e.cycle<<'}';
+   }
+   std::cout<<"]}";
+  }
+  std::cout<<",\"sci1_e5_origin\":";
+  if(!observe_sci1_e5_origin)std::cout<<"null";
+  else{
+   const auto& t=host.sci1_e5_origin;
+   auto write_dispatch=[](const yamanix::Sci1E5OriginTrace::Dispatch* e){
+    if(!e){std::cout<<"null";return;}
+    std::cout<<"{\"pc\":"<<e->pc<<",\"opcode\":"<<e->opcode<<",\"ccr\":"<<unsigned(e->ccr)
+     <<",\"cycle\":"<<e->cycle<<",\"registers\":[";
+    for(std::size_t i=0;i<e->registers.size();++i){if(i)std::cout<<',';std::cout<<e->registers[i];}
+    std::cout<<"]}";
+   };
+   std::cout<<"{\"reached\":"<<(t.reached()?"true":"false")<<",\"before\":";write_dispatch(t.before());
+   std::cout<<",\"after\":";write_dispatch(t.after());
+   std::cout<<",\"predecessor\":";write_dispatch(t.predecessor());
+   std::cout<<",\"target\":";write_dispatch(t.target());
+   std::cout<<",\"dropped\":"<<t.dropped()<<",\"reads\":[";
+   for(std::size_t i=0;i<t.read_count();++i){if(i)std::cout<<',';const auto& r=t.read_at(i);
+    std::cout<<"{\"address\":"<<r.address<<",\"value\":"<<r.value<<",\"mask\":"<<r.mask<<",\"cycle\":"<<r.cycle<<'}';
    }
    std::cout<<"]}";
   }

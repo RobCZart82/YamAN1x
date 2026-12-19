@@ -1,5 +1,16 @@
 # MAME Research Instructions
 
+## SCI1 E5 origin
+
+Add `--observe-sci1-e5-origin` to the matched MAME and native runs with
+`--observe-sci1-source-writer --observe-sci1-source-origin --observe-sci1-writer-input`.
+Use `tools/compare_sci1_e5_origin.py` with the trace, manifest, both native
+reports and the unchanged local `--rom`. The comparison checks the last
+observed E5 value change, the two word reads, flags and branch continuation.
+The instruction extensions are decoded from the hash-checked local image.
+The observer records value changes, so a later write of the same value is
+not excluded. ROM and raw captures stay local.
+
 ## SCI1 source writer context
 
 Run the matched MAME and native controls with
