@@ -10184,6 +10184,27 @@
       "pr_head_checks": "Four passed on exact head.",
       "main_checks": "Both workflows passed.",
       "review": "Codex completed without findings on the PR head. Zero threads."
+    },
+    {
+      "pr": 519,
+      "title": "Trace chip 0 output coefficient writes from reset",
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/519",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "27f4ab56190efb3cc60038538d27e8acbd79672f",
+      "merge_commit": "7cca49e3b3084d9cb96289fbda8200c8938732bb",
+      "merged_at_utc": "2026-12-20T14:59:02Z",
+      "pr_head_check_runs": [
+        50636710575,
+        50636710578
+      ],
+      "main_check_runs": [
+        50640715872,
+        50640715903
+      ],
+      "pr_head_checks": "Four passed on exact head.",
+      "main_checks": "Both workflows passed.",
+      "review": "Codex completed without findings on the PR head. Zero threads."
     }
   ],
   "pending_changes": [
@@ -16592,7 +16613,7 @@
     "next_probe": "Trace SELECT and COEF from reset for steps 507 and 509"
   },
   "coefficient_clears_20261220": {
-    "status": "candidate",
+    "status": "merged",
     "base_commit": "438f7ae112db3c976ea7225de7ad970bf5c93e6c",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "bus_reference_end_exclusive": 95200000,
@@ -16609,5 +16630,25 @@
     "hardware_validated": false,
     "audio_accepted": false,
     "next_probe": "Trace 0565BE and 0564BE value sources against 056068"
+  },
+  "coefficient_sources_20261220": {
+    "status": "candidate",
+    "base_commit": "7cca49e3b3084d9cb96289fbda8200c8938732bb",
+    "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "bus_reference_end_exclusive": 95200000,
+    "matched_chip0_writes": {
+      "idle": 16019,
+      "zero": 16015,
+      "note": 16037
+    },
+    "clear_sources": [
+      "238416",
+      "23841A"
+    ],
+    "note_byte": "2298D5",
+    "branch_target": "04C17E",
+    "hardware_validated": false,
+    "audio_accepted": false,
+    "next_probe": "Trace last writes to 238416, 23841A and 2298D5 from reset"
   }
 }

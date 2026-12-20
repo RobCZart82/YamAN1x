@@ -1,4 +1,14 @@
-## Explicit coefficient clears — candidate, 2026-12-20
+## Coefficient sources — candidate, 2026-12-20
+
+#519 merged at 7cca49e. All four checks passed on PR and main.
+Codex reported no findings. The first clears read RAM words 238416
+and 23841A. The velocity 100 update followed a zero byte at 2298D5
+and a taken branch to 04C17E. Next trace the last writers of those
+three locations from reset, distinguishing unwritten memory from
+explicit zeros. The silent DSP register inputs remain a separate
+question. No audio or hardware acceptance.
+
+## Explicit coefficient clears — merged (#519), 2026-12-20
 
 #518 merged at 438f7ae. Four checks passed on PR and main. Codex
 reported no findings. Firmware wrote 32767 to chip 0 coefficients

@@ -1,4 +1,34 @@
-## Explicit coefficient clears — candidate, 2026-12-20
+## Coefficient sources — candidate, 2026-12-20
+
+#519 merged at 7cca49e. All four checks passed on PR and main.
+Codex reported no findings. The first clears read RAM words 238416
+and 23841A. The velocity 100 update followed a zero byte at 2298D5
+and a taken branch to 04C17E. Next trace the last writers of those
+three locations from reset, distinguishing unwritten memory from
+explicit zeros. The silent DSP register inputs remain a separate
+question. No audio or hardware acceptance.
+
+Revalidated #514 instrumented MAME traces at
+706dbb73281320c54d7c2f16262c1c3786f2be01 and repeated #519 chip 0
+write comparison to cycle 95200000 exclusive. All three profiles
+matched. Native dispatch and data taps agreed byte for byte between
+4096 and 1000000 cycle slices. MAME confirms the bus writes only.
+The PC in the MAME log points past the native store in these cases.
+
+At 056058 ER4 advanced from 0D1DFE and 0D1E16 respectively, with
+R0 becoming 32767 before stores at 056066. Later 0565AE read zero
+from 238416 at cycle 8254254 and 23841A at 8254522. Stores at
+0565BC followed 20 cycles later in all profiles.
+
+With velocity 100, a byte read from 2298D5 at cycle 95050344 set Z
+(CCR 25 hex). BEQ.W at 04C0B8 reached 04C17E six cycles later.
+R0 cleared there. The zero was stored at 22E13A and reloaded into
+R5 before the call at 04C1A8. At 0564BC R5 supplied zero to 440016
+at cycle 95050544 after SELECT 507. No such write in either control.
+The synthetic regression checks byte address, signed flag cases, both
+branch paths, cycle boundary and single-cycle continuation.
+
+## Explicit coefficient clears — merged (#519), 2026-12-20
 
 #518 merged at 438f7ae. Four checks passed on PR and main. Codex
 reported no findings. Firmware wrote 32767 to chip 0 coefficients

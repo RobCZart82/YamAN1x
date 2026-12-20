@@ -1,4 +1,14 @@
-## Az együtthatók nullázása — jelölt, 2026-12-20
+## Az együtthatók forrásai — jelölt, 2026-12-20
+
+Az #519 beolvadt (7cca49e). Mind a négy ellenőrzés sikerült a PR-on
+és a főágon. A Codex nem talált hibát. Az első nullázások értéke a
+238416 és 23841A RAM-címekről érkezett. A 100-as leütési sebességű
+próbában a 2298D5 címen olvasott nulla után a vezérlés a 04C17E
+címre ugrott. Következik a három cím utolsó írásainak követése az
+indulástól, külön kezelve az érintetlen memóriát és a beírt nullát.
+A néma DSP-bemenetek oka és a hallható hang még nincs igazolva.
+
+## Az együtthatók nullázása — beolvadt (#519), 2026-12-20
 
 Az #518 beolvadt (438f7ae). Mind a négy ellenőrzés sikerült a PR-on
 és a főágon. A Codex nem talált hibát. A firmware a 0. chip 507-es és
