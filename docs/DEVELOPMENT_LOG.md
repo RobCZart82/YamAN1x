@@ -1,4 +1,30 @@
-## Final output products — candidate, 2026-12-20
+## Explicit coefficient clears — candidate, 2026-12-20
+
+#518 merged at 438f7ae. Four checks passed on PR and main. Codex
+reported no findings. Firmware wrote 32767 to chip 0 coefficients
+507 and 509 before clearing both. Velocity 100 also rewrote zero
+to 507. Next trace the value sources at write PCs 0565BE and 0564BE
+and compare their caller state with the earlier 056068 writes.
+Investigate zero register inputs separately. No audio or hardware claim.
+
+Revalidated #514 trace hashes and compared all chip 0 full-word
+writes from reset to cycle 95200000 exclusive against instrumented
+MAME 706dbb73281320c54d7c2f16262c1c3786f2be01. The shared bridge
+limits this comparison to bus behavior. Native slice sizes 4096 and
+1000000 matched cycle, address, mask and value in order for 16019
+idle, 16015 velocity-zero and 16037 velocity-100 writes. Same local
+ROM hash before and after. Feed all chip 0 writes to OutputCoefficients
+including intervening writes that can advance SELECT.
+
+Each target had eight explicit selections and writes in both controls.
+After initial zeros, cycles 7723744 and 7724188 set 507 and 509 to
+32767. Cycles 8254274 and 8254542 cleared them. Later writes remained
+zero, including the additional 507 selection at 95050532 and write
+at 95050544 for velocity 100. No automatic increment on these target
+writes. This rules out a missing upload for these coefficients in this
+profile. The cause of the clears and the silent register inputs is open.
+
+## Final output products — merged (#518), 2026-12-20
 
 #517 merged at a955773. Four checks passed on PR and main. Codex
 reported no findings. In the experimental RXD1 profile, both the
