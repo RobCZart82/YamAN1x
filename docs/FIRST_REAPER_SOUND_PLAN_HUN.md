@@ -1,4 +1,15 @@
-## A burkológörbék hatása a számításokra — jelölt, 2026-12-20
+## Regiszterek felülírása és kimeneti cellák — jelölt, 2026-12-20
+
+Az #516 beolvadt (a7db9f5). Mind a négy ellenőrzés sikerült a PR-on
+és a főágon. A Codex nem talált hibát. A kísérleti RXD1-próbában a
+79-es regiszter három szorzatot módosított, a 83-as két összeadásban
+szerepelt. A 88-as változó értékét olvasás előtt felülírta a DSP.
+Az öt kimeneti cella írásai mindkét kontrollal megegyeztek. Következik
+a 3-as és 27-es cella kimenet előtti utolsó írásainak vizsgálata a
+mintahatárokon át, az operandusok és az írás forrásának ellenőrzésével.
+Hallható hang még nincs igazolva.
+
+## A burkológörbék hatása a számításokra — beolvadt (#516), 2026-12-20
 
 Az #515 beolvadt (9213ad9). Mind a négy ellenőrzés sikerült a PR-on
 és a főágon. A Codex nem talált hibát. A kísérleti 48 kHz-es RXD1

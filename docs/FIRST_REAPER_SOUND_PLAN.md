@@ -1,4 +1,14 @@
-## Envelope arithmetic — candidate, 2026-12-20
+## Register reuse and output cells — candidate, 2026-12-20
+
+#516 merged at a7db9f5. Four checks passed on PR and main. Codex
+reported no findings. In the experimental RXD1 profile, changed r79
+values reached three products and r83 reached two addends. The DSP
+overwrote the changed r88 value before reading it. All writes to the
+five serial source cells matched both controls. Next trace the final
+producers of cells 3 and 27 before output, including pass boundaries,
+and check their operands and write selectors. Audio remains unverified.
+
+## Envelope arithmetic — merged (#516), 2026-12-20
 
 #515 merged at 9213ad9. All four checks passed on PR and main.
 Codex reported no findings. In the experimental 48 kHz RXD1 profile,

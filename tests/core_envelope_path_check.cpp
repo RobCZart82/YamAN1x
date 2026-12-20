@@ -57,5 +57,30 @@ int main() {
         if (dsp->r[79] != s.delivered || dsp->r[83] != s.delivered) return 7;
         if (dsp->out[0] != s.output) return 8;
     }
+
+    // Two writes to r88 arrive on consecutive steps. Capture the old
+    // and replacement values through signed quarter-scale products.
+    auto reuse = std::make_unique<yss236_core>();
+    for (int step : {14, 15}) {
+        reuse->prog[step][1] = 88;
+        reuse->prog[step][3] = 0xc0;
+        reuse->prog[step][4] = 0xc000 | ((step == 14 ? 79 : 83) << 7);
+    }
+    for (int step : {17, 18}) {
+        reuse->coef[step] = step == 17 ? 0x2000 : 0xe000;
+        reuse->prog[step][2] = 0xc000 | ((step == 17 ? 3 : 27) << 7);
+        reuse->prog[step][3] = 0xc0;
+        reuse->prog[step][4] = 0x8000 | (88 << 7);
+    }
+    reuse->prog[20][4] = 0x43;
+    reuse->prog[32][4] = 0x5b;
+    reuse->decode_all();
+    reuse->r[79] = -12;
+    reuse->r[83] = 20;
+    reuse->pass();
+    if (reuse->r[88] != 20 || reuse->out[0] != -3 || reuse->out[1] != -5) return 9;
+    reuse->r[79] = 16;
+    reuse->pass();
+    if (reuse->out[0] != 4 || reuse->out[1] != -5) return 10;
     return 0;
 }

@@ -10121,6 +10121,27 @@
       "pr_head_checks": "Four passed on exact head.",
       "main_checks": "Both workflows passed.",
       "review": "Codex completed without findings on the PR head. Zero threads."
+    },
+    {
+      "pr": 516,
+      "title": "Trace RXD1 arithmetic and check register timing across DSP passes",
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/516",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "fadd86310214b8962079a49309994060112a51e2",
+      "merge_commit": "a7db9f524898b916f64523fe1a98c28cebc0ef39",
+      "merged_at_utc": "2026-12-20T08:42:59Z",
+      "pr_head_check_runs": [
+        50599735955,
+        50599736051
+      ],
+      "main_check_runs": [
+        50603316958,
+        50603317027
+      ],
+      "pr_head_checks": "Four passed on exact head.",
+      "main_checks": "Both workflows passed.",
+      "review": "Codex completed without findings on the PR head. Zero threads."
     }
   ],
   "pending_changes": [
@@ -16451,7 +16472,7 @@
     "next_probe": "Trace arithmetic reads before cell reuse and compare register results over longer runs"
   },
   "envelope_arithmetic_20261220": {
-    "status": "candidate",
+    "status": "merged",
     "base_commit": "9213ad95bccb4b3dee2a528dd50da737b807a832",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "bus_reference_end_exclusive": 95060000,
@@ -16475,5 +16496,33 @@
     "hardware_validated": false,
     "audio_accepted": false,
     "next_probe": "Trace register reads before overwrite and products towards serial output cells"
+  },
+  "register_reuse_20261220": {
+    "status": "candidate",
+    "base_commit": "a7db9f524898b916f64523fe1a98c28cebc0ef39",
+    "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "bus_reference_end_exclusive": 95060000,
+    "native_end_exclusive": 95200000,
+    "experimental_hz": 48000,
+    "interpreter_passes_inclusive": [
+      285156,
+      285600
+    ],
+    "changed_product_steps": [
+      54,
+      86,
+      176
+    ],
+    "changed_addend_steps": [
+      13,
+      46
+    ],
+    "output_cell_deliveries": 17355,
+    "changed_output_cell_deliveries": 0,
+    "serial_writes_per_profile": 2670,
+    "nonzero_writes": 0,
+    "hardware_validated": false,
+    "audio_accepted": false,
+    "next_probe": "Trace final producers of cells 3 and 27 across passes"
   }
 }
