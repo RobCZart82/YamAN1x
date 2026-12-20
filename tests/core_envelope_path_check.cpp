@@ -27,5 +27,35 @@ int main() {
     if (core->out[1] != 9.25 || core->out[6] != -8.5) return 3;
     for (auto r : routes)
         if (core->m[r.cell] != -r.value || core->out[r.output] != -r.value) return 4;
-    return core->out[0] != 0 || core->out[9] != 0;
+    if (core->out[0] != 0 || core->out[9] != 0) return 5;
+
+    // A separate synthetic program reads the previous pass's EG7 at
+    // step 8, doubles it and compares the result with zero.
+    auto dsp = std::make_unique<yss236_core>();
+    dsp->prog[253][2] = 0x6400; // EG7 to cell 8
+    dsp->prog[8][1] = 79;
+    dsp->prog[8][2] = 1; // update compare flag
+    dsp->prog[8][3] = 0x11c0; // cell operand, no addend, scale by two
+    dsp->prog[8][4] = 0xc008;
+    for (int step : {10, 11}) {
+        dsp->prog[step][1] = step == 10 ? 82 : 83;
+        dsp->prog[step][3] = 0xc0; // copy register with no addend
+        dsp->prog[step][4] = 0xc000 | (79 << 7);
+    }
+    dsp->prog[16][1] = 0x8000;
+    dsp->prog[16][3] = 0x6d; // only positive results execute step 17
+    dsp->prog[16][4] = 18 << 8;
+    dsp->prog[17][4] = 0x48; // output cell 8
+    dsp->decode_all();
+    struct Sample { double input, early, delivered, output; };
+    for (auto s : {Sample{3,0,0,0}, Sample{-5,0,6,3}, Sample{7,6,-10,0},
+                   Sample{0,-10,14,7}, Sample{0,14,0,0}}) {
+        dsp->out[0] = 0;
+        dsp->in[3][7] = s.input;
+        dsp->pass();
+        if (dsp->m[8] != s.input || dsp->r[82] != s.early) return 6;
+        if (dsp->r[79] != s.delivered || dsp->r[83] != s.delivered) return 7;
+        if (dsp->out[0] != s.output) return 8;
+    }
+    return 0;
 }

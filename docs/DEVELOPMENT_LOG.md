@@ -1,4 +1,33 @@
-## Envelope delivery and silent writes — candidate, 2026-12-20
+## Envelope arithmetic — candidate, 2026-12-20
+
+#515 merged at 9213ad9. All four checks passed on PR and main.
+Codex reported no findings. In the experimental 48 kHz RXD1 profile,
+velocity 100 changed the accumulator on pass 285158 and register
+writes from pass 285159. All 2670 serial writes per profile were
+zero. Next trace reads of registers 79, 83 and 88 before overwrite
+and follow their products towards the serial output cells. Neither
+audible output nor hardware fidelity has been established.
+
+Rechecked the #514 bus window against instrumented MAME
+706dbb73281320c54d7c2f16262c1c3786f2be01. That comparison ends at
+95060000 cycles and shares the bridge. The extension to 95200000
+cycles is native only. Used #515 local interpreter taps from pass
+285156 through 285600, adding chip 0 operand fetches for cells 13,
+1 and 8, post-step accumulator and compare flag, and register deliveries.
+Slice sizes 4096 and 1000000 agreed for all three profiles. Idle and
+velocity zero matched across all recorded arithmetic events.
+
+Cells 13 and 1 reached multiplier inputs at steps 355 and 449 of
+the same pass. Cell 8 reached steps 8 and 230 of the next pass.
+Velocity 100 first changed the accumulator at step 355. Across 227840
+step observations the compare flag matched controls. Of 89890 register
+deliveries, 884 differed for r79, 442 for r83 and 411 for r88. These
+are correlated changes, not proof of a particular causal path.
+The ROM-free test uses a separate synthetic program to check prior-pass
+input, signed doubling, register visibility two and three steps later
+and positive-only output across five passes. No vendor changes.
+
+## Envelope delivery and silent writes — merged (#515), 2026-12-20
 
 #514 merged at 8dbc577. Four checks passed on PR and main. Codex
 reported no findings. In the experimental 48 kHz RXD1 profile, chip 0
