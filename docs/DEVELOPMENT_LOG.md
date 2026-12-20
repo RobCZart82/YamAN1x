@@ -1,4 +1,50 @@
-## RXD1 interrupt replay — candidate, 2026-12-20
+## RXD1 velocity and VOP3 writes — candidate, 2026-12-20
+
+#512 merged at 0f95740. Four checks passed on PR and main. Codex
+completed without findings. The firmware copied the note into RAM.
+Only velocity 100 wrote to 0x440056 in the observed interval. Both
+native slices matched pinned MAME. Next trace the selected VOP3
+channels and register effects through the first sample-clock boundary
+with idle and zero velocity controls. RXD0 remains the default.
+Neither audible output nor physical MIDI routing is verified.
+
+Reused #512 input conditions with fresh runs. Local MAME driver
+instrumentation changed the last line byte to 00 for the zero control.
+Both non-idle runs used RXD1 exclusively. The runner's generic control
+name is shared. The 30 actual line samples per profile, including SCR
+and SSR, matched native. Sample execution remained disabled.
+A preliminary native schedule with a ten-cycle typo was rejected for
+overlapping frames and excluded. The verified starts are 95,000,000,
+95,005,120 and 95,010,240.
+
+Compared both native slices (4096 and 1000000) with instrumented MAME
+706dbb73281320c54d7c2f16262c1c3786f2be01. In [95000000,95060000)
+observe data reads and writes at 234ECC–234ECF, 23FB0A–23FB0F and
+the two 256-byte VOP3 windows at 440000 and 480000 (hex). Native local
+tap in observe_writer_input and MAME program-space taps emit ordered
+LF lines formatted as %llu %c %06x %04x %04x (cycle, r/w, aligned address,
+masked big-endian data, lane mask). Pass the local report and this
+trace to tools/check_rxd1_velocity.py after the profile name. The stock
+probe does not emit the separate tap file. Dispatch window 95025260
+through 95025560 covers the velocity branch in this profile.
+
+| Profile | Matched accesses | Matched PC/opcode/CCR/cycle rows |
+| --- | ---: | ---: |
+| idle | 60 | 56 |
+| zero | 81 | 46 |
+| note | 112 | 50 |
+
+Both messages wrote 90, 3C and velocity to 23FB0A–23FB0C at
+95024802, 95024816 and 95024830. At 95025412 BEQ at 059854 saw
+CCR 25 for zero and 21 for 100. Four cycles later execution reached
+05985E and 059856 respectively. Both inputs had earlier common DSP
+traffic. The first subsequent write at velocity 100 selected 6 at
+440000 (95030864), followed by 00FF at 440056 (95030888).
+Zero selected 3 at 95037556. These timings supersede no earlier
+synthetic profile. The two runs share the experimental VOP3 bridge,
+so this comparison covers CPU transactions only.
+
+## RXD1 interrupt replay — merged (#512), 2026-12-20
 
 #511 merged at bf3d16b. All four checks passed on PR and main.
 Codex completed without findings. Both native slices match pinned MAME

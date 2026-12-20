@@ -1,4 +1,14 @@
-## RXD1 interrupt replay — candidate, 2026-12-20
+## RXD1 velocity and VOP3 writes — candidate, 2026-12-20
+
+#512 merged at 0f95740. Four checks passed on PR and main. Codex
+completed without findings. The firmware copied the note into RAM.
+Only velocity 100 wrote to 0x440056 in the observed interval. Both
+native slices matched pinned MAME. Next trace the selected VOP3
+channels and register effects through the first sample-clock boundary
+with idle and zero velocity controls. RXD0 remains the default.
+Neither audible output nor physical MIDI routing is verified.
+
+## RXD1 interrupt replay — merged (#512), 2026-12-20
 
 #511 merged at bf3d16b. All four checks passed on PR and main.
 Codex completed without findings. Both native slices match pinned MAME

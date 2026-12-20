@@ -10037,6 +10037,27 @@
       "pr_head_checks": "Four passed on exact head.",
       "main_checks": "Both workflows passed.",
       "review": "Codex completed without findings on the PR head. Zero threads."
+    },
+    {
+      "pr": 512,
+      "title": "Verify RXD1 interrupt requests, CPU acceptance and return paths",
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/512",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "1cfe4ec38ef79fb601cae7d0c3ed5f175bc6496d",
+      "merge_commit": "0f957404632dba435c264b097f544dac9bfc1a4d",
+      "merged_at_utc": "2026-12-20T03:23:02Z",
+      "pr_head_check_runs": [
+        50571960223,
+        50571960072
+      ],
+      "main_check_runs": [
+        50575291582,
+        50575291615
+      ],
+      "pr_head_checks": "Four passed on exact head.",
+      "main_checks": "Both workflows passed.",
+      "review": "Codex completed without findings on the PR head. Zero threads."
     }
   ],
   "pending_changes": [
@@ -16241,7 +16262,7 @@
     "next_probe": "Direct IRQ and pre-input state comparison through handler return"
   },
   "rxd1_interrupts_20261220": {
-    "status": "candidate",
+    "status": "merged",
     "base_commit": "bf3d16b194dc22c8dcde54104b02ae16d353a4f4",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "mame_binary_sha256": "239ce8b071d1720de9179ca5b66f70d6c7ad1d406d9a2eb918b5f6ae40608598",
@@ -16269,5 +16290,30 @@
     "hardware_validated": false,
     "audio_accepted": false,
     "next_probe": "Buffer and VOP3 writes for idle, zero velocity and velocity 100"
+  },
+  "rxd1_velocity_20261220": {
+    "status": "candidate",
+    "base_commit": "0f957404632dba435c264b097f544dac9bfc1a4d",
+    "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "mame_binary_sha256": "2092a810b72ceaeca56a807f8d69051f7f4cf192f66918eed5932f859b7da27c",
+    "native_binary_sha256": "c05112f879c3b744ba5925d90252f55abec5ade2fe1a6d8dee9357564e1fde55",
+    "trace_sha256": {
+      "idle": "d100ea814da53730041fcde9f597892a4997617bc32097adbb40f648137a8936",
+      "zero": "21144950c6c58496b13b8daf1dd856684eb4c997c00fe46b84b97880fa2a8cbe",
+      "note": "3c2d1be38b28e8f688cdbb123d3bb94671da774b49366f599d9230d4d391df6c"
+    },
+    "matched_dispatches": {
+      "idle": 56,
+      "zero": 46,
+      "note": 50
+    },
+    "matched_accesses": {
+      "idle": 60,
+      "zero": 81,
+      "note": 112
+    },
+    "hardware_validated": false,
+    "audio_accepted": false,
+    "next_probe": "Trace VOP3 channel writes through sample boundary with controls"
   }
 }

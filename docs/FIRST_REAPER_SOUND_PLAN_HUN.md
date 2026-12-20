@@ -1,4 +1,14 @@
-## RXD1-megszakítások — jelölt, 2026-12-20
+## RXD1 leütési sebesség és VOP3-írások — jelölt, 2026-12-20
+
+A #512 beolvadt (0f95740). Mind a négy ellenőrzés sikerült a PR-on és a
+főágon. A Codex nem jelzett hibát. A firmware a hangjegyet a memóriába
+másolta. A vizsgált időszakban csak 100-as leütési sebességnél írt a
+0x440056 címre. Mindkét lépésközzel egyeztek a mérések a MAME-mal.
+Következik a kiválasztott VOP3-csatornák és a regiszterírások hatásának
+követése az első mintavételig, üresjárati és nulla sebességű kontrollal.
+Az alapbeállítás RXD0 marad. A fizikai bekötés és a hang még nincs igazolva.
+
+## RXD1-megszakítások — beolvadt (#512), 2026-12-20
 
 A #511 beolvadt (bf3d16b). Mind a négy ellenőrzés sikerült a PR-on és a
 főágon. A Codex nem jelzett hibát. A bemenet előtti szakasztól az 57-es
