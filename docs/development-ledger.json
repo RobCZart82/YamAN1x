@@ -10163,6 +10163,27 @@
       "pr_head_checks": "Four passed on exact head.",
       "main_checks": "Both workflows passed.",
       "review": "Codex completed without findings on the PR head. Zero threads."
+    },
+    {
+      "pr": 518,
+      "title": "Check DSP output products and cross-pass delivery",
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/518",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "0dbe24c8e0837130870395b482f38d63ff51cedb",
+      "merge_commit": "438f7ae112db3c976ea7225de7ad970bf5c93e6c",
+      "merged_at_utc": "2026-12-20T13:37:36Z",
+      "pr_head_check_runs": [
+        50614968086,
+        50614968077
+      ],
+      "main_check_runs": [
+        50632242194,
+        50632242223
+      ],
+      "pr_head_checks": "Four passed on exact head.",
+      "main_checks": "Both workflows passed.",
+      "review": "Codex completed without findings on the PR head. Zero threads."
     }
   ],
   "pending_changes": [
@@ -16547,7 +16568,7 @@
     "next_probe": "Trace final producers of cells 3 and 27 across passes"
   },
   "output_products_20261220": {
-    "status": "candidate",
+    "status": "merged",
     "base_commit": "a955773ea0c5e726774f35b4c4b03751a15d57a2",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "bus_reference_end_exclusive": 95060000,
@@ -16569,5 +16590,24 @@
     "hardware_validated": false,
     "audio_accepted": false,
     "next_probe": "Trace SELECT and COEF from reset for steps 507 and 509"
+  },
+  "coefficient_clears_20261220": {
+    "status": "candidate",
+    "base_commit": "438f7ae112db3c976ea7225de7ad970bf5c93e6c",
+    "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "bus_reference_end_exclusive": 95200000,
+    "matched_chip0_writes": {
+      "idle": 16019,
+      "zero": 16015,
+      "note": 16037
+    },
+    "first_clear_cycles": [
+      8254274,
+      8254542
+    ],
+    "note_clear_507": 95050544,
+    "hardware_validated": false,
+    "audio_accepted": false,
+    "next_probe": "Trace 0565BE and 0564BE value sources against 056068"
   }
 }

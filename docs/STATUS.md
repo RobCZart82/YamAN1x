@@ -1,4 +1,13 @@
-## Final output products — candidate, 2026-12-20
+## Explicit coefficient clears — candidate, 2026-12-20
+
+#518 merged at 438f7ae. Four checks passed on PR and main. Codex
+reported no findings. Firmware wrote 32767 to chip 0 coefficients
+507 and 509 before clearing both. Velocity 100 also rewrote zero
+to 507. Next trace the value sources at write PCs 0565BE and 0564BE
+and compare their caller state with the earlier 056068 writes.
+Investigate zero register inputs separately. No audio or hardware claim.
+
+## Final output products — merged (#518), 2026-12-20
 
 #517 merged at a955773. Four checks passed on PR and main. Codex
 reported no findings. In the experimental RXD1 profile, both the

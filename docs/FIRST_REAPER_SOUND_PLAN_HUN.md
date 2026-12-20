@@ -1,4 +1,14 @@
-## A kimenet előtti utolsó szorzások — jelölt, 2026-12-20
+## Az együtthatók nullázása — jelölt, 2026-12-20
+
+Az #518 beolvadt (438f7ae). Mind a négy ellenőrzés sikerült a PR-on
+és a főágon. A Codex nem talált hibát. A firmware a 0. chip 507-es és
+509-es együtthatóját 32767-re állította, majd mindkettőt lenullázta.
+100-as leütési sebességnél az 507-eshez ismét nullát írt. Következik
+a 0565BE és 0564BE című írások adatforrásának és hívóinak összevetése
+a 056068 című írással. A nulla bemenetek okát külön kell vizsgálni.
+A hang és a hardverhűség még nincs igazolva.
+
+## A kimenet előtti utolsó szorzások — beolvadt (#518), 2026-12-20
 
 Az #517 beolvadt (a955773). Mind a négy ellenőrzés sikerült a PR-on
 és a főágon. A Codex nem talált hibát. A kísérleti RXD1-próbában a
