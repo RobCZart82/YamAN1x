@@ -1,4 +1,14 @@
-## RXD1 leütési sebesség és VOP3-írások — jelölt, 2026-12-20
+## RXD1 és a burkológörbék — jelölt, 2026-12-20
+
+A #513 beolvadt (d885214). Mind a négy ellenőrzés sikerült a PR-on és a
+főágon. A Codex nem jelzett hibát. A kísérleti 48 kHz-es modellben
+100-as leütési sebességnél a 285158. mintán változott a 0. chip 6-os
+és 1-es burkológörbéje. A 285090–285180. minták között mindkét chip
+kimenetén nulla csúcsértéket mértünk. Következik a két jel útjának
+vizsgálata a betöltött DSP-programban a kimeneti írásokig, üresjárati
+és nulla sebességű kontrollal. Hallható hang még nincs igazolva.
+
+## RXD1 leütési sebesség és VOP3-írások — beolvadt (#513), 2026-12-20
 
 A #512 beolvadt (0f95740). Mind a négy ellenőrzés sikerült a PR-on és a
 főágon. A Codex nem jelzett hibát. A firmware a hangjegyet a memóriába

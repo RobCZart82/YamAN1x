@@ -107,3 +107,45 @@ finally:
     for handle in (before, after):
         if handle:
             lib.yamanix_vop3_destroy(handle)
+
+# Isolate the last two sample periods of the RXD1 velocity-100 replay.
+# Pass 285156 lands exactly at CPU cycle 95052000 on the assumed clock.
+def check_velocity_edge(partitioned):
+    handle = lib.yamanix_vop3_create()
+    require(handle)
+    try:
+        require(lib.yamanix_vop3_set_eg_readback(handle, 1) == 0)
+        # Synthetic initial levels approximate the rounded trace values.
+        for channel, initial in ((6, -4), (1, 0)):
+            write(handle, 0, 0, channel)
+            write(handle, 0, 0x2c, initial)
+            write(handle, 0, 0x2b, 255)
+            write(handle, 0, 0x2c, 256)
+            write(handle, 0, 0x2d, 405)
+        for offset, reg, value in ((480, 0x21, 65535), (500, 0, 6), (526, 0x2b, 13),
+                                   (546, 0, 1), (572, 0x2b, 13), (592, 0, 7),
+                                   (618, 0x2b, 13)):
+            if partitioned:
+                require(lib.yamanix_vop3_advance(handle, offset * 125 // 2 - 1) == 0)
+            require(lib.yamanix_vop3_advance(handle, offset * 125 // 2) == 0)
+            write(handle, 0, reg, value)
+        for ns, passes in ((41666, 1), (41667, 2), (62500, 3)):
+            require(lib.yamanix_vop3_advance(handle, ns) == 0)
+            metrics = Metrics()
+            require(lib.yamanix_vop3_get_metrics(handle, c.byref(metrics)) == 0)
+            require(list(metrics.sample_passes) == [passes, passes])
+            for channel, initial in ((6, -4), (1, 0)):
+                write(handle, 0, 0, channel)
+                duration = 1.33e-4 * 2**(13/15.5)
+                decay = 3**(-(passes-1)/(48000*duration))
+                word = int(64 * (405 + (initial-405)*decay)) & 65535
+                require(read(handle, 0) == word)
+                write(handle, 1, 0, channel)
+                require(read(handle, 1) == 0)
+            require(read(handle, 0, 0x21) == 0)
+    finally:
+        lib.yamanix_vop3_destroy(handle)
+
+
+for split in (False, True):
+    check_velocity_edge(split)

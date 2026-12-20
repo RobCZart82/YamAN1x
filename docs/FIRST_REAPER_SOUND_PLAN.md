@@ -1,4 +1,14 @@
-## RXD1 velocity and VOP3 writes — candidate, 2026-12-20
+## Clocked RXD1 envelope response — candidate, 2026-12-20
+
+#513 merged at d885214. All four checks passed on PR and main.
+Codex completed without findings. At the experimental 48 kHz rate,
+velocity 100 moved chip 0 envelopes 6 and 1 on pass 285158. Neither
+chip showed a nonzero output peak on passes 285090–285180. Next
+follow these envelope inputs through the uploaded program to its
+output writes, retaining idle and zero velocity controls. Physical
+routing, clock rate and audible output remain unverified.
+
+## RXD1 velocity and VOP3 writes — merged (#513), 2026-12-20
 
 #512 merged at 0f95740. Four checks passed on PR and main. Codex
 completed without findings. The firmware copied the note into RAM.
