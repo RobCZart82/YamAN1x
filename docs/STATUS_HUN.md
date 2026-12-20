@@ -1,4 +1,13 @@
-## MIDI-bemenetek összevetése — jelölt, 2026-12-20
+## RXD1-megszakítások — jelölt, 2026-12-20
+
+A #511 beolvadt (bf3d16b). Mind a négy ellenőrzés sikerült a PR-on és a
+főágon. A Codex nem jelzett hibát. A bemenet előtti szakasztól az 57-es
+vektor mindhárom visszatéréséig mindkét lépésközzel egyeztek a vizsgált
+adatok a MAME-mal. Következik a Note On útja a firmware pufferétől az
+első VOP3-írásokig, üresjárattal és nulla leütési sebességgel összevetve.
+Az alapbeállítás RXD0 marad. A fizikai bekötés és a hang még nincs igazolva.
+
+## MIDI-bemenetek összevetése — beolvadt (#511), 2026-12-20
 
 A #510 beolvadt (815e8a8). Mind az öt ellenőrzés sikerült a PR-on és a
 főágon. A Codex nem jelzett hibát. Mindkét futási lépésközzel egyezett

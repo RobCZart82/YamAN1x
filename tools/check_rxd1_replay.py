@@ -4,10 +4,28 @@ import sys
 from pathlib import Path
 
 
+def check_irq(report):
+    """Match INTC requests and CPU acceptance using their respective clocks."""
+    irq = report["irq_observations"]
+    if irq["first_cycle"] != 95000000 or irq["dropped"] != 0:
+        raise ValueError("Incomplete IRQ window")
+    expected = []
+    for request, taken, flags in ((95004896, 95005126, 0xc4),
+                                  (95010016, 95010034, 0xc0),
+                                  (95015136, 95015152, 0xe1)):
+        expected.extend([
+            dict(kind="request", vector=57, bus_cycle=request),
+            dict(kind="accepted", vector=57, bus_cycle=taken-2, cpu_cycle=taken,
+                 handler_pc=0x16ca, raw_ccr=flags)])
+    if [e for e in irq["events"] if e["vector"] == 57] != expected:
+        raise ValueError("RXD1 interrupt sequence differs")
+
+
 def check(report):
     if (report["status"] != "cycle_limit" or report["completed_slice_cycles"] != 95018000
             or report["midi_rx_channel"] != 1 or report["midi_input_events_consumed"] != 30):
         raise ValueError("Incomplete RXD1 run")
+    check_irq(report)
     samples = report["midi_input_snapshots"]
     bits = "0000010011" "0001111001" "0001001101"
     if samples != [dict(cycle=95000000 + 512*i, level=int(bit), scr=0x70,

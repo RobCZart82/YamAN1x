@@ -1,4 +1,13 @@
-## MIDI line replay — candidate, 2026-12-20
+## RXD1 interrupt replay — candidate, 2026-12-20
+
+#511 merged at bf3d16b. All four checks passed on PR and main.
+Codex completed without findings. Both native slices match pinned MAME
+from before input through all three vector 57 returns in the sampled
+window. Next follow the isolated Note On into the firmware buffer and
+first VOP3 writes against idle and zero velocity. Keep RXD0 as default.
+Hardware routing and audio remain unverified.
+
+## MIDI line replay — merged (#511), 2026-12-20
 
 #510 merged at 815e8a8. All five checks passed on PR and main.
 Codex completed without findings. Both native slices match the sampled
