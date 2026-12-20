@@ -19,6 +19,23 @@ static unsigned count(const Host& h,char kind){return unsigned(std::count_if(h.t
 static std::vector<uint16_t> load32(unsigned reg,uint32_t value){return {uint16_t(0x7a00|reg),uint16_t(value>>16),uint16_t(value)};}
 template<class F>void fails(F f){try{f();check(false,"Expected explicit failure");}catch(const std::runtime_error&){} }
 int main(){
+ // Synthetic byte load at base + 63 followed by a forward BEQ.W.
+ for(unsigned value : {0u,1u,127u,128u,255u}){
+  Host a,b;
+  const std::vector<uint16_t> code{0x7a00,0x22,0x9896,0x6e09,63,0x5870,0x00c2};
+  a.program(code);b.program(code);
+  a.data[0x2298d5]=b.data[0x2298d5]=uint8_t(value);
+  Cpu x(a),y(b);
+  x.run(0,26,100);
+  for(unsigned i=0;i<26;++i)y.run(i,1,100);
+  auto s=x.snapshot();
+  check(count(a,'R')==1 && std::find(a.trace.begin(),a.trace.end(),
+       std::make_tuple('R',0x2298d5u,uint16_t(value)))!=a.trace.end(),"Indexed byte read");
+  check(s.registers[1]==value && s.ccr==(value==0?0x84:value>=128?0x88:0x80),
+        "Byte load flags retained by BEQ.W");
+  check(s.pc==(value==0?0x1d2:0x110) && a.trace.size()==13,"BEQ.W at cycle 26");
+  check(a.trace==b.trace && s==y.snapshot(),"Split BEQ.W bus and continuation");
+ }
  for(unsigned op=0;op<16;++op)for(unsigned flags=0;flags<16;++flags)for(unsigned displacement=0;displacement<256;++displacement){
   Host host;host.program({uint16_t(0x4000|(op<<8)|displacement)});Cpu cpu(host,uint8_t(flags));cpu.run(0,11,100);
   const uint32_t target=uint32_t(0x102+int(int8_t(displacement)));
