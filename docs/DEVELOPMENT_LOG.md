@@ -1,4 +1,40 @@
-## Isolated RXD1 probe — candidate, 2026-12-20
+## MIDI line replay — candidate, 2026-12-20
+
+#510 merged at 815e8a8. All five checks passed on PR and main.
+Codex completed without findings. Both native slices match the sampled
+MAME dispatches for idle, RXD0 and RXD1 (61, 61 and 51 respectively).
+Only RXD1 yielded the three SCI1 data reads. Next compare interrupt
+request and acceptance directly, pre-input CPU state and return from
+the handler. Keep RXD0 as default pending physical confirmation.
+No sound or hardware acceptance.
+
+Reused the six #510 reports. Three fresh 11-second MAME runs used
+the same 1.04 ROM, idle panel, absent DMS, fresh NVRAM, firmware-contract
+bridge and experimental level readback with sample execution off.
+Use pinned 706dbb73281320c54d7c2f16262c1c3786f2be01 with the research
+patches and a local driver overlay. Move the control timer to 95,000,000,
+send 90 3C 64 at 512 cycles per bit on the selected SCI pin, sample that
+SCI before each bit and log 0xFFFFBC read masks through 95,018,000.
+Idle disables the timer. The stock driver alone has no MIDI route.
+
+All 30 line levels and times matched the requested schedule per active
+route in MAME. RXD1 also matched native SCR and SSR snapshots, including
+SSR C4 at bit index 10. RXD0 has no native snapshots in these reports.
+Compared PC, opcode, CCR and CPU cycle over 95,004,890–95,005,180.
+RXD1 dispatched 0x16CA at 95,005,128 with CCR C4 then 0x16D2 at
+95,005,140 with CCR C0. MAME low-byte reads at 95,005,220 / 95,010,128 /
+95,015,246 returned 90 / 3C / 64. Each high-byte read four cycles later
+returned C4. No difference in these samples. IRQ request and acceptance
+are still native-only measurements. The missing keyboard controller
+dump remains outside this isolated line experiment.
+
+Run tools/check_rxd1_replay.py on the #510 RXD1 reports to check the
+fixed line, six handler dispatches and read observations. Both passed.
+Seven single-field mutations failed as expected (PC, CCR, CPU time,
+line level, SSR, address and data). This subset check does not replace
+the full trace comparison.
+
+## Isolated RXD1 probe — merged (#510), 2026-12-20
 
 #509 merged at c124fac. All four checks passed on PR and main.
 Codex completed without findings. Only RXD1 produced three vector 57

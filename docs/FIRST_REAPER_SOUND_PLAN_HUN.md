@@ -1,4 +1,14 @@
-## Elkülönített RXD1-próba — jelölt, 2026-12-20
+## MIDI-bemenetek összevetése — jelölt, 2026-12-20
+
+A #510 beolvadt (815e8a8). Mind az öt ellenőrzés sikerült a PR-on és a
+főágon. A Codex nem jelzett hibát. Mindkét futási lépésközzel egyezett
+a MAME-mal az üresjárat, az RXD0 és az RXD1 vizsgált 61, 61 és 51
+utasításindítása. A három SCI1-adatolvasás csak RXD1-en jelent meg.
+Következik a bemenet előtti CPU-állapot, a megszakításkérés, az elfogadás
+és a visszatérés közvetlen összevetése. A fizikai bekötés és a hang még
+nincs igazolva. Az alapértelmezés továbbra is RXD0.
+
+## Elkülönített RXD1-próba — beolvadt (#510), 2026-12-20
 
 A #509 beolvadt (c124fac). Mind a négy ellenőrzés sikerült a PR-on és a
 főágon. A Codex nem jelzett hibát. Csak az RXD1-en fogadta el a CPU
