@@ -1,4 +1,14 @@
-## Envelope delivery and silent writes — candidate, 2026-12-20
+## Envelope arithmetic — candidate, 2026-12-20
+
+#515 merged at 9213ad9. All four checks passed on PR and main.
+Codex reported no findings. In the experimental 48 kHz RXD1 profile,
+velocity 100 changed the accumulator on pass 285158 and register
+writes from pass 285159. All 2670 serial writes per profile were
+zero. Next trace reads of registers 79, 83 and 88 before overwrite
+and follow their products towards the serial output cells. Neither
+audible output nor hardware fidelity has been established.
+
+## Envelope delivery and silent writes — merged (#515), 2026-12-20
 
 #514 merged at 8dbc577. Four checks passed on PR and main. Codex
 reported no findings. In the experimental 48 kHz RXD1 profile, chip 0

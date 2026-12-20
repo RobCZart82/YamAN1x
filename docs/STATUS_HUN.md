@@ -1,4 +1,14 @@
-## Burkológörbék és néma kimenet — jelölt, 2026-12-20
+## A burkológörbék hatása a számításokra — jelölt, 2026-12-20
+
+Az #515 beolvadt (9213ad9). Mind a négy ellenőrzés sikerült a PR-on
+és a főágon. A Codex nem talált hibát. A kísérleti 48 kHz-es RXD1
+próbában a 100-as leütési sebesség a 285158. mintán változtatta meg
+az akkumulátort, a 285159. mintától a regiszterírásokat is.
+Profilonként mind a 2670 kimeneti írás nulla volt. Következik a 79-es,
+83-as és 88-as regiszter olvasásának követése felülírás előtt, majd
+a szorzatok útja a kimenetig. A hang és a hardverhűség még nem igazolt.
+
+## Burkológörbék és néma kimenet — beolvadt (#515), 2026-12-20
 
 A #514 beolvadt (8dbc577). Mind a négy ellenőrzés sikerült a PR-on és a
 főágon. A Codex nem jelzett hibát. A kísérleti 48 kHz-es RXD1-próbában

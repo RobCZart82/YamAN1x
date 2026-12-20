@@ -10100,6 +10100,27 @@
       "pr_head_checks": "Four passed on exact head.",
       "main_checks": "Both workflows passed.",
       "review": "Codex completed without findings on the PR head. Zero threads."
+    },
+    {
+      "pr": 515,
+      "title": "Trace RXD1 envelope deliveries and test serial output timing",
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/515",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "8aed965d5035fde561ce9e66db1f3afb6b351f7b",
+      "merge_commit": "9213ad95bccb4b3dee2a528dd50da737b807a832",
+      "merged_at_utc": "2026-12-20T07:23:03Z",
+      "pr_head_check_runs": [
+        50592744713,
+        50592744702
+      ],
+      "main_check_runs": [
+        50596091326,
+        50596091337
+      ],
+      "pr_head_checks": "Four passed on exact head.",
+      "main_checks": "Both workflows passed.",
+      "review": "Codex completed without findings on the PR head. Zero threads."
     }
   ],
   "pending_changes": [
@@ -16393,7 +16414,7 @@
     "next_probe": "Trace envelope inputs through uploaded program and output writes"
   },
   "envelope_delivery_20261220": {
-    "status": "candidate",
+    "status": "merged",
     "base_commit": "8dbc57767a2d3df0f239d6a4293c8301272f5e0c",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "bus_reference": "clocked_rxd1_20261220",
@@ -16428,5 +16449,31 @@
     "hardware_validated": false,
     "audio_accepted": false,
     "next_probe": "Trace arithmetic reads before cell reuse and compare register results over longer runs"
+  },
+  "envelope_arithmetic_20261220": {
+    "status": "candidate",
+    "base_commit": "9213ad95bccb4b3dee2a528dd50da737b807a832",
+    "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "bus_reference_end_exclusive": 95060000,
+    "native_end_exclusive": 95200000,
+    "experimental_hz": 48000,
+    "interpreter_passes_inclusive": [
+      285156,
+      285600
+    ],
+    "first_acc_change": [
+      285158,
+      355
+    ],
+    "changed_register_deliveries": {
+      "79": 884,
+      "83": 442,
+      "88": 411
+    },
+    "serial_writes_per_profile": 2670,
+    "nonzero_writes": 0,
+    "hardware_validated": false,
+    "audio_accepted": false,
+    "next_probe": "Trace register reads before overwrite and products towards serial output cells"
   }
 }
