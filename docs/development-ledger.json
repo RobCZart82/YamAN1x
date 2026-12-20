@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_date": "2026-12-19",
+  "recorded_date": "2026-12-20",
   "display_timezone": "Europe/Budapest",
   "source": "GitHub merged pull-request metadata and checks, verified against main Git history; local read-only firmware diagnostics",
   "baseline_commit": "a358538ae009ceda963518144b3f3dcbbaf36c7f",
@@ -9972,6 +9972,27 @@
       "pr_head_checks": "All five passed on the exact head.",
       "main_checks": "All three exact-main workflows passed.",
       "review": "Codex completed without findings on the PR head. Zero threads."
+    },
+    {
+      "pr": 509,
+      "title": "Check MIDI routing evidence and guard SCI1 enable timing",
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/509",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "fdc062aab75991a96bfa905d9d65d9005ed2bebe",
+      "merge_commit": "c124fac32a75211a5fa2aa283933b0e5e8b5b96e",
+      "merged_at_utc": "2026-12-19T23:22:57Z",
+      "pr_head_check_runs": [
+        50549642053,
+        50549642417
+      ],
+      "main_check_runs": [
+        50553412589,
+        50553412582
+      ],
+      "pr_head_checks": "Four passed on exact head.",
+      "main_checks": "Both workflows passed.",
+      "review": "Codex completed without findings on the PR head. Zero threads."
     }
   ],
   "pending_changes": [
@@ -16112,7 +16133,7 @@
     "next_step": "Audit MIDI input routing against pinned MAME and board evidence before further SCI0 setup experiments"
   },
   "midi_route_20261219": {
-    "status": "candidate",
+    "status": "merged",
     "base_commit": "2929a4973b3b3e453af45cff70a049c9a3a40aa8",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "stock_midi_connected": false,
@@ -16122,5 +16143,35 @@
     "hardware_validated": false,
     "audio_accepted": false,
     "next_probe": "Isolated RXD1 with RXD0 and idle controls"
+  },
+  "isolated_rxd1_20261220": {
+    "status": "candidate",
+    "base_commit": "c124fac32a75211a5fa2aa283933b0e5e8b5b96e",
+    "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "matched_mame_replay": false,
+    "rom_sha256": "4f72c8c595258ec9de83006287cc9b14f1450349a2253ebbf4d7437c22f95cbe",
+    "native_binary_sha256": "427c9b5583e9bb39be825e13da5c30e66e14ebec319b7b041fd0d564b8e8971b",
+    "native_slices": [
+      4096,
+      1000000
+    ],
+    "profiles": [
+      "idle",
+      "RXD0",
+      "RXD1"
+    ],
+    "vector57_acceptances": [
+      0,
+      0,
+      3
+    ],
+    "rxd1_rdr_cycles": [
+      95005220,
+      95010128,
+      95015246
+    ],
+    "hardware_validated": false,
+    "audio_accepted": false,
+    "next_probe": "Matched MAME line replay through first difference"
   }
 }

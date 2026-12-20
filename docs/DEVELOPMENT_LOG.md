@@ -1,4 +1,34 @@
-## MIDI input route — candidate, 2026-12-19
+## Isolated RXD1 probe — candidate, 2026-12-20
+
+#509 merged at c124fac. All four checks passed on PR and main.
+Codex completed without findings. Only RXD1 produced three vector 57
+acceptances and RDR reads of 90 3C 64 in six native runs. The first
+handler dispatch was at 95,005,128. Keep RXD0 as default. Next replay
+the same idle and two line profiles in instrumented pinned MAME through
+the first difference. Earlier synthetic SCI1 results are separate.
+No board wiring or audio acceptance.
+
+Reproduction with the local unchanged 1.04 swap16 image, fresh state,
+95,018,000 cycles, 100,000,000 callback limit, idle panel at 16 MHz,
+fixed two-cycle control, eight zero ADC inputs, no sample clock.
+Observe both SCI receive reads, --observe-irq=95000000 and
+--observe-startup-prefix=95004890:95005180. Leave idle empty.
+For RXD0 add --midi-byte=95000000:144 --midi-byte=95005120:60
+--midi-byte=95010240:100. For RXD1 also add --midi-rxd1.
+The latter excludes synthetic replies and the SCI0 boundary observer.
+Snapshots sample SCR and SSR before each scheduled line level.
+
+Slices 4096 and 1000000 agree except for callback counts. First RXD1
+request at 95,004,896, acceptance callback at bus 95,005,124, CPU
+95,005,126. Dispatch at 0x16CA with CCR C4 and opcode 0100 two cycles
+later. Reads at 0xFFFFBD occurred at 95,005,220 / 95,010,128 / 95,015,246.
+Each following 0xFFFFBC read returned C4. Neither control accepted
+vector 57. The older A5/F8 entry at 95,004,918 uses different inputs.
+Do not infer a timing error or parity from that comparison. Match the
+current pre-input CPU state, line schedule, status, vector and continuation
+against MAME 706dbb73281320c54d7c2f16262c1c3786f2be01 before DSP work.
+
+## MIDI input route — merged (#509), 2026-12-19
 
 #508 merged at 2929a49. Five PR checks and three main workflows passed.
 Codex reported no findings. The [board drawing](midi-input-milestone.md)
