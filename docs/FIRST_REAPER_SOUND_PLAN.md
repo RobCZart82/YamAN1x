@@ -1,4 +1,14 @@
-## Register reuse and output cells — candidate, 2026-12-20
+## Final output products — candidate, 2026-12-20
+
+#517 merged at a955773. Four checks passed on PR and main. Codex
+reported no findings. In the experimental RXD1 profile, both the
+coefficients and register inputs of the final products for cells
+3 and 27 were zero. Next trace chip 0 SELECT and COEF writes from
+reset for steps 507 and 509, including auto-increment and later
+updates. Check upstream register inputs separately. No audio or
+hardware acceptance.
+
+## Register reuse and output cells — merged (#517), 2026-12-20
 
 #516 merged at a7db9f5. Four checks passed on PR and main. Codex
 reported no findings. In the experimental RXD1 profile, changed r79
