@@ -10016,6 +10016,27 @@
       "pr_head_checks": "Five passed on exact head.",
       "main_checks": "Three workflows passed.",
       "review": "Codex completed without findings on the PR head. Zero threads."
+    },
+    {
+      "pr": 511,
+      "title": "Compare isolated RXD1 reception with pinned MAME line replay",
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/511",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "950be1304276d96ef1d684a59f6f493ac743b073",
+      "merge_commit": "bf3d16b194dc22c8dcde54104b02ae16d353a4f4",
+      "merged_at_utc": "2026-12-20T02:02:57Z",
+      "pr_head_check_runs": [
+        50564807316,
+        50564807357
+      ],
+      "main_check_runs": [
+        50568165154,
+        50568165255
+      ],
+      "pr_head_checks": "Four passed on exact head.",
+      "main_checks": "Both workflows passed.",
+      "review": "Codex completed without findings on the PR head. Zero threads."
     }
   ],
   "pending_changes": [
@@ -16198,7 +16219,7 @@
     "next_probe": "Matched MAME line replay through first difference"
   },
   "midi_line_replay_20261220": {
-    "status": "candidate",
+    "status": "merged",
     "base_commit": "815e8a87f42e35831355b1e752a8ff9db4241926",
     "native_reference": "isolated_rxd1_20261220",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
@@ -16218,5 +16239,35 @@
     "hardware_validated": false,
     "audio_accepted": false,
     "next_probe": "Direct IRQ and pre-input state comparison through handler return"
+  },
+  "rxd1_interrupts_20261220": {
+    "status": "candidate",
+    "base_commit": "bf3d16b194dc22c8dcde54104b02ae16d353a4f4",
+    "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "mame_binary_sha256": "239ce8b071d1720de9179ca5b66f70d6c7ad1d406d9a2eb918b5f6ae40608598",
+    "native_binary_sha256": "29cd3ddafbf3eb11a8e5960a0aa5bf6858f5c39e74f5cf8788ed29e542460976",
+    "trace_sha256": {
+      "idle": "090ad53ba7327c2510b4f77daaa189647769c449c4d51ceac474fa5b9811efb2",
+      "rx0": "a89800369dbe1d28a8d00ded858f0f2625b25759ac3f9edddb07d3e62873119b",
+      "rx1": "7c49e6dfd7c3ed22563047703bb780c9a7e9178dbcd10bd7198b35739586d304"
+    },
+    "matched_dispatches": {
+      "idle": 3544,
+      "rx0": 3544,
+      "rx1": 3289
+    },
+    "requests": [
+      95004896,
+      95010016,
+      95015136
+    ],
+    "accepted": [
+      95005126,
+      95010034,
+      95015152
+    ],
+    "hardware_validated": false,
+    "audio_accepted": false,
+    "next_probe": "Buffer and VOP3 writes for idle, zero velocity and velocity 100"
   }
 }

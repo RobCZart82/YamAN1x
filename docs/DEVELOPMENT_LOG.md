@@ -1,4 +1,38 @@
-## MIDI line replay — candidate, 2026-12-20
+## RXD1 interrupt replay — candidate, 2026-12-20
+
+#511 merged at bf3d16b. All four checks passed on PR and main.
+Codex completed without findings. Both native slices match pinned MAME
+from before input through all three vector 57 returns in the sampled
+window. Next follow the isolated Note On into the firmware buffer and
+first VOP3 writes against idle and zero velocity. Keep RXD0 as default.
+Hardware routing and audio remain unverified.
+
+Repeated #511 with fresh runs, the same ROM hash, bridge and line schedule.
+Local trace capacities increased to 10,000 on both sides. Logged vector 57
+at entry to internal_interrupt and interrupt_taken in h8_intc.cpp. Its
+original SHA-256 matched research/h8-internal-irqs-provenance.json at
+706dbb73281320c54d7c2f16262c1c3786f2be01. Restored both cached sources.
+Compared PC, opcode, CCR and CPU cycle over 94,999,900–95,017,900.
+Idle and RXD0 each matched 3,544 dispatches with no vector 57. RXD1
+matched 3,289, all 30 line snapshots and six data/status reads at both
+4096 and 1000000 cycle slices. No dropped CPU or IRQ events. Pre-input
+coverage is limited to dispatch state.
+
+| Request | CPU acceptance | Entry CCR | RTE cycle at 0x07E0 | Next PC | Next cycle |
+| --- | --- | --- | --- | --- | --- |
+| 95004896 | 95005126 | C4 | 95006226 | 0x133E | 95006250 |
+| 95010016 | 95010034 | C0 | 95010940 | 0x9AC64 | 95010950 |
+| 95015136 | 95015152 | E1 | 95016204 | 0x55BF0 | 95016214 |
+
+Request time matches the native bus event. CPU acceptance matches
+MAME directly, two cycles after the native acceptance bus callback.
+Each handler begins at 0x16CA two cycles after CPU acceptance.
+Vector 28 intervenes on the first return. The next dispatch is its
+handler, so it cannot establish a direct return to foreground code.
+The offline #510 check now requires the IRQ window. Three ROM-free
+tests cover altered timing, flags, vector, address and missing events.
+
+## MIDI line replay — merged (#511), 2026-12-20
 
 #510 merged at 815e8a8. All five checks passed on PR and main.
 Codex completed without findings. Both native slices match the sampled
