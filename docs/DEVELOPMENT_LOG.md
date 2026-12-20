@@ -1,4 +1,32 @@
-## Envelope arithmetic — candidate, 2026-12-20
+## Register reuse and output cells — candidate, 2026-12-20
+
+#516 merged at a7db9f5. Four checks passed on PR and main. Codex
+reported no findings. In the experimental RXD1 profile, changed r79
+values reached three products and r83 reached two addends. The DSP
+overwrote the changed r88 value before reading it. All writes to the
+five serial source cells matched both controls. Next trace the final
+producers of cells 3 and 27 before output, including pass boundaries,
+and check their operands and write selectors. Audio remains unverified.
+
+Rechecked #514 bus evidence with the instrumented MAME reference
+706dbb73281320c54d7c2f16262c1c3786f2be01 through cycle 95059999.
+It shares the bridge and cannot validate synthesis. Repeated #516
+locally to cycle limit 95200000 with disposable interpreter taps for
+executed register sources, products, addends and delivered output cell
+writes. Both slice sizes agreed across passes 285156–285600. Idle and
+velocity zero matched. The local ROM hash was unchanged.
+
+On chip 0, velocity 100 changed r83 addends at steps 13 and 46 and
+r79 products at 54, 86 and 176 on 442 passes each. The r88 delivery
+at 17 was replaced at 247 before the read at 260. Another write at
+325 preceded the read at 332. Neither read differed from controls.
+All 17355 deliveries per profile to cells 3, 27, 7, 46 and 47 agreed,
+including nonzero intermediate values. All 2670 serial writes were
+zero. This does not establish a hardware fault or a missing opcode.
+The synthetic regression checks consecutive replacements, signed
+quarter products and isolated serial slots across two passes.
+
+## Envelope arithmetic — merged (#516), 2026-12-20
 
 #515 merged at 9213ad9. All four checks passed on PR and main.
 Codex reported no findings. In the experimental 48 kHz RXD1 profile,
