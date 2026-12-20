@@ -10079,6 +10079,27 @@
       "pr_head_checks": "Four passed on exact head.",
       "main_checks": "Both workflows passed.",
       "review": "Codex completed without findings on the PR head. Zero threads."
+    },
+    {
+      "pr": 514,
+      "title": "Check RXD1 envelope changes at the VOP3 sample boundary",
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/514",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "044d3ee0f530ab3a21b0d1fb536ee03ab658f02b",
+      "merge_commit": "8dbc57767a2d3df0f239d6a4293c8301272f5e0c",
+      "merged_at_utc": "2026-12-20T06:02:57Z",
+      "pr_head_check_runs": [
+        50585827755,
+        50585827771
+      ],
+      "main_check_runs": [
+        50589010979,
+        50589011038
+      ],
+      "pr_head_checks": "Four passed on exact head.",
+      "main_checks": "Both workflows passed.",
+      "review": "Codex completed without findings on the PR head. Zero threads."
     }
   ],
   "pending_changes": [
@@ -16338,7 +16359,7 @@
     "next_probe": "Trace VOP3 channel writes through sample boundary with controls"
   },
   "clocked_rxd1_20261220": {
-    "status": "candidate",
+    "status": "merged",
     "base_commit": "d885214badac84b50ae7c708b6378b52535af4ce",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "mame_binary_sha256": "2092a810b72ceaeca56a807f8d69051f7f4cf192f66918eed5932f859b7da27c",
@@ -16370,5 +16391,42 @@
     "hardware_validated": false,
     "audio_accepted": false,
     "next_probe": "Trace envelope inputs through uploaded program and output writes"
+  },
+  "envelope_delivery_20261220": {
+    "status": "candidate",
+    "base_commit": "8dbc57767a2d3df0f239d6a4293c8301272f5e0c",
+    "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "bus_reference": "clocked_rxd1_20261220",
+    "experimental_hz": 48000,
+    "interpreter_passes_inclusive": [
+      285156,
+      285180
+    ],
+    "first_change": 285158,
+    "eg_cell_delivery_step": [
+      [
+        1,
+        13,
+        64
+      ],
+      [
+        6,
+        1,
+        224
+      ],
+      [
+        7,
+        8,
+        256
+      ]
+    ],
+    "serial_writes_per_profile": [
+      150,
+      0
+    ],
+    "nonzero_writes": 0,
+    "hardware_validated": false,
+    "audio_accepted": false,
+    "next_probe": "Trace arithmetic reads before cell reuse and compare register results over longer runs"
   }
 }

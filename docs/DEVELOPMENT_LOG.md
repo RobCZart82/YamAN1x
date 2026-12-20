@@ -1,4 +1,32 @@
-## Clocked RXD1 envelope response — candidate, 2026-12-20
+## Envelope delivery and silent writes — candidate, 2026-12-20
+
+#514 merged at 8dbc577. Four checks passed on PR and main. Codex
+reported no findings. In the experimental 48 kHz RXD1 profile, chip 0
+received three changed envelope values in DSP memory from pass 285158.
+All six serial writes per pass were zero on passes 285156–285180.
+Chip 1 issued no serial writes. Next trace the first arithmetic reads
+of those cells before reuse and compare accumulator and register results
+against both controls over a longer interval. No audio or hardware claim.
+
+Rechecked #514 bus evidence against instrumented MAME
+706dbb73281320c54d7c2f16262c1c3786f2be01. The shared bridge rules
+out independent synthesis validation. In a disposable native build
+forced the interpreter for the final 25 passes only. Logged executed
+EG moves, pending m writes at delivery and serial writes after skip
+decisions. Both slice sizes (4096 and 1000000) agreed through cycle
+95060000. Removing these taps reproduced #514 sample and bus logs.
+Idle and velocity zero had identical tapped events.
+
+With velocity 100, chip 0 EG1, EG6 and EG7 changed at steps 61, 221
+and 253. Their scaled values (9.288445, 8.380182 and 54.711555 on
+pass 285158) landed unchanged in cells 13, 1 and 8 at steps 64, 224
+and 256 respectively. Only those three deliveries differed from
+controls for each of the last 23 passes. Slots 0, 2, 4, 8, 10 and 12
+received zeros in every profile. This does not exclude intermediate
+register changes. The synthetic regression routes signed inputs to
+observable slots and checks early reads, output enable and a second pass.
+
+## Clocked RXD1 envelope response — merged (#514), 2026-12-20
 
 #513 merged at d885214. All four checks passed on PR and main.
 Codex completed without findings. At the experimental 48 kHz rate,

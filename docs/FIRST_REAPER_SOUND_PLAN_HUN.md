@@ -1,4 +1,14 @@
-## RXD1 és a burkológörbék — jelölt, 2026-12-20
+## Burkológörbék és néma kimenet — jelölt, 2026-12-20
+
+A #514 beolvadt (8dbc577). Mind a négy ellenőrzés sikerült a PR-on és a
+főágon. A Codex nem jelzett hibát. A kísérleti 48 kHz-es RXD1-próbában
+a 285158. mintától három burkológörbe változása jutott el a 0. chip
+DSP-memóriájába. A 285156–285180. mintákon mind a hat kimeneti írás
+mintánként nulla volt. Az 1. chip nem írt a soros kimenetre. Következik
+az első számítások vizsgálata a cellák felülírása előtt, hosszabb időn át,
+mindkét kontrollal. A hang és a hardverhűség még nincs igazolva.
+
+## RXD1 és a burkológörbék — beolvadt (#514), 2026-12-20
 
 A #513 beolvadt (d885214). Mind a négy ellenőrzés sikerült a PR-on és a
 főágon. A Codex nem jelzett hibát. A kísérleti 48 kHz-es modellben

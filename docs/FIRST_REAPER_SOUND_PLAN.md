@@ -1,4 +1,14 @@
-## Clocked RXD1 envelope response — candidate, 2026-12-20
+## Envelope delivery and silent writes — candidate, 2026-12-20
+
+#514 merged at 8dbc577. Four checks passed on PR and main. Codex
+reported no findings. In the experimental 48 kHz RXD1 profile, chip 0
+received three changed envelope values in DSP memory from pass 285158.
+All six serial writes per pass were zero on passes 285156–285180.
+Chip 1 issued no serial writes. Next trace the first arithmetic reads
+of those cells before reuse and compare accumulator and register results
+against both controls over a longer interval. No audio or hardware claim.
+
+## Clocked RXD1 envelope response — merged (#514), 2026-12-20
 
 #513 merged at d885214. All four checks passed on PR and main.
 Codex completed without findings. At the experimental 48 kHz rate,
