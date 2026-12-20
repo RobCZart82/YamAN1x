@@ -10058,6 +10058,27 @@
       "pr_head_checks": "Four passed on exact head.",
       "main_checks": "Both workflows passed.",
       "review": "Codex completed without findings on the PR head. Zero threads."
+    },
+    {
+      "pr": 513,
+      "title": "Compare RXD1 velocity branches and VOP3 port traffic with MAME",
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/513",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "5c9b27737b03048f66dcb5e10595def8ba9e52fd",
+      "merge_commit": "d885214badac84b50ae7c708b6378b52535af4ce",
+      "merged_at_utc": "2026-12-20T04:43:03Z",
+      "pr_head_check_runs": [
+        50578921432,
+        50578921264
+      ],
+      "main_check_runs": [
+        50582169382,
+        50582169385
+      ],
+      "pr_head_checks": "Four passed on exact head.",
+      "main_checks": "Both workflows passed.",
+      "review": "Codex completed without findings on the PR head. Zero threads."
     }
   ],
   "pending_changes": [
@@ -16292,7 +16313,7 @@
     "next_probe": "Buffer and VOP3 writes for idle, zero velocity and velocity 100"
   },
   "rxd1_velocity_20261220": {
-    "status": "candidate",
+    "status": "merged",
     "base_commit": "0f957404632dba435c264b097f544dac9bfc1a4d",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "mame_binary_sha256": "2092a810b72ceaeca56a807f8d69051f7f4cf192f66918eed5932f859b7da27c",
@@ -16315,5 +16336,39 @@
     "hardware_validated": false,
     "audio_accepted": false,
     "next_probe": "Trace VOP3 channel writes through sample boundary with controls"
+  },
+  "clocked_rxd1_20261220": {
+    "status": "candidate",
+    "base_commit": "d885214badac84b50ae7c708b6378b52535af4ce",
+    "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "mame_binary_sha256": "2092a810b72ceaeca56a807f8d69051f7f4cf192f66918eed5932f859b7da27c",
+    "native_binary_sha256": "c05112f879c3b744ba5925d90252f55abec5ade2fe1a6d8dee9357564e1fde55",
+    "trace_sha256": {
+      "idle": "9b7f94a150a07a2c49f72bb13dd15b3cf6e6abd771e9011e60be7becab4724f8",
+      "zero": "2f5ff217b8f9ad542e5bb4b766b2c1e75fa5ca15a5c02e99fc414f2da01986a6",
+      "note": "fc63ba1e35f0eab5a05755c46ffe79d0758aef70d8d0a5228affa76d770e9656"
+    },
+    "matched_dispatches": {
+      "idle": 56,
+      "zero": 46,
+      "note": 50
+    },
+    "matched_dsp_events": {
+      "idle": 60,
+      "zero": 60,
+      "note": 91
+    },
+    "experimental_hz": 48000,
+    "bridge_sha256": "d783c6940a5db5e45007a8d7555a0cb054ba63605b1fc3307650856b25fdc0a4",
+    "instrumented_bridge_sha256": "252a8307467928592c3ca43b35d4143c40ef5a89c36e375f2057081ce981130b",
+    "sample_window_inclusive": [
+      285090,
+      285180
+    ],
+    "envelope_change_pass": 285158,
+    "observed_peak": 0,
+    "hardware_validated": false,
+    "audio_accepted": false,
+    "next_probe": "Trace envelope inputs through uploaded program and output writes"
   }
 }

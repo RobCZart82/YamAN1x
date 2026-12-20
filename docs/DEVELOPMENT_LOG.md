@@ -1,4 +1,40 @@
-## RXD1 velocity and VOP3 writes — candidate, 2026-12-20
+## Clocked RXD1 envelope response — candidate, 2026-12-20
+
+#513 merged at d885214. All four checks passed on PR and main.
+Codex completed without findings. At the experimental 48 kHz rate,
+velocity 100 moved chip 0 envelopes 6 and 1 on pass 285158. Neither
+chip showed a nonzero output peak on passes 285090–285180. Next
+follow these envelope inputs through the uploaded program to its
+output writes, retaining idle and zero velocity controls. Physical
+routing, clock rate and audible output remain unverified.
+
+Replayed #513 with --vop3-clock-48k and MAME --dsp-sample-clock
+assumed-48k. Same three profiles and two native slice sizes. Reference
+706dbb73281320c54d7c2f16262c1c3786f2be01 with #513 local taps.
+All 56/46/50 dispatches, 0/21/21 RAM accesses and 60/60/91 DSP events
+matched by profile in the #513 windows. Matched scheduled line levels
+and status snapshots. All native runs reached 285180 passes per chip.
+
+The first raw tap discrepancy at 95051622 was an observation-order
+issue. The NOTE tap sees zero before the bridge supplies the read.
+The existing DSP log after m_bridge_read records FF01 at 5940726375 ns
+and 3FFF at 5940745750 ns (cycles 95051622 and 95051932), matching
+native reads of 440044. Used post-bridge DSP events throughout, with
+chip base plus twice the register index, direction, mask, data and time.
+The register-only #513 hashes remain specific to that earlier profile.
+
+For a separate native diagnostic, sampled chip state after run() for
+91 passes per chip. Both slice sizes agreed and the observed bus logs
+were unchanged. Chip 0 rates for channels 6 and 1 were 255 on pass
+285093. Rate 13 writes at 95052526 and 95052572 preceded pass 285158,
+where levels rose from approximately -4 and 0 to 33.521 and 37.154.
+The ROM-free ABI regression uses synthetic starting levels, independent
+exponential expectations, split advances, status and chip isolation.
+No nonzero peak across 16 core output slots in the sampled interval.
+MAME shares the experimental bridge, so the comparison checks bus
+behavior only. It cannot validate the synthesis algorithm or board.
+
+## RXD1 velocity and VOP3 writes — merged (#513), 2026-12-20
 
 #512 merged at 0f95740. Four checks passed on PR and main. Codex
 completed without findings. The firmware copied the note into RAM.
