@@ -1,4 +1,14 @@
-## Isolated RXD1 probe — candidate, 2026-12-20
+## MIDI line replay — candidate, 2026-12-20
+
+#510 merged at 815e8a8. All five checks passed on PR and main.
+Codex completed without findings. Both native slices match the sampled
+MAME dispatches for idle, RXD0 and RXD1 (61, 61 and 51 respectively).
+Only RXD1 yielded the three SCI1 data reads. Next compare interrupt
+request and acceptance directly, pre-input CPU state and return from
+the handler. Keep RXD0 as default pending physical confirmation.
+No sound or hardware acceptance.
+
+## Isolated RXD1 probe — merged (#510), 2026-12-20
 
 #509 merged at c124fac. All four checks passed on PR and main.
 Codex completed without findings. Only RXD1 produced three vector 57

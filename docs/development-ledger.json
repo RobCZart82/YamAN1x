@@ -9993,6 +9993,29 @@
       "pr_head_checks": "Four passed on exact head.",
       "main_checks": "Both workflows passed.",
       "review": "Codex completed without findings on the PR head. Zero threads."
+    },
+    {
+      "pr": 510,
+      "title": "Probe isolated RXD1 MIDI reception with bounded IRQ observation",
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/510",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "89acadf2a51d5b26b4bc7773fc3552e0eedf48c0",
+      "merge_commit": "815e8a87f42e35831355b1e752a8ff9db4241926",
+      "merged_at_utc": "2026-12-20T00:42:57Z",
+      "pr_head_check_runs": [
+        50557367381,
+        50557367384,
+        50557367530
+      ],
+      "main_check_runs": [
+        50560837186,
+        50560837192,
+        50560837257
+      ],
+      "pr_head_checks": "Five passed on exact head.",
+      "main_checks": "Three workflows passed.",
+      "review": "Codex completed without findings on the PR head. Zero threads."
     }
   ],
   "pending_changes": [
@@ -16145,7 +16168,7 @@
     "next_probe": "Isolated RXD1 with RXD0 and idle controls"
   },
   "isolated_rxd1_20261220": {
-    "status": "candidate",
+    "status": "merged",
     "base_commit": "c124fac32a75211a5fa2aa283933b0e5e8b5b96e",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "matched_mame_replay": false,
@@ -16173,5 +16196,27 @@
     "hardware_validated": false,
     "audio_accepted": false,
     "next_probe": "Matched MAME line replay through first difference"
+  },
+  "midi_line_replay_20261220": {
+    "status": "candidate",
+    "base_commit": "815e8a87f42e35831355b1e752a8ff9db4241926",
+    "native_reference": "isolated_rxd1_20261220",
+    "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "instrumented_driver_sha256": "d83dc24e212d62ecb6cc6e437efbe78ca3002b86c1dc751c662e5fa4f117667e",
+    "mame_binary_sha256": "c6cb5ca92742f1e5eeaf2bb075cba678f981e6878660caefe81084d443fd12a1",
+    "trace_sha256": {
+      "idle": "26cd5fa8455cd6bfacfb28ab50b0eda9f99ee736c7af1f789e2e33a7949884bd",
+      "rx0": "023de3d50a309b2065fc319edda52585426a10663865c7b104db4fbbc5237c1d",
+      "rx1": "1aa131334a1273bdd8ebc94e3baeeabd027c4bb65704105f84f1b7fc303e4e4d"
+    },
+    "matched_dispatches": {
+      "idle": 61,
+      "rx0": 61,
+      "rx1": 51
+    },
+    "rxd1_matched_reads": 6,
+    "hardware_validated": false,
+    "audio_accepted": false,
+    "next_probe": "Direct IRQ and pre-input state comparison through handler return"
   }
 }
