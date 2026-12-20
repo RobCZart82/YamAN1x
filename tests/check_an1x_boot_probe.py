@@ -253,6 +253,13 @@ def main(binary):
                     accepted["bus_cycle"] > events[0]["bus_cycle"] and
                     accepted["cpu_cycle"] == accepted["bus_cycle"] + 2,
                     f"Hardware IRQ entered handler with post-entry CCR: {irq}")
+            start = accepted["bus_cycle"]
+            code, filtered = run([400,slice_size,10000],
+                                 extra=("--observe-tstr", f"--observe-irq={start}"))
+            window = filtered.pop("irq_observations")
+            require(code == 0 and filtered == report and window["first_cycle"] == start
+                    and window["events"] == [accepted] and window["dropped"] == 0,
+                    "IRQ lower bound includes acceptance and excludes earlier request")
             if irq_reference is None:
                 irq_reference = irq
             require(irq == irq_reference, "IRQ observations are slice invariant")
@@ -331,6 +338,25 @@ def main(binary):
                         {"cycle":6144,"byte":60},
                         {"cycle":11264,"byte":100}],
                     "Consume and report ordered Note On bytes as ten line levels each")
+            require(report["midi_rx_channel"] == 0, "Default MIDI route stays on RXD0")
+        image([0xf870, 0x38ba, 0x40fe])
+        levels = [int(bit) for bit in "0000010011" "0001111001" "0001001101"]
+        for size, options in ((8, midi_schedule + ("--midi-rxd1",)),
+                              (64, ("--midi-rxd1",) + midi_schedule)):
+            code, report = run([20000, size, 10000], extra=options)
+            require(code == 0 and report["midi_rx_channel"] == 1
+                    and report["midi_input_events_consumed"] == 30, "RXD1 route")
+            samples = report["midi_input_snapshots"]
+            require([(e["cycle"], e["level"]) for e in samples] ==
+                    [(1024 + i * 512, bit) for i, bit in enumerate(levels)]
+                    and all(e["scr"] == 0x70 for e in samples), "RXD1 framing and SCR")
+        for options in ((), ("--midi-rxd1", *midi_schedule),
+                        ("--observe-midi-boundary", *midi_schedule),
+                        ("--sci1-reply=1024:903C64", *midi_schedule),
+                        (*midi_schedule, "--midi-byte=16384:0")):
+            code, report = run([24000, 8, 10000], extra=("--midi-rxd1", *options))
+            require(code == 1 and report["status"] == "input_error", "Isolate RXD1 traffic")
+        image([0x40fe])
         for options in (("--midi-byte=1024:144", "--midi-byte=6143:60"),
                         ("--midi-byte=6144:60", "--midi-byte=1024:144")):
             code, report = run([20000, 8, 10000], extra=options)

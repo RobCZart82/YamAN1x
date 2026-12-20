@@ -75,7 +75,7 @@ private:
  std::array<Event,capacity> events{};
  std::size_t count=0,dropped_count=0;
 };
-// MIDI at 31,250 bits/s on the probe's 16 MHz timeline. RXD0 is MIDI IN.
+// MIDI at 31,250 bits/s on the probe's 16 MHz timeline. RXD0 is the historical default.
 constexpr uint64_t midi_bit_cycles=512;
 using MidiByteSchedule=std::array<yamanix::SciCycleTimeline::RxEvent,10>;
 MidiByteSchedule schedule_midi_byte(uint64_t start,uint8_t byte,unsigned channel=0){
@@ -172,16 +172,19 @@ struct IrqObserver {
  static constexpr std::size_t capacity=512;
  struct Event {unsigned vector;uint64_t cycle;std::optional<uint32_t> handler;uint8_t ccr;std::optional<uint64_t> cpu_cycle;};
  bool enabled=false;
+ uint64_t first_cycle=0;
  std::array<Event,capacity> events{};
  std::size_t count=0,dropped=0;
  void record(unsigned vector,uint64_t cycle,std::optional<uint32_t> handler={},uint8_t ccr=0,std::optional<uint64_t> cpu_cycle={}){
-  if(!enabled)return;
+  if(!enabled||cycle<first_cycle)return;
   if(count==capacity){++dropped;return;}
   events[count++]={vector,cycle,handler,ccr,cpu_cycle};
  }
  void write()const{
   if(!enabled){std::cout<<"null";return;}
-  std::cout<<"{\"capacity\":"<<capacity<<",\"dropped\":"<<dropped<<",\"events\":[";
+  std::cout<<"{\"capacity\":"<<capacity;
+  if(first_cycle)std::cout<<",\"first_cycle\":"<<first_cycle;
+  std::cout<<",\"dropped\":"<<dropped<<",\"events\":[";
   for(std::size_t i=0;i<count;++i){
    if(i)std::cout<<',';
    const auto&e=events[i];
@@ -235,11 +238,12 @@ struct Sink {
  std::array<std::optional<uint64_t>,8> adc_scan_first_sample_cycles{};
  bool observe_sci_tx=false;
  bool midi_observation_enabled=false;
+ unsigned midi_channel=0;
  struct MidiInputSample {uint64_t cycle; bool level; uint8_t scr,ssr;};
  std::array<MidiInputSample,30> midi_input_samples{};
  std::size_t midi_input_count=0;
  void midi_input_observe(unsigned channel,uint64_t cycle,bool level,uint8_t scr,uint8_t ssr) {
-  if(channel!=0||midi_input_count>=midi_input_samples.size())
+  if(channel!=midi_channel||midi_input_count>=midi_input_samples.size())
    throw std::logic_error("MIDI boundary input observation exceeded its bound");
   midi_input_samples[midi_input_count++]={cycle,level,scr,ssr};
  }
@@ -525,7 +529,7 @@ std::vector<uint8_t>load(const char*path){
 #ifndef YAMANIX_AN1X_BOOT_PROBE_OBSERVER_TEST
 int main(int argc,char**argv){
  try{
-  if(argc<6||argc>20)throw std::invalid_argument("Usage: yamanix_an1x_boot_probe ROM cycles slice callbacks raw|swap16 [LCD_PROFILE] [--fixed-two-cycle-bus-control] [--vop3-clock-48k] [--adc-an3=0..1023|--adc-scan=AN0,AN1,AN2,AN3,AN4,AN5,AN6,AN7] [--observe-tstr] [--observe-sci-tx] [--observe-sci-writes[=FIRST:LAST]] [--observe-init-writes[=FIRST:LAST]] [--observe-init-reads] [--observe-result-reads] [--midi-byte=CYCLE:BYTE ...] [--observe-sci0-rx-reads] [--observe-sci1-rx-reads] [--observe-sci1-caller-condition] [--observe-sci1-operand-origin] [--observe-sci1-writer-input] [--observe-sci1-source-origin] [--observe-sci1-source-writer] [--observe-sci1-e5-origin] [--observe-irq] [--observe-startup-prefix[=FIRST:LAST]] [--observe-panel=FIRST:LAST]");
+  if(argc<6||argc>20)throw std::invalid_argument("Usage: yamanix_an1x_boot_probe ROM cycles slice callbacks raw|swap16 [LCD_PROFILE] [--fixed-two-cycle-bus-control] [--vop3-clock-48k] [--adc-an3=0..1023|--adc-scan=AN0,AN1,AN2,AN3,AN4,AN5,AN6,AN7] [--observe-tstr] [--observe-sci-tx] [--observe-sci-writes[=FIRST:LAST]] [--observe-init-writes[=FIRST:LAST]] [--observe-init-reads] [--observe-result-reads] [--midi-rxd1] [--midi-byte=CYCLE:BYTE ...] [--observe-sci0-rx-reads] [--observe-sci1-rx-reads] [--observe-sci1-caller-condition] [--observe-sci1-operand-origin] [--observe-sci1-writer-input] [--observe-sci1-source-origin] [--observe-sci1-source-writer] [--observe-sci1-e5-origin] [--observe-irq[=FIRST]] [--observe-startup-prefix[=FIRST:LAST]] [--observe-panel=FIRST:LAST]");
   const auto cycles=number(argv[2],max_probe_cycles),slice=number(argv[3],max_probe_slice_cycles),limit=number(argv[4],max_probe_callbacks);
   const std::string view=argv[5];if(view!="raw"&&view!="swap16")throw std::invalid_argument("Expected raw or swap16 ROM view");
   std::string_view profile="disabled";bool profile_seen=false,observe_sci1_e5_origin=false,observe_sci1_source_writer=false,observe_sci1_operand_origin=false,observe_sci1_source_origin=false,observe_sci1_writer_input=false,observe_sci1_caller_condition=false,observe_midi_boundary=false,observe_result_reads=false,observe_init_reads=false,observe_init_writes=false,observe_startup_prefix=false,observe_irq=false,observe_tstr=false,observe_sci_tx=false,observe_sci_writes=false,vop3_clocked=false;std::optional<uint16_t> adc_sample;std::optional<std::array<uint16_t,8>> adc_scan_samples;
@@ -535,6 +539,8 @@ int main(int argc,char**argv){
   std::optional<CycleWindow> panel_observation_window;
   struct ScheduledMidiByte {uint64_t cycle;uint8_t value;};
   std::vector<yamanix::SciCycleTimeline::RxEvent> midi;
+  uint64_t irq_first=0;
+  bool midi_rxd1=false;
   std::vector<ScheduledMidiByte> midi_bytes;
   std::optional<std::array<yamanix::SciCycleTimeline::RxEvent,30>> sci1_reply;
   std::optional<uint64_t> panel_chord_end,panel_menu_delay;uint8_t panel_rows5=8,panel_rows6=136;
@@ -595,6 +601,10 @@ int main(int argc,char**argv){
      std::copy(frame.begin(),frame.end(),sci1_reply->begin()+i*10);
     }
    }
+   else if(option=="--midi-rxd1"){
+    if(midi_rxd1)throw std::invalid_argument("Duplicate RXD1 route");
+    midi_rxd1=true;
+   }
    else if(option.starts_with("--midi-byte=")){
     const std::string fields(option.substr(12));
     const auto separator=fields.find(':');
@@ -654,7 +664,12 @@ int main(int argc,char**argv){
     prefix_window=parse_cycle_window(option.substr(std::string_view("--observe-startup-prefix=").size()));
     observe_startup_prefix=true;
    }
-   else if(option=="--observe-irq"){if(observe_irq)throw std::invalid_argument("Duplicate IRQ observer option");observe_irq=true;}
+   else if(option=="--observe-irq"||option.starts_with("--observe-irq=")){
+    if(observe_irq)throw std::invalid_argument("Duplicate IRQ observer option");
+    observe_irq=true;
+    if(option.starts_with("--observe-irq="))
+     irq_first=number(std::string(option.substr(14)).c_str(),cycles);
+   }
    else if(option=="--observe-tstr"){if(observe_tstr)throw std::invalid_argument("Duplicate TSTR observer option");observe_tstr=true;}
    else if(option=="--observe-result-reads"){
     if(observe_result_reads)throw std::invalid_argument("Duplicate result read observer option");
@@ -692,6 +707,11 @@ int main(int argc,char**argv){
   if(adc_sample&&adc_scan_samples)throw std::invalid_argument("Choose either --adc-an3 or --adc-scan, not both");
   const bool lcd_enabled=profile_seen;
   const bool service_panel=profile=="lcd-meg-vop3-t6-panel-experiment-16mhz";
+  if(midi_rxd1){
+   if(midi_bytes.empty()||midi_bytes.size()>3||sci1_reply||observe_midi_boundary)
+    throw std::invalid_argument("RXD1 requires 1-3 MIDI bytes without SCI1 reply or SCI0 boundary observer");
+   for(auto& event:midi)event.channel=1;
+  }
   if(sci1_reply&&(!service_panel||!midi.empty()))
    throw std::invalid_argument("SCI1 reply requires the T6 panel profile and a separate run from MIDI input");
   if((panel_chord_end||panel_menu_delay)&&!service_panel)throw std::invalid_argument("Panel timing requires T6 panel profile");
@@ -719,8 +739,10 @@ int main(int argc,char**argv){
   if(init_write_window)host.init_writes=yamanix::An1xInitWriteObserver(init_write_window->first,init_write_window->last);
   host.observe_init_reads=observe_init_reads;
   host.observe_result_reads=observe_result_reads;
+  sink.irq_observer.first_cycle=irq_first;
   host.observe_midi_boundary=observe_midi_boundary;
-  sink.midi_observation_enabled=observe_midi_boundary;
+  sink.midi_channel=midi_rxd1?1:0;
+  sink.midi_observation_enabled=observe_midi_boundary||midi_rxd1;
   if(observe_init_writes||observe_init_reads||observe_result_reads||observe_midi_boundary||observe_sci1_operand_origin||observe_sci1_writer_input||observe_sci1_source_origin||observe_sci1_e5_origin)host.init_cpu_sample=[&]{
    const auto state=cpu.snapshot();
    return yamanix::An1xInitWriteObserver::Cpu{state.npc,state.pir,state.ccr};
@@ -762,6 +784,7 @@ int main(int argc,char**argv){
    <<",\"audio_accepted\":false"
    <<",\"firmware_boot_accepted\":false,\"rom_view\":"<<std::quoted(view)<<",\"reset_target\":"<<reset_target<<",\"cycles_requested\":"<<cycles<<",\"completed_slice_cycles\":"<<completed
    <<",\"midi_input_events_consumed\":"<<host.bus.consumed_input()
+   <<",\"midi_rx_channel\":"<<(midi.empty()?"null":(midi_rxd1?"1":"0"))
    <<",\"midi_byte_schedule\":";
   if(midi_bytes.empty())std::cout<<"null";
   else{std::cout<<'[';for(std::size_t i=0;i<midi_bytes.size();++i){if(i)std::cout<<',';const auto& event=midi_bytes[i];std::cout<<"{\"cycle\":"<<event.cycle<<",\"byte\":"<<unsigned(event.value)<<'}';}std::cout<<']';}
@@ -941,7 +964,7 @@ int main(int argc,char**argv){
    std::cout<<"]}";
   }
   std::cout<<",\"midi_input_snapshots\":";
-  if(!observe_midi_boundary)std::cout<<"null";
+  if(!sink.midi_observation_enabled)std::cout<<"null";
   else {
    std::cout<<'[';
    for(std::size_t i=0;i<sink.midi_input_count;++i){

@@ -50,9 +50,11 @@ public:
     uint64_t cycle()const{return timeline_.cycle();}
     std::size_t consumed_input()const{return timeline_.consumed_input();}
     void observe_midi_input(unsigned channel,uint64_t cycle,bool level) {
-        if constexpr (requires { sink_.midi_observation_enabled; sink_.midi_input_observe(channel,cycle,level,uint8_t{},uint8_t{}); }) {
-            if (sink_.midi_observation_enabled && channel == 0)
-                sink_.midi_input_observe(channel,cycle,level,sci_.read8(0xffffb2,false),sci_.read8(0xffffb4,false));
+        if constexpr (requires { sink_.midi_channel; sink_.midi_observation_enabled; sink_.midi_input_observe(channel,cycle,level,uint8_t{},uint8_t{}); }) {
+            if (sink_.midi_observation_enabled && channel == sink_.midi_channel) {
+                const auto base = channel == 0 ? 0xffffb0u : 0xffffb8u;
+                sink_.midi_input_observe(channel,cycle,level,sci_.read8(base+2,false),sci_.read8(base+4,false));
+            }
         }
     }
     std::vector<uint8_t> nvram_image()const{return memory_.nvram_image();}

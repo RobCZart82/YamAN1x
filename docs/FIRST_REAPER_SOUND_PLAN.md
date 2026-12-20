@@ -1,4 +1,14 @@
-## MIDI input route — candidate, 2026-12-19
+## Isolated RXD1 probe — candidate, 2026-12-20
+
+#509 merged at c124fac. All four checks passed on PR and main.
+Codex completed without findings. Only RXD1 produced three vector 57
+acceptances and RDR reads of 90 3C 64 in six native runs. The first
+handler dispatch was at 95,005,128. Keep RXD0 as default. Next replay
+the same idle and two line profiles in instrumented pinned MAME through
+the first difference. Earlier synthetic SCI1 results are separate.
+No board wiring or audio acceptance.
+
+## MIDI input route — merged (#509), 2026-12-19
 
 #508 merged at 2929a49. Five PR checks and three main workflows passed.
 Codex reported no findings. The [board drawing](midi-input-milestone.md)

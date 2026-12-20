@@ -1,4 +1,13 @@
-## MIDI-bemenet — jelölt, 2026-12-19
+## Elkülönített RXD1-próba — jelölt, 2026-12-20
+
+A #509 beolvadt (c124fac). Mind a négy ellenőrzés sikerült a PR-on és a
+főágon. A Codex nem jelzett hibát. Csak az RXD1-en fogadta el a CPU
+háromszor az 57-es vektort és olvasta ki a 90 3C 64 bájtokat. Az első
+megszakításkezelő a 95 005 128. ciklusban indult. Az alapértelmezés RXD0
+marad. Következik a három azonos időzítésű próba a rögzített, műszerezett
+MAME-ban az első eltérésig. A fizikai bekötés és a hang még nincs igazolva.
+
+## MIDI-bemenet — beolvadt (#509), 2026-12-19
 
 A #508 beolvadt (2929a49). Mind az öt PR-ellenőrzés és a főág három
 munkafolyamata sikerült. A Codex nem jelzett hibát. A [kapcsolási rajz](midi-input-milestone.md)
