@@ -1,4 +1,15 @@
-## Regiszterek felülírása és kimeneti cellák — jelölt, 2026-12-20
+## A kimenet előtti utolsó szorzások — jelölt, 2026-12-20
+
+Az #517 beolvadt (a955773). Mind a négy ellenőrzés sikerült a PR-on
+és a főágon. A Codex nem talált hibát. A kísérleti RXD1-próbában a
+3-as és a 27-es cellát utoljára író szorzások együtthatói és bemeneti
+regiszterértékei is nullák voltak. Következik a 0. chip 507-es és 509-es
+lépéséhez tartozó címválasztás és együtthatóírás követése indulástól,
+az automatikus címléptetéssel és a későbbi módosításokkal együtt.
+A bemeneti regiszterek eredetét külön kell vizsgálni. A hang és a
+hardverhűség még nincs igazolva.
+
+## Regiszterek felülírása és kimeneti cellák — beolvadt (#517), 2026-12-20
 
 Az #516 beolvadt (a7db9f5). Mind a négy ellenőrzés sikerült a PR-on
 és a főágon. A Codex nem talált hibát. A kísérleti RXD1-próbában a

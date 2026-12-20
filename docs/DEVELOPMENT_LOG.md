@@ -1,4 +1,36 @@
-## Register reuse and output cells — candidate, 2026-12-20
+## Final output products — candidate, 2026-12-20
+
+#517 merged at a955773. Four checks passed on PR and main. Codex
+reported no findings. In the experimental RXD1 profile, both the
+coefficients and register inputs of the final products for cells
+3 and 27 were zero. Next trace chip 0 SELECT and COEF writes from
+reset for steps 507 and 509, including auto-increment and later
+updates. Check upstream register inputs separately. No audio or
+hardware acceptance.
+
+Rechecked #514 bus evidence using instrumented MAME
+706dbb73281320c54d7c2f16262c1c3786f2be01 through cycle 95059999.
+The shared bridge cannot validate synthesis. Repeated #517 with
+local interpreter taps on the final twelve steps, recording source
+selectors, operands, products and deliveries. Native runs reached
+95200000 cycles. Slices of 4096 and 1000000 agreed for idle, zero
+velocity and velocity 100. The local ROM hash was unchanged.
+
+Across passes 285156–285600 the chip 0 result writes at 507 and 509
+used r77 and r79 respectively, no addend and a factor of two. Both
+registers and both coefficients were zero at use. Cell 3 landed at
+510 and cell 27 at step 0 of the following pass. They supplied
+outputs at steps 4 and 70 respectively. Only 444 complete adjacent
+pass pairs per profile link observed producers to both reads. All
+2670 serial writes per profile remained zero. These observations
+cannot distinguish uninitialized coefficients from explicit zeros.
+
+A ROM-free test supplies signed quarter coefficients through indexed
+writes, checks the selector flag and stride, then independently zeros
+one coefficient and the other register. It checks pending delivery
+and both serial slots over three passes without changing the model.
+
+## Register reuse and output cells — merged (#517), 2026-12-20
 
 #516 merged at a7db9f5. Four checks passed on PR and main. Codex
 reported no findings. In the experimental RXD1 profile, changed r79

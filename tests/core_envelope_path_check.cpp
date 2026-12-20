@@ -1,4 +1,4 @@
-#include "yss236_core.h"
+#include "vop3.h"
 #include <memory>
 
 // Synthetic routing only. Read one step before delivery and again on delivery
@@ -82,5 +82,34 @@ int main() {
     reuse->r[79] = 16;
     reuse->pass();
     if (reuse->out[0] != 4 || reuse->out[1] != -5) return 10;
+
+    // Synthetic end-of-pass products. The second delivery lands at
+    // step zero of the next pass, before either output is sampled.
+    auto chip = std::make_unique<Vop3>();
+    auto &tail = chip->core;
+    for (int step : {507, 509}) {
+        tail.prog[step][2] = 0xc000 | ((step == 507 ? 3 : 27) << 7);
+        tail.prog[step][3] = 0x10c0; // double, no addend
+        tail.prog[step][4] = 0x8000 | ((step == 507 ? 77 : 79) << 7);
+    }
+    tail.prog[4][4] = 0x43;
+    tail.prog[70][4] = 0x5b;
+    tail.decode_all();
+    tail.r[77] = 8;
+    tail.r[79] = -12;
+    chip->write(0, 0x8000 | 507);
+    chip->write(0x0b, 0x2000);
+    chip->write(0x0b, 0);
+    chip->write(0x0b, 0xe000);
+    if (chip->select != (0x8000 | 510) || tail.coef[508] != 0) return 11;
+    tail.pass();
+    if (tail.out[0] || tail.out[2] || tail.m[3] != 4 || tail.m[27] != 0) return 12;
+    chip->write(0, 507);
+    chip->write(0x0b, 0);
+    tail.r[79] = 0;
+    tail.pass();
+    if (tail.out[0] != 4 || tail.out[2] != 6 || tail.m[3] != 0) return 13;
+    tail.pass();
+    if (tail.out[0] || tail.out[2] || tail.m[27] != 0) return 14;
     return 0;
 }
