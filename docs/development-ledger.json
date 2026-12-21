@@ -10205,6 +10205,27 @@
       "pr_head_checks": "Four passed on exact head.",
       "main_checks": "Both workflows passed.",
       "review": "Codex completed without findings on the PR head. Zero threads."
+    },
+    {
+      "pr": 520,
+      "title": "Trace coefficient clear sources and test H8 branch timing",
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/520",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "112348b05739cdd869285fb0d42f592c00d33e24",
+      "merge_commit": "ae89538ebdb3a5d65249d79ae09065a64f7fbabc",
+      "merged_at_utc": "2026-12-20T21:41:33Z",
+      "pr_head_check_runs": [
+        50679565217,
+        50679565227
+      ],
+      "main_check_runs": [
+        50683690085,
+        50683690137
+      ],
+      "pr_head_checks": "Four passed on exact head.",
+      "main_checks": "Both workflows passed.",
+      "review": "Codex completed without findings on the PR head. Zero threads."
     }
   ],
   "pending_changes": [
@@ -16632,7 +16653,7 @@
     "next_probe": "Trace 0565BE and 0564BE value sources against 056068"
   },
   "coefficient_sources_20261220": {
-    "status": "candidate",
+    "status": "merged",
     "base_commit": "7cca49e3b3084d9cb96289fbda8200c8938732bb",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "bus_reference_end_exclusive": 95200000,
@@ -16650,5 +16671,24 @@
     "hardware_validated": false,
     "audio_accepted": false,
     "next_probe": "Trace last writes to 238416, 23841A and 2298D5 from reset"
+  },
+  "ram_writers_20261221": {
+    "status": "candidate",
+    "base_commit": "ae89538ebdb3a5d65249d79ae09065a64f7fbabc",
+    "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "mame_scope": "Original NVRAM map only",
+    "native_end_exclusive": 95200000,
+    "byte_clear_cycles": [
+      7997402,
+      64965474,
+      85802798
+    ],
+    "word_clear_cycles": [
+      8253098,
+      8253254
+    ],
+    "hardware_validated": false,
+    "audio_accepted": false,
+    "next_probe": "Trace source at 045452 versus 057350 and verify dependency at 04B81E"
   }
 }

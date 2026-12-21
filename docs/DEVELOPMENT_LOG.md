@@ -1,4 +1,33 @@
-## Coefficient sources — candidate, 2026-12-20
+## RAM writes before coefficient clears — candidate, 2026-12-21
+
+#520 merged at ae89538. Four checks passed on PR and main. Codex
+reported no findings. In all three experimental profiles, firmware
+replaced 127 at 2298D5 with zero before the first coefficient clears.
+Both source words also received explicit zeros. Next trace the source
+of the byte store at 045452 and compare it with the initialization at
+057350. Check the link to 04B81E independently. No audio or hardware
+acceptance.
+
+Rebuilt the native probe with local dispatch and byte/word taps
+on aligned pairs 2298D4, 238416 and 23841A from reset. With the #520
+inputs, both slice sizes (4096 and 1000000) yielded identical logs
+within each profile through cycle limit 95200000. Chip 0 write totals
+16019/16015/16037 matched #520 for idle/zero/velocity 100. ROM hash
+unchanged. Original MAME 706dbb73281320c54d7c2f16262c1c3786f2be01
+src/mame/yamaha/yman1x.cpp maps 200000–23FFFF as zero-default NVRAM.
+Previous temporary MAME traces were unavailable. These new RAM events
+are native observations only, without fresh MAME transaction validation.
+
+At cycle 6504522 PC 057350 wrote 127 to 2298D5. PC 045452 wrote
+zero at 7997402, 64965474 and 85802798 in every profile. The last
+preceded the note read at 95050344. After earlier 8000 hex stores
+at 04F038, PC 04B81E wrote zero to 238416 and 23841A at 8253098
+and 8253254. Reads of 2298D5 at 04B738 preceded both stores by
+28 cycles. Timing alone does not establish a data dependency.
+The ROM-free test replaces an odd byte, checks its neighbor and
+word readback, flags and single-cycle continuation.
+
+## Coefficient sources — merged (#520), 2026-12-20
 
 #519 merged at 7cca49e. All four checks passed on PR and main.
 Codex reported no findings. The first clears read RAM words 238416

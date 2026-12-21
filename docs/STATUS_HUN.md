@@ -1,4 +1,14 @@
-## Az együtthatók forrásai — jelölt, 2026-12-20
+## A nullázás előtti RAM-írások — jelölt, 2026-12-21
+
+Az #520 beolvadt (ae89538). Mind a négy ellenőrzés sikerült a PR-on
+és a főágon. A Codex nem talált hibát. Mindhárom kísérleti profilban
+a firmware a 2298D5 címen lévő 127-et nullára cserélte az együtthatók
+első nullázása előtt. A két forrásszóba is nullát írt. Következik a
+045452 című írás adatforrásának összevetése a 057350 című kezdeti
+írással. A 04B81E című íráshoz vezető kapcsolatot külön kell igazolni.
+Hallható hang és hardverhűség még nincs igazolva.
+
+## Az együtthatók forrásai — beolvadt (#520), 2026-12-20
 
 Az #519 beolvadt (7cca49e). Mind a négy ellenőrzés sikerült a PR-on
 és a főágon. A Codex nem talált hibát. Az első nullázások értéke a
