@@ -19,6 +19,22 @@ static unsigned count(const Host& h,char kind){return unsigned(std::count_if(h.t
 static std::vector<uint16_t> load32(unsigned reg,uint32_t value){return {uint16_t(0x7a00|reg),uint16_t(value>>16),uint16_t(value)};}
 template<class F>void fails(F f){try{f();check(false,"Expected explicit failure");}catch(const std::runtime_error&){} }
 int main(){
+ // Two successive byte stores, then read the enclosing big-endian word.
+ for(unsigned replacement : {0u,1u,127u,255u}){
+  Host a,b;
+  const std::vector<uint16_t> code{0x7a00,0x22,0x98d5,0xf97f,0x6889,
+      uint16_t(0xf900|replacement),0x6889,0x6b22,0x22,0x98d4};
+  a.program(code);b.program(code);
+  a.data[0x2298d4]=b.data[0x2298d4]=0x40;
+  Cpu x(a),y(b);
+  x.run(0,36,100);
+  for(unsigned i=0;i<36;++i)y.run(i,1,100);
+  check(x.snapshot()==y.snapshot() && a.trace==b.trace,"Restart across byte replacement");
+  check(a.data[0x2298d4]==0x40 && a.data[0x2298d5]==replacement,"Adjacent byte isolated");
+  check(x.snapshot().registers[2]==(0x4000|replacement),"Word sees last byte store");
+  check(x.snapshot().ccr==0x80,"Positive word load clears byte N and Z");
+  check(count(a,'W')==2 && count(a,'Q')==1,"Exactly two stores and one word read");
+ }
  // Synthetic byte load at base + 63 followed by a forward BEQ.W.
  for(unsigned value : {0u,1u,127u,128u,255u}){
   Host a,b;

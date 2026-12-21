@@ -1,4 +1,14 @@
-## Coefficient sources — candidate, 2026-12-20
+## RAM writes before coefficient clears — candidate, 2026-12-21
+
+#520 merged at ae89538. Four checks passed on PR and main. Codex
+reported no findings. In all three experimental profiles, firmware
+replaced 127 at 2298D5 with zero before the first coefficient clears.
+Both source words also received explicit zeros. Next trace the source
+of the byte store at 045452 and compare it with the initialization at
+057350. Check the link to 04B81E independently. No audio or hardware
+acceptance.
+
+## Coefficient sources — merged (#520), 2026-12-20
 
 #519 merged at 7cca49e. All four checks passed on PR and main.
 Codex reported no findings. The first clears read RAM words 238416
