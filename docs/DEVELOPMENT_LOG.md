@@ -1,4 +1,33 @@
-## RAM writes before coefficient clears — candidate, 2026-12-21
+## Indexed copy before DSP coefficient clears — candidate, 2026-12-22
+
+#521 merged at 56283a0. Four checks passed on PR and main. Codex
+reported no findings. In all three native profiles, the copy at 045452
+replaced 127 at 2298D5 with zero from 2297ED. The first observed read
+of 2297ED already returned zero. Next trace the transformation between
+cycles 6145236 and 6145668 and compare reset and saved-state inputs
+with original MAME before changing defaults. Audio and hardware remain unverified.
+
+Local firmware 1.04, unchanged hash, same inputs as #521. Two native
+tap builds (source pair from reset and copy/branch windows) each reached
+95200000 cycles for idle, velocity zero and velocity 100. Within each
+build and profile the recorded events matched across 4096 and 1000000
+cycle slices. The only observed byte write to 2297ED was zero at 6145668.
+05734E loaded 127 into R0L and 057350 stored it at cycle 6504522.
+04544A read 2297AE + 63 into R0L at 7997392, 64965464 and 85802788.
+045452 wrote 229896 + 63 ten cycles after each read.
+
+In the velocity 100 run before MIDI input, 04B738 read zero at 8253226,
+setting Z. BEQ.W at 04B73C reached 04B814. 04B81C cleared R1 and
+04B81E stored zero at 23841A at 8253254. This does not establish why
+the source was zero or whether another value would produce sound.
+Original MAME 706dbb73281320c54d7c2f16262c1c3786f2be01
+src/devices/cpu/h8/h8.lst MOV.B 78006a20/78006aa0 confirms indexed
+addressing and NZV semantics only. No new MAME transaction trace.
+Synthetic H8 tests cover four byte values, distinct addresses, adjacent
+data, flags and bus events in single-cycle slices 26 and 36 (zero-based)
+against uninterrupted execution.
+
+## RAM writes before coefficient clears — merged (#521), 2026-12-21
 
 #520 merged at ae89538. Four checks passed on PR and main. Codex
 reported no findings. In all three experimental profiles, firmware

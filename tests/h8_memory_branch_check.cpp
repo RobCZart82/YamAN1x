@@ -19,6 +19,31 @@ static unsigned count(const Host& h,char kind){return unsigned(std::count_if(h.t
 static std::vector<uint16_t> load32(unsigned reg,uint32_t value){return {uint16_t(0x7a00|reg),uint16_t(value>>16),uint16_t(value)};}
 template<class F>void fails(F f){try{f();check(false,"Expected explicit failure");}catch(const std::runtime_error&){} }
 int main(){
+ // Indexed MOV.B overwrites the low byte of its own source index.
+ for(unsigned value : {0u,1u,127u,255u}){
+  Host a;
+  a.program({0x7a00,0,63,0x7a01,0,63,0x7800,0x6a28,0x21,0x1000,
+             0x7810,0x6aa8,0x21,0x2000});
+  a.data[0x21103f]=value;
+  a.data[0x21203e]=0xab;
+  a.data[0x21203f]=0xcd;
+  Host b=a;
+  Cpu x(a),y(b);
+  x.run(0,40,100);
+  for(unsigned i=0;i<40;++i){
+   auto n=b.trace.size();
+   y.run(i,1,100);
+   for(;n<b.trace.size();++n){
+    auto [kind,address,data]=b.trace[n];
+    if(kind=='R')check(i==26 && address==0x21103f && data==value,"Indexed read timing");
+    if(kind=='W')check(i==36 && address==0x21203f && data==value,"Indexed write timing");
+   }
+  }
+  check(x.snapshot()==y.snapshot() && a.trace==b.trace && a.data==b.data,"Indexed copy restart");
+  check(a.data[0x21203e]==0xab && a.data[0x21203f]==value,"Indexed byte and neighbour");
+  check(count(a,'R')==1 && count(a,'W')==1,"Single indexed read and write");
+  check(x.snapshot().ccr==(0x80|(value==0?4:(value&128?8:0))),"Indexed copy NZV");
+ }
  // Two successive byte stores, then read the enclosing big-endian word.
  for(unsigned replacement : {0u,1u,127u,255u}){
   Host a,b;

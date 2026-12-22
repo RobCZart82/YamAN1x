@@ -10226,6 +10226,27 @@
       "pr_head_checks": "Four passed on exact head.",
       "main_checks": "Both workflows passed.",
       "review": "Codex completed without findings on the PR head. Zero threads."
+    },
+    {
+      "pr": 521,
+      "title": "Trace RAM writers before DSP coefficient clears",
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/521",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "c68ae58579c4a584b35381ce763091648cc60d8b",
+      "merge_commit": "56283a074d87ba0975e3d06c08cf6b68dbb340e4",
+      "merged_at_utc": "2026-12-21T19:34:16Z",
+      "pr_head_check_runs": [
+        50874684242,
+        50874684206
+      ],
+      "main_check_runs": [
+        50881828860,
+        50881828828
+      ],
+      "pr_head_checks": "Four passed on exact head.",
+      "main_checks": "CI passed on attempt 3 after macOS capacity cancellation. MSan passed.",
+      "review": "Codex completed without findings on the PR head. Zero threads."
     }
   ],
   "pending_changes": [
@@ -16673,7 +16694,7 @@
     "next_probe": "Trace last writes to 238416, 23841A and 2298D5 from reset"
   },
   "ram_writers_20261221": {
-    "status": "candidate",
+    "status": "merged",
     "base_commit": "ae89538ebdb3a5d65249d79ae09065a64f7fbabc",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "mame_scope": "Original NVRAM map only",
@@ -16690,5 +16711,35 @@
     "hardware_validated": false,
     "audio_accepted": false,
     "next_probe": "Trace source at 045452 versus 057350 and verify dependency at 04B81E"
+  },
+  "coefficient_copy_20261222": {
+    "status": "candidate",
+    "base_commit": "56283a074d87ba0975e3d06c08cf6b68dbb340e4",
+    "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "mame_scope": "Original H8 source only",
+    "native_end_exclusive": 95200000,
+    "slices": [
+      4096,
+      1000000
+    ],
+    "profiles": [
+      "idle",
+      "zero",
+      "rx1 velocity 100"
+    ],
+    "source": "2297ED",
+    "first_zero_read": 6145236,
+    "zero_write": 6145668,
+    "destination": "2298D5",
+    "initial_127_write": 6504522,
+    "zero_copy_reads": [
+      7997392,
+      64965464,
+      85802788
+    ],
+    "write_delay_cycles": 10,
+    "hardware_validated": false,
+    "audio_accepted": false,
+    "next_probe": "Trace source processing and compare NVRAM initial conditions with MAME."
   }
 }

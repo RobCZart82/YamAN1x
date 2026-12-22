@@ -1,4 +1,14 @@
-## A nullázás előtti RAM-írások — jelölt, 2026-12-21
+## A DSP-együtthatók nullázását megelőző másolás — jelölt, 2026-12-22
+
+A #521 beolvadt (56283a0). Mind a négy ellenőrzés sikerült a PR-en és
+a főágon. A Codex nem jelzett hibát. Mindhárom helyi próbában a 045452
+címen futó utasítás a 2297ED címről másolt nullával írta felül a 2298D5
+címen lévő 127-et. A 2297ED első olvasása már nullát adott. Következik
+a 6145236 és 6145668 ciklus közti feldolgozás vizsgálata és a kezdeti,
+illetve mentett állapot összevetése az eredeti MAME-mel az alapértékek
+módosítása előtt. A hang és a hardverhűség még nincs igazolva.
+
+## A nullázás előtti RAM-írások — beolvadt (#521), 2026-12-21
 
 Az #520 beolvadt (ae89538). Mind a négy ellenőrzés sikerült a PR-on
 és a főágon. A Codex nem talált hibát. Mindhárom kísérleti profilban
