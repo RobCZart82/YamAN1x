@@ -1,4 +1,13 @@
-## RAM writes before coefficient clears — candidate, 2026-12-21
+## Indexed copy before DSP coefficient clears — candidate, 2026-12-22
+
+#521 merged at 56283a0. Four checks passed on PR and main. Codex
+reported no findings. In all three native profiles, the copy at 045452
+replaced 127 at 2298D5 with zero from 2297ED. The first observed read
+of 2297ED already returned zero. Next trace the transformation between
+cycles 6145236 and 6145668 and compare reset and saved-state inputs
+with original MAME before changing defaults. Audio and hardware remain unverified.
+
+## RAM writes before coefficient clears — merged (#521), 2026-12-21
 
 #520 merged at ae89538. Four checks passed on PR and main. Codex
 reported no findings. In all three experimental profiles, firmware
