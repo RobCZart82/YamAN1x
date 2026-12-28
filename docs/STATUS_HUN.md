@@ -1,4 +1,13 @@
-## A DSP-együtthatók nullázását megelőző másolás — jelölt, 2026-12-22
+## A nullázás előtti adatforgalom — jelölt, 2026-12-28
+
+A #522 (e01286e) után a következő méréshez együtt használható a
+`--observe-data-window=6145236:6145668` és a
+`--observe-startup-prefix=6145200:6145668`. A 2297ED körüli műveleteket
+két lépésmérettel kell összevetni, majd a MAME induló és mentett
+NVRAM-állapotával ellenőrizni. Új firmware-mérés és hangigazolás még
+nincs. A kezdőértékek változatlanok.
+
+## A DSP-együtthatók nullázását megelőző másolás — beolvadt (#522), 2026-12-22
 
 A #521 beolvadt (56283a0). Mind a négy ellenőrzés sikerült a PR-en és
 a főágon. A Codex nem jelzett hibát. Mindhárom helyi próbában a 045452

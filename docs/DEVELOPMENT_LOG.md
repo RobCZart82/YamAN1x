@@ -1,4 +1,19 @@
-## Indexed copy before DSP coefficient clears — candidate, 2026-12-22
+## Data accesses before coefficient clears — candidate, 2026-12-28
+
+After #522 (e01286e), pair `--observe-data-window=6145236:6145668`
+with `--observe-startup-prefix=6145200:6145668` on the same local run.
+Compare reads and writes around 2297ED across both slice sizes, then
+check reset versus saved NVRAM with original MAME. No new firmware
+capture, audio acceptance or change to initial values.
+
+The optional data_window object records successful byte and word data
+accesses in inclusive bus cycles with dispatch PPC, address, width,
+operation and value. Keep reports private. Check run completion and
+both dropped counters before interpreting a gap. The first 256 data
+events are retained. Synthetic coverage exercises odd-byte and aligned
+word accesses, slice equivalence, endpoints, overflow and bad options.
+
+## Indexed copy before DSP coefficient clears — merged (#522), 2026-12-22
 
 #521 merged at 56283a0. Four checks passed on PR and main. Codex
 reported no findings. In all three native profiles, the copy at 045452

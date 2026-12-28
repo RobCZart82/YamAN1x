@@ -139,6 +139,35 @@ def main(binary):
                     "Bus control is opt-in and explicitly labelled")
         code, report = run([64, 8, 10000], extra=("--fixed-two-cycle-bus-control",)*2)
         require(code == 1 and report["status"] == "input_error", "Reject duplicate fixed bus control")
+        # Store a byte in the low lane of a reset NVRAM word, then read both widths.
+        image([0xf87f, 0x6aa8, 0x22, 0x97ed, 0x6a29, 0x22, 0x97ed,
+               0x6b22, 0x22, 0x97ec, 0x40fe])
+        reference = None
+        for size in (1, 8, 128):
+            code, plain = run([128, size, 10000])
+            traced, result = run([128, size, 10000], extra=("--observe-data-window=8:127",))
+            window = result.pop("data_window")
+            require(code == traced == 0 and result == plain and window["dropped"] == 0,
+                    "Data observer preserves execution")
+            events = window["events"]
+            require([(e["ppc"], e["operation"], e["address"], e["width"], e["value"])
+                     for e in events] == [(0x102, "write", 0x2297ed, 1, 127),
+                                          (0x108, "read", 0x2297ed, 1, 127),
+                                          (0x10e, "read", 0x2297ec, 2, 127)],
+                    "Data observer excludes instruction fetches and retains byte lanes")
+            require(reference is None or reference == events, "Slice-independent data events")
+            reference = events
+        cycle = reference[1]["bus_cycle"]
+        code, result = run([128, 8, 10000], extra=(f"--observe-data-window={cycle}:{cycle}",))
+        require(code == 0 and result["data_window"]["events"] == reference[1:2], "Inclusive data window")
+        for options in (("--observe-data-window=2:1",), ("--observe-data-window=1:2",)*2):
+            code, result = run([128, 8, 10000], extra=options)
+            require(code == 1 and result["status"] == "input_error", "Reject invalid data window")
+        image([0x6a28, 0x22, 0x97ed, 0x40f8])
+        code, result = run([8192, 64, 10000], extra=("--observe-data-window=8:8192",))
+        window = result["data_window"]
+        require(code == 0 and len(window["events"]) == window["capacity"] == 256
+                and window["dropped"] > 0, "Data capture reports truncation")
         # Set ASTCR bit 0, then execute consecutive ROM NOPs. The selected
         # profile charges three cycles per fetch; the control charges two.
         image([0xf001, 0x30ed, 0x0000, 0x0000, 0x40f6])
