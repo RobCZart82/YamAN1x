@@ -1,4 +1,12 @@
-## MIDI-válasz két NVRAM-kezdőállapottal — jelölt, 2026-12-29
+## A kimenet előtt beérkező regiszterértékek — jelölt, 2026-12-29
+
+A #526 beolvadt (e0e5f09). Mindkét NVRAM-profilban az 502-es és 504-es
+lépésből nulla érkezett az r77 és r79 regiszterbe a végső szorzás előtt.
+A szorzótényezők és az r92, r94 bemeneti értékei is nullák voltak.
+Következik a szorzótényezők forrásának és az r92, r94 utolsó írásainak
+azonosítása. A hardverhűség és a REAPER-hang még nincs igazolva.
+
+## MIDI-válasz két NVRAM-kezdőállapottal — beolvadt (#526), 2026-12-29
 
 A #525 beolvadt (eba6d05). A 2297ED címen 127-tel indítva a 100-as
 leütés a 0. chip 507-es együtthatóját 32767-ről 430-ra módosította.

@@ -10333,6 +10333,27 @@
       "review": "No automated review, request or thread visible. Cause unknown.",
       "pr_head_checks": "Passed on CI attempt 3",
       "main_checks": "Passed on CI attempt 2"
+    },
+    {
+      "pr": 526,
+      "title": "Compare DSP coefficient and output responses across MIDI controls",
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/526",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "4d21474cda6ce8efe114b2b2036225894074d301",
+      "merge_commit": "e0e5f0935abe2706456b32ca4ad68f69a6fbe01f",
+      "merged_at_utc": "2026-12-29T04:54:52Z",
+      "pr_head_check_runs": [
+        52447469554,
+        52447469545
+      ],
+      "main_check_runs": [
+        52452330394,
+        52452330374
+      ],
+      "review": "No automated review, request or thread visible. Cause unknown.",
+      "pr_head_checks": "Four passed",
+      "main_checks": "Four passed"
     }
   ],
   "pending_changes": [
@@ -16881,7 +16902,7 @@
     "next_probe": "Trace DSP writes and output with idle and MIDI controls for both inputs."
   },
   "midi_nvram_20261229": {
-    "status": "candidate",
+    "status": "merged",
     "base_commit": "eba6d054dd50aaa88c2d179acdd1cc97ff251ce2",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "mame_scope": "Prior idle H8 only",
@@ -16912,5 +16933,48 @@
     "hardware_validated": false,
     "audio_accepted": false,
     "next_probe": "Trace r77 and r79 producers for steps 507 and 509."
+  },
+  "register_delivery_20261229": {
+    "status": "candidate",
+    "base_commit": "e0e5f0935abe2706456b32ca4ad68f69a6fbe01f",
+    "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "mame_scope": "Prior idle H8 only",
+    "slices": [
+      4096,
+      1000000
+    ],
+    "runs": 12,
+    "passes_inclusive": [
+      285000,
+      285600
+    ],
+    "chip": 0,
+    "paths": [
+      {
+        "source": 92,
+        "issue": 502,
+        "register": 77,
+        "delivery": 505,
+        "read": 507
+      },
+      {
+        "source": 94,
+        "issue": 504,
+        "register": 79,
+        "delivery": 507,
+        "read": 509
+      }
+    ],
+    "effective_gains": [
+      0,
+      0
+    ],
+    "source_values": [
+      0,
+      0
+    ],
+    "hardware_validated": false,
+    "audio_accepted": false,
+    "next_probe": "Identify gain sources at 502/504 and last deliveries to r92/r94."
   }
 }

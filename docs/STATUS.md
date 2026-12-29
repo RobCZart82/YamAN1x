@@ -1,4 +1,12 @@
-## MIDI response with two NVRAM inputs — candidate, 2026-12-29
+## Last register deliveries before output — candidate, 2026-12-29
+
+#526 merged at e0e5f09. In both NVRAM profiles, steps 502 and 504
+supplied zero to r77 and r79 before the final products. Both the
+multiplier gains and the r92/r94 inputs were zero. Next identify the
+gain sources at those steps and the last writes supplying r92/r94.
+No hardware or REAPER sound acceptance.
+
+## MIDI response with two NVRAM inputs — merged (#526), 2026-12-29
 
 #525 merged at eba6d05. With synthetic 127 at 2297ED, velocity 100
 changed chip 0 coefficient 507 from 32767 to 430. Both chips remained
