@@ -1,4 +1,36 @@
-## MIDI response with two NVRAM inputs — candidate, 2026-12-29
+## Last register deliveries before output — candidate, 2026-12-29
+
+#526 merged at e0e5f09. In both NVRAM profiles, steps 502 and 504
+supplied zero to r77 and r79 before the final products. Both the
+multiplier gains and the r92/r94 inputs were zero. Next identify the
+gain sources at those steps and the last writes supplying r92/r94.
+No hardware or REAPER sound acceptance.
+
+Four checks passed on #526 and main. No review, request or thread was
+visible. Zero approvals were required. The cause of the missing automated
+review is unknown.
+
+Repeated the twelve #526 runs through cycle 95200000 with chip 0 using
+the interpreter for passes 285000–285600 inclusive. Local taps recorded
+effective operands, decoded selectors and register deliveries. Both slice
+sizes matched per case. Write and sparse output streams also matched #526
+byte for byte. ROM hash unchanged. The pinned MAME reference
+706dbb73281320c54d7c2f16262c1c3786f2be01 covers earlier idle H8 behavior
+only. The DSP observations are specific to the local model.
+
+For each of 601 passes in every case, step 502 used r92 and delivered
+r77 at 505. Step 504 used r94 and delivered r79 at 507. Both products
+had zero gain, zero register input and no addend. Step 507 read r77
+before the r95-based replacement issued at 505 landed at 508. Step 509
+read r79. The last observed chip 0 coefficient uploads for 502 and 504
+were zero after passes 23167 and 23169. Check the multiplier selector
+before attributing effective gain to these uploads.
+
+The synthetic test uses distinct signed inputs, half-scale producers
+and a later nonzero replacement. It checks delayed reads, cell addresses,
+pass boundaries and silence after clearing only the two earlier gains.
+
+## MIDI response with two NVRAM inputs — merged (#526), 2026-12-29
 
 #525 merged at eba6d05. With synthetic 127 at 2297ED, velocity 100
 changed chip 0 coefficient 507 from 32767 to 430. Both chips remained

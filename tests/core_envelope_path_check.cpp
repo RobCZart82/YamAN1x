@@ -111,5 +111,34 @@ int main() {
     if (tail.out[0] != 4 || tail.out[2] != 6 || tail.m[3] != 0) return 13;
     tail.pass();
     if (tail.out[0] || tail.out[2] || tail.m[27] != 0) return 14;
+    // Distinguish the last delivered value from a later pending write.
+    auto path = std::make_unique<yss236_core>();
+    struct Producer { int step, dst, src; };
+    for (auto op : {Producer{502,77,92}, Producer{504,79,94}, Producer{505,77,95}}) {
+        path->prog[op.step][1] = op.dst;
+        path->prog[op.step][3] = 0xc0;
+        path->prog[op.step][4] = 0x8000 | (op.src << 7);
+        path->coef[op.step] = 0x4000;
+    }
+    for (int step : {507, 509}) {
+        path->prog[step][2] = 0xc000 | ((step == 507 ? 3 : 27) << 7);
+        path->prog[step][3] = 0x10c0;
+        path->prog[step][4] = 0x8000 | ((step == 507 ? 77 : 79) << 7);
+        path->coef[step] = 0x4000;
+    }
+    path->prog[4][4] = 0x43;
+    path->prog[70][4] = 0x5b;
+    path->decode_all();
+    path->r[92] = 14;
+    path->r[94] = -18;
+    path->r[95] = 22;
+    path->pass();
+    if (path->r[77] != 11 || path->r[79] != -9) return 15;
+    if (path->m[3] != 7 || path->m[27] != 0) return 16;
+    path->coef[502] = path->coef[504] = 0;
+    path->pass();
+    if (path->out[0] != 7 || path->out[2] != -9 || path->m[3] != 0) return 17;
+    path->pass();
+    if (path->out[0] || path->out[2] || path->r[77] != 11) return 18;
     return 0;
 }
