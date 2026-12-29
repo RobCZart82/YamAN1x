@@ -1,4 +1,13 @@
-## Egyeztetett üresjárati NVRAM-próbák — jelölt, 2026-12-29
+## MIDI-válasz két NVRAM-kezdőállapottal — jelölt, 2026-12-29
+
+A #525 beolvadt (eba6d05). A 2297ED címen 127-tel indítva a 100-as
+leütés a 0. chip 507-es együtthatóját 32767-ről 430-ra módosította.
+A bemenet indulását követő 600 mintában mindkét chip néma maradt.
+Következik az r77 és r79 utolsó írásainak visszakövetése az 507-es
+és 509-es lépéstől mindkét kezdőállapotban. Az alapérték változatlan.
+A hardverhűség és a REAPER-hang még nincs igazolva.
+
+## Egyeztetett üresjárati NVRAM-próbák — beolvadt (#525), 2026-12-29
 
 A #524 beolvadt (726e849). A megfigyelésre bővített MAME kutatási változata
 mindkét helyi eredményt azonos ciklusban írta a 23841A címre. A 127-es
