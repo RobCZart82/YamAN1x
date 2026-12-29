@@ -1,4 +1,13 @@
-## A kimenet előtt beérkező regiszterértékek — jelölt, 2026-12-29
+## Szorzótényezők és bemeneti regiszterek — jelölt, 2026-12-29
+
+A #527 beolvadt (3263d98). Az 502-es és 504-es lépés egyaránt a végig
+nulla t1-et használta. A 466-os és 499-es lépés az r76-ból nullát
+olvasott. A 466-os lépésben a t5 csak 100-as leütési sebességnél tért
+el nullától. Következik a t1 írásainak és a két olvasást megelőző
+utolsó r76-írásoknak a külön vizsgálata. A hardverhűség és a REAPER-hang
+még nincs igazolva.
+
+## A kimenet előtt beérkező regiszterértékek — beolvadt (#527), 2026-12-29
 
 A #526 beolvadt (e0e5f09). Mindkét NVRAM-profilban az 502-es és 504-es
 lépésből nulla érkezett az r77 és r79 regiszterbe a végső szorzás előtt.
