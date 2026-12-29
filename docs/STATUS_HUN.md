@@ -1,4 +1,11 @@
-## Az r76 és a t1 utolsó írásai — jelölt, 2026-12-29
+## Hordozható DSP-diagnosztika — jelölt, 2026-12-29
+
+A #529 beolvadt (1e64ecb). A [mérési útmutató](DSP_DELIVERY.md) alapján
+másik gépen is megismételhető a 12 próba. Következik az m[2] és az
+akkumulátor vizsgálata a 494. lépésnél, majd az r66 és r68 követése
+a 457. és 486. lépésnél. A REAPER-hang még nincs igazolva.
+
+## Az r76 és a t1 utolsó írásai — beolvadt (#529), 2026-12-29
 
 A #528 beolvadt (e92cf62). A 466. és 499. lépésben olvasott két nulla
 külön írásból származott (457 és 486). Az 502. és 504. lépés a 494.

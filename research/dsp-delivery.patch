@@ -1,0 +1,109 @@
+YSS236 core excerpts from third_party/vop3/src/yss236_core.h
+// license:BSD-3-Clause
+// copyright-holders:Wouter van Nifterick
+
+--- a/src/an1x_boot_probe.cpp
++++ b/src/an1x_boot_probe.cpp
+@@ -1,3 +1,4 @@
++#include <cstdlib>
+ #include "sci1_stack_trace.h"
+ #include "an1x_sci_bus.h"
+ #include "an1x_init_write_observer.h"
+@@ -350,7 +351,9 @@
+  bool observe_panel_reads=false;
+  bool observe_tstr=false;CpuContext cpu_context{};std::array<TstrObservation,max_tstr_observations> tstr_observations{};
+  std::size_t tstr_observation_count=0,tstr_observation_dropped=0;
+- Host(std::span<const uint8_t>rom,Sink&s,bool observe=false,std::span<const yamanix::SciCycleTimeline::RxEvent> input={}):sink(s),bus(rom,input,s),observe_tstr(observe){}
++ Host(std::span<const uint8_t>rom,Sink&s,bool observe=false,std::span<const yamanix::SciCycleTimeline::RxEvent> input={}):sink(s),bus(rom,input,s),observe_tstr(observe){
++  if (std::getenv("YAMAN1X_SEED_127")) bus.write_byte(0x2297ed, 127);
++ }
+  void observe_cpu_dispatch(uint32_t pc,uint32_t ppc,uint32_t state,uint32_t substate,uint8_t ccr,uint64_t cpu_cycle){
+   if(observe_sci1_e5_origin&&!sci1_e5_origin.reached()&&state<0x10000&&substate==0){
+    const auto registers=condition_registers();
+--- a/src/vop3_bridge.cpp
++++ b/src/vop3_bridge.cpp
+@@ -1,3 +1,4 @@
++#include <cstdio>
+ #include "vop3_bridge.h"
+ #include "vop3.h"
+ #include "sample_clock.h"
+@@ -22,6 +23,7 @@
+ extern "C" int yamanix_vop3_write(yamanix_vop3 *h, uint32_t chip, uint32_t reg, uint16_t value, uint16_t mask) {
+     if (!h || chip > 1 || reg > 127) return -1;
+     if (mask != 0xffff) return -2;
++    std::fprintf(stderr,"W %u %llu %u %u %u\n",chip,(unsigned long long)h->metrics.sample_passes[chip],reg,value,unsigned(h->chips[chip]->select));
+     try { h->chips[chip]->write(reg, value); ++h->metrics.writes[chip]; return 0; }
+     catch (...) { return -3; }
+ }
+@@ -77,8 +79,15 @@
+     try {
+         h->clock.advance(absolute_ns, 4096, [h]() {
+             for (unsigned chip = 0; chip < 2; ++chip) {
++                trace_pass=chip==0 && h->metrics.sample_passes[chip]>=284999 ? int(h->metrics.sample_passes[chip]+1) : 0;
+                 h->chips[chip]->run();
++                trace_pass=0;
+                 ++h->metrics.sample_passes[chip];
++                unsigned k=0;
++                for(auto x:h->chips[chip]->core.out){
++                    if(x!=0)std::fprintf(stderr,"O %u %llu %u %.17g\n",chip,(unsigned long long)h->metrics.sample_passes[chip],k,double(x));
++                    ++k;
++                }
+             }
+         });
+         return 0;
+--- a/third_party/vop3/src/yss236_core.h
++++ b/third_party/vop3/src/yss236_core.h
+@@ -25,6 +25,8 @@
+ #pragma once
+ 
+ #include <algorithm>
++#include <cstdio>
++inline thread_local int trace_pass = 0;
+ #include <cmath>
+ #include <cstdint>
+ #include <cstring>
+@@ -227,7 +229,7 @@
+ 	void pass()
+ 	{
+ 		m_skip = 0;
+-		if (!jit_pass())
++		if (trace_pass || !jit_pass())
+ 			for (int st = 0; st < STEPS; st++)
+ 				step(st);
+ 		m_nhist = 0;
+@@ -389,6 +391,7 @@
+ 	{
+ 		// t as a 1.15 multiplier of the register value, or the fraction below one delay sample
+ 		// (y * 256 is the delay in samples and the index its floor)
++		if(trace_pass && o.tw && o.tn==1) fprintf(stderr,"I %d %d %d %d %d %.17g\n",trace_pass,st,o.tw,o.tfrac,coef[st],y);
+ 		double const w = y * 256.0;
+ 		double const v = o.tfrac ? (w - std::floor(w)) : (w < -32768.0 ? -32768.0 : 32767.0 < w ? 32767.0 : w) / 32768.0;
+ 		if (o.tw & 2)
+@@ -404,7 +407,10 @@
+ 		{
+ 			pend &q = m_rq[n & 3];
+ 			if (q.reg > 0)
++				{
+ 				r[q.reg] = q.v;
++				if(trace_pass && (q.reg==76)) fprintf(stderr,"L %d %d %d %.17g\n",trace_pass,st,q.reg,q.v);
++			}
+ 			q.reg = -1;
+ 			pend &d = m_dq[n & 3];
+ 			if (d.reg >= 0)
+@@ -412,7 +418,7 @@
+ 			d.reg = -1;
+ 			pend &tq = m_tq[n & 3];
+ 			if (tq.reg >= 0)
+-				t[tq.reg] = tq.v;
++				{t[tq.reg] = tq.v; if(trace_pass && tq.reg==1) fprintf(stderr,"T %d %d %.17g\n",trace_pass,st,tq.v);}
+ 			tq.reg = -1;
+ 		}
+ 
+@@ -508,6 +514,7 @@
+ 		px = x; haspx = hasx; x = xv; hasx = o.sr != 0;
+ 		psrc = src; src = m[o.sm];   // s29: the m operand of ops 4, 5, 7
+ 		double const m2 = o.m2m ? src : xv;
++		if(trace_pass && (st==466||st==499||st==502||st==504||o.dr==76||(o.tw&&o.tn==1))) fprintf(stderr,"P %d %d %d %d %d %d %d %d %d %.17g %.17g %d %d %d %.17g\n",trace_pass,st,o.dr,o.sr,o.sm,o.m2m,o.asel,o.rcopy,cls,g,m2,o.m1,o.t,coef[st],adder(o));
+ 		double const prod = cls == 3 ? m2 : g * m2;
+ 		double const a = adder(o);
+ 		double y = (o.sub ? prod - a : prod + a) * RSCALE[route];   // s12: sel negates the running value

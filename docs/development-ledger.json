@@ -10396,6 +10396,27 @@
       "review": "No automated review, request or thread visible. Cause unknown.",
       "pr_head_checks": "Four passed",
       "main_checks": "Four passed"
+    },
+    {
+      "pr": 529,
+      "title": "Trace separate DSP register writes and test signed t1 delivery",
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/529",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "2fe33420a5114e27c76948cd89d9a1eeb5cb6be4",
+      "merge_commit": "1e64ecbd54b119c06a97e8d8937d1e8ee51b885f",
+      "merged_at_utc": "2026-12-29T10:51:02Z",
+      "pr_head_check_runs": [
+        52489552605,
+        52489552619
+      ],
+      "main_check_runs": [
+        52504767447,
+        52504767376
+      ],
+      "review": "No automated review, request or thread visible. Cause unknown.",
+      "pr_head_checks": "Four passed",
+      "main_checks": "Four passed after two macOS capacity failures"
     }
   ],
   "pending_changes": [
@@ -17051,7 +17072,7 @@
     "next_probe": "Trace t1 and last r76 writes before 466 and 499."
   },
   "shared_deliveries_20261229": {
-    "status": "candidate",
+    "status": "merged",
     "base_commit": "e92cf62c3c90253d987c0ba35067b903023b6351",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "mame_scope": "Earlier idle H8 only",
@@ -17094,6 +17115,18 @@
         504
       ]
     ],
+    "hardware_validated": false,
+    "audio_accepted": false,
+    "next_probe": "Trace m[2] and accumulator before 494, r66 at 457 and r68 at 486."
+  },
+  "portable_dsp_20261229": {
+    "status": "candidate",
+    "base_commit": "1e64ecbd54b119c06a97e8d8937d1e8ee51b885f",
+    "guide": "docs/DSP_DELIVERY.md",
+    "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "mame_scope": "Earlier idle H8 only",
+    "matching_local_logs": 12,
+    "cross_machine_verified": false,
     "hardware_validated": false,
     "audio_accepted": false,
     "next_probe": "Trace m[2] and accumulator before 494, r66 at 457 and r68 at 486."
