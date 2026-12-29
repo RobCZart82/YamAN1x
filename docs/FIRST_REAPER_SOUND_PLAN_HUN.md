@@ -1,4 +1,14 @@
-## A nullázás előtti adatforgalom — jelölt, 2026-12-28
+## A megőrzött bájt és az együttható — jelölt, 2026-12-29
+
+A #523 beolvadt (2deb9e8). Nullákkal indítva a firmware nullát olvasott
+és írt vissza a 2297ED címen. A helyi kontrollpróbában a 127-es kezdőérték
+megmaradt, és a 23841A címre nulla helyett 32767 került. Következik a két
+kezdőállapot összevetése a rögzített MAME-verzión, majd a DSP-írások
+követése MIDI-bemenettel, üresjáratban és nulla leütési sebességgel.
+Az alapérték változatlan. A gyári állapot, a hardverhűség és a hang még
+nincs igazolva.
+
+## A nullázás előtti adatforgalom — beolvadt (#523), 2026-12-28
 
 A #522 (e01286e) után a következő méréshez együtt használható a
 `--observe-data-window=6145236:6145668` és a

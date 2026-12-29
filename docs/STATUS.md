@@ -1,4 +1,13 @@
-## Data accesses before coefficient clears — candidate, 2026-12-28
+## Persistent byte and coefficient value — candidate, 2026-12-29
+
+#523 merged at 2deb9e8. With zero-filled memory the firmware read and
+wrote back zero at 2297ED. A local idle control starting that byte at
+127 retained it and wrote 32767 to 23841A instead of zero. Next compare
+the same two initial images on pinned MAME, then trace the resulting DSP
+writes through MIDI input with idle and zero-velocity controls. Keep the
+default unchanged. Factory state, hardware fidelity and sound remain open.
+
+## Data accesses before coefficient clears — merged (#523), 2026-12-28
 
 After #522 (e01286e), pair `--observe-data-window=6145236:6145668`
 with `--observe-startup-prefix=6145200:6145668` on the same local run.

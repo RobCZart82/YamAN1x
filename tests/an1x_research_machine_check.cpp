@@ -7,6 +7,21 @@ unsigned failures=0;void check(bool b,const char*s){if(!b&&++failures<12)std::fp
 template<class F>void rejects(F f,const char*s){bool bad=false;try{f();}catch(const std::exception&){bad=true;}check(bad,s);}
 std::vector<uint8_t> image(){std::vector<uint8_t>r(0x100000);r[2]=1;std::vector<uint16_t>p{0x7a00,0xff,0xffb1,0xfa00,0x688a,0x0b00,0xfa20,0x688a,0x0b00,0xfaa5,0x688a,0x0b00,0x680b,0xeb7f,0x688b,0x40fe};for(unsigned i=0;i<p.size();++i){r[0x100+2*i]=uint8_t(p[i]>>8);r[0x101+2*i]=uint8_t(p[i]);}return r;}
 int main(){
+ // The odd source byte and its neighbour must survive independently of the copy destination.
+ for(unsigned value : {0u,1u,127u,255u}){
+  auto r=image();Sink sa,sb;Machine a(r,{},sa),b(r,{},sb);
+  check(a.read_byte(0x2297ed)==0,"Fresh source byte");
+  a.write_byte(0x2297ec,0xa5);a.write_byte(0x2297ed,value);a.write_byte(0x2298d5,0x55);
+  a.cold_restart(Policy::preserve);
+  auto bytes=a.nvram_image();
+  check(bytes.at(0x297ec)==0xa5 && bytes.at(0x297ed)==value && bytes.at(0x298d5)==0x55,"Independent saved offsets");
+  a.run(400,10000);
+  for(unsigned i=0;i<400;++i)b.run(1,10000);
+  check(a.cycle()==400 && a.snapshot()==b.snapshot() && sa.txs==sb.txs,"Unrelated saved bytes leave synthetic execution unchanged");
+  check(a.read_byte(0x2297ed)==value,"Source retained through synthetic run");
+  a.cold_restart(Policy::clear);
+  check(a.read_byte(0x2297ec)==0 && a.read_byte(0x2297ed)==0 && a.read_byte(0x2298d5)==0,"Explicit clear resets both locations");
+ }
  for(unsigned cut=0;cut<=400;++cut){auto r=image();Sink sa,sb;Machine a(r,{},sa),b(r,{},sb);a.run(int(cut),10000);a.write_byte(0x200000,0x5a);a.write_byte(0xfffd10,0xa5);a.write_byte(0xfffff2,1);a.write_byte(0xfffff5,0xff);auto saved=a.nvram_image();a.cold_restart(Policy::preserve);check(a.generation()==1&&a.cycle()==0&&!a.failed()&&a.nvram_image()==saved,"401 mid-instruction/debt/peripheral restarts preserve NVRAM and zero time");check(a.snapshot()==b.snapshot()&&a.read_byte(0xfffd10)==0&&a.read_byte(0xfffff2)==9&&a.read_byte(0xfffff5)==0&&a.read_byte(0xffffb1)==0xff,"Fresh CPU/internalRAM/SYSCR/IRQ/SCI state before execution");sa.txs.clear();a.run(400,10000);b.run(400,10000);check(a.snapshot()==b.snapshot()&&sa.txs==sb.txs,"401 restarted CPU and wire histories match independent fresh epoch");}
  {auto r=image();Sink s;Machine m(r,{},s);for(unsigned i=0;i<262144;++i)m.write_byte(0x200000+i,uint8_t((i*37)^0x5a));auto saved=m.nvram_image();for(unsigned n=0;n<8;++n){m.cold_restart(Policy::preserve);check(m.nvram_image()==saved&&m.generation()==n+1,"Complete256KiB NVRAM retained across repeated epochs");}m.cold_restart(Policy::clear);auto zero=m.nvram_image();check(std::all_of(zero.begin(),zero.end(),[](auto b){return b==0;}),"Explicit clear discards all NVRAM");}
  {auto r=image();Sink s;Machine m(r,{},s);m.run(31,1000);auto before=m.snapshot();auto gen=m.generation();std::vector<Machine::RxEvent>bad{{2,0,false},{1,0,true}};rejects([&]{m.cold_restart(Policy::clear,bad);},"Unsorted replacement input rejected before swap");check(m.snapshot()==before&&m.generation()==gen&&m.cycle()==31&&!m.failed(),"Invalid restart preserves old live epoch");rejects([&]{m.cold_restart(Policy(99));},"Unknown NVRAM policy rejected");m.run(369,10000);}
