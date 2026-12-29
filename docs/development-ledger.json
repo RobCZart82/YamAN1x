@@ -10291,6 +10291,27 @@
       "review": "No review or request visible. Cause unknown.",
       "pr_head_checks": "Passed",
       "main_checks": "Passed"
+    },
+    {
+      "pr": 524,
+      "title": "Check persistent byte isolation and trace its effect on a DSP coefficient",
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/524",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "cf71b92698af972dbc290e5b80507a4f3ccb6c18",
+      "merge_commit": "726e84953522eacff5a860e0846ece91c0d5e827",
+      "merged_at_utc": "2026-12-29T01:14:55Z",
+      "pr_head_check_runs": [
+        52415580207,
+        52415580200
+      ],
+      "main_check_runs": [
+        52423535282,
+        52423535285
+      ],
+      "review": "No automated review, request or thread visible. Cause unknown.",
+      "pr_head_checks": "Passed after macOS capacity retry",
+      "main_checks": "Passed"
     }
   ],
   "pending_changes": [
@@ -16787,7 +16808,7 @@
     "next_probe": "Trace source processing and compare NVRAM initial conditions with MAME."
   },
   "nvram_control_20261229": {
-    "status": "candidate",
+    "status": "merged",
     "base_commit": "2deb9e89238afe7c61adfb44f89d961befce003b",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "mame_scope": "NVRAM source only",
@@ -16806,5 +16827,36 @@
     "hardware_validated": false,
     "audio_accepted": false,
     "next_probe": "Compare matched initial NVRAM on pinned MAME before tracing DSP writes."
+  },
+  "matched_idle_20261229": {
+    "status": "candidate",
+    "base_commit": "726e84953522eacff5a860e0846ece91c0d5e827",
+    "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "mame_scope": "Instrumented idle H8 research build, DMS absent",
+    "dispatches_per_input": 78,
+    "window": [
+      6145200,
+      6145668
+    ],
+    "slices": [
+      4096,
+      1000000
+    ],
+    "destination": "23841A",
+    "controls": [
+      {
+        "initial": 0,
+        "word": 0,
+        "cycle": 8253254
+      },
+      {
+        "initial": 127,
+        "word": 32767,
+        "cycle": 8253724
+      }
+    ],
+    "hardware_validated": false,
+    "audio_accepted": false,
+    "next_probe": "Trace DSP writes and output with idle and MIDI controls for both inputs."
   }
 }

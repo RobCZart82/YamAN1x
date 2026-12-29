@@ -1,4 +1,12 @@
-## Persistent byte and coefficient value — candidate, 2026-12-29
+## Matched idle NVRAM controls — candidate, 2026-12-29
+
+#524 merged at 726e849. The instrumented MAME research build reproduced
+both local results at 23841A, including write cycles. The synthetic 127
+input is not a factory setting. Next trace DSP writes and output for both
+inputs with idle, velocity zero and velocity 100. Keep defaults unchanged.
+Hardware fidelity and audible REAPER output remain unverified.
+
+## Persistent byte and coefficient value — merged (#524), 2026-12-29
 
 #523 merged at 2deb9e8. With zero-filled memory the firmware read and
 wrote back zero at 2297ED. A local idle control starting that byte at

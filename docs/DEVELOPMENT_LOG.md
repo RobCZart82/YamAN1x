@@ -1,4 +1,42 @@
-## Persistent byte and coefficient value — candidate, 2026-12-29
+## Matched idle NVRAM controls — candidate, 2026-12-29
+
+#524 merged at 726e849. The instrumented MAME research build reproduced
+both local results at 23841A, including write cycles. The synthetic 127
+input is not a factory setting. Next trace DSP writes and output for both
+inputs with idle, velocity zero and velocity 100. Keep defaults unchanged.
+Hardware fidelity and audible REAPER output remain unverified.
+
+All four checks passed on #524 and main. Only the cancelled macOS
+job was requested again after hosted capacity failure. No automated
+review, request or thread was visible. Zero approvals were required.
+
+Local MAME 706dbb73281320c54d7c2f16262c1c3786f2be01 with research driver,
+H8 observers and headless patches, executable SHA256
+ffc700c4f319a1ea1ae2dc1ca506263a292c1628b4dd2e2f656cea89758c4d0e.
+This checks the original H8 execution with experimental peripherals.
+Use local 1.04 swap16, 16 MHz, no MIDI, default low ADC, idle panel,
+YAMANIX_DMS_BOARD=absent (P9 high), firmware-contract and assumed-48k
+with the local bridge. Installed DMS moved the 2298D5 initialization
+358 cycles earlier and was excluded. Run one second with -nonvram_save,
+-autoboot_delay 0 and -log. The local autoboot observer reads the two
+initial bytes at 2297EC and installs program-space read/write taps on
+word pairs at 2297EC, 2298D4 and 23841A. Record only masked values,
+address, operation and time within 6145200–8253780 inclusive.
+Use separate 262144-byte zero-filled an1x/nvram files. In the second
+set only file offset 297EC hex to 127 on this little-endian MAME build.
+Offset 297ED instead affected the neighbouring byte. Check initial CPU
+bytes 00 00 or 00 7F before comparing. Native offsets use CPU order.
+
+YAMANIX_BOOT_CPU_WINDOW=6145200:6145668 matched all 78 dispatches
+(PC, opcode, CCR and CPU cycle) per input against both #524 slice sizes.
+The low lane at 2297EC retained 0 or 127 at 6145236 and 6145668.
+The copy read at 7997392 and wrote 2298D5 at 7997402. A second window
+8253200:8253780 showed 04B73C with CCR E5 continuing at 04B814 for
+zero and E1 continuing at 04B740 for 127. Writes to 23841A were
+0 at 8253254 and 32767 at 8253724 respectively. Tap times use rounded
+machine seconds times 16 MHz. Agreement covers these observations only.
+
+## Persistent byte and coefficient value — merged (#524), 2026-12-29
 
 #523 merged at 2deb9e8. With zero-filled memory the firmware read and
 wrote back zero at 2297ED. A local idle control starting that byte at
