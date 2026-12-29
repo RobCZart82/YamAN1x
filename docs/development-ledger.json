@@ -10375,6 +10375,27 @@
       "review": "No automated review, request or thread visible. Cause unknown.",
       "pr_head_checks": "Passed on CI attempt 2",
       "main_checks": "Passed on CI attempt 3"
+    },
+    {
+      "pr": 528,
+      "title": "Identify DSP gain selectors and shared register inputs",
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/528",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "4c782f3488c4d81980313ad06082a5269ba356ba",
+      "merge_commit": "e92cf62c3c90253d987c0ba35067b903023b6351",
+      "merged_at_utc": "2026-12-29T08:34:54Z",
+      "pr_head_check_runs": [
+        52477028528,
+        52477028495
+      ],
+      "main_check_runs": [
+        52482833322,
+        52482833268
+      ],
+      "review": "No automated review, request or thread visible. Cause unknown.",
+      "pr_head_checks": "Four passed",
+      "main_checks": "Four passed"
     }
   ],
   "pending_changes": [
@@ -16999,7 +17020,7 @@
     "next_probe": "Identify gain sources at 502/504 and last deliveries to r92/r94."
   },
   "gain_selection_20261229": {
-    "status": "candidate",
+    "status": "merged",
     "base_commit": "3263d987c5e532a11828049453849a3b9607af10",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "mame_scope": "Earlier idle H8 only",
@@ -17028,5 +17049,53 @@
     "hardware_validated": false,
     "audio_accepted": false,
     "next_probe": "Trace t1 and last r76 writes before 466 and 499."
+  },
+  "shared_deliveries_20261229": {
+    "status": "candidate",
+    "base_commit": "e92cf62c3c90253d987c0ba35067b903023b6351",
+    "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "mame_scope": "Earlier idle H8 only",
+    "slices": [
+      4096,
+      1000000
+    ],
+    "runs": 12,
+    "passes_inclusive": [
+      285000,
+      285600
+    ],
+    "chip": 0,
+    "zero_r76_issue_delivery_read": [
+      [
+        457,
+        460,
+        466
+      ],
+      [
+        486,
+        489,
+        499
+      ]
+    ],
+    "zero_t1_issue_delivery_read": [
+      [
+        461,
+        464,
+        486
+      ],
+      [
+        494,
+        497,
+        502
+      ],
+      [
+        494,
+        497,
+        504
+      ]
+    ],
+    "hardware_validated": false,
+    "audio_accepted": false,
+    "next_probe": "Trace m[2] and accumulator before 494, r66 at 457 and r68 at 486."
   }
 }

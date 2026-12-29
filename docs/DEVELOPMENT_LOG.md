@@ -1,4 +1,25 @@
-## Gain selection and register inputs — candidate, 2026-12-29
+## Last writes to r76 and t1 — candidate, 2026-12-29
+
+#528 merged at e92cf62. The zero reads of r76 at steps 466 and 499
+came from different writes (457 and 486). Step 494 supplied zero to
+t1 for both 502 and 504. Next trace m[2] and the accumulator entering
+494, then r66 at 457 and r68 at 486. Hardware and REAPER sound remain unverified.
+
+All four checks passed on #528 and main. No review, request or thread was
+visible. Zero approvals were required. The cause of the missing review is unknown.
+
+Repeated the twelve #528 runs through cycle 95200000 with an unchanged
+local ROM hash. Chip 0 interpreter traces matched across slice sizes
+for each case, including all passes 285000–285600. Writes and sparse
+output matched #526. The r76 writes became visible at 460 and 489.
+The write at 498 arrived at 501, after the second read. The fractional
+t1 write at 461 arrived at 464 for step 486. The result at 494 used
+zero m[2] and a zero addend and reached t1 at 497. These zeros apply
+only to the sampled reads. A synthetic test isolates the signed result
+path with a zero addend and checks old and new gains at 496 and 497
+across two passes. Pinned MAME covers earlier idle H8 behavior only.
+
+## Gain selection and register inputs — merged (#528), 2026-12-29
 
 #527 merged at 3263d98. Steps 502 and 504 both used t1, which stayed
 zero. Steps 466 and 499 both read zero from r76. Only velocity 100

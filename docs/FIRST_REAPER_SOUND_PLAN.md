@@ -1,4 +1,11 @@
-## Gain selection and register inputs — candidate, 2026-12-29
+## Last writes to r76 and t1 — candidate, 2026-12-29
+
+#528 merged at e92cf62. The zero reads of r76 at steps 466 and 499
+came from different writes (457 and 486). Step 494 supplied zero to
+t1 for both 502 and 504. Next trace m[2] and the accumulator entering
+494, then r66 at 457 and r68 at 486. Hardware and REAPER sound remain unverified.
+
+## Gain selection and register inputs — merged (#528), 2026-12-29
 
 #527 merged at 3263d98. Steps 502 and 504 both used t1, which stayed
 zero. Steps 466 and 499 both read zero from r76. Only velocity 100
