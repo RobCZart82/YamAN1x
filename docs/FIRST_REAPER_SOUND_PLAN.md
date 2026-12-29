@@ -1,4 +1,10 @@
-## Last writes to r76 and t1 — candidate, 2026-12-29
+## Portable DSP diagnostics — candidate, 2026-12-29
+
+#529 merged at 1e64ecb. Use the [capture guide](DSP_DELIVERY.md) to
+repeat the twelve runs before tracing m[2] and the accumulator at 494,
+then r66 at 457 and r68 at 486. REAPER sound remains unverified.
+
+## Last writes to r76 and t1 — merged (#529), 2026-12-29
 
 #528 merged at e92cf62. The zero reads of r76 at steps 466 and 499
 came from different writes (457 and 486). Step 494 supplied zero to

@@ -33,6 +33,13 @@
           ]
         },
         {
+          "path": "research/dsp-delivery.patch",
+          "required_notices": [
+            "// license:BSD-3-Clause",
+            "// copyright-holders:Wouter van Nifterick"
+          ]
+        },
+        {
           "path": "third_party/vop3/src/yss236_core.h",
           "required_notices": [
             "// license:BSD-3-Clause",
