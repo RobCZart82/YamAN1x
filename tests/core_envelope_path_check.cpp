@@ -161,5 +161,26 @@ int main() {
     gains->coef[502] = 0;
     gains->pass();
     if (gains->r[60] || gains->r[61] != -4 || gains->r[62] || gains->r[63] != -2) return 21;
+    // Step 494 writes -16 from m[2], scaled to -16/128 in t1.
+    // Read one step before delivery and again on the delivery step.
+    auto delivery = std::make_unique<yss236_core>();
+    delivery->prog[494][1] = 0x1100;
+    delivery->prog[494][3] = 0x1c0;
+    delivery->prog[494][4] = 0x8002;
+    delivery->coef[494] = 0x8000;
+    for (int step : {496, 497}) {
+        delivery->prog[step][1] = 90 + (step - 496);
+        delivery->prog[step][3] = 0xd1;
+        delivery->prog[step][4] = 0x8000 | (76 << 7);
+    }
+    delivery->decode_all();
+    delivery->m[2] = 16;
+    delivery->r[76] = 32;
+    delivery->t[1] = 0.25;
+    delivery->pass();
+    if (delivery->r[90] != 8 || delivery->r[91] != -4) return 22;
+    delivery->m[2] = 0;
+    delivery->pass();
+    if (delivery->r[90] != -4 || delivery->r[91] != 0) return 23;
     return 0;
 }

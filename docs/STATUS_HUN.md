@@ -1,4 +1,12 @@
-## Szorzótényezők és bemeneti regiszterek — jelölt, 2026-12-29
+## Az r76 és a t1 utolsó írásai — jelölt, 2026-12-29
+
+A #528 beolvadt (e92cf62). A 466. és 499. lépésben olvasott két nulla
+külön írásból származott (457 és 486). Az 502. és 504. lépés a 494.
+lépésből kapott nullát a t1-en keresztül. Következik az m[2] és az
+akkumulátor vizsgálata a 494. lépés előtt, majd az r66 és r68 követése
+a 457. és 486. lépésnél. A hardverhűség és a REAPER-hang még nincs igazolva.
+
+## Szorzótényezők és bemeneti regiszterek — beolvadt (#528), 2026-12-29
 
 A #527 beolvadt (3263d98). Az 502-es és 504-es lépés egyaránt a végig
 nulla t1-et használta. A 466-os és 499-es lépés az r76-ból nullát
