@@ -19,6 +19,17 @@ static std::vector<uint8_t> image(const std::vector<uint16_t>& code){std::vector
  for(unsigned i=0;i<code.size();++i){r[0x100+2*i]=uint8_t(code[i]>>8);r[0x101+2*i]=uint8_t(code[i]);}return r;}
 int main(){
  std::vector<uint8_t> rom(Map::rom_size);for(unsigned i=0;i<rom.size();++i)rom[i]=uint8_t((i*73)^(i>>8));
+ // Native persistence uses CPU byte order even on a little-endian host.
+ {
+  Map memory(rom);
+  std::vector<uint8_t> bytes(0x40000);
+  bytes[0x297ec]=0x35;bytes[0x297ed]=0x7f;
+  memory.load_nvram(bytes);
+  check(memory.read_word(0x2297ec)==0x357f && memory.read_byte(0x2297ed)==127,"Odd source byte is the low lane");
+  memory.write_word(0x23841a,0x7fff);
+  bytes[0x3841a]=0x7f;bytes[0x3841b]=0xff;
+  check(memory.nvram_image()==bytes,"Coefficient export retains source and byte order");
+ }
  Map a(rom),b(rom);for(unsigned i=0;i<rom.size();++i)check(a.read_byte(i)==rom[i],"All logical ROM bytes retained");
  for(unsigned i=0;i<rom.size();i+=2)check(a.read_instruction_word(i)==uint16_t((uint16_t(rom[i])<<8)|rom[i+1]),"Big endian instruction word for all ROM pairs");
  rom[0]^=255;check(a.read_byte(0)!=rom[0],"ROM owned snapshot isolated from caller mutation");

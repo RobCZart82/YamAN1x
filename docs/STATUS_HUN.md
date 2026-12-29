@@ -1,4 +1,13 @@
-## A megőrzött bájt és az együttható — jelölt, 2026-12-29
+## Egyeztetett üresjárati NVRAM-próbák — jelölt, 2026-12-29
+
+A #524 beolvadt (726e849). A megfigyelésre bővített MAME kutatási változata
+mindkét helyi eredményt azonos ciklusban írta a 23841A címre. A 127-es
+próbaérték gyári eredete nem igazolt. Következik a DSP-írások és a kimenet
+vizsgálata mindkét kezdőállapottal üresjáratban, majd 0 és 100 leütési
+sebességgel. Az alapérték változatlan. A hardverhűség és a REAPER-ben
+hallható hang továbbra is nyitott kérdés.
+
+## A megőrzött bájt és az együttható — beolvadt (#524), 2026-12-29
 
 A #523 beolvadt (2deb9e8). Nullákkal indítva a firmware nullát olvasott
 és írt vissza a 2297ED címen. A helyi kontrollpróbában a 127-es kezdőérték
