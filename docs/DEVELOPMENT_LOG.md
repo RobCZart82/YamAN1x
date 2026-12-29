@@ -1,4 +1,40 @@
-## Data accesses before coefficient clears — candidate, 2026-12-28
+## Persistent byte and coefficient value — candidate, 2026-12-29
+
+#523 merged at 2deb9e8. With zero-filled memory the firmware read and
+wrote back zero at 2297ED. A local idle control starting that byte at
+127 retained it and wrote 32767 to 23841A instead of zero. Next compare
+the same two initial images on pinned MAME, then trace the resulting DSP
+writes through MIDI input with idle and zero-velocity controls. Keep the
+default unchanged. Factory state, hardware fidelity and sound remain open.
+
+All four #522 and five #523 checks passed on each PR and corresponding
+main commit. Codex reported a review usage limit on #522. No review or
+review request was visible for #523. Its cause is unknown.
+
+On #523 with the #522 firmware and inputs, both 4096 and 1000000 cycle
+slices reached 95200000 for all three profiles. All six captures matched
+(78 dispatches from 6145200, 72 data events from 6145236, through
+6145668 inclusive, no drops). PC 03C56C read zero at 6145236 and
+03C7A2 returned zero to the same byte at 6145668.
+
+For a separate idle control, write 127 to bus address 2297ED once in
+the local probe Host constructor after bus creation, before CPU execution.
+Run to 8300000 without the later IRQ observer. Both slice sizes agreed
+with no drops in paired windows. The same read and write retained 127.
+The copy read 127 at 7997392 and wrote it to 2298D5 at 7997402.
+At 8253306 PC 04B738 read 127. PC 04B73C had Z clear and continued at
+04B740. Compare by destination because execution shifted. PC 04B80A
+wrote 32767 at 23841A at 8253724 versus the #522 zero at 8253254.
+The ROM hash stayed unchanged. This synthetic input is not a factory dump.
+
+MAME 706dbb73281320c54d7c2f16262c1c3786f2be01 src/mame/yamaha/yman1x.cpp
+maps 200000–23FFFF with DEFAULT_ALL_0. src/devices/machine/nvram.cpp
+requires a full-length saved read. This is a source comparison only.
+The ROM-free lifecycle test checks source offset 297ED, its neighbour,
+the independent destination, cold preservation, explicit clearing and
+400 cycles of unrelated synthetic execution against one-cycle slices.
+
+## Data accesses before coefficient clears — merged (#523), 2026-12-28
 
 After #522 (e01286e), pair `--observe-data-window=6145236:6145668`
 with `--observe-startup-prefix=6145200:6145668` on the same local run.

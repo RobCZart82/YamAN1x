@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_date": "2026-12-20",
+  "recorded_date": "2026-12-29",
   "display_timezone": "Europe/Budapest",
   "source": "GitHub merged pull-request metadata and checks, verified against main Git history; local read-only firmware diagnostics",
   "baseline_commit": "a358538ae009ceda963518144b3f3dcbbaf36c7f",
@@ -10247,6 +10247,50 @@
       "pr_head_checks": "Four passed on exact head.",
       "main_checks": "CI passed on attempt 3 after macOS capacity cancellation. MSan passed.",
       "review": "Codex completed without findings on the PR head. Zero threads."
+    },
+    {
+      "pr": 522,
+      "title": "Trace indexed byte copy before DSP coefficient clears",
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/522",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "cd37ac3912dd57be829f1b2d55f6a61f789f15a7",
+      "merge_commit": "e01286e7f29f8c5d99d7b1447b913bd16dfdbd55",
+      "merged_at_utc": "2026-12-25T09:11:54Z",
+      "pr_head_check_runs": [
+        51108463579,
+        51108463670
+      ],
+      "main_check_runs": [
+        51760915926,
+        51760915938
+      ],
+      "review": "Codex reported review usage limit. No inline threads observed.",
+      "pr_head_checks": "Passed",
+      "main_checks": "Passed"
+    },
+    {
+      "pr": 523,
+      "title": "Observe bounded H8 data accesses before DSP coefficient clears",
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/523",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "29482bb61902e0168e10d8adae237bbc1df0524b",
+      "merge_commit": "2deb9e89238afe7c61adfb44f89d961befce003b",
+      "merged_at_utc": "2026-12-28T06:22:10Z",
+      "pr_head_check_runs": [
+        52235258473,
+        52235258362,
+        52235258407
+      ],
+      "main_check_runs": [
+        52238802193,
+        52238802264,
+        52238802180
+      ],
+      "review": "No review or request visible. Cause unknown.",
+      "pr_head_checks": "Passed",
+      "main_checks": "Passed"
     }
   ],
   "pending_changes": [
@@ -16713,7 +16757,7 @@
     "next_probe": "Trace source at 045452 versus 057350 and verify dependency at 04B81E"
   },
   "coefficient_copy_20261222": {
-    "status": "candidate",
+    "status": "merged",
     "base_commit": "56283a074d87ba0975e3d06c08cf6b68dbb340e4",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "mame_scope": "Original H8 source only",
@@ -16741,5 +16785,26 @@
     "hardware_validated": false,
     "audio_accepted": false,
     "next_probe": "Trace source processing and compare NVRAM initial conditions with MAME."
+  },
+  "nvram_control_20261229": {
+    "status": "candidate",
+    "base_commit": "2deb9e89238afe7c61adfb44f89d961befce003b",
+    "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "mame_scope": "NVRAM source only",
+    "slices": [
+      4096,
+      1000000
+    ],
+    "source": "2297ED",
+    "read_cycle": 6145236,
+    "write_cycle": 6145668,
+    "baseline_value": 0,
+    "synthetic_idle_value": 127,
+    "destination": "23841A",
+    "synthetic_word": 32767,
+    "synthetic_cycle": 8253724,
+    "hardware_validated": false,
+    "audio_accepted": false,
+    "next_probe": "Compare matched initial NVRAM on pinned MAME before tracing DSP writes."
   }
 }
