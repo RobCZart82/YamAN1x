@@ -10354,6 +10354,27 @@
       "review": "No automated review, request or thread visible. Cause unknown.",
       "pr_head_checks": "Four passed",
       "main_checks": "Four passed"
+    },
+    {
+      "pr": 527,
+      "title": "Trace last register deliveries before DSP output products",
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/527",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "fc545100f2dde73bfdf72f631d740d9037b4d375",
+      "merge_commit": "3263d987c5e532a11828049453849a3b9607af10",
+      "merged_at_utc": "2026-12-29T06:30:46Z",
+      "pr_head_check_runs": [
+        52457765400,
+        52457765398
+      ],
+      "main_check_runs": [
+        52464946213,
+        52464946214
+      ],
+      "review": "No automated review, request or thread visible. Cause unknown.",
+      "pr_head_checks": "Passed on CI attempt 2",
+      "main_checks": "Passed on CI attempt 3"
     }
   ],
   "pending_changes": [
@@ -16935,7 +16956,7 @@
     "next_probe": "Trace r77 and r79 producers for steps 507 and 509."
   },
   "register_delivery_20261229": {
-    "status": "candidate",
+    "status": "merged",
     "base_commit": "e0e5f0935abe2706456b32ca4ad68f69a6fbe01f",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "mame_scope": "Prior idle H8 only",
@@ -16976,5 +16997,36 @@
     "hardware_validated": false,
     "audio_accepted": false,
     "next_probe": "Identify gain sources at 502/504 and last deliveries to r92/r94."
+  },
+  "gain_selection_20261229": {
+    "status": "candidate",
+    "base_commit": "3263d987c5e532a11828049453849a3b9607af10",
+    "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "mame_scope": "Earlier idle H8 only",
+    "slices": [
+      4096,
+      1000000
+    ],
+    "runs": 12,
+    "passes_inclusive": [
+      285000,
+      285600
+    ],
+    "chip": 0,
+    "zero_t1_steps": [
+      502,
+      504
+    ],
+    "zero_r76_steps": [
+      466,
+      499
+    ],
+    "velocity100_first_nonzero_t5_at_466": {
+      "0": 285158,
+      "127": 285140
+    },
+    "hardware_validated": false,
+    "audio_accepted": false,
+    "next_probe": "Trace t1 and last r76 writes before 466 and 499."
   }
 }

@@ -1,4 +1,12 @@
-## Last register deliveries before output — candidate, 2026-12-29
+## Gain selection and register inputs — candidate, 2026-12-29
+
+#527 merged at 3263d98. Steps 502 and 504 both used t1, which stayed
+zero. Steps 466 and 499 both read zero from r76. Only velocity 100
+produced a nonzero t5 gain at step 466. Next trace t1 deliveries and
+the last r76 write before each read separately. No hardware or REAPER
+sound acceptance.
+
+## Last register deliveries before output — merged (#527), 2026-12-29
 
 #526 merged at e0e5f09. In both NVRAM profiles, steps 502 and 504
 supplied zero to r77 and r79 before the final products. Both the

@@ -140,5 +140,26 @@ int main() {
     if (path->out[0] != 7 || path->out[2] != -9 || path->m[3] != 0) return 17;
     path->pass();
     if (path->out[0] || path->out[2] || path->r[77] != 11) return 18;
+    // Separate signed coefficient gains from both banks of t registers.
+    // The same low selector bits must not redirect a coefficient read.
+    auto gains = std::make_unique<yss236_core>();
+    for (int selector = 0; selector < 4; ++selector) {
+        const int step = 502 + selector;
+        gains->prog[step][1] = 60 + selector;
+        gains->prog[step][3] = 0xc0 | (selector << 3) | 3;
+        gains->prog[step][4] = 0x8000 | (92 << 7);
+        gains->coef[step] = 0xe000;
+    }
+    gains->decode_all();
+    gains->r[92] = 16;
+    gains->t[3] = 0.5;
+    gains->t[11] = -0.125;
+    gains->pass();
+    if (gains->r[60] != -4 || gains->r[61] != -4) return 19;
+    if (gains->r[62] != 8 || gains->r[63] != -2) return 20;
+    gains->t[3] = 0;
+    gains->coef[502] = 0;
+    gains->pass();
+    if (gains->r[60] || gains->r[61] != -4 || gains->r[62] || gains->r[63] != -2) return 21;
     return 0;
 }

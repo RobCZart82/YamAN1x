@@ -1,4 +1,36 @@
-## Last register deliveries before output — candidate, 2026-12-29
+## Gain selection and register inputs — candidate, 2026-12-29
+
+#527 merged at 3263d98. Steps 502 and 504 both used t1, which stayed
+zero. Steps 466 and 499 both read zero from r76. Only velocity 100
+produced a nonzero t5 gain at step 466. Next trace t1 deliveries and
+the last r76 write before each read separately. No hardware or REAPER
+sound acceptance.
+
+All four checks passed on #527 and main after macOS capacity retries.
+No review, request or thread was visible. Zero approvals were required.
+The cause of the missing automated review is unknown.
+
+Repeated all twelve #527 runs to cycle 95200000 with unchanged local ROM
+hash and chip 0 interpreter observations for passes 285000–285600.
+Both slice sizes matched per case. Writes and sparse output matched #526
+byte for byte. Pinned MAME 706dbb73281320c54d7c2f16262c1c3786f2be01
+covers the earlier idle H8 comparison only. The gain results describe
+the local DSP model.
+
+Both final register producers at 502 and 504 used multiplier selector 2
+and index 1. Their gain came from t1, so the prior zero coefficient
+uploads alone do not explain it. Step 466 multiplied r76 by t5 and
+delivered zero to r92 at 469. Step 499 multiplied r76 by t11 and
+delivered zero to r94 at 502. Both r76 reads and t11 were zero throughout.
+With velocity 100 the first nonzero t5 observation at 466 was pass
+285158 for initial byte 0 and 285140 for 127 (443 and 461 nonzero
+observations respectively). Both idle and zero velocity stayed at zero.
+
+The synthetic test keeps the index fixed while varying all four selectors.
+It checks signed coefficient scaling, both t banks and independent changes
+across two passes. No runtime defaults changed.
+
+## Last register deliveries before output — merged (#527), 2026-12-29
 
 #526 merged at e0e5f09. In both NVRAM profiles, steps 502 and 504
 supplied zero to r77 and r79 before the final products. Both the
