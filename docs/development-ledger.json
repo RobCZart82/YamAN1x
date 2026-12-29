@@ -10312,6 +10312,27 @@
       "review": "No automated review, request or thread visible. Cause unknown.",
       "pr_head_checks": "Passed after macOS capacity retry",
       "main_checks": "Passed"
+    },
+    {
+      "pr": 525,
+      "title": "Compare idle coefficient writes with pinned MAME research build",
+      "url": "https://github.com/RobCZart82/YamAN1x/pull/525",
+      "kind": "research",
+      "status": "merged",
+      "head_commit": "6b556ff8afb669e1026b0e26530078d6f0d2848f",
+      "merge_commit": "eba6d054dd50aaa88c2d179acdd1cc97ff251ce2",
+      "merged_at_utc": "2026-12-29T03:14:55Z",
+      "pr_head_check_runs": [
+        52429250805,
+        52429250810
+      ],
+      "main_check_runs": [
+        52439440472,
+        52439440440
+      ],
+      "review": "No automated review, request or thread visible. Cause unknown.",
+      "pr_head_checks": "Passed on CI attempt 3",
+      "main_checks": "Passed on CI attempt 2"
     }
   ],
   "pending_changes": [
@@ -16829,7 +16850,7 @@
     "next_probe": "Compare matched initial NVRAM on pinned MAME before tracing DSP writes."
   },
   "matched_idle_20261229": {
-    "status": "candidate",
+    "status": "merged",
     "base_commit": "726e84953522eacff5a860e0846ece91c0d5e827",
     "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
     "mame_scope": "Instrumented idle H8 research build, DMS absent",
@@ -16858,5 +16879,38 @@
     "hardware_validated": false,
     "audio_accepted": false,
     "next_probe": "Trace DSP writes and output with idle and MIDI controls for both inputs."
+  },
+  "midi_nvram_20261229": {
+    "status": "candidate",
+    "base_commit": "eba6d054dd50aaa88c2d179acdd1cc97ff251ce2",
+    "mame_source": "706dbb73281320c54d7c2f16262c1c3786f2be01",
+    "mame_scope": "Prior idle H8 only",
+    "slices": [
+      4096,
+      1000000
+    ],
+    "profiles": [
+      "idle",
+      "RXD1 velocity zero",
+      "RXD1 velocity 100"
+    ],
+    "passes_per_chip": 285600,
+    "post_input_passes": 600,
+    "nonzero_post_input_slots": 0,
+    "velocity100_coefficient_507": [
+      {
+        "initial": 0,
+        "after_pass": 285151,
+        "value": 0
+      },
+      {
+        "initial": 127,
+        "after_pass": 285133,
+        "value": 430
+      }
+    ],
+    "hardware_validated": false,
+    "audio_accepted": false,
+    "next_probe": "Trace r77 and r79 producers for steps 507 and 509."
   }
 }

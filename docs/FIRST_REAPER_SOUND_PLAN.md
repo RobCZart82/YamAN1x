@@ -1,4 +1,12 @@
-## Matched idle NVRAM controls — candidate, 2026-12-29
+## MIDI response with two NVRAM inputs — candidate, 2026-12-29
+
+#525 merged at eba6d05. With synthetic 127 at 2297ED, velocity 100
+changed chip 0 coefficient 507 from 32767 to 430. Both chips remained
+silent for the 600 passes after input began. Next trace r77 and r79
+at steps 507 and 509 back to their last producers under both inputs.
+Keep defaults unchanged. Hardware and REAPER sound remain unverified.
+
+## Matched idle NVRAM controls — merged (#525), 2026-12-29
 
 #524 merged at 726e849. The instrumented MAME research build reproduced
 both local results at 23841A, including write cycles. The synthetic 127

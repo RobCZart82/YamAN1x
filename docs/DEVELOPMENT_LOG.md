@@ -1,4 +1,40 @@
-## Matched idle NVRAM controls — candidate, 2026-12-29
+## MIDI response with two NVRAM inputs — candidate, 2026-12-29
+
+#525 merged at eba6d05. With synthetic 127 at 2297ED, velocity 100
+changed chip 0 coefficient 507 from 32767 to 430. Both chips remained
+silent for the 600 passes after input began. Next trace r77 and r79
+at steps 507 and 509 back to their last producers under both inputs.
+Keep defaults unchanged. Hardware and REAPER sound remain unverified.
+
+All four checks passed on #525 and main after macOS capacity retries.
+No review, request or thread was visible. Zero approvals were required.
+The cause of the missing automated review is unknown.
+
+Repeated #524 native controls with local 1.04 swap16, 16 MHz, fixed
+two-cycle bus, idle panel, ADC zeros, assumed 48 kHz. Compare idle and
+experimental RXD1 bytes 144, 60, velocity (0 or 100) from cycle 95000000
+spaced 5120 cycles apart. All twelve runs reached 95200000 cycles with
+285600 passes per chip. ROM hash unchanged. The #525 pinned reference
+706dbb73281320c54d7c2f16262c1c3786f2be01 covers idle H8 observations
+only. These new bridge results are native, with no independent DSP oracle.
+
+Local taps emitted W chip completed_passes register value selector_before
+for every full-word write and O chip completed_passes slot value for
+every nonzero core.out slot immediately after each run(). Log streams
+matched byte for byte between 4096 and 1000000 cycle slices per case.
+Use tools.dsp_pass_summary.summarize with passes=285600, after=285000
+and the per-chip write counts from the probe. Pass numbers are not CPU
+cycles. The sparse format requires an active observer throughout.
+
+Chip 0/1 writes in idle, zero, 100 order were 16019/4978, 16015/4968,
+16037/4948 for zero-filled memory and 16109/5068, 16079/5038, 16117/5028
+for synthetic 127. Only velocity 100 rewrote 507 after input, to zero
+after pass 285151 or to 430 after pass 285133 respectively. All six
+cases had the same ten nonzero startup slot observations on chip 0
+between passes 22898 and 23089. All 16 slots per chip were zero in
+passes 285001–285600. This 12.5 ms window cannot exclude later sound.
+
+## Matched idle NVRAM controls — merged (#525), 2026-12-29
 
 #524 merged at 726e849. The instrumented MAME research build reproduced
 both local results at 23841A, including write cycles. The synthetic 127
